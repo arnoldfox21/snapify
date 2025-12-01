@@ -11,10 +11,10 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
           {/* About Snapify */}
           <div className="lg:col-span-2">
-            <h3 className="font-semibold text-lg mb-4">Tentang Snapify</h3>
+            <h3 className="font-semibold text-lg mb-4">About Snapify</h3>
             <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-              Platform online tools terlengkap untuk kebutuhan file management, text processing, development utilities, dan social media optimization.
-              Nikmati kemudahan dan efisiensi dalam bekerja dengan tools profesional kami.
+              The most complete online platform for file management, text processing, development utilities, and social media optimization.
+              Enjoy convenience and efficiency working with our professional tools.
             </p>
 
             {/* Social Links */}
@@ -52,18 +52,18 @@ export default function Footer() {
             </div>
 
             <div className="text-sm text-muted-foreground">
-              <span>© 2024 Snapify. Semua hak dilindungi.</span>
+              <span>© 2024 Snapify. All rights reserved.</span>
             </div>
           </div>
 
           {/* Company & Support */}
           <FooterSection
-            title="Perusahaan"
+            title="Company"
             links={companyLinks}
             className="mb-8 md:mb-0"
           />
           <FooterSection
-            title="Bantuan"
+            title="Support"
             links={supportLinks}
           />
 
@@ -86,7 +86,7 @@ export default function Footer() {
             </div>
 
             <div className="text-sm text-muted-foreground">
-              Dibangun dengan ❤️ menggunakan{" "}
+              Built with ❤️ using{" "}
               <Link
                 href="https://nextjs.org"
                 className="hover:text-foreground transition-colors underline"
@@ -104,7 +104,7 @@ export default function Footer() {
               >
                 TailwindCSS
               </Link>
-              , dan{" "}
+              , and{" "}
               <Link
                 href="https://ui.shadcn.com"
                 className="hover:text-foreground transition-colors underline"

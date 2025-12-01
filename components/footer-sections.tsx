@@ -38,23 +38,23 @@ function FooterSection({ title, links, className = "" }: FooterSectionProps) {
 const companyLinks = [
   {
     href: "/about",
-    label: "Tentang Kami",
-    description: "Mengenal lebih dekat dengan tim dan visi Snapify"
+    label: "About Us",
+    description: "Get to know the Snapify team and vision better"
   },
   {
     href: "/news",
-    label: "Berita & Update",
-    description: "Dapatkan informasi terbaru tentang fitur dan pengembangan"
+    label: "News & Updates",
+    description: "Get the latest information about features and development"
   },
   {
     href: "/contact",
-    label: "Hubungi Kami",
-    description: "Kirim pertanyaan atau saran kepada tim support"
+    label: "Contact Us",
+    description: "Send questions or suggestions to our support team"
   },
   {
     href: "/careers",
-    label: "Karir",
-    description: "Bergabung dengan tim Snapify untuk karir yang menjanjikan"
+    label: "Careers",
+    description: "Join the Snapify team for a promising career"
   },
 ];
 
@@ -62,23 +62,23 @@ const companyLinks = [
 const legalLinks = [
   {
     href: "/privacy",
-    label: "Kebijakan Privasi",
-    description: "Bagaimana kami melindungi data dan privasi Anda"
+    label: "Privacy Policy",
+    description: "How we protect your data and privacy"
   },
   {
     href: "/terms",
-    label: "Syarat & Ketentuan",
-    description: "Peraturan penggunaan layanan Snapify"
+    label: "Terms & Conditions",
+    description: "Rules for using Snapify services"
   },
   {
     href: "/cookies",
-    label: "Kebijakan Cookie",
-    description: "Informasi tentang penggunaan cookie di platform kami"
+    label: "Cookie Policy",
+    description: "Information about cookie usage on our platform"
   },
   {
     href: "/sitemap",
-    label: "Peta Situs",
-    description: "Struktur lengkap dan navigasi semua halaman Snapify"
+    label: "Sitemap",
+    description: "Complete structure and navigation of all Snapify pages"
   },
 ];
 
@@ -87,37 +87,37 @@ const toolCategories = [
   {
     title: "File Tools",
     links: [
-      { href: "/file-tools/pdf-to-word", label: "PDF ke Word", description: "Konversi PDF ke dokumen Word dengan mudah" },
-      { href: "/file-tools/compress-pdf", label: "Kompres PDF", description: "Kecilkan ukuran file PDF tanpa kehilangan kualitas" },
-      { href: "/file-tools/image-converter", label: "Konverter Gambar", description: "Ubah format gambar ke berbagai jenis" },
-      { href: "/file-tools/merge-pdf", label: "Gabung PDF", description: "Satukan beberapa file PDF menjadi satu" },
+      { href: "/file-tools/pdf-to-word", label: "PDF to Word", description: "Convert PDF to Word documents easily" },
+      { href: "/file-tools/compress-pdf", label: "Compress PDF", description: "Reduce PDF file size without losing quality" },
+      { href: "/file-tools/image-converter", label: "Image Converter", description: "Change image format to various types" },
+      { href: "/file-tools/merge-pdf", label: "Merge PDF", description: "Combine multiple PDF files into one" },
     ]
   },
   {
     title: "Text & SEO",
     links: [
-      { href: "/text-seo/word-counter", label: "Penghitung Kata", description: "Hitung jumlah kata dan karakter dengan akurat" },
-      { href: "/text-seo/keyword-generator", label: "Generator Kata Kunci", description: "Hasilkan kata kunci SEO yang relevan" },
-      { href: "/text-seo/meta-tag-generator", label: "Generator Meta Tag", description: "Buat meta tag untuk optimasi mesin pencari" },
-      { href: "/text-seo/plagiarism-checker", label: "Cek Plagiarisme", description: "Periksa keaslian konten teks Anda" },
+      { href: "/text-seo/word-counter", label: "Word Counter", description: "Count words and characters accurately" },
+      { href: "/text-seo/keyword-generator", label: "Keyword Generator", description: "Generate relevant SEO keywords" },
+      { href: "/text-seo/meta-tag-generator", label: "Meta Tag Generator", description: "Create meta tags for search engine optimization" },
+      { href: "/text-seo/plagiarism-checker", label: "Plagiarism Checker", description: "Check the authenticity of your text content" },
     ]
   },
   {
     title: "Developer Tools",
     links: [
-      { href: "/developer/json-formatter", label: "JSON Formatter", description: "Format dan beautify kode JSON" },
-      { href: "/developer/base64-encoder", label: "Base64 Encoder", description: "Encode/decode teks ke Base64" },
-      { href: "/developer/hash-generator", label: "Hash Generator", description: "Generate hash untuk keamanan data" },
-      { href: "/developer/jwt-decoder", label: "JWT Decoder", description: "Decode dan verifikasi token JWT" },
+      { href: "/developer/json-formatter", label: "JSON Formatter", description: "Format and beautify JSON code" },
+      { href: "/developer/base64-encoder", label: "Base64 Encoder", description: "Encode/decode text to Base64" },
+      { href: "/developer/hash-generator", label: "Hash Generator", description: "Generate hash for data security" },
+      { href: "/developer/jwt-decoder", label: "JWT Decoder", description: "Decode and verify JWT tokens" },
     ]
   },
   {
     title: "Social Media",
     links: [
-      { href: "/social-media/instagram-downloader", label: "Instagram Downloader", description: "Download foto dan video dari Instagram" },
-      { href: "/social-media/tiktok-watermark-remover", label: "Hapus Watermark TikTok", description: "Hapus watermark dari video TikTok" },
-      { href: "/social-media/youtube-thumbnail", label: "Thumbnail YouTube", description: "Download thumbnail video YouTube" },
-      { href: "/social-media/facebook-downloader", label: "Facebook Downloader", description: "Download video dari Facebook" },
+      { href: "/social-media/instagram-downloader", label: "Instagram Downloader", description: "Download photos and videos from Instagram" },
+      { href: "/social-media/tiktok-watermark-remover", label: "TikTok Watermark Remover", description: "Remove watermark from TikTok videos" },
+      { href: "/social-media/youtube-thumbnail", label: "YouTube Thumbnail", description: "Download YouTube video thumbnails" },
+      { href: "/social-media/facebook-downloader", label: "Facebook Downloader", description: "Download videos from Facebook" },
     ]
   }
 ];
@@ -126,23 +126,23 @@ const toolCategories = [
 const supportLinks = [
   {
     href: "/help",
-    label: "Pusat Bantuan",
-    description: "Panduan lengkap penggunaan semua fitur"
+    label: "Help Center",
+    description: "Complete guide for using all features"
   },
   {
     href: "/faq",
     label: "FAQ",
-    description: "Pertanyaan yang sering diajukan"
+    description: "Frequently asked questions"
   },
   {
     href: "/feedback",
-    label: "Feedback & Saran",
-    description: "Beri masukan untuk pengembangan layanan"
+    label: "Feedback & Suggestions",
+    description: "Provide input for service development"
   },
   {
     href: "/api-status",
-    label: "Status API",
-    description: "Monitor status layanan real-time"
+    label: "API Status",
+    description: "Real-time service status monitoring"
   },
 ];
 
