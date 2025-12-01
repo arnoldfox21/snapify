@@ -6,30 +6,40 @@ import { ArrowLeft, Upload, FileText, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import ProgressBar from "@/components/ui/progress-bar";
-import { pdfApi, ApiError } from "@/lib/api";
-import { ProgressStatus } from "@/components/ui/progress-bar";
+import { pdfApi, formatFileSize } from "@/lib/api";
 
 export default function PdfToWordPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [operationId, setOperationId] = useState<string | null>(null);
+  const [pdfPreview, setPdfPreview] = useState<string | null>(null);
+  const [convertedFile, setConvertedFile] = useState<{
+    filename: string;
+    downloadUrl: string;
+    size: number;
+  } | null>(null);
 
   const handleConvert = async (file: File) => {
     setError(null);
     setOperationId(null);
 
     try {
-      // Show loading state
-      const tempOperationId = `temp-${Date.now()}`;
-      setOperationId(tempOperationId);
+      // Show loading state without progress tracking
+      setOperationId('loading');
 
-      // Direct conversion and download - no operation ID tracking needed
+      // Direct conversion - no operation ID tracking needed
       const result = await pdfApi.convertToWord(file);
 
-      if (result.success) {
-        // File is downloaded automatically by the API function
-        setOperationId(null); // Clear loading state
+      if (result.success && result.blob) {
+        // Create blob URL for download
+        const downloadUrl = URL.createObjectURL(result.blob);
+
+        setConvertedFile({
+          filename: result.filename,
+          downloadUrl: downloadUrl,
+          size: result.size
+        });
+        setOperationId('completed'); // Show completed state
       } else {
         throw new Error('Conversion failed');
       }
@@ -43,12 +53,33 @@ export default function PdfToWordPage() {
     }
   };
 
+  const handleDownload = () => {
+    if (convertedFile && convertedFile.downloadUrl) {
+      // Create a temporary anchor element to trigger download
+      const link = document.createElement('a');
+      link.href = convertedFile.downloadUrl;
+      link.download = convertedFile.filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  };
+
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file && file.type === "application/pdf") {
       setSelectedFile(file);
       setError(null);
       setOperationId(null);
+      setPdfPreview(null);
+      setConvertedFile(null);
+
+      // Create PDF preview
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setPdfPreview(e.target?.result as string);
+      };
+      reader.readAsDataURL(file);
     }
   };
 
@@ -59,13 +90,100 @@ export default function PdfToWordPage() {
     setOperationId(null);
   };
 
-  const handleComplete = () => {
-    // Conversion completed - ProgressBar handles the UI update
+  
+  // Arrow functions for conditional rendering
+  const getButtonContent = () => {
+    if (operationId === 'loading') {
+      return (
+        <>
+          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+          Converting...
+        </>
+      );
+    }
+    if (operationId === 'completed') {
+      return (
+        <>
+          <FileText className="mr-2 h-4 w-4" />
+          Upload to API
+        </>
+      );
+    }
+    return "Convert to Word";
   };
 
-  const handleError = (status: ProgressStatus) => {
-    setError(status.error || 'Conversion failed');
-    setOperationId(null);
+  const renderFileUploadArea = () => {
+    if (!selectedFile) {
+      return (
+        <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+          <Upload className="mx-auto h-12 w-12 text-gray-400 mb-4" />
+          <p className="text-lg font-medium text-gray-900 mb-2">
+            Drop your PDF file here or click to browse
+          </p>
+          <p className="text-sm text-gray-500 mb-4">
+            Maximum file size: 20MB
+          </p>
+          <Input
+            type="file"
+            accept=".pdf"
+            onChange={handleFileSelect}
+            className="max-w-xs mx-auto"
+          />
+        </div>
+      );
+    }
+
+    // Show file preview and actions when file is selected
+    return (
+      <div className="space-y-4">
+        {/* PDF Preview */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <FileText className="h-5 w-5 text-red-600" />
+              PDF Preview
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {pdfPreview ? (
+              <div className="border rounded-lg overflow-hidden">
+                <iframe
+                  src={pdfPreview}
+                  className="w-full h-96"
+                  title="PDF Preview"
+                />
+              </div>
+            ) : (
+              <div className="border rounded-lg p-8 text-center">
+                <FileText className="mx-auto h-12 w-12 text-gray-400 mb-4" />
+                <p className="text-gray-500">PDF preview loading...</p>
+              </div>
+            )}
+            <div className="mt-4 flex justify-between items-center">
+              <div>
+                <p className="font-medium text-gray-900">{selectedFile.name}</p>
+                <p className="text-sm text-gray-500">
+                  {formatFileSize(selectedFile.size)}
+                </p>
+              </div>
+              <div className="flex gap-2">
+                <Button variant="outline" onClick={handleReset}>
+                  Remove
+                </Button>
+                <Button
+                  size="lg"
+                  onClick={() => handleConvert(selectedFile)}
+                  disabled={!!operationId}
+                  className="min-w-[200px]"
+                >
+                  {getButtonContent()}
+                </Button>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
   };
 
   return (
@@ -96,75 +214,61 @@ export default function PdfToWordPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              {!selectedFile ? (
-                <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
-                  <Upload className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-                  <p className="text-lg font-medium text-gray-900 mb-2">
-                    Drop your PDF file here or click to browse
-                  </p>
-                  <p className="text-sm text-gray-500 mb-4">
-                    Maximum file size: 50MB
-                  </p>
-                  <Input
-                    type="file"
-                    accept=".pdf"
-                    onChange={handleFileSelect}
-                    className="max-w-xs mx-auto"
-                  />
-                </div>
-              ) : (
-                <div className="space-y-4">
-                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <FileText className="h-8 w-8 text-blue-600" />
-                        <div>
-                          <p className="font-medium text-gray-900">{selectedFile.name}</p>
-                          <p className="text-sm text-gray-500">
-                            {(selectedFile.size / 1024 / 1024).toFixed(2)} MB
-                          </p>
-                        </div>
-                      </div>
-                      <Button variant="outline" onClick={handleReset}>
-                        Remove
-                      </Button>
-                    </div>
-                  </div>
-
-                  <div className="flex justify-center">
-                    <Button
-                      size="lg"
-                      onClick={() => handleConvert(selectedFile)}
-                      disabled={!!operationId}
-                      className="min-w-[200px]"
-                    >
-                      {operationId ? (
-                        <>
-                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          Converting...
-                        </>
-                      ) : (
-                        "Convert to Word"
-                      )}
-                    </Button>
-                  </div>
-                </div>
-              )}
+              {renderFileUploadArea()}
             </CardContent>
           </Card>
 
-          {/* Progress Bar */}
-          {operationId && (
-            <ProgressBar
-              operationId={operationId}
-              onComplete={handleComplete}
-              onError={handleError}
-              showPercentage={true}
-              showTime={true}
-              showFileSize={true}
-              showDownload={true}
-              autoRemove={false}
-            />
+          
+          {/* Simple Loading Indicator */}
+          {operationId === 'loading' && (
+            <Card>
+              <CardContent className="p-4">
+                <div className="flex items-center space-x-3">
+                  <Loader2 className="h-5 w-5 animate-spin text-blue-600" />
+                  <span className="text-sm text-gray-700">Converting PDF to Word...</span>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Converted File Display */}
+          {convertedFile && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <FileText className="h-5 w-5 text-green-600" />
+                  Conversion Complete
+                </CardTitle>
+                <CardDescription>
+                  Your PDF has been successfully converted to Word format
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                        <FileText className="h-4 w-4 text-white" />
+                      </div>
+                      <div>
+                        <p className="font-medium text-gray-900">{convertedFile.filename}</p>
+                        <p className="text-sm text-gray-500">
+                          {formatFileSize(convertedFile.size)}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button variant="outline" onClick={handleReset}>
+                        Start Over
+                      </Button>
+                      <Button onClick={handleDownload}>
+                        Download DOCX
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           )}
 
           {/* Error Display */}

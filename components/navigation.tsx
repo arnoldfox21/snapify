@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+// Use ES import for icons
+import * as lucideIcons from "lucide-react";
+import Image from "next/image";
 
 // Primary navigation items
 const primaryNavigation = [
@@ -31,8 +34,9 @@ interface NavItemProps {
 }
 
 function NavItem({ name, href, icon, className = "", onClick }: NavItemProps) {
-  // Dynamic icon import
-  const IconComponent = require("lucide-react")[icon as keyof typeof import("lucide-react")];
+  const IconComponent = lucideIcons[
+    icon as keyof typeof lucideIcons
+  ] as React.ElementType;
 
   return (
     <Link
@@ -59,7 +63,13 @@ function NavItem({ name, href, icon, className = "", onClick }: NavItemProps) {
 }
 
 // Mobile menu component
-function MobileMenu({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+function MobileMenu({
+  isOpen,
+  onClose,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+}) {
   if (!isOpen) return null;
 
   return (
@@ -118,13 +128,13 @@ export default function Navigation() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-14 max-w-screen-2xl items-center">
-        {/* Logo */}
-        <Link href="/" className="mr-6 flex items-center space-x-2">
-          <span className="hidden font-bold sm:inline-block text-xl">Snapify</span>
+      <div className="container flex h-14 items-center justify-center">
+        {/* Logo - Left positioned */}
+        <Link href="/" className="absolute left-4 flex items-center space-x-2">
+          <Image src="/images/snapify-logo.png" alt="Snapify" width={100} height={40} className="h-10 w-auto" />
         </Link>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Navigation - Centered */}
         <nav className="hidden md:flex items-center space-x-1 text-sm font-medium">
           {/* Primary Navigation */}
           {primaryNavigation.map((item) => (
@@ -150,16 +160,20 @@ export default function Navigation() {
           ))}
         </nav>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile Menu Button - Right positioned */}
         <Button
           variant="ghost"
           size="icon"
-          className="ml-auto md:hidden"
+          className="absolute right-4 md:hidden"
           onClick={toggleMobileMenu}
           aria-label="Toggle mobile menu"
         >
           <span className="sr-only">Toggle menu</span>
-          {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileMenuOpen ? (
+            <X className="h-5 w-5" />
+          ) : (
+            <Menu className="h-5 w-5" />
+          )}
         </Button>
 
         {/* Mobile Menu */}

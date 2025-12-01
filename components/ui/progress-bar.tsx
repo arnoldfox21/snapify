@@ -5,6 +5,7 @@ import { Loader2, CheckCircle, XCircle, AlertCircle, Download } from 'lucide-rea
 import { Button } from './button';
 import { Card, CardContent } from './card';
 import { cn } from '@/lib/utils';
+import { API_URLS, API_ENDPOINTS } from '@/lib/constants';
 
 export interface ProgressStatus {
   operationId: string;
@@ -38,7 +39,7 @@ export interface ProgressBarProps {
   autoRemoveDelay?: number; // milliseconds
 }
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+const API_BASE_URL = API_URLS.default;
 
 export default function ProgressBar({
   operationId,
@@ -62,7 +63,7 @@ export default function ProgressBar({
   // Fetch progress from API
   const fetchProgress = useCallback(async (id: string) => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/pdf/status/${id}`);
+      const response = await fetch(`${API_BASE_URL}${API_ENDPOINTS.pdf.status}/${id}`);
       const data: ProgressStatus = await response.json();
 
       if (!response.ok) {
@@ -115,6 +116,13 @@ export default function ProgressBar({
   // Start polling when operationId is provided
   useEffect(() => {
     if (!operationId || isPolling) return;
+
+    // Don't poll for temporary operation IDs
+    if (operationId.startsWith('temp-')) {
+      setStatus(null);
+      setShouldRemove(true);
+      return;
+    }
 
     setIsPolling(true);
 

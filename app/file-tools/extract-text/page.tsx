@@ -134,7 +134,7 @@ The document concludes with a summary of the key findings and recommendations fo
                     Drop your PDF file here or click to browse
                   </p>
                   <p className="text-sm text-gray-500 mb-4">
-                    Maximum file size: 50MB
+                    Maximum file size: 20MB
                   </p>
                   <Input
                     type="file"

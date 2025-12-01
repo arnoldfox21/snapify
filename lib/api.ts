@@ -1,6 +1,8 @@
 // API configuration and utilities
+import { API_ENDPOINTS, DOWNLOAD_TEMPLATES, API_URLS } from './constants';
+import { saveAs } from 'file-saver';
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
+const API_BASE_URL = API_URLS.default;
 
 // API response types
 export interface ApiResponse<T = unknown> {
@@ -158,24 +160,30 @@ export class ApiClient {
       const response = await fetch(url);
 
       if (!response.ok) {
-        throw new Error(`Download failed: ${response.statusText}`);
+        const errorMsg = `Download failed: ${response.statusText} (${response.status})`;
+        throw new Error(errorMsg);
       }
 
       const blob = await response.blob();
-      const downloadUrl = window.URL.createObjectURL(blob);
 
-      const link = document.createElement('a');
-      link.href = downloadUrl;
-      link.download = filename || 'download';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      // Check if blob is empty or corrupted
+      if (blob.size === 0) {
+        throw new Error('Downloaded file is empty or corrupted');
+      }
 
-      window.URL.revokeObjectURL(downloadUrl);
+      saveAs(blob, filename || 'download');
     } catch (error) {
-      throw new ApiError(
-        error instanceof Error ? error.message : 'Download failed'
-      );
+      // Handle specific error types
+      if (error instanceof TypeError) {
+        throw new ApiError('Network error: Please check your internet connection and try again');
+      } else if (error instanceof Error && error.message?.includes('Failed to fetch')) {
+        throw new ApiError('Network error: Unable to reach server. Please check your internet connection.');
+      } else if (error instanceof Error && error.message?.includes('connection')) {
+        throw new ApiError('Connection error: Please check your internet connection and try again.');
+      }
+
+      const finalError = error instanceof Error ? error.message : 'Download failed';
+      throw new ApiError(finalError);
     }
   }
 }
@@ -190,12 +198,13 @@ export const pdfApi = {
     filename: string;
     size: number;
     type: string;
+    blob: Blob;
   }> => {
     const formData = new FormData();
     formData.append('file', file);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/pdf/to-word`, {
+      const response = await fetch(`${API_BASE_URL}${API_ENDPOINTS.pdf.toWord}`, {
         method: 'POST',
         body: formData,
         // Don't set Content-Type header for FormData - browser does it automatically
@@ -208,7 +217,7 @@ export const pdfApi = {
 
       // Get filename from Content-Disposition header or create default
       const contentDisposition = response.headers.get('Content-Disposition');
-      let filename = `${file.name.replace(/\.pdf$/i, '')}_converted.docx`;
+      let filename = DOWNLOAD_TEMPLATES.pdfConverted(file.name);
 
       if (contentDisposition) {
         const filenameMatch = contentDisposition.match(/filename="([^"]+)"/);
@@ -217,26 +226,24 @@ export const pdfApi = {
         }
       }
 
-      // Convert response to blob and download
+      // Convert response to blob and return it without auto-downloading
       const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
 
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      window.URL.revokeObjectURL(url);
+      if (blob.size === 0) {
+        throw new Error('Server returned empty file');
+      }
 
       return {
         success: true,
         filename,
         size: blob.size,
-        type: blob.type
+        type: blob.type,
+        blob: blob
       };
     } catch (error) {
+      if (error instanceof TypeError && error.message.includes('fetch')) {
+        throw new Error('Network error: Please check your internet connection and try again');
+      }
       throw error;
     }
   },
@@ -249,6 +256,7 @@ export const pdfApi = {
     compressionRatio: number;
     size: number;
     type: string;
+    blob: Blob;
   }> => {
     const formData = new FormData();
     formData.append('file', file);
@@ -257,7 +265,7 @@ export const pdfApi = {
     }
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/pdf/compress`, {
+      const response = await fetch(`${API_BASE_URL}${API_ENDPOINTS.pdf.compress}`, {
         method: 'POST',
         body: formData,
       });
@@ -269,7 +277,7 @@ export const pdfApi = {
 
       // Get filename and metadata from headers
       const contentDisposition = response.headers.get('Content-Disposition');
-      let filename = `${file.name.replace(/\.pdf$/i, '')}_compressed.pdf`;
+      let filename = DOWNLOAD_TEMPLATES.pdfCompressed(file.name);
 
       if (contentDisposition) {
         const filenameMatch = contentDisposition.match(/filename="([^"]+)"/);
@@ -282,18 +290,8 @@ export const pdfApi = {
       const compressedSize = parseInt(response.headers.get('X-Compressed-Size') || '0', 10);
       const compressionRatio = parseInt(response.headers.get('X-Compression-Ratio') || '0', 10);
 
-      // Convert response to blob and download
+      // Convert response to blob and return it without auto-downloading
       const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      window.URL.revokeObjectURL(url);
 
       return {
         success: true,
@@ -302,7 +300,8 @@ export const pdfApi = {
         compressedSize,
         compressionRatio,
         size: blob.size,
-        type: blob.type
+        type: blob.type,
+        blob
       };
     } catch (error) {
       throw error;
@@ -322,7 +321,7 @@ export const pdfApi = {
     });
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/pdf/merge`, {
+      const response = await fetch(`${API_BASE_URL}${API_ENDPOINTS.pdf.merge}`, {
         method: 'POST',
         body: formData,
       });
@@ -334,7 +333,7 @@ export const pdfApi = {
 
       // Get filename from response
       const contentDisposition = response.headers.get('Content-Disposition');
-      let filename = `merged_${Date.now()}.pdf`;
+      let filename = DOWNLOAD_TEMPLATES.pdfMerged();
 
       if (contentDisposition) {
         const filenameMatch = contentDisposition.match(/filename="([^"]+)"/);
@@ -347,16 +346,7 @@ export const pdfApi = {
 
       // Convert response to blob and download
       const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      window.URL.revokeObjectURL(url);
+      saveAs(blob, filename);
 
       return {
         success: true,
@@ -370,63 +360,8 @@ export const pdfApi = {
     }
   },
 
-  getStatus: (operationId: string) =>
-    apiClient.request(`/api/pdf/status/${operationId}`),
-};
+  };
 
-// Image operations
-export const imageApi = {
-  convert: (file: File, format: string, quality?: number) =>
-    apiClient.uploadFile('/api/image/convert', file, { format, quality }),
-
-  compress: (file: File, quality?: number, format?: string) =>
-    apiClient.uploadFile('/api/image/compress', file, { quality, format }),
-
-  resize: (file: File, width?: number, height?: number, fit?: string) =>
-    apiClient.uploadFile('/api/image/resize', file, { width, height, fit }),
-
-  batchProcess: (
-    files: File[],
-    operation: 'convert' | 'compress' | 'resize',
-    format?: string,
-    quality?: number,
-    width?: number,
-    height?: number
-  ) =>
-    apiClient.uploadFiles('/api/image/batch', files, {
-      operation,
-      format,
-      quality,
-      width,
-      height,
-    }),
-
-  getStatus: (operationId: string) =>
-    apiClient.request(`/api/image/status/${operationId}`),
-
-  download: (downloadUrl: string, filename: string) =>
-    apiClient.downloadFile(`${API_BASE_URL}${downloadUrl}`, filename),
-};
-
-// File operations
-export const fileApi = {
-  getInfo: (file: File) =>
-    apiClient.uploadFile('/api/file/info', file),
-
-  getBatchInfo: (files: File[]) =>
-    apiClient.uploadFiles('/api/file/batch-info', files),
-
-  validate: (file: File, maxSize?: number, allowedTypes?: string[]) =>
-    apiClient.uploadFile('/api/file/validate', file, { maxSize, allowedTypes }),
-
-  getStatus: (operationId: string) =>
-    apiClient.request(`/api/file/status/${operationId}`),
-};
-
-// Health check
-export const healthApi = {
-  check: () => apiClient.request('/api/health'),
-};
 
 // Utility functions
 export const formatFileSize = (bytes: number): string => {
@@ -437,41 +372,5 @@ export const formatFileSize = (bytes: number): string => {
   return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
 };
 
-export const formatDuration = (ms: number): string => {
-  const seconds = Math.floor(ms / 1000);
-  const minutes = Math.floor(seconds / 60);
-  const hours = Math.floor(minutes / 60);
-
-  if (hours > 0) {
-    return `${hours}h ${minutes % 60}m ${seconds % 60}s`;
-  } else if (minutes > 0) {
-    return `${minutes}m ${seconds % 60}s`;
-  }
-  return `${seconds}s`;
-};
-
-export const getFileExtension = (filename: string): string => {
-  return filename.split('.').pop()?.toLowerCase() || '';
-};
-
-export const isImageFile = (file: File): boolean => {
-  return file.type.startsWith('image/');
-};
-
-export const isPdfFile = (file: File): boolean => {
-  return file.type === 'application/pdf' || getFileExtension(file.name) === 'pdf';
-};
-
-export const isOfficeDocument = (file: File): boolean => {
-  const officeTypes = [
-    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-    'application/msword',
-    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    'application/vnd.ms-excel',
-    'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-    'application/vnd.ms-powerpoint',
-  ];
-  return officeTypes.includes(file.type);
-};
 
 export default apiClient;

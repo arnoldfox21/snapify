@@ -6,6 +6,7 @@ import { ArrowLeft, Youtube, Download, Link2, Image } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { SOCIAL_MEDIA_PATTERNS, DEFAULT_FILENAMES } from "@/lib/constants";
 
 const thumbnailQualities = [
   { name: "Default", resolution: "120x90", url: "default" },
@@ -50,20 +51,20 @@ export default function YoutubeThumbnailDownloaderPage() {
   };
 
   const getThumbnailUrl = (quality: string) => {
-    return `https://img.youtube.com/vi/${videoId}/${quality}.jpg`;
+    return SOCIAL_MEDIA_PATTERNS.youtube.thumbnail(videoId, quality);
   };
 
   const handleDownload = (quality: string) => {
     const thumbnailUrl = getThumbnailUrl(quality);
     const link = document.createElement("a");
     link.href = thumbnailUrl;
-    link.download = `youtube-thumbnail-${quality}.jpg`;
+    link.download = DEFAULT_FILENAMES.youtubeThumbnail(quality);
     link.target = "_blank";
     link.click();
   };
 
   const loadSample = () => {
-    setUrl("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+    setUrl(SOCIAL_MEDIA_PATTERNS.youtube.sampleVideo);
   };
 
   const clearAll = () => {
@@ -184,10 +185,9 @@ export default function YoutubeThumbnailDownloaderPage() {
             </CardHeader>
             <CardContent>
               <ul className="space-y-2 text-sm text-gray-600">
-                <li>• youtube.com/watch?v=VIDEO_ID</li>
-                <li>• youtu.be/VIDEO_ID</li>
-                <li>• youtube.com/embed/VIDEO_ID</li>
-                <li>• youtube.com/shorts/VIDEO_ID</li>
+                {SOCIAL_MEDIA_PATTERNS.youtube.urlPatterns.map((pattern) => (
+                  <li key={pattern}>• {pattern}</li>
+                ))}
               </ul>
             </CardContent>
           </Card>

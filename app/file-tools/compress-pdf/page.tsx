@@ -7,42 +7,50 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ACCEPT_ATTRIBUTES } from "@/lib/constants";
+import { usePdfCompression } from "@/hooks/file-tools/use-pdf-compression";
+import { useFileSaver } from "@/hooks/file-tools/use-file-saver";
 
 export default function CompressPdfPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [compressionLevel, setCompressionLevel] = useState("medium");
-  const [isCompressing, setIsCompressing] = useState(false);
-  const [isCompressed, setIsCompressed] = useState(false);
+
+  const compressMutation = usePdfCompression();
+  const { saveFile } = useFileSaver();
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file && file.type === "application/pdf") {
       setSelectedFile(file);
-      setIsCompressed(false);
+      compressMutation.reset();
     }
   };
 
-  const handleCompress = async () => {
+  const handleCompress = () => {
     if (!selectedFile) return;
 
-    setIsCompressing(true);
-    // Simulate compression process
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    setIsCompressing(false);
-    setIsCompressed(true);
+    compressMutation.mutate({ file: selectedFile, quality: compressionLevel });
   };
 
   const handleDownload = () => {
-    // Simulate download
-    const link = document.createElement("a");
-    link.href = "#";
-    link.download = "compressed.pdf";
-    link.click();
+    if (!compressMutation.data) {
+      return;
+    }
+
+    try {
+      // Use the blob data directly from compression result
+      saveFile(compressMutation.data.data, {
+        filename: compressMutation.data.filename,
+        contentType: 'application/pdf'
+      });
+    } catch (error) {
+      console.error('❌ Download error:', error);
+    }
   };
 
   const handleReset = () => {
     setSelectedFile(null);
-    setIsCompressed(false);
+    compressMutation.reset();
   };
 
   const compressionLevels = [
@@ -86,11 +94,11 @@ export default function CompressPdfPage() {
                     Drop your PDF file here or click to browse
                   </p>
                   <p className="text-sm text-gray-500 mb-4">
-                    Maximum file size: 100MB
+                    Maximum file size: 20MB
                   </p>
                   <Input
                     type="file"
-                    accept=".pdf"
+                    accept={ACCEPT_ATTRIBUTES.pdf}
                     onChange={handleFileSelect}
                     className="max-w-xs mx-auto"
                   />
@@ -135,15 +143,15 @@ export default function CompressPdfPage() {
                     </Select>
                   </div>
 
-                  {!isCompressed ? (
+                  {!compressMutation.data ? (
                     <div className="flex justify-center">
                       <Button
                         size="lg"
                         onClick={handleCompress}
-                        disabled={isCompressing}
+                        disabled={compressMutation.isPending}
                         className="min-w-[200px]"
                       >
-                        {isCompressing ? (
+                        {compressMutation.isPending ? (
                           <>
                             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                             Compressing...
@@ -161,10 +169,16 @@ export default function CompressPdfPage() {
                       <div className="bg-green-50 border border-green-200 rounded-lg p-4">
                         <p className="text-green-800 font-medium">
                           ✓ Compression Complete!
-                          <span className="text-sm ml-2">
-                            Reduced by {compressionLevel === "low" ? "20%" : compressionLevel === "medium" ? "50%" : "70%"}
-                          </span>
                         </p>
+                        {compressMutation.data && (
+                          <div className="text-sm text-green-700 mt-2">
+                            <p>Original size: {(compressMutation.data.originalSize / 1024 / 1024).toFixed(2)} MB</p>
+                            <p>Compressed size: {(compressMutation.data.compressedSize / 1024 / 1024).toFixed(2)} MB</p>
+                            <p className="font-semibold">
+                              Size reduction: {compressMutation.data.compressionRatio}%
+                            </p>
+                          </div>
+                        )}
                       </div>
                       <Button size="lg" onClick={handleDownload} className="min-w-[200px]">
                         <Download className="mr-2 h-4 w-4" />
