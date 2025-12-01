@@ -1,0 +1,99 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, Link as LinkIcon, Copy } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
+
+export default function UrlExtractorPage() {
+  const [inputText, setInputText] = useState("");
+  const [extractedUrls, setExtractedUrls] = useState<string[]>([]);
+
+  const extractUrls = () => {
+    const urlRegex = /(https?:\/\/[^\s]+)/g;
+    const urls = inputText.match(urlRegex) || [];
+    setExtractedUrls([...new Set(urls)]); // Remove duplicates
+  };
+
+  const handleCopy = () => {
+    navigator.clipboard.writeText(extractedUrls.join('\n'));
+  };
+
+  const handleClear = () => {
+    setInputText("");
+    setExtractedUrls([]);
+  };
+
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <div className="mb-8">
+        <Button variant="ghost" asChild className="mb-4">
+          <Link href="/text-seo" className="flex items-center gap-2">
+            <ArrowLeft className="h-4 w-4" />
+            Back to Text & SEO Tools
+          </Link>
+        </Button>
+        <h1 className="text-4xl font-bold text-gray-900 mb-4">URL Extractor</h1>
+        <p className="text-xl text-gray-600 max-w-3xl">
+          Extract and validate URLs from text content.
+        </p>
+      </div>
+
+      <div className="max-w-4xl mx-auto space-y-8">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <LinkIcon className="h-5 w-5" />
+              URL Extraction
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <div>
+              <label className="text-sm font-medium text-gray-700 mb-2 block">
+                Input Text
+              </label>
+              <Textarea
+                value={inputText}
+                onChange={(e) => setInputText(e.target.value)}
+                placeholder="Paste your text containing URLs here..."
+                className="min-h-[200px] resize-none"
+              />
+            </div>
+
+            <div className="flex gap-4">
+              <Button onClick={extractUrls} disabled={!inputText}>
+                Extract URLs
+              </Button>
+              <Button variant="outline" onClick={handleClear}>
+                Clear
+              </Button>
+            </div>
+
+            {extractedUrls.length > 0 && (
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-lg font-medium">
+                    Extracted URLs ({extractedUrls.length})
+                  </h3>
+                  <Button variant="outline" onClick={handleCopy}>
+                    <Copy className="mr-2 h-4 w-4" />
+                    Copy All
+                  </Button>
+                </div>
+                <div className="space-y-2">
+                  {extractedUrls.map((url, index) => (
+                    <div key={index} className="p-3 border rounded-lg bg-gray-50 font-mono text-sm break-all">
+                      {url}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
