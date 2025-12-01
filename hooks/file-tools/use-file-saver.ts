@@ -20,7 +20,19 @@ export function useFileSaver() {
         blob = new Blob([data], { type: options.contentType || 'application/octet-stream' });
       } else {
         // Handle string data (base64 or regular strings)
-        blob = new Blob([data], { type: options.contentType || 'application/octet-stream' });
+        if (typeof data === 'string' && data.startsWith('data:')) {
+          // Convert base64 to binary
+          const byteString = atob(data.split(',')[1]);
+          const mimeString = data.split(',')[0].split(':')[1].split(';')[0];
+          const ab = new ArrayBuffer(byteString.length);
+          const ia = new Uint8Array(ab);
+          for (let i = 0; i < byteString.length; i++) {
+            ia[i] = byteString.charCodeAt(i);
+          }
+          blob = new Blob([ab], { type: mimeString });
+        } else {
+          blob = new Blob([data], { type: options.contentType || 'application/octet-stream' });
+        }
       }
 
       // Use file-saver to download the blob
