@@ -20,7 +20,7 @@ const socialMediaTools = [
     color: "text-black",
     bgColor: "bg-gray-50",
     href: "/social-media/tiktok-watermark-remover",
-    features: "Clean videos", "Original quality", "Fast processing"]
+    features: ["Clean videos", "Original quality", "Fast processing"]
   },
   {
     title: "YouTube Thumbnail Downloader",

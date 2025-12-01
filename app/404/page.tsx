@@ -1,7 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowLeft, Search, FileText, RefreshCw, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const common404s = [
   {

@@ -2,16 +2,24 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Instagram, Download, Link2, Shield } from "lucide-react";
+import { ArrowLeft, Instagram, Download, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
+interface VideoInfo {
+  thumbnail: string;
+  title: string;
+  quality: string;
+  size: string;
+}
+
 export default function InstagramDownloaderPage() {
-  const [url, setUrl] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [videoInfo, setVideoInfo] = useState<any>(null);
-  const [error, setError] = useState("");
+
+  const [url, setUrl] = useState<string>("");
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [videoInfo, setVideoInfo] = useState<VideoInfo | null>(null);
+  const [error, setError] = useState<string>("");
 
   const handleDownload = async () => {
     if (!url.trim()) {
@@ -126,6 +134,7 @@ export default function InstagramDownloaderPage() {
               <CardTitle className="flex items-center gap-2">
                 <Shield className="h-5 w-5" />
                 Privacy & Security
+                </CardTitle>
               </CardHeader>
             <CardContent>
               <ul className="space-y-3">

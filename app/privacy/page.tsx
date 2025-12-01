@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Shield, Eye, Database, Lock, Users, Globe, AlertCircle } from "lucide-react";
+import { ArrowLeft, Shield, Eye, Database, Lock, Users, Globe, AlertCircle, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -206,7 +206,7 @@ export default function PrivacyPage() {
               Questions About Privacy?
             </h2>
             <p className="text-gray-700 mb-8 max-w-2xl mx-auto">
-              If you have any questions about this privacy policy or how we handle your data, please don't hesitate to contact us.
+              If you have any questions about this privacy policy or how we handle your data, please don`t hesitate to contact us.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" asChild>

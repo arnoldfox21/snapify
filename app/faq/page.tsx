@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, HelpCircle, MessageCircle, Mail, Search, Settings, Shield, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const faqs = [
   {
@@ -82,10 +82,11 @@ export default function FAQPage() {
                     {categoryFaqs.length > 0 && categoryFaqs[0].icon && (
                       <div className="p-3 bg-blue-100 rounded-lg">
                         {(() => {
-                          const IconComponent = require("lucide-react")[categoryFaqs[0].icon as keyof typeof require("lucide-react")];
+                          const IconComponent = categoryFaqs[0].icon;
                           return <IconComponent className="h-6 w-6 text-blue-600" />;
                         })()}
-                    </div>
+                      </div>
+                    )}
                     <span>{category}</span>
                   </CardTitle>
                 </CardHeader>
@@ -106,7 +107,8 @@ export default function FAQPage() {
                             </p>
                           </div>
                         </div>
-                      ))}
+                      </div>
+                    ))}
                     </div>
                   </CardContent>
               </Card>
@@ -124,11 +126,11 @@ export default function FAQPage() {
                 </div>
               </div>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">
-                Can't find what you're looking for?
+                Can&apos;t find what you&apos;re looking for?
               </h2>
               <p className="text-gray-700 mb-8">
                 Our support team is here to help you with any questions or concerns.
-                Don't hesitate to reach out if you need assistance.
+                Don&apos;t hesitate to reach out if you need assistance.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" asChild>

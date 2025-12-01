@@ -2,45 +2,70 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Upload, FileText, Download, Loader2 } from "lucide-react";
+import { ArrowLeft, Upload, FileText, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import ProgressBar from "@/components/ui/progress-bar";
+import { pdfApi, ApiError } from "@/lib/api";
+import { ProgressStatus } from "@/components/ui/progress-bar";
 
 export default function PdfToWordPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [isConverting, setIsConverting] = useState(false);
-  const [isConverted, setIsConverted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [operationId, setOperationId] = useState<string | null>(null);
+
+  const handleConvert = async (file: File) => {
+    setError(null);
+    setOperationId(null);
+
+    try {
+      // Show loading state
+      const tempOperationId = `temp-${Date.now()}`;
+      setOperationId(tempOperationId);
+
+      // Direct conversion and download - no operation ID tracking needed
+      const result = await pdfApi.convertToWord(file);
+
+      if (result.success) {
+        // File is downloaded automatically by the API function
+        setOperationId(null); // Clear loading state
+      } else {
+        throw new Error('Conversion failed');
+      }
+    } catch (err) {
+      setOperationId(null); // Clear loading state
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError('An unexpected error occurred during conversion');
+      }
+    }
+  };
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file && file.type === "application/pdf") {
       setSelectedFile(file);
-      setIsConverted(false);
+      setError(null);
+      setOperationId(null);
     }
   };
 
-  const handleConvert = async () => {
-    if (!selectedFile) return;
-
-    setIsConverting(true);
-    // Simulate conversion process
-    await new Promise(resolve => setTimeout(resolve, 3000));
-    setIsConverting(false);
-    setIsConverted(true);
-  };
-
-  const handleDownload = () => {
-    // Simulate download
-    const link = document.createElement("a");
-    link.href = "#";
-    link.download = "converted.docx";
-    link.click();
-  };
-
+  
   const handleReset = () => {
     setSelectedFile(null);
-    setIsConverted(false);
+    setError(null);
+    setOperationId(null);
+  };
+
+  const handleComplete = () => {
+    // Conversion completed - ProgressBar handles the UI update
+  };
+
+  const handleError = (status: ProgressStatus) => {
+    setError(status.error || 'Conversion failed');
+    setOperationId(null);
   };
 
   return (
@@ -59,7 +84,7 @@ export default function PdfToWordPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2 space-y-6">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -70,7 +95,7 @@ export default function PdfToWordPage() {
                 Select a PDF file to convert to Word format
               </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-6">
+            <CardContent>
               {!selectedFile ? (
                 <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
                   <Upload className="mx-auto h-12 w-12 text-gray-400 mb-4" />
@@ -106,39 +131,53 @@ export default function PdfToWordPage() {
                     </div>
                   </div>
 
-                  {!isConverted ? (
-                    <div className="flex justify-center">
-                      <Button
-                        size="lg"
-                        onClick={handleConvert}
-                        disabled={isConverting}
-                        className="min-w-[200px]"
-                      >
-                        {isConverting ? (
-                          <>
-                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                            Converting...
-                          </>
-                        ) : (
-                          "Convert to Word"
-                        )}
-                      </Button>
-                    </div>
-                  ) : (
-                    <div className="text-center space-y-4">
-                      <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                        <p className="text-green-800 font-medium">✓ Conversion Complete!</p>
-                      </div>
-                      <Button size="lg" onClick={handleDownload} className="min-w-[200px]">
-                        <Download className="mr-2 h-4 w-4" />
-                        Download Word File
-                      </Button>
-                    </div>
-                  )}
+                  <div className="flex justify-center">
+                    <Button
+                      size="lg"
+                      onClick={() => handleConvert(selectedFile)}
+                      disabled={!!operationId}
+                      className="min-w-[200px]"
+                    >
+                      {operationId ? (
+                        <>
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                          Converting...
+                        </>
+                      ) : (
+                        "Convert to Word"
+                      )}
+                    </Button>
+                  </div>
                 </div>
               )}
             </CardContent>
           </Card>
+
+          {/* Progress Bar */}
+          {operationId && (
+            <ProgressBar
+              operationId={operationId}
+              onComplete={handleComplete}
+              onError={handleError}
+              showPercentage={true}
+              showTime={true}
+              showFileSize={true}
+              showDownload={true}
+              autoRemove={false}
+            />
+          )}
+
+          {/* Error Display */}
+          {error && (
+            <Card>
+              <CardContent className="p-4">
+                <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+                  <p className="text-red-800 font-medium">❌ Error</p>
+                  <p className="text-red-700 text-sm mt-1">{error}</p>
+                </div>
+              </CardContent>
+            </Card>
+          )}
         </div>
 
         <div className="space-y-6">
