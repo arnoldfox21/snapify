@@ -1,35 +1,14 @@
 import Link from "next/link";
-import { FileText, Hash, Code, ArrowRight, Shield } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { TOOL_CATEGORIES } from "@/lib/constants";
-
-const featuredTools = [
-  {
-    title: "100% Free",
-    description: "All our tools are completely free with no hidden costs",
-    icon: Shield
-  },
-  {
-    title: "Fast & Secure",
-    description: "Lightning fast processing with complete data privacy",
-    icon: FileText
-  },
-  {
-    title: "Privacy First",
-    description: "Your files are processed locally and never stored on our servers",
-    icon: Code
-  },
-  {
-    title: "Professional Quality",
-    description: "Enterprise-grade tools with consistent results and reliable performance",
-    icon: Hash
-  }
-];
+import FeaturedSection from "@/components/home/featured-section";
+import NewsletterSection from "@/components/home/newsletter-section";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+    <div className="min-h-screen bg-linear-to-br from-slate-50 to-slate-100">
       <main className="container mx-auto px-4 py-16">
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
@@ -92,50 +71,8 @@ export default function Home() {
           })}
         </div>
 
-        {/* Features Section */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 mb-16">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
-            Why Choose Snapify?
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {featuredTools.map((feature, index) => (
-              <div key={index} className="text-center p-6">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  {(() => {
-                    const Icon = feature.icon;
-                    return <Icon className={`h-8 w-8 ${feature.icon === Shield ? 'text-green-600' : feature.icon === FileText ? 'text-blue-600' : feature.icon === Hash ? 'text-purple-600' : 'text-pink-600'}`} />;
-                  })()}
-                </div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">{feature.title}</h3>
-                <p className="text-gray-700">{feature.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Newsletter Section */}
-        <Card className="bg-gradient-to-r from-blue-50 to-purple-50">
-          <CardContent className="text-center py-12">
-            <div className="flex justify-center mb-8">
-              <div className="p-4 bg-blue-100 rounded-full">
-                <FileText className="h-16 w-16 text-blue-600" />
-              </div>
-            </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              Stay Updated
-            </h2>
-            <p className="text-gray-700 mb-8 max-w-2xl mx-auto">
-              Get the latest features, tips, and insights from the Snapify team delivered straight to your inbox.
-            </p>
-            <div className="max-w-md mx-auto">
-              <div className="flex gap-4 justify-center">
-                <Button size="lg" className="group-hover:bg-primary/80 group-hover:text-primary transition-colors">
-                  Subscribe to Newsletter
-                </Button>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <FeaturedSection />
+        <NewsletterSection />
       </main>
     </div>
   );

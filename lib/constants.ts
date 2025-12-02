@@ -253,3 +253,36 @@ export const TOOL_CATEGORIES = [
     ]
   }
 ];
+
+import { Shield } from "lucide-react";
+
+export const FEATURED_TOOLS = [
+  {
+    title: "100% Free",
+    description: "All our tools are completely free with no hidden costs",
+    icon: Shield,
+    color: "text-green-600",
+    bgColor: "bg-green-100"
+  },
+  {
+    title: "Fast & Secure",
+    description: "Lightning fast processing with complete data privacy",
+    icon: FileText,
+    color: "text-blue-600",
+    bgColor: "bg-blue-100"
+  },
+  {
+    title: "Privacy First",
+    description: "Your files are processed locally and never stored on our servers",
+    icon: Code,
+    color: "text-purple-600",
+    bgColor: "bg-purple-100"
+  },
+  {
+    title: "Professional Quality",
+    description: "Enterprise-grade tools with consistent results and reliable performance",
+    icon: Hash,
+    color: "text-pink-600",
+    bgColor: "bg-pink-100"
+  }
+];
