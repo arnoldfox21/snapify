@@ -1,6 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { saveAs } from "file-saver";
 import { validateUrl } from "@/lib/platform-detection";
 import { DownloadProgress } from "@/components/download-manager/download-manager";
 
@@ -15,6 +14,7 @@ export interface InstagramDownloadResult {
   size?: string;
   quality?: string;
   downloadId?: string;
+  blobUrl?: string;
 }
 
 export interface InstagramDownloadVariables {
@@ -29,7 +29,7 @@ export interface InstagramDownloadVariables {
 
 export function useInstagramDownloader() {
   return useMutation<InstagramDownloadResult, Error, InstagramDownloadVariables>({
-    mutationFn: async ({ url, options, onProgress }: InstagramDownloadVariables) => {
+    mutationFn: async ({ url, onProgress }: InstagramDownloadVariables) => {
       try {
         // Validate URL
         const validation = validateUrl(url);
@@ -87,27 +87,6 @@ export function useInstagramDownloader() {
           });
         }
 
-        // Download the content
-        // Note: We might need a proxy or relay if CORS is an issue, but for now try direct fetch
-        const response = await fetch(contentUrl);
-        if (!response.ok) {
-          throw new Error('Failed to download media file directly. The link might be protected.');
-        }
-
-        const blob = await response.blob();
-        const fileSize = blob.size;
-
-        // Generate filename
-        const timestamp = new Date().toISOString().slice(0, 10);
-        const contentTitle = (result.title || 'instagram-content')
-          .toLowerCase()
-          .replace(/[^a-z0-9\s-]/g, '')
-          .replace(/\s+/g, '-')
-          .slice(0, 50);
-
-        const extension = media.extension || 'mp4';
-        const filename = `${contentTitle}-${timestamp}.${extension}`;
-
         // Update progress to completion
         if (onProgress) {
           onProgress({
@@ -117,34 +96,31 @@ export function useInstagramDownloader() {
             url: url,
             status: 'completed',
             progress: 100,
-            bytesDownloaded: fileSize,
-            totalBytes: fileSize,
+            bytesDownloaded: 0,
+            totalBytes: 0,
             speed: 0,
             eta: 0,
             startTime: Date.now(),
             retries: 0,
             result: {
-              mediaUrl: URL.createObjectURL(blob),
+              mediaUrl: contentUrl,
               thumbnail: result.thumbnail,
-              format: extension,
+              format: media.extension || 'mp4',
               quality: media.quality,
-              filename
+              filename: `${result.title || 'instagram'}.${media.extension || 'mp4'}`
             }
           });
         }
 
-        // Save the file
-        saveAs(blob, filename);
-
         // Return success result
         return {
           success: true,
-          message: `Instagram content downloaded successfully!`,
-          mediaType: extension === 'mp4' ? 'video' : 'image',
-          filename,
+          message: `Instagram content processed successfully!`,
+          mediaType: (media.extension || 'mp4') === 'mp4' ? 'video' : 'image',
+          filename: `${result.title || 'instagram'}.${media.extension || 'mp4'}`,
           url: contentUrl,
           thumbnail: result.thumbnail,
-          size: formatFileSize(fileSize),
+          size: media.size ? formatFileSize(media.size) : 'Unknown',
           quality: media.quality,
           downloadId
         };
@@ -188,7 +164,6 @@ export function useInstagramDownloader() {
     },
   });
 }
-
 // Helper function to format file size
 function formatFileSize(bytes: number): string {
   if (bytes === 0) return '0 Bytes';

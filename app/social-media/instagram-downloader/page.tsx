@@ -99,6 +99,7 @@ export default function InstagramDownloaderPage() {
     if (downloadState.result) {
       try {
         // Use saveAs from file-saver
+        // Note: This might trigger CORS if S3 is not configured, but user requested direct link
         saveAs(downloadState.result.url, downloadState.result.filename || "instagram-content.mp4");
       } catch (error) {
         console.error("Download failed:", error);
@@ -154,7 +155,7 @@ export default function InstagramDownloaderPage() {
                 ) : (
                   <div className="h-5 w-5 text-blue-600 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
                 )}
-                <span className="font-medium capitalize text-foreground">
+                <span className="font-medium capitalize text-green-800">
                   {downloadState.progress.status === 'connecting' && 'Connecting to Instagram...'}
                   {downloadState.progress.status === 'downloading' && 'Downloading content...'}
                   {downloadState.progress.status === 'processing' && 'Processing media...'}
@@ -162,7 +163,7 @@ export default function InstagramDownloaderPage() {
                   {downloadState.progress.status === 'error' && 'Download failed'}
                 </span>
               </div>
-              <span className="text-sm font-medium">
+              <span className="text-sm font-medium text-green-800">
                 {downloadState.progress.progress}%
               </span>
             </div>
@@ -229,7 +230,7 @@ export default function InstagramDownloaderPage() {
                   onClick={handleDownload}
                   disabled={instagramDownloader.isPending || !url}
                 >
-                  {instagramDownloader.isPending ? "Processing..." : "Download"}
+                  {instagramDownloader.isPending ? "Processing..." : "Generate"}
                 </Button>
               </div>
             </div>
@@ -238,15 +239,27 @@ export default function InstagramDownloaderPage() {
             {downloadState.result && (
               <div className="space-y-4">
                 <div className="bg-green-50 border border-green-200 text-green-800 p-4 rounded-lg">
-                  <p className="font-medium">
+                  <p className="font-medium sm:text-normal text-sm">
                     <CheckCircle className="inline h-4 w-4 mr-2" />
                     {downloadState.result.message}
                   </p>
                 </div>
 
                 <div className="border rounded-lg p-6 bg-card">
+                  {downloadState.result.mediaType === 'video' && downloadState.result.url && (
+                    <div className="mb-6">
+                      <video 
+                        controls 
+                        className="w-full rounded-lg bg-black aspect-video" 
+                        src={downloadState.result.url}
+                      >
+                        Your browser does not support the video tag.
+                      </video>
+                    </div>
+                  )}
+
                   <div className="flex items-center gap-4">
-                    {downloadState.result.thumbnail && (
+                    {downloadState.result.thumbnail && downloadState.result.mediaType !== 'video' && (
                       <div className="w-24 h-24 bg-muted rounded-lg overflow-hidden relative">
                         <Image
                           src={downloadState.result.thumbnail}
@@ -346,7 +359,7 @@ export default function InstagramDownloaderPage() {
           </Card>
         </div>
 
-        <Card className="bg-yellow-50 border-yellow-200">
+        <Card className="bg-yellow-50 border-yellow-200 dark:bg-yellow-700 dark:border-yellow-600">
           <CardContent className="p-6">
             <div className="flex items-start gap-3">
               <span className="text-yellow-600 text-xl">ℹ️</span>
