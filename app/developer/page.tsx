@@ -61,8 +61,8 @@ export default function DeveloperPage() {
             Back to Home
           </Link>
         </Button>
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Developer Tools</h1>
-        <p className="text-xl text-gray-600 max-w-3xl">
+        <h1 className="text-4xl font-bold text-foreground mb-4">Developer Tools</h1>
+        <p className="text-xl text-muted-foreground max-w-3xl">
           Essential utilities for developers and programmers to format, encode, validate, and process code and data.
         </p>
       </div>
@@ -86,8 +86,8 @@ export default function DeveloperPage() {
               <CardContent>
                 <ul className="space-y-2 mb-6">
                   {tool.features.map((feature) => (
-                    <li key={feature} className="flex items-center text-sm text-gray-600">
-                      <div className="w-2 h-2 bg-gray-400 rounded-full mr-3"></div>
+                    <li key={feature} className="flex items-center text-sm text-muted-foreground">
+                      <div className="w-2 h-2 bg-muted rounded-full mr-3"></div>
                       {feature}
                     </li>
                   ))}
@@ -104,28 +104,28 @@ export default function DeveloperPage() {
       </div>
 
       <div className="mt-16 bg-purple-50 rounded-xl p-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">Why Use Our Developer Tools?</h2>
+        <h2 className="text-2xl font-bold text-foreground mb-4">Why Use Our Developer Tools?</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="text-center">
             <div className="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
               <span className="text-xl font-bold text-purple-600">⚡</span>
             </div>
             <h3 className="font-semibold mb-2">Fast & Efficient</h3>
-            <p className="text-sm text-gray-600">Lightning fast processing for all your development needs.</p>
+            <p className="text-sm text-muted-foreground">Lightning fast processing for all your development needs.</p>
           </div>
           <div className="text-center">
             <div className="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
               <span className="text-xl font-bold text-purple-600">🛡️</span>
             </div>
             <h3 className="font-semibold mb-2">Secure & Private</h3>
-            <p className="text-sm text-gray-600">All processing happens in your browser, keeping your data secure.</p>
+            <p className="text-sm text-muted-foreground">All processing happens in your browser, keeping your data secure.</p>
           </div>
           <div className="text-center">
             <div className="bg-purple-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
               <span className="text-xl font-bold text-purple-600">🎯</span>
             </div>
             <h3 className="font-semibold mb-2">Developer Friendly</h3>
-            <p className="text-sm text-gray-600">Built by developers, for developers with practical workflows in mind.</p>
+            <p className="text-sm text-muted-foreground">Built by developers, for developers with practical workflows in mind.</p>
           </div>
         </div>
       </div>

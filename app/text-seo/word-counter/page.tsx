@@ -110,8 +110,8 @@ Speaking time: ${stats.speakingTime} min`;
             Back to Text & SEO Tools
           </Link>
         </Button>
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Word Counter</h1>
-        <p className="text-xl text-gray-600 max-w-3xl">
+        <h1 className="text-4xl font-bold text-foreground mb-4">Word Counter</h1>
+        <p className="text-xl text-muted-foreground max-w-3xl">
           Analyze your text with comprehensive statistics including word count, character count, reading time, and more.
         </p>
       </div>
@@ -135,7 +135,7 @@ Speaking time: ${stats.speakingTime} min`;
                 placeholder="Start typing or paste your text here to see real-time statistics..."
                 className="min-h-[400px] resize-none"
               />
-              <div className="mt-4 flex items-center justify-between text-sm text-gray-600">
+              <div className="mt-4 flex items-center justify-between text-sm text-muted-foreground">
                 <span>{text.length} characters typed</span>
                 <Button
                   variant="outline"
@@ -159,23 +159,23 @@ Speaking time: ${stats.speakingTime} min`;
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                <div className="flex justify-between items-center p-3 bg-card rounded-lg">
                   <span className="font-medium">Characters</span>
                   <span className="text-lg font-bold text-blue-600">{stats.characters}</span>
                 </div>
-                <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                <div className="flex justify-between items-center p-3 bg-card rounded-lg">
                   <span className="font-medium">Characters (no spaces)</span>
                   <span className="text-lg font-bold text-blue-600">{stats.charactersNoSpaces}</span>
                 </div>
-                <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                <div className="flex justify-between items-center p-3 bg-card rounded-lg">
                   <span className="font-medium">Words</span>
                   <span className="text-lg font-bold text-green-600">{stats.words}</span>
                 </div>
-                <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                <div className="flex justify-between items-center p-3 bg-card rounded-lg">
                   <span className="font-medium">Sentences</span>
                   <span className="text-lg font-bold text-purple-600">{stats.sentences}</span>
                 </div>
-                <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                <div className="flex justify-between items-center p-3 bg-card rounded-lg">
                   <span className="font-medium">Paragraphs</span>
                   <span className="text-lg font-bold text-orange-600">{stats.paragraphs}</span>
                 </div>
@@ -192,17 +192,17 @@ Speaking time: ${stats.speakingTime} min`;
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                <div className="flex justify-between items-center p-3 bg-muted rounded-lg">
                   <div>
                     <div className="font-medium">Reading Time</div>
-                    <div className="text-sm text-gray-600">~200 words/min</div>
+                    <div className="text-sm text-muted-foreground">~200 words/min</div>
                   </div>
                   <span className="text-lg font-bold text-blue-600">{stats.readingTime} min</span>
                 </div>
-                <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                <div className="flex justify-between items-center p-3 bg-muted rounded-lg">
                   <div>
                     <div className="font-medium">Speaking Time</div>
-                    <div className="text-sm text-gray-600">~150 words/min</div>
+                    <div className="text-sm text-muted-foreground">~150 words/min</div>
                   </div>
                   <span className="text-lg font-bold text-green-600">{stats.speakingTime} min</span>
                 </div>

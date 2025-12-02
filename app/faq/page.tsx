@@ -62,10 +62,10 @@ export default function FAQPage() {
               <HelpCircle className="h-12 w-12 text-blue-600" />
             </div>
           </div>
-          <h1 className="text-5xl font-bold text-gray-900 mb-6">
+          <h1 className="text-5xl font-bold text-foreground mb-6">
             Frequently Asked Questions
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-12">
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-12">
             Find answers to common questions about Snapify tools and services.
           </p>
         </div>
@@ -99,10 +99,10 @@ export default function FAQPage() {
                             <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
                           </div>
                           <div className="flex-1">
-                            <h3 className="text-lg font-semibold text-gray-900 mb-3">
+                            <h3 className="text-lg font-semibold text-foreground mb-3">
                               {faq.question}
                             </h3>
-                            <p className="text-gray-700 leading-relaxed">
+                            <p className="text-muted-foreground leading-relaxed">
                               {faq.answer}
                             </p>
                           </div>
@@ -125,10 +125,10 @@ export default function FAQPage() {
                   <Mail className="h-12 w-12 text-blue-600" />
                 </div>
               </div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              <h2 className="text-2xl font-bold text-foreground mb-4">
                 Can&apos;t find what you&apos;re looking for?
               </h2>
-              <p className="text-gray-700 mb-8">
+              <p className="text-muted-foreground mb-8">
                 Our support team is here to help you with any questions or concerns.
                 Don&apos;t hesitate to reach out if you need assistance.
               </p>
@@ -150,7 +150,7 @@ export default function FAQPage() {
 
         {/* Additional Resources */}
         <div className="mt-16">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-8">
+          <h2 className="text-3xl font-bold text-center text-foreground mb-8">
             Additional Resources
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -164,7 +164,7 @@ export default function FAQPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-700 mb-4">
+                <p className="text-muted-foreground mb-4">
                   Learn how to use each tool with our comprehensive documentation.
                 </p>
                 <Button variant="outline" className="w-full">
@@ -183,7 +183,7 @@ export default function FAQPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-700 mb-4">
+                <p className="text-muted-foreground mb-4">
                   Step-by-step guides for using our tools effectively.
                 </p>
                 <Button variant="outline" className="w-full">
@@ -202,7 +202,7 @@ export default function FAQPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-700 mb-4">
+                <p className="text-muted-foreground mb-4">
                   Tips, tricks, and best practices for maximizing productivity.
                 </p>
                 <Button variant="outline" className="w-full">

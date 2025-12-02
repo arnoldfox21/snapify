@@ -61,8 +61,8 @@ export default function FileToolsPage() {
             Back to Home
           </Link>
         </Button>
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">File Tools</h1>
-        <p className="text-xl text-gray-600 max-w-3xl">
+        <h1 className="text-4xl font-bold text-foreground mb-4">File Tools</h1>
+        <p className="text-xl text-muted-foreground max-w-3xl">
           Powerful file manipulation tools to convert, compress, merge, and extract content from your documents and images.
         </p>
       </div>
@@ -86,8 +86,8 @@ export default function FileToolsPage() {
               <CardContent>
                 <ul className="space-y-2 mb-6">
                   {tool.features.map((feature) => (
-                    <li key={feature} className="flex items-center text-sm text-gray-600">
-                      <div className="w-2 h-2 bg-gray-400 rounded-full mr-3"></div>
+                    <li key={feature} className="flex items-center text-sm text-muted-foreground">
+                      <div className="w-2 h-2 bg-muted rounded-full mr-3"></div>
                       {feature}
                     </li>
                   ))}
@@ -104,28 +104,28 @@ export default function FileToolsPage() {
       </div>
 
       <div className="mt-16 bg-blue-50 rounded-xl p-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">Why Use Our File Tools?</h2>
+        <h2 className="text-2xl font-bold text-foreground mb-4">Why Use Our File Tools?</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="text-center">
             <div className="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
               <span className="text-xl font-bold text-blue-600">🔒</span>
             </div>
             <h3 className="font-semibold mb-2">Secure Processing</h3>
-            <p className="text-sm text-gray-600">All files are processed locally in your browser. We never store your files.</p>
+            <p className="text-sm text-muted-foreground">All files are processed locally in your browser. We never store your files.</p>
           </div>
           <div className="text-center">
             <div className="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
               <span className="text-xl font-bold text-blue-600">⚡</span>
             </div>
             <h3 className="font-semibold mb-2">Lightning Fast</h3>
-            <p className="text-sm text-gray-600">Optimized algorithms ensure quick processing even for large files.</p>
+            <p className="text-sm text-muted-foreground">Optimized algorithms ensure quick processing even for large files.</p>
           </div>
           <div className="text-center">
             <div className="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
               <span className="text-xl font-bold text-blue-600">🎯</span>
             </div>
             <h3 className="font-semibold mb-2">High Quality</h3>
-            <p className="text-sm text-gray-600">Maintain the original quality and formatting of your files.</p>
+            <p className="text-sm text-muted-foreground">Maintain the original quality and formatting of your files.</p>
           </div>
         </div>
       </div>

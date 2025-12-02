@@ -85,8 +85,8 @@ export default function JsonFormatterPage() {
             Back to Developer Tools
           </Link>
         </Button>
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">JSON Formatter</h1>
-        <p className="text-xl text-gray-600 max-w-3xl">
+        <h1 className="text-4xl font-bold text-foreground mb-4">JSON Formatter</h1>
+        <p className="text-xl text-muted-foreground max-w-3xl">
           Format, validate, and minify JSON data with syntax highlighting and error detection.
         </p>
       </div>
@@ -166,7 +166,7 @@ export default function JsonFormatterPage() {
                   <Textarea
                     value={outputJson}
                     readOnly
-                    className="min-h-[400px] resize-none font-mono text-sm bg-gray-50"
+                    className="min-h-[400px] resize-none font-mono text-sm bg-muted"
                   />
                   <div className="flex gap-4">
                     <Button variant="outline" onClick={handleCopy}>
@@ -180,7 +180,7 @@ export default function JsonFormatterPage() {
                   </div>
                 </div>
               ) : (
-                <div className="min-h-[400px] flex items-center justify-center text-gray-500">
+                <div className="min-h-[400px] flex items-center justify-center text-muted-foreground">
                   <p>Formatted JSON will appear here</p>
                 </div>
               )}
@@ -224,15 +224,15 @@ export default function JsonFormatterPage() {
             <div className="space-y-3">
               <div className="flex justify-between">
                 <span className="text-sm font-medium">Characters</span>
-                <span className="text-sm text-gray-600">{outputJson.length || 0}</span>
+                <span className="text-sm text-muted-foreground">{outputJson.length || 0}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-sm font-medium">Lines</span>
-                <span className="text-sm text-gray-600">{outputJson.split('\n').length || 0}</span>
+                <span className="text-sm text-muted-foreground">{outputJson.split('\n').length || 0}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-sm font-medium">File Size</span>
-                <span className="text-sm text-gray-600">
+                <span className="text-sm text-muted-foreground">
                   {(new Blob([outputJson]).size / 1024).toFixed(2)} KB
                 </span>
               </div>

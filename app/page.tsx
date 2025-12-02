@@ -8,13 +8,13 @@ import NewsletterSection from "@/components/home/newsletter-section";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-linear-to-br from-slate-50 to-slate-100">
+    <div className="min-h-screen bg-linear-to-br from-background to-muted">
       <main className="container mx-auto px-4 py-16">
         <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-            Welcome to <span className="text-blue-600">Snapify</span>
+          <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
+            Welcome to <span className="text-primary">Snapify</span>
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
             Your one-stop destination for powerful online tools. Convert files, optimize content,
             boost productivity, and manage social media - all in one place.
           </p>
@@ -48,11 +48,11 @@ export default function Home() {
                 <CardContent>
                   <ul className="space-y-2 mb-6">
                     {tools.map((tool) => (
-                      <li key={tool} className="flex items-center text-sm text-gray-600">
-                        <div className="w-2 h-2 bg-gray-200 rounded-full mr-3"></div>
+                      <li key={tool} className="flex items-center text-sm text-muted-foreground">
+                        <div className="w-2 h-2 bg-muted rounded-full mr-3"></div>
                         <div className="flex-1">
                           <div className="font-medium">{tool}</div>
-                          <div className="text-xs text-gray-500">•</div>
+                          <div className="text-xs text-muted-foreground">•</div>
                         </div>
                       </li>
                     ))}

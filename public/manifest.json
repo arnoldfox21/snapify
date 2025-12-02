@@ -1,0 +1,97 @@
+{
+  "name": "Snapify - Online Tools Hub",
+  "short_name": "Snapify",
+  "description": "Your one-stop destination for powerful online tools. Convert files, optimize content, boost productivity, and manage social media - all in one place.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["productivity", "utilities", "tools"],
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "32x32",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/og-image.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Snapify - Online Tools Hub"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "File Tools",
+      "short_name": "Files",
+      "description": "Access file conversion and manipulation tools",
+      "url": "/file-tools",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Text & SEO",
+      "short_name": "Text",
+      "description": "Text processing and SEO optimization tools",
+      "url": "/text-seo",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Developer Tools",
+      "short_name": "Dev",
+      "description": "Developer utilities and coding tools",
+      "url": "/developer",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Social Media",
+      "short_name": "Social",
+      "description": "Social media management and downloader tools",
+      "url": "/social-media",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

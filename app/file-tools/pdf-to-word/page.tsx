@@ -115,12 +115,12 @@ export default function PdfToWordPage() {
   const renderFileUploadArea = () => {
     if (!selectedFile) {
       return (
-        <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
-          <Upload className="mx-auto h-12 w-12 text-gray-400 mb-4" />
-          <p className="text-lg font-medium text-gray-900 mb-2">
+        <div className="border-2 border-dashed border-border rounded-lg p-8 text-center">
+          <Upload className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
+          <p className="text-lg font-medium text-foreground mb-2">
             Drop your PDF file here or click to browse
           </p>
-          <p className="text-sm text-gray-500 mb-4">
+          <p className="text-sm text-muted-foreground mb-4">
             Maximum file size: 20MB
           </p>
           <Input
@@ -161,8 +161,8 @@ export default function PdfToWordPage() {
             )}
             <div className="mt-4 flex justify-between items-center">
               <div>
-                <p className="font-medium text-gray-900">{selectedFile.name}</p>
-                <p className="text-sm text-gray-500">
+                <p className="font-medium text-foreground">{selectedFile.name}</p>
+                <p className="text-sm text-muted-foreground">
                   {formatFileSize(selectedFile.size)}
                 </p>
               </div>
@@ -195,8 +195,8 @@ export default function PdfToWordPage() {
             Back to File Tools
           </Link>
         </Button>
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">PDF to Word Converter</h1>
-        <p className="text-xl text-gray-600 max-w-3xl">
+        <h1 className="text-4xl font-bold text-foreground mb-4">PDF to Word Converter</h1>
+        <p className="text-xl text-muted-foreground max-w-3xl">
           Convert your PDF documents to editable Word format while preserving formatting and layout.
         </p>
       </div>
@@ -225,7 +225,7 @@ export default function PdfToWordPage() {
               <CardContent className="p-4">
                 <div className="flex items-center space-x-3">
                   <Loader2 className="h-5 w-5 animate-spin text-blue-600" />
-                  <span className="text-sm text-gray-700">Converting PDF to Word...</span>
+                  <span className="text-sm text-foreground">Converting PDF to Word...</span>
                 </div>
               </CardContent>
             </Card>
@@ -251,8 +251,8 @@ export default function PdfToWordPage() {
                         <FileText className="h-4 w-4 text-white" />
                       </div>
                       <div>
-                        <p className="font-medium text-gray-900">{convertedFile.filename}</p>
-                        <p className="text-sm text-gray-500">
+                        <p className="font-medium text-foreground">{convertedFile.filename}</p>
+                        <p className="text-sm text-muted-foreground">
                           {formatFileSize(convertedFile.size)}
                         </p>
                       </div>

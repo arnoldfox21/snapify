@@ -3,8 +3,8 @@ import { Shield, FileText, Hash } from "lucide-react";
 
 export default function FeaturedSection() {
   return (
-    <div className="bg-white rounded-2xl shadow-xl p-8 mb-16">
-      <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
+    <div className="bg-background rounded-2xl shadow-xl p-8 mb-16">
+      <h2 className="text-3xl font-bold text-center text-foreground mb-12">
         Why Choose Snapify?
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -23,10 +23,10 @@ export default function FeaturedSection() {
                 }`}
               />
             </div>
-            <h3 className="text-lg font-semibold text-gray-900 mb-2">
+            <h3 className="text-lg font-semibold text-foreground mb-2">
               {feature.title}
             </h3>
-            <p className="text-gray-700">{feature.description}</p>
+            <p className="text-muted-foreground">{feature.description}</p>
           </div>
         ))}
       </div>

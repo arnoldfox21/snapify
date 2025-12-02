@@ -4,15 +4,15 @@ import { Button } from "@/components/ui/button";
 
 export default function NewsletterSection() {
   return (
-    <Card className="bg-linear-to-r from-blue-50 to-purple-50">
+    <Card className="bg-background">
       <CardContent className="text-center py-12">
         <div className="flex justify-center mb-8">
           <div className="p-4 bg-blue-100 rounded-full">
             <FileText className="h-16 w-16 text-blue-600" />
           </div>
         </div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">Stay Updated</h2>
-        <p className="text-gray-700 mb-8 max-w-2xl mx-auto">
+        <h2 className="text-2xl font-bold text-foreground mb-4">Stay Updated</h2>
+        <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
           Get the latest features, tips, and insights from the Snapify team
           delivered straight to your inbox.
         </p>

@@ -65,10 +65,10 @@ export default function AboutPage() {
 
         {/* Hero Section */}
         <div className="text-center mb-16">
-          <h1 className="text-5xl font-bold text-gray-900 mb-6">
+          <h1 className="text-5xl font-bold text-foreground mb-6">
             About <span className="text-blue-600">Snapify</span>
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
             Your comprehensive online toolkit for file management, text processing, development, and social media optimization.
             We provide powerful, secure, and easy-to-use tools that respect your privacy.
           </p>
@@ -77,7 +77,7 @@ export default function AboutPage() {
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
                 <div className="text-3xl font-bold text-blue-600 mb-2">{stat.number}</div>
-                <div className="text-sm text-gray-600">{stat.label}</div>
+                <div className="text-sm text-muted-foreground">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -85,7 +85,7 @@ export default function AboutPage() {
 
         {/* Features Section */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Why Choose Snapify?</h2>
+          <h2 className="text-3xl font-bold text-center text-foreground mb-12">Why Choose Snapify?</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((feature, index) => {
               const Icon = feature.icon;
@@ -100,7 +100,7 @@ export default function AboutPage() {
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-gray-600 leading-relaxed">{feature.description}</p>
+                    <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
                   </CardContent>
                 </Card>
               );
@@ -110,7 +110,7 @@ export default function AboutPage() {
 
         {/* Tools Overview */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Our Tool Categories</h2>
+          <h2 className="text-3xl font-bold text-center text-foreground mb-12">Our Tool Categories</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {tools.map((tool, index) => {
               const Icon = tool.icon;
@@ -123,7 +123,7 @@ export default function AboutPage() {
                       </div>
                     </div>
                     <h3 className="font-semibold text-lg mb-2">{tool.category}</h3>
-                    <p className="text-sm text-gray-600 mb-2">{tool.count} Professional Tools</p>
+                    <p className="text-sm text-muted-foreground mb-2">{tool.count} Professional Tools</p>
                     <Button variant="outline" asChild className="w-full">
                       <Link href={`/${tool.category.toLowerCase().replace(' & ', '-').replace(' ', '-')}`}>
                         Explore Tools
@@ -137,18 +137,18 @@ export default function AboutPage() {
         </div>
 
         {/* Mission Section */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12 mb-16">
+        <div className="bg-background rounded-2xl shadow-xl p-8 md:p-12 mb-16">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-center text-gray-900 mb-8">Our Mission</h2>
+            <h2 className="text-3xl font-bold text-center text-foreground mb-8">Our Mission</h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">Empowering Digital Productivity</h3>
-                <p className="text-gray-600 leading-relaxed mb-6">
+                <h3 className="text-xl font-semibold text-foreground mb-4">Empowering Digital Productivity</h3>
+                <p className="text-muted-foreground leading-relaxed mb-6">
                   Snapify was created with a simple mission: to provide everyone with the tools they need to work
                   more efficiently in the digital world. Whether you`re a developer, content creator, or casual user,
                   our tools are designed to save you time and simplify complex tasks.
                 </p>
-                <p className="text-gray-600 leading-relaxed">
+                <p className="text-muted-foreground leading-relaxed">
                   We believe that powerful tools should be accessible to everyone. That`s why we`ve made Snapify
                   completely free, with no hidden costs or premium features. All our tools work directly in your browser,
                   ensuring your privacy and security.
@@ -160,8 +160,8 @@ export default function AboutPage() {
                     <span className="text-green-600 font-bold text-sm">✓</span>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Always Free</h4>
-                    <p className="text-sm text-gray-600">No subscriptions, no hidden fees, no premium tiers.</p>
+                    <h4 className="font-semibold text-foreground mb-1">Always Free</h4>
+                    <p className="text-sm text-muted-foreground">No subscriptions, no hidden fees, no premium tiers.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -169,8 +169,8 @@ export default function AboutPage() {
                     <span className="text-green-600 font-bold text-sm">✓</span>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Privacy Focused</h4>
-                    <p className="text-sm text-gray-600">Your data never leaves your browser.</p>
+                    <h4 className="font-semibold text-foreground mb-1">Privacy Focused</h4>
+                    <p className="text-sm text-muted-foreground">Your data never leaves your browser.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -178,8 +178,8 @@ export default function AboutPage() {
                     <span className="text-green-600 font-bold text-sm">✓</span>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Continuously Improving</h4>
-                    <p className="text-sm text-gray-600">Regular updates with new features and improvements.</p>
+                    <h4 className="font-semibold text-foreground mb-1">Continuously Improving</h4>
+                    <p className="text-sm text-muted-foreground">Regular updates with new features and improvements.</p>
                   </div>
                 </div>
               </div>
@@ -189,8 +189,8 @@ export default function AboutPage() {
 
         {/* CTA Section */}
         <div className="text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">Ready to Get Started?</h2>
-          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+          <h2 className="text-3xl font-bold text-foreground mb-4">Ready to Get Started?</h2>
+          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
             Join thousands of users who trust Snapify for their daily digital tasks.
             Explore our tools and discover how we can help you work more efficiently.
           </p>

@@ -100,10 +100,10 @@ export default function ContactPage() {
 
         {/* Hero Section */}
         <div className="text-center mb-16">
-          <h1 className="text-5xl font-bold text-gray-900 mb-6">
+          <h1 className="text-5xl font-bold text-foreground mb-6">
             Contact <span className="text-blue-600">Snapify</span>
           </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
             Have questions, feedback, or need support? We'd love to hear from you.
             Our team is here to help and improve your experience.
           </p>
@@ -127,7 +127,7 @@ export default function ContactPage() {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+                        <label htmlFor="name" className="block text-sm font-medium text-foreground mb-2">
                           Your Name
                         </label>
                         <Input
@@ -141,7 +141,7 @@ export default function ContactPage() {
                         />
                       </div>
                       <div>
-                        <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                        <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
                           Email Address
                         </label>
                         <Input
@@ -157,7 +157,7 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
+                      <label htmlFor="subject" className="block text-sm font-medium text-foreground mb-2">
                         Subject
                       </label>
                       <Input
@@ -172,7 +172,7 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
+                      <label htmlFor="message" className="block text-sm font-medium text-foreground mb-2">
                         Message
                       </label>
                       <Textarea
@@ -206,13 +206,13 @@ export default function ContactPage() {
                     <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Send className="h-8 w-8 text-green-600" />
                     </div>
-                    <h3 className="text-2xl font-semibold text-gray-900 mb-2">
+                    <h3 className="text-2xl font-semibold text-foreground mb-2">
                       Message Sent Successfully!
                     </h3>
-                    <p className="text-gray-600 mb-6">
+                    <p className="text-muted-foreground mb-6">
                       Thank you for contacting us. We'll get back to you within 24 hours.
                     </p>
-                    <div className="animate-pulse bg-gray-200 h-2 rounded-full w-48 mx-auto"></div>
+                    <div className="animate-pulse bg-muted h-2 rounded-full w-48 mx-auto"></div>
                   </div>
                 )}
               </CardContent>
@@ -234,8 +234,8 @@ export default function ContactPage() {
                     </div>
                   </CardHeader>
                   <CardContent className="pt-0">
-                    <p className="font-medium text-gray-900 mb-1">{info.content}</p>
-                    <p className="text-sm text-gray-600">{info.description}</p>
+                    <p className="font-medium text-foreground mb-1">{info.content}</p>
+                    <p className="text-sm text-muted-foreground">{info.description}</p>
                   </CardContent>
                 </Card>
               );
@@ -250,33 +250,33 @@ export default function ContactPage() {
               <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Clock className="h-8 w-8 text-blue-600" />
               </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Support Hours</h3>
-              <p className="text-gray-700">Monday - Friday: 9AM - 6PM EST</p>
-              <p className="text-gray-700">Saturday - Sunday: 10AM - 4PM EST</p>
+              <h3 className="font-semibold text-foreground mb-2">Support Hours</h3>
+              <p className="text-foreground">Monday - Friday: 9AM - 6PM EST</p>
+              <p className="text-foreground">Saturday - Sunday: 10AM - 4PM EST</p>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <MapPin className="h-8 w-8 text-blue-600" />
               </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Response Time</h3>
-              <p className="text-gray-700">Email: Within 24 hours</p>
-              <p className="text-gray-700">Live Chat: Instant</p>
+              <h3 className="font-semibold text-foreground mb-2">Response Time</h3>
+              <p className="text-foreground">Email: Within 24 hours</p>
+              <p className="text-foreground">Live Chat: Instant</p>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Phone className="h-8 w-8 text-blue-600" />
               </div>
-              <h3 className="font-semibold text-gray-900 mb-2">Best Way to Reach Us</h3>
-              <p className="text-gray-700">For urgent issues: Live Chat</p>
-              <p className="text-gray-700">For feature requests: GitHub</p>
-              <p className="text-gray-700">For general help: Email</p>
+              <h3 className="font-semibold text-foreground mb-2">Best Way to Reach Us</h3>
+              <p className="text-foreground">For urgent issues: Live Chat</p>
+              <p className="text-foreground">For feature requests: GitHub</p>
+              <p className="text-foreground">For general help: Email</p>
             </div>
           </div>
         </div>
 
         {/* FAQ Section */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
+          <h2 className="text-3xl font-bold text-center text-foreground mb-12">
             Frequently Asked Questions
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -286,7 +286,7 @@ export default function ContactPage() {
                   <CardTitle className="text-lg">{faq.question}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-gray-600">{faq.answer}</p>
+                  <p className="text-muted-foreground">{faq.answer}</p>
                 </CardContent>
               </Card>
             ))}
@@ -296,10 +296,10 @@ export default function ContactPage() {
         {/* Community Section */}
         <Card className="bg-gradient-to-r from-blue-50 to-purple-50">
           <CardContent className="text-center py-12">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <h2 className="text-2xl font-bold text-foreground mb-4">
               Join Our Community
             </h2>
-            <p className="text-gray-700 mb-8 max-w-2xl mx-auto">
+            <p className="text-foreground mb-8 max-w-2xl mx-auto">
               Stay updated with new features, tips, and connect with other Snapify users.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

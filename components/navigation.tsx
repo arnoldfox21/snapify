@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 // Use ES import for icons
 import * as lucideIcons from "lucide-react";
 import Image from "next/image";
+import { ThemeToggle } from "./theme-toggle";
 
 // Primary navigation items
 const primaryNavigation = [
@@ -109,6 +110,14 @@ function MobileMenu({
             />
           ))}
         </div>
+
+        {/* Theme Toggle in mobile menu */}
+        <div className="border-t border-border/40 pt-4">
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-medium">Theme</span>
+            <ThemeToggle />
+          </div>
+        </div>
       </nav>
     </div>
   );
@@ -127,15 +136,15 @@ export default function Navigation() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-14 items-center justify-center">
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
+      <div className="container w-full px-10 py-4 flex items-center justify-between">
         {/* Logo - Left positioned */}
-        <Link href="/" className="absolute left-4 flex items-center space-x-2">
+        <Link href="/" className="flex items-center space-x-2">
           <Image src="/images/snapify-logo.png" alt="Snapify" width={100} height={40} className="h-10 w-auto" />
         </Link>
 
         {/* Desktop Navigation - Centered */}
-        <nav className="hidden md:flex items-center space-x-1 text-sm font-medium">
+        <nav className="hidden lg:flex items-center space-x-1 text-sm font-medium">
           {/* Primary Navigation */}
           {primaryNavigation.map((item) => (
             <NavItem
@@ -158,13 +167,36 @@ export default function Navigation() {
               icon={item.icon}
             />
           ))}
+
+          {/* Theme Toggle */}
+          <div className="ml-2">
+            <ThemeToggle />
+          </div>
+        </nav>
+
+        {/* Tablet Navigation - Simplified */}
+        <nav className="hidden md:flex lg:hidden items-center space-x-1 text-sm font-medium">
+          {/* Primary Navigation Only */}
+          {primaryNavigation.map((item) => (
+            <NavItem
+              key={item.name}
+              name={item.name}
+              href={item.href}
+              icon={item.icon}
+            />
+          ))}
+
+          {/* Theme Toggle */}
+          <div className="ml-2">
+            <ThemeToggle />
+          </div>
         </nav>
 
         {/* Mobile Menu Button - Right positioned */}
         <Button
           variant="ghost"
           size="icon"
-          className="absolute right-4 md:hidden"
+          className="absolute right-4 md:hidden lg:hidden"
           onClick={toggleMobileMenu}
           aria-label="Toggle mobile menu"
         >
