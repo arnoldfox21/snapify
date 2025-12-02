@@ -102,14 +102,6 @@ export default function InstagramDownloaderPage() {
         saveAs(downloadState.result.url, downloadState.result.filename || "instagram-content.mp4");
       } catch (error) {
         console.error("Download failed:", error);
-        // Fallback to anchor tag if file-saver fails (though unlikely if installed)
-        const link = document.createElement("a");
-        link.href = downloadState.result.url;
-        link.download = downloadState.result.filename || "instagram-content";
-        link.target = "_blank";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
       }
     }
   };

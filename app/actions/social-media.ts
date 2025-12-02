@@ -169,6 +169,21 @@ export async function downloadMedia(url: string): Promise<MediaDownloadResult> {
       }
     }
 
+    // Handle igdl format (result.result array)
+    if (result.result && Array.isArray(result.result)) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      result.result.forEach((item: any) => {
+        if (item.url) {
+          medias.push({
+            url: item.url,
+            quality: "Default",
+            extension: "mp4", // Assumption
+            thumbnail: item.thumbnail
+          });
+        }
+      });
+    }
+
     // Handle AIO format (result.data array or object)
     if (result.data) {
       if (Array.isArray(result.data)) {
@@ -184,15 +199,35 @@ export async function downloadMedia(url: string): Promise<MediaDownloadResult> {
             });
           }
         });
-      } else if (typeof result.data === 'object' && result.data.url) {
-        // Handle single object data from AIO
-        medias.push({
-          url: result.data.url,
-          quality: "Default",
-          extension: "mp4", // Assumption
-          size: result.data.size,
-          formattedSize: result.data.formattedSize
-        });
+      } else if (typeof result.data === 'object') {
+        if (result.data.url) {
+          // Handle single object data from AIO
+          medias.push({
+            url: result.data.url,
+            quality: "Default",
+            extension: "mp4", // Assumption
+            size: result.data.size,
+            formattedSize: result.data.formattedSize
+          });
+        } else if (result.data.links) {
+          // Handle AIO links structure
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const links = result.data.links;
+          // Check for video links
+          if (links.video) {
+            Object.values(links.video).forEach((video: any) => {
+              if (video.url) {
+                medias.push({
+                  url: video.url,
+                  quality: video.resolution || video.q_text || "Default",
+                  extension: video.ext || "mp4",
+                  size: video.size
+                });
+              }
+            });
+          }
+          // Check for other links if needed
+        }
       }
     }
 
