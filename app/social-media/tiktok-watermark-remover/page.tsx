@@ -41,7 +41,7 @@ export default function TikTokWatermarkRemoverPage() {
           platform: 'tiktok',
           title: 'Download Failed',
           url: url,
-          stage: 'error',
+          status: 'error',
           progress: 0,
           bytesDownloaded: 0,
           totalBytes: 0,
@@ -63,7 +63,7 @@ export default function TikTokWatermarkRemoverPage() {
           platform: 'tiktok',
           title: 'TikTok Video',
           url: url,
-          stage: 'connecting',
+          status: 'connecting',
           progress: 0,
           bytesDownloaded: 0,
           totalBytes: 0,
@@ -150,25 +150,25 @@ export default function TikTokWatermarkRemoverPage() {
       {downloadState.progress && (
         <div className="max-w-4xl mx-auto mb-6">
           <div className={`p-4 rounded-lg border ${
-            downloadState.progress.stage === 'error' ? 'bg-red-50 border-red-200' :
-              downloadState.progress.stage === 'completed' ? 'bg-green-50 border-green-200' :
+            downloadState.progress.status === 'error' ? 'bg-red-50 border-red-200' :
+              downloadState.progress.status === 'completed' ? 'bg-green-50 border-green-200' :
               'bg-blue-50 border-blue-200'
           }`}>
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
-                {downloadState.progress.stage === 'completed' ? (
+                {downloadState.progress.status === 'completed' ? (
                   <CheckCircle className="h-5 w-5 text-green-600" />
-                ) : downloadState.progress.stage === 'error' ? (
+                ) : downloadState.progress.status === 'error' ? (
                   <Wand2 className="h-5 w-5 text-red-600" />
                 ) : (
                   <div className="h-5 w-5 text-blue-600 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
                 )}
                 <span className="font-medium capitalize">
-                  {downloadState.progress.stage === 'connecting' && 'Connecting to TikTok...'}
-                  {downloadState.progress.stage === 'downloading' && 'Downloading video...'}
-                  {downloadState.progress.stage === 'processing' && 'Removing watermark & extracting audio...'}
-                  {downloadState.progress.stage === 'completed' && 'Processing completed!'}
-                  {downloadState.progress.stage === 'error' && 'Download failed'}
+                  {downloadState.progress.status === 'connecting' && 'Connecting to TikTok...'}
+                  {downloadState.progress.status === 'downloading' && 'Downloading video...'}
+                  {downloadState.progress.status === 'processing' && 'Removing watermark & extracting audio...'}
+                  {downloadState.progress.status === 'completed' && 'Processing completed!'}
+                  {downloadState.progress.status === 'error' && 'Download failed'}
                 </span>
               </div>
               <span className="text-sm font-medium">
@@ -177,11 +177,11 @@ export default function TikTokWatermarkRemoverPage() {
             </div>
 
             {/* Progress Bar */}
-            {downloadState.progress.stage !== 'error' && (
+            {downloadState.progress.status !== 'error' && (
               <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
                 <div
                   className={`h-2 rounded-full transition-all duration-300 ${
-                    downloadState.progress.stage === 'completed' ? 'bg-green-500' : 'bg-blue-500'
+                    downloadState.progress.status === 'completed' ? 'bg-green-500' : 'bg-blue-500'
                   }`}
                   style={{ width: `${downloadState.progress.progress}%` }}
                 />
@@ -189,7 +189,7 @@ export default function TikTokWatermarkRemoverPage() {
             )}
 
             {/* Details */}
-            {downloadState.progress.stage !== 'error' && downloadState.progress.totalBytes > 0 && (
+            {downloadState.progress.status !== 'error' && downloadState.progress.totalBytes > 0 && (
               <div className="flex items-center justify-between text-sm text-gray-600">
                 <span>
                   {formatBytes(downloadState.progress.bytesDownloaded)} / {formatBytes(downloadState.progress.totalBytes)}
@@ -204,7 +204,7 @@ export default function TikTokWatermarkRemoverPage() {
             )}
 
             {/* Error Message */}
-            {downloadState.progress.stage === 'error' && downloadState.progress.error && (
+            {downloadState.progress.status === 'error' && downloadState.progress.error && (
               <p className="text-red-700 text-sm mt-2">{downloadState.progress.error}</p>
             )}
           </div>
