@@ -2,18 +2,33 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Download, MessageCircle, CheckCircle } from "lucide-react";
+import { ArrowLeft, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FileDownloadButton } from "@/components/ui/file-download-button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { ProgressCard } from "@/components/social-media/progress-card";
+import { ResultCard } from "@/components/social-media/result-card";
+import { InstructionCard } from "@/components/social-media/instruction-card";
+import { FeatureCard } from "@/components/social-media/feature-card";
+import { FAQCard } from "@/components/social-media/faq-card";
+
+// Mock types
+interface XResult {
+  url: string;
+  thumbnail: string;
+  title: string;
+  duration: string;
+  filename: string;
+  mediaType: string;
+  quality: string;
+  message: string;
+}
 
 export default function XDownloaderPage() {
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<XResult | null>(null);
+  const [progress, setProgress] = useState(0);
   const [error, setError] = useState("");
 
   const handleDownload = async () => {
@@ -23,192 +38,138 @@ export default function XDownloaderPage() {
     }
 
     setLoading(true);
-    setError("");
     setResult(null);
+    setError("");
+    setProgress(0);
+
+    // Mock progress simulation
+    const interval = setInterval(() => {
+      setProgress(prev => {
+        if (prev >= 90) {
+          clearInterval(interval);
+          return 90;
+        }
+        return prev + 10;
+      });
+    }, 200);
 
     try {
-      // Simulate API call - replace with actual implementation
+      // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      clearInterval(interval);
+      setProgress(100);
 
       setResult({
+        url: "#", // Placeholder
         thumbnail: "https://via.placeholder.com/400x400?text=X+Video",
         title: "X (Twitter) Video",
         duration: "0:45",
-        downloads: ["MP4 (HD)", "MP4 (SD)"]
+        filename: "twitter-video.mp4",
+        mediaType: "video",
+        quality: "HD",
+        message: "Content processed successfully!"
       });
     } catch (err) {
-      setError("Failed to download video. Please check the URL and try again.");
+      setError("Failed to download content. Please check the URL and try again.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-4xl">
-      <div className="mb-8">
-        <Button variant="ghost" asChild className="mb-4">
-          <Link href="/social-media" className="flex items-center gap-2">
+    <div className="container mx-auto px-4 py-8 max-w-6xl">
+      <div className="mb-10 text-center">
+        <Button variant="ghost" asChild className="mb-6 hover:bg-transparent p-0">
+          <Link href="/social-media" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
             <ArrowLeft className="h-4 w-4" />
             Back to Social Media Tools
           </Link>
         </Button>
-
-        <div className="flex items-center gap-3 mb-4">
-          <div className="p-3 bg-black rounded-lg">
-            <MessageCircle className="h-6 w-6 text-white" />
+        <div className="flex items-center justify-center gap-3 mb-4">
+          <div className="p-3 bg-black rounded-2xl shadow-lg">
+            <MessageCircle className="h-8 w-8 text-white" />
           </div>
-          <div>
-            <h1 className="text-3xl font-bold text-foreground">X (Twitter) Video Downloader</h1>
-            <p className="text-muted-foreground">Download videos and GIFs from X (Twitter)</p>
-          </div>
+          <h1 className="text-4xl md:text-5xl font-bold text-foreground">
+            X (Twitter) Downloader
+          </h1>
         </div>
+        <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          Download videos and GIFs from X (formerly Twitter). Fast, free, and high quality.
+        </p>
       </div>
 
-      <Card className="mb-8">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Download className="h-5 w-5" />
-            Download X (Twitter) Content
-          </CardTitle>
-          <CardDescription>
-            Enter the URL of the X (Twitter) video or GIF you want to download
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="url">X (Twitter) URL</Label>
-            <Input
-              id="url"
-              placeholder="https://x.com/username/status/..."
-              value={url}
-              onChange={(e) => setUrl(e.target.value)}
-              className="w-full"
-            />
-          </div>
-
-          {error && (
-            <Alert variant="destructive">
-              <AlertDescription>{error}</AlertDescription>
-            </Alert>
-          )}
-
-          <Button
-            onClick={handleDownload}
-            disabled={loading || !url}
-            className="w-full"
-          >
-            {loading ? (
-              <>
-                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                Processing...
-              </>
-            ) : (
-              <>
-                <Download className="h-4 w-4 mr-2" />
-                Download Content
-              </>
-            )}
-          </Button>
-        </CardContent>
-      </Card>
-
-      {result && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <CheckCircle className="h-5 w-5 text-green-600" />
-              Download Ready
-            </CardTitle>
-            <CardDescription>Your content has been processed successfully</CardDescription>
-          </CardHeader>
-          <CardContent>
+      <div className="max-w-3xl mx-auto space-y-8 mb-16">
+        <Card className="border-2 shadow-xl">
+          <CardContent className="p-6 md:p-8">
             <div className="space-y-4">
-              <div className="aspect-video bg-gray-100 rounded-lg overflow-hidden">
-                <img
-                  src={result.thumbnail}
-                  alt={result.title}
-                  className="w-full h-full object-cover"
+              <label className="text-sm font-medium text-foreground ml-1">
+                Paste X (Twitter) Link Here
+              </label>
+              <div className="flex flex-col md:flex-row gap-3">
+                <Input
+                  value={url}
+                  onChange={(e) => setUrl(e.target.value)}
+                  placeholder="https://x.com/username/status/..."
+                  className="flex-1 h-12 text-lg"
                 />
-              </div>
-
-              <div className="space-y-2">
-                <h3 className="font-semibold">{result.title}</h3>
-                <p className="text-sm text-muted-foreground">Duration: {result.duration}</p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {result.downloads.map((quality: string, index: number) => (
-                  <FileDownloadButton 
-                    key={index}
-                    url="#" // Replace with actual URL when API is ready
-                    filename={`x-video-${index}.mp4`}
-                    label={quality}
-                    className="w-full"
-                    disabled={true} // Disabled since it's mock
-                  />
-                ))}
+                <Button
+                  onClick={handleDownload}
+                  disabled={loading || !url}
+                  size="lg"
+                  className="h-12 px-8 text-lg font-semibold bg-black hover:bg-gray-800 transition-all shadow-md hover:shadow-lg"
+                >
+                  {loading ? "Processing..." : "Generate"}
+                </Button>
               </div>
             </div>
           </CardContent>
         </Card>
-      )}
 
-      <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg">How to Use</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ol className="space-y-2 text-sm text-muted-foreground">
-              <li>1. Copy X (Twitter) video/GIF URL</li>
-              <li>2. Paste it in the input field above</li>
-              <li>3. Click "Download Content" button</li>
-              <li>4. Choose your preferred quality</li>
-              <li>5. Download will start automatically</li>
-            </ol>
-          </CardContent>
-        </Card>
+        {/* Progress Display */}
+        {loading && (
+          <ProgressCard 
+            status="processing"
+            progress={progress}
+            details={{
+              bytesDownloaded: 0,
+              totalBytes: 0,
+              speed: 0,
+              eta: 0
+            }}
+          />
+        )}
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg">Features</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                No login required
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                Supports videos & GIFs
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                High quality downloads
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                Free to use
-              </li>
-            </ul>
-          </CardContent>
-        </Card>
+        {/* Error Display */}
+        {error && (
+          <ProgressCard 
+            status="error"
+            progress={0}
+            error={error}
+          />
+        )}
+
+        {/* Result Display */}
+        {result && (
+          <ResultCard result={result} />
+        )}
       </div>
 
-      <div className="mt-8 bg-yellow-50 border border-yellow-200 rounded-xl p-6">
-        <div className="flex items-start gap-3">
-          <span className="text-yellow-600 text-xl">⚠️</span>
-          <div>
-            <h3 className="font-semibold text-foreground mb-2">Important Notice</h3>
-            <p className="text-sm text-foreground">
-              Please respect copyright and only download content that you have permission to access.
-              This tool is provided for personal use and educational purposes only.
-              Always give credit to original creators and respect intellectual property rights.
-            </p>
-          </div>
-        </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <InstructionCard platform="X (Twitter)" />
+        <FeatureCard 
+          features={[
+            "Download Videos & GIFs",
+            "High Quality (HD)",
+            "No Watermark",
+            "Fast Processing",
+            "No Login Required",
+            "Secure & Private"
+          ]}
+        />
       </div>
+
+      <FAQCard platform="X (Twitter)" />
     </div>
   );
 }

@@ -2,13 +2,17 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Music, Download, Wand2, CheckCircle, Volume2 } from "lucide-react";
+import { ArrowLeft, Music } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FileDownloadButton } from "@/components/ui/file-download-button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useTiktokWatermarkRemover, TikTokDownloadResult } from "@/hooks/social-media/use-tiktok-watermark-remover";
 import { DownloadProgress } from "@/components/download-manager/download-manager";
+import { ProgressCard } from "@/components/social-media/progress-card";
+import { ResultCard } from "@/components/social-media/result-card";
+import { InstructionCard } from "@/components/social-media/instruction-card";
+import { FeatureCard } from "@/components/social-media/feature-card";
+import { FAQCard } from "@/components/social-media/faq-card";
 
 interface DownloadState {
   result?: TikTokDownloadResult;
@@ -72,7 +76,8 @@ export default function TikTokWatermarkRemoverPage() {
           eta: 0,
           startTime: Date.now(),
           retries: 0
-        }
+        },
+        result: undefined
       }));
 
       const result = await tiktokDownloader.mutateAsync({
@@ -89,324 +94,129 @@ export default function TikTokWatermarkRemoverPage() {
     }
   };
 
-
-
-  // Helper function to format bytes
-  const formatBytes = (bytes: number): string => {
-    if (bytes === 0) return '0 B';
-    const k = 1024;
-    const sizes = ['B', 'KB', 'MB', 'GB'];
-    const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-  };
-
-  // Helper function to format duration
-  const formatDuration = (seconds: number): string => {
-    if (seconds < 60) return `${Math.round(seconds)}s`;
-    if (seconds < 3600) return `${Math.floor(seconds / 60)}m ${Math.round(seconds % 60)}s`;
-    return `${Math.floor(seconds / 3600)}h ${Math.floor((seconds % 3600) / 60)}m`;
-  };
-
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="mb-8">
-        <Button variant="ghost" asChild className="mb-4">
-          <Link href="/social-media" className="flex items-center gap-2">
+    <div className="container mx-auto px-4 py-8 max-w-6xl">
+      <div className="mb-10 text-center">
+        <Button variant="ghost" asChild className="mb-6 hover:bg-transparent p-0">
+          <Link href="/social-media" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
             <ArrowLeft className="h-4 w-4" />
             Back to Social Media Tools
           </Link>
         </Button>
-        <h1 className="text-4xl font-bold text-foreground mb-4">TikTok Watermark Remover</h1>
-        <p className="text-xl text-muted-foreground max-w-3xl">
-          Remove watermarks from TikTok videos and download clean, high-quality content with audio extraction.
+        <div className="flex items-center justify-center gap-3 mb-4">
+          <div className="p-3 bg-black rounded-2xl shadow-lg">
+            <Music className="h-8 w-8 text-white" />
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold text-foreground">
+            TikTok Downloader
+          </h1>
+        </div>
+        <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          Download TikTok videos without watermark. Save high-quality MP4 videos and MP3 audio.
         </p>
       </div>
 
-      {/* Progress Display */}
-      {downloadState.progress && (
-        <div className="max-w-4xl mx-auto mb-6">
-          <div className={`p-4 rounded-lg border ${
-            downloadState.progress.status === 'error' ? 'bg-red-50 border-red-200' :
-              downloadState.progress.status === 'completed' ? 'bg-green-50 border-green-200' :
-              'bg-blue-50 border-blue-200'
-          }`}>
-            <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-2">
-                {downloadState.progress.status === 'completed' ? (
-                  <CheckCircle className="h-5 w-5 text-green-600" />
-                ) : downloadState.progress.status === 'error' ? (
-                  <Wand2 className="h-5 w-5 text-red-600" />
-                ) : (
-                  <div className="h-5 w-5 text-blue-600 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
-                )}
-                <span className="font-medium capitalize">
-                  {downloadState.progress.status === 'connecting' && 'Connecting to TikTok...'}
-                  {downloadState.progress.status === 'downloading' && 'Downloading video...'}
-                  {downloadState.progress.status === 'processing' && 'Removing watermark & extracting audio...'}
-                  {downloadState.progress.status === 'completed' && 'Processing completed!'}
-                  {downloadState.progress.status === 'error' && 'Download failed'}
-                </span>
-              </div>
-              <span className="text-sm font-medium">
-                {downloadState.progress.progress}%
-              </span>
-            </div>
-
-            {/* Progress Bar */}
-            {downloadState.progress.status !== 'error' && (
-              <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
-                <div
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    downloadState.progress.status === 'completed' ? 'bg-green-500' : 'bg-blue-500'
-                  }`}
-                  style={{ width: `${downloadState.progress.progress}%` }}
-                />
-              </div>
-            )}
-
-            {/* Details */}
-            {downloadState.progress.status !== 'error' && downloadState.progress.totalBytes > 0 && (
-              <div className="flex items-center justify-between text-sm text-gray-600">
-                <span>
-                  {formatBytes(downloadState.progress.bytesDownloaded)} / {formatBytes(downloadState.progress.totalBytes)}
-                </span>
-                {downloadState.progress.speed > 0 && (
-                  <span>{formatBytes(downloadState.progress.speed)}/s</span>
-                )}
-                {downloadState.progress.eta > 0 && (
-                  <span>ETA: {formatDuration(downloadState.progress.eta)}</span>
-                )}
-              </div>
-            )}
-
-            {/* Error Message */}
-            {downloadState.progress.status === 'error' && downloadState.progress.error && (
-              <p className="text-red-700 text-sm mt-2">{downloadState.progress.error}</p>
-            )}
-          </div>
-        </div>
-      )}
-
-      <div className="max-w-4xl mx-auto space-y-8">
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Music className="h-5 w-5" />
-              Remove TikTok Watermark
-            </CardTitle>
-            <CardDescription>
-              Paste TikTok URL to remove watermark and download clean video
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <div>
-              <label className="text-sm font-medium text-foreground mb-2 block">
-                TikTok URL
+      <div className="max-w-3xl mx-auto space-y-8 mb-16">
+        <Card className="border-2 shadow-xl">
+          <CardContent className="p-6 md:p-8">
+            <div className="space-y-4">
+              <label className="text-sm font-medium text-foreground ml-1">
+                Paste TikTok Link Here
               </label>
-              <div className="flex gap-4 mb-4">
+              <div className="flex flex-col md:flex-row gap-3 mb-4">
                 <Input
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
                   placeholder="https://www.tiktok.com/@username/video/..."
-                  className="flex-1"
+                  className="flex-1 h-12 text-lg"
                 />
                 <Button
                   onClick={handleRemoveWatermark}
                   disabled={tiktokDownloader.isPending || !url}
+                  size="lg"
+                  className="h-12 px-8 text-lg font-semibold bg-black hover:bg-gray-800 transition-all shadow-md hover:shadow-lg"
                 >
                   {tiktokDownloader.isPending ? "Processing..." : "Remove Watermark"}
                 </Button>
               </div>
 
               {/* Options */}
-              <div className="space-y-3 p-4 bg-gray-50 rounded-lg">
-                <h4 className="font-medium text-sm mb-3">Download Options</h4>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="flex items-center space-x-2">
+              <div className="bg-muted/30 p-4 rounded-lg border border-border/50">
+                <div className="flex flex-wrap gap-6">
+                  <label className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="checkbox"
-                      id="removeWatermark"
                       checked={options.removeWatermark}
                       onChange={(e) => setOptions(prev => ({ ...prev, removeWatermark: e.target.checked }))}
-                      className="rounded border-gray-300"
+                      className="rounded border-gray-300 text-primary focus:ring-primary"
                     />
-                    <label htmlFor="removeWatermark" className="text-sm">
-                      Remove Watermark
-                    </label>
-                  </div>
-                  <div className="flex items-center space-x-2">
+                    <span className="text-sm font-medium">Remove Watermark</span>
+                  </label>
+                  <label className="flex items-center gap-2 cursor-pointer">
                     <input
                       type="checkbox"
-                      id="extractAudio"
                       checked={options.extractAudio}
                       onChange={(e) => setOptions(prev => ({ ...prev, extractAudio: e.target.checked }))}
-                      className="rounded border-gray-300"
+                      className="rounded border-gray-300 text-primary focus:ring-primary"
                     />
-                    <label htmlFor="extractAudio" className="text-sm">
-                      Extract Audio
-                    </label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <label htmlFor="quality" className="text-sm mr-2">Quality:</label>
+                    <span className="text-sm font-medium">Extract Audio (MP3)</span>
+                  </label>
+                  <div className="flex items-center gap-2 ml-auto">
+                    <span className="text-sm font-medium text-muted-foreground">Quality:</span>
                     <select
-                      id="quality"
                       value={options.quality}
                       onChange={(e) => setOptions(prev => ({ ...prev, quality: e.target.value }))}
-                      className="text-sm border-gray-300 rounded px-2 py-1"
+                      className="text-sm bg-background border border-input rounded px-2 py-1 focus:ring-1 focus:ring-primary"
                     >
                       <option value="HD">HD</option>
                       <option value="SD">SD</option>
-                      <option value="Audio">Audio Only</option>
                     </select>
                   </div>
                 </div>
               </div>
             </div>
-
-            {/* Result Display */}
-            {downloadState.result && (
-              <div className="space-y-4">
-                <div className="bg-green-50 border border-green-200 text-green-800 p-4 rounded-lg">
-                  <p className="font-medium">
-                    <CheckCircle className="inline h-4 w-4 mr-2" />
-                    {downloadState.result.message}
-                  </p>
-                </div>
-
-                <div className="border rounded-lg p-6 bg-card">
-                  <div className="flex items-center gap-4 mb-4">
-                    {downloadState.result.thumbnail && (
-                      <div className="w-24 h-24 bg-muted rounded-lg overflow-hidden">
-                        <img
-                          src={downloadState.result.thumbnail}
-                          alt="TikTok thumbnail"
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                    )}
-                    <div className="flex-1">
-                      <h3 className="font-medium text-lg mb-1">TikTok Content</h3>
-                      <p className="text-sm text-muted-foreground">
-                        Type: <span className="capitalize">{downloadState.result.mediaType}</span>
-                      </p>
-                      {downloadState.result.quality && (
-                        <p className="text-sm text-muted-foreground">
-                          Quality: {downloadState.result.quality}
-                        </p>
-                      )}
-                      {downloadState.result.size && (
-                        <p className="text-sm text-muted-foreground">
-                          Size: {downloadState.result.size}
-                        </p>
-                      )}
-                      {downloadState.result.duration && (
-                        <p className="text-sm text-muted-foreground">
-                          Duration: {downloadState.result.duration}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Download Buttons */}
-                  <div className="flex gap-3">
-                    <FileDownloadButton 
-                      url={downloadState.result.url}
-                      filename={downloadState.result.filename}
-                      label="Download Video"
-                      className="flex-1"
-                    />
-                    {downloadState.result.audioUrl && (
-                      <FileDownloadButton 
-                        url={downloadState.result.audioUrl}
-                        filename={downloadState.result.filename.replace('.mp4', '-audio.mp3')}
-                        label="Download Audio"
-                        className="bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                      />
-                    )}
-                  </div>
-                </div>
-              </div>
-            )}
           </CardContent>
         </Card>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Wand2 className="h-5 w-5" />
-                Features
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-3">
-                <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-sm">Complete watermark removal</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-sm">Original video quality</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-sm">Audio extraction (MP3)</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-sm">Fast processing</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-sm">No login required</span>
-                </li>
-              </ul>
-            </CardContent>
-          </Card>
+        {/* Progress Display */}
+        {downloadState.progress && !downloadState.result && (
+          <ProgressCard 
+            status={downloadState.progress.status === 'pending' || downloadState.progress.status === 'paused' ? 'processing' : downloadState.progress.status} 
+            progress={downloadState.progress.progress}
+            error={downloadState.progress.error}
+            details={{
+              bytesDownloaded: downloadState.progress.bytesDownloaded,
+              totalBytes: downloadState.progress.totalBytes,
+              speed: downloadState.progress.speed,
+              eta: downloadState.progress.eta
+            }}
+          />
+        )}
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Supported Formats</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                <div className="flex justify-between items-center py-2 border-b">
-                  <span className="font-medium">Input:</span>
-                  <span className="text-sm text-gray-600">TikTok URLs</span>
-                </div>
-                <div className="flex justify-between items-center py-2 border-b">
-                  <span className="font-medium">Output:</span>
-                  <span className="text-sm text-gray-600">MP4 (No Watermark)</span>
-                </div>
-                <div className="flex justify-between items-center py-2 border-b">
-                  <span className="font-medium">Audio:</span>
-                  <span className="text-sm text-gray-600">MP3 (Optional)</span>
-                </div>
-                <div className="flex justify-between items-center py-2">
-                  <span className="font-medium">Quality:</span>
-                  <span className="text-sm text-gray-600">Original/HD</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        <Card className="bg-yellow-50 border-yellow-200">
-          <CardContent className="p-6">
-            <div className="flex items-start gap-3">
-              <span className="text-yellow-600 text-xl">⚠️</span>
-              <div>
-                <h3 className="font-semibold text-foreground mb-2">Copyright Notice</h3>
-                <p className="text-sm text-foreground">
-                  This tool is for personal and educational use only. Always respect copyright laws
-                  and give credit to original TikTok creators. Do not use downloaded content for
-                  commercial purposes without permission.
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        {/* Result Display */}
+        {downloadState.result && (
+          <ResultCard result={{
+            ...downloadState.result,
+            duration: downloadState.result.duration?.toString()
+          }} />
+        )}
       </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <InstructionCard platform="TikTok" />
+        <FeatureCard 
+          features={[
+            "Remove Watermark/Logo",
+            "Download MP4 Video",
+            "Extract MP3 Audio",
+            "HD Quality Support",
+            "Fast Processing",
+            "Unlimited Downloads"
+          ]}
+        />
+      </div>
+
+      <FAQCard platform="TikTok" />
     </div>
   );
 }

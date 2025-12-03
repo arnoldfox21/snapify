@@ -112,6 +112,7 @@ export const URL_PATTERNS: Record<string, RegExp[]> = {
   facebook: [
     /(?:https?:\/\/)?(?:www\.)?facebook\.com\/[\w.]+\/posts\/(\d+)/i,
     /(?:https?:\/\/)?(?:www\.)?facebook\.com\/[\w.]+\/videos\/(\d+)/i,
+    /(?:https?:\/\/)?(?:www\.)?facebook\.com\/watch\/?\?v=(\d+)/i,
     /(?:https?:\/\/)?(?:www\.)?fb\.watch\/([a-zA-Z0-9_-]+)/i,
     /(?:https?:\/\/)?fb\.me\/([a-zA-Z0-9_-]+)/i
   ],

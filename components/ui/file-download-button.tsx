@@ -1,10 +1,11 @@
 "use client";
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Download } from 'lucide-react';
+import { Download, Loader2, CheckCircle, XCircle } from 'lucide-react';
 import { useFileDownloader } from '@/hooks/use-file-downloader';
 import { cn } from '@/lib/utils';
+import { createPortal } from 'react-dom';
 
 interface FileDownloadButtonProps {
   url: string;
@@ -12,6 +13,8 @@ interface FileDownloadButtonProps {
   label?: string;
   className?: string;
   disabled?: boolean;
+  variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
+  size?: "default" | "sm" | "lg" | "icon";
 }
 
 export function FileDownloadButton({ 
@@ -19,12 +22,27 @@ export function FileDownloadButton({
   filename, 
   label = "Download", 
   className,
-  disabled = false
+  disabled = false,
+  variant = "default",
+  size = "default"
 }: FileDownloadButtonProps) {
-  const { isDownloading, progress, stats, downloadFile } = useFileDownloader();
+  const { isDownloading, progress, stats, downloadFile, error } = useFileDownloader();
+  const [showProgress, setShowProgress] = useState(false);
+  
+  // Derived state for completion
+  const downloadComplete = showProgress && !isDownloading && !error;
+
+  useEffect(() => {
+    if (downloadComplete) {
+      // Hide progress modal after 1 second
+      const timer = setTimeout(() => setShowProgress(false), 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [downloadComplete]);
 
   const handleDownload = async () => {
     if (url) {
+      setShowProgress(true);
       await downloadFile(url, filename);
     }
   };
@@ -39,16 +57,23 @@ export function FileDownloadButton({
   };
 
   return (
-    <div className={cn("flex flex-col gap-2", className)}>
+    <>
       <Button 
         onClick={handleDownload}
         disabled={disabled || isDownloading || !url}
-        className="w-full sm:w-auto"
+        className={cn("relative overflow-hidden", className)}
+        variant={variant}
+        size={size}
       >
         {isDownloading ? (
           <>
-            <div className="h-4 w-4 mr-2 animate-spin rounded-full border-2 border-current border-t-transparent" />
-            Downloading... {progress > 0 && `${progress}%`}
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            Downloading...
+          </>
+        ) : downloadComplete ? (
+          <>
+            <CheckCircle className="mr-2 h-4 w-4" />
+            Downloaded
           </>
         ) : (
           <>
@@ -57,21 +82,64 @@ export function FileDownloadButton({
           </>
         )}
       </Button>
-      {isDownloading && (
-        <>
-          <div className="w-full bg-gray-200 rounded-full h-1.5 dark:bg-gray-700">
-            <div 
-              className="bg-primary h-1.5 rounded-full transition-all duration-300" 
-              style={{ width: `${progress}%` }}
-            />
+
+      {/* Portal for Fixed Progress Bar/Modal */}
+      {showProgress && typeof document !== 'undefined' && createPortal(
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/20 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="bg-background border rounded-xl shadow-2xl w-full max-w-md p-6 animate-in slide-in-from-bottom-10 duration-300">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="font-semibold text-lg flex items-center gap-2">
+                {downloadComplete ? (
+                  <CheckCircle className="h-5 w-5 text-green-500" />
+                ) : error ? (
+                  <XCircle className="h-5 w-5 text-red-500" />
+                ) : (
+                  <Download className="h-5 w-5 text-primary" />
+                )}
+                {downloadComplete ? "Download Complete" : error ? "Download Failed" : "Downloading File..."}
+              </h3>
+              <span className="text-sm font-medium text-muted-foreground">
+                {Math.round(progress)}%
+              </span>
+            </div>
+
+            <div className="w-full bg-secondary rounded-full h-3 mb-2 overflow-hidden">
+              <div 
+                className={cn(
+                  "h-full transition-all duration-300 ease-out",
+                  downloadComplete ? "bg-green-500" : error ? "bg-red-500" : "bg-primary"
+                )}
+                style={{ width: `${downloadComplete ? 100 : progress}%` }}
+              />
+            </div>
+
+            <div className="flex justify-between text-sm text-muted-foreground">
+              <span>{filename}</span>
+              {stats.total > 0 && (
+                <span>
+                  {formatBytes(stats.loaded)} / {formatBytes(stats.total)}
+                </span>
+              )}
+            </div>
+            
+            {error && (
+              <p className="text-red-500 text-sm mt-2">{error || "An error occurred"}</p>
+            )}
+
+            {downloadComplete && (
+              <Button 
+                variant="outline" 
+                size="sm" 
+                className="w-full mt-4"
+                onClick={() => setShowProgress(false)}
+              >
+                Close
+              </Button>
+            )}
           </div>
-          {stats.total > 0 && (
-            <p className="text-xs text-center text-muted-foreground">
-              {formatBytes(stats.loaded)} / {formatBytes(stats.total)}
-            </p>
-          )}
-        </>
+        </div>,
+        document.body
       )}
-    </div>
+    </>
   );
 }

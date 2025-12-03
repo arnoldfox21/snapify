@@ -10,8 +10,12 @@ import { Input } from "@/components/ui/input";
 import { parseUrl, validateUrl, generateContentDescription, ParsedUrl } from "@/lib/platform-detection";
 import { DownloadProgress } from "@/components/download-manager/download-manager";
 import { downloadMedia } from "@/app/actions/social-media";
-
 import { FileDownloadButton } from "@/components/ui/file-download-button";
+import { ProgressCard } from "@/components/social-media/progress-card";
+import { ResultCard } from "@/components/social-media/result-card";
+import { InstructionCard } from "@/components/social-media/instruction-card";
+import { FeatureCard } from "@/components/social-media/feature-card";
+import { FAQCard } from "@/components/social-media/faq-card";
 
 interface DownloadResultData {
   thumbnail?: string;
@@ -130,7 +134,8 @@ export default function AIODownloaderPage() {
           eta: 0,
           startTime: Date.now(),
           retries: 0
-        }
+        },
+        result: null
       }));
 
       // Call server action to get media info
@@ -204,36 +209,18 @@ export default function AIODownloaderPage() {
             quality: media.quality,
             filename
           }
-        }
-      }));
-
-      // Trigger download using file-saver
-      // try {
-      //   saveAs(URL.createObjectURL(blob), filename);
-      // } catch (error) {
-      //   console.error("FileSaver failed, falling back to anchor:", error);
-      //   const link = document.createElement("a");
-      //   link.href = URL.createObjectURL(blob);
-      //   link.download = filename;
-      //   link.target = "_blank";
-      //   document.body.appendChild(link);
-      //   link.click();
-      //   document.body.removeChild(link);
-      // }
-
-      setDownloadState(prev => ({
-        ...prev,
+        },
         result: {
           success: true,
           message: `${result.title || generateContentDescription(parsedUrl)} downloaded successfully!`,
           data: {
             thumbnail: result.thumbnail,
-            type: 'video', // Assuming video for now, could be image
+            type: 'video', // Assuming video for now
             title: result.title,
             formats: result.medias!.map(m => ({
               quality: m.quality,
               format: m.extension || 'mp4',
-              size: m.size ? parseInt(String(m.size)) : undefined, // Size might be string in result
+              size: m.size ? parseInt(String(m.size)) : undefined,
               url: m.url
             }))
           }
@@ -278,6 +265,9 @@ export default function AIODownloaderPage() {
     return platformInfo[platform] || { icon: '🔗', color: 'from-gray-500 to-gray-700', name: 'Unknown Platform' };
   };
 
+  const parsedUrl = downloadState.parsedUrl;
+  const platformInfo = parsedUrl ? getPlatformInfo(parsedUrl.platform) : null;
+
   // Helper function to format bytes
   const formatBytes = (bytes: number): string => {
     if (bytes === 0) return '0 B';
@@ -287,346 +277,176 @@ export default function AIODownloaderPage() {
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
   };
 
-  // Helper function to format duration
-  const formatDuration = (seconds: number): string => {
-    if (seconds < 60) return `${Math.round(seconds)}s`;
-    if (seconds < 3600) return `${Math.floor(seconds / 60)}m ${Math.round(seconds % 60)}s`;
-    return `${Math.floor(seconds / 3600)}h ${Math.floor((seconds % 3600) / 60)}m`;
-  };
-
-  const parsedUrl = downloadState.parsedUrl;
-  const platformInfo = parsedUrl ? getPlatformInfo(parsedUrl.platform) : null;
-
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="mb-8">
-        <Button variant="ghost" asChild className="mb-4">
-          <Link href="/social-media" className="flex items-center gap-2">
+    <div className="container mx-auto px-4 py-8 max-w-6xl">
+      <div className="mb-10 text-center">
+        <Button variant="ghost" asChild className="mb-6 hover:bg-transparent p-0">
+          <Link href="/social-media" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
             <ArrowLeft className="h-4 w-4" />
             Back to Social Media Tools
           </Link>
         </Button>
-        <h1 className="text-4xl font-bold text-foreground mb-4">AIO Downloader</h1>
-        <p className="text-xl text-muted-foreground max-w-3xl">
-          Universal downloader for all major social media platforms. Automatically detects platform and downloads content in your preferred quality.
+        <div className="flex items-center justify-center gap-3 mb-4">
+          <div className="p-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl shadow-lg">
+            <Globe className="h-8 w-8 text-white" />
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold text-foreground">
+            AIO Downloader
+          </h1>
+        </div>
+        <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          Universal downloader for all major social media platforms. Automatically detects platform and downloads content.
         </p>
       </div>
 
-      <div className="max-w-4xl mx-auto space-y-8">
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Globe className="h-5 w-5" />
-              Universal Downloader
-            </CardTitle>
-            <CardDescription>
-              Paste any supported platform URL and the system will automatically detect the platform and download content
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-6">
-            <div>
-              <label className="text-sm font-medium text-foreground mb-2 block">
-                Social Media URL
+      <div className="max-w-3xl mx-auto space-y-8 mb-16">
+        <Card className="border-2 shadow-xl">
+          <CardContent className="p-6 md:p-8">
+            <div className="space-y-4">
+              <label className="text-sm font-medium text-foreground ml-1">
+                Paste Social Media Link Here
               </label>
-              <div className="flex gap-4 mb-4">
-                <Input
-                  value={url}
-                  onChange={(e) => handleUrlChange(e.target.value)}
-                  placeholder="https://instagram.com/p/... or tiktok.com/@user/video/... or youtube.com/watch?v=..."
-                  className="flex-1"
-                />
-                <div className="relative">
+              <div className="flex flex-col md:flex-row gap-3">
+                <div className="flex-1 relative">
+                  <Input
+                    value={url}
+                    onChange={(e) => handleUrlChange(e.target.value)}
+                    placeholder="https://instagram.com/p/... or tiktok.com/@user/video/..."
+                    className="h-12 text-lg pr-32"
+                  />
                   {platformInfo && (
-                    <div className={`absolute -top-2 -right-2 px-2 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${platformInfo.color} text-white`}>
-                      {platformInfo.icon} {platformInfo.name}
+                    <div className={`absolute top-2 right-2 px-2 py-1 rounded-full text-xs font-medium bg-gradient-to-r ${platformInfo.color} text-white flex items-center gap-1 shadow-sm`}>
+                      <span>{platformInfo.icon}</span>
+                      <span className="hidden sm:inline">{platformInfo.name}</span>
                     </div>
                   )}
                 </div>
+                <Button
+                  onClick={handleDownload}
+                  disabled={!parsedUrl || downloadState.progress?.status === 'downloading' || downloadState.progress?.status === 'connecting'}
+                  size="lg"
+                  className="h-12 px-8 text-lg font-semibold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 transition-all shadow-md hover:shadow-lg"
+                >
+                  {downloadState.progress?.status === 'downloading' || downloadState.progress?.status === 'connecting' ? "Processing..." : "Generate"}
+                </Button>
               </div>
 
               {/* URL Validation Status */}
               {parsedUrl && (
-                <div className="p-3 bg-green-50 border border-green-200 text-green-800 rounded-lg">
-                  <p className="text-sm font-medium">
-                    ✅ Platform detected: <strong>{platformInfo?.name || 'Unknown'}</strong>
-                  </p>
-                  <p className="text-xs text-green-700 mt-1">
-                    Content type: <strong>{generateContentDescription(parsedUrl)}</strong>
-                  </p>
-                </div>
-              )}
-
-              {/* Options */}
-              {parsedUrl && (
-                <div className="space-y-3 p-4 bg-gray-50 rounded-lg">
-                  <h4 className="font-medium text-sm mb-3">Download Options</h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="flex items-center space-x-2">
-                      <label htmlFor="format" className="text-sm mr-2">Format:</label>
-                      <select
-                        id="format"
-                        value={options.format}
-                        onChange={(e) => setOptions(prev => ({ ...prev, format: e.target.value }))}
-                        className="text-sm border-gray-300 rounded px-2 py-1"
-                      >
-                        <option value="mp4">MP4</option>
-                        <option value="jpg">JPG</option>
-                        <option value="png">PNG</option>
-                        <option value="mp3">MP3</option>
-                        <option value="webp">WebP</option>
-                      </select>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <label htmlFor="quality" className="text-sm mr-2">Quality:</label>
-                      <select
-                        id="quality"
-                        value={options.quality}
-                        onChange={(e) => setOptions(prev => ({ ...prev, quality: e.target.value }))}
-                        className="text-sm border-gray-300 rounded px-2 py-1"
-                      >
-                        <option value="Max">Maximum</option>
-                        <option value="HD">HD</option>
-                        <option value="SD">SD</option>
-                        <option value="Audio">Audio Only</option>
-                      </select>
-                    </div>
-                  </div>
+                <div className="flex items-center gap-2 text-sm text-green-600 bg-green-50 px-3 py-2 rounded-lg border border-green-100">
+                  <CheckCircle className="h-4 w-4" />
+                  <span>Valid {platformInfo?.name} URL detected</span>
                 </div>
               )}
             </div>
+          </CardContent>
+        </Card>
 
-            {/* Progress Display */}
-            {downloadState.progress && (
-              <div className={`p-4 rounded-lg border ${
-                downloadState.progress.status === 'error' ? 'bg-red-50 border-red-200' :
-                  downloadState.progress.status === 'completed' ? 'bg-green-50 border-green-200' :
-                  'bg-blue-50 border-blue-200'
-              }`}>
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    {downloadState.progress.status === 'completed' ? (
-                      <CheckCircle className="h-5 w-5 text-green-600" />
-                    ) : downloadState.progress.status === 'error' ? (
-                      <AlertTriangle className="h-5 w-5 text-red-600" />
-                    ) : (
-                      <div className="h-5 w-5 text-blue-600 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" />
-                    )}
-                    <span className="font-medium capitalize">
-                      {downloadState.progress.status === 'connecting' && 'Connecting to platform...'}
-                      {downloadState.progress.status === 'downloading' && 'Downloading content...'}
-                      {downloadState.progress.status === 'completed' && 'Download completed!'}
-                      {downloadState.progress.status === 'error' && 'Download failed'}
-                    </span>
-                  </div>
-                  <span className="text-sm font-medium">
-                    {downloadState.progress.progress}%
-                  </span>
-                </div>
+        {/* Progress Display */}
+        {downloadState.progress && !downloadState.result && (
+          <ProgressCard 
+            status={downloadState.progress.status} 
+            progress={downloadState.progress.progress}
+            error={downloadState.progress.error}
+            details={{
+              bytesDownloaded: downloadState.progress.bytesDownloaded,
+              totalBytes: downloadState.progress.totalBytes,
+              speed: downloadState.progress.speed,
+              eta: downloadState.progress.eta
+            }}
+          />
+        )}
 
-                {/* Progress Bar */}
-                {downloadState.progress.status !== 'error' && (
-                  <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
-                    <div
-                      className={`h-2 rounded-full transition-all duration-300 ${
-                        downloadState.progress.status === 'completed' ? 'bg-green-500' : 'bg-blue-500'
-                      }`}
-                      style={{ width: `${downloadState.progress.progress}%` }}
-                    />
-                  </div>
-                )}
-
-                {/* Details */}
-                {downloadState.progress.status !== 'error' && downloadState.progress.totalBytes > 0 && (
-                  <div className="flex items-center justify-between text-sm text-gray-600">
-                    <span>
-                      {formatBytes(downloadState.progress.bytesDownloaded)} / {formatBytes(downloadState.progress.totalBytes)}
-                    </span>
-                    {downloadState.progress.speed > 0 && (
-                      <span>{formatBytes(downloadState.progress.speed)}/s</span>
-                    )}
-                    {downloadState.progress.eta > 0 && (
-                      <span>ETA: {formatDuration(downloadState.progress.eta)}</span>
-                    )}
-                  </div>
-                )}
-
-                {/* Error Message */}
-                {downloadState.progress.status === 'error' && downloadState.progress.error && (
-                  <p className="text-red-700 text-sm mt-2">{downloadState.progress.error}</p>
-                )}
+        {/* Result Display */}
+        {downloadState.result && downloadState.result.data && (
+          <div className="space-y-6 animate-in fade-in slide-in-from-bottom-8 duration-700">
+            {/* Success Message Banner */}
+            <div className="bg-green-50 border border-green-200 text-green-800 p-4 rounded-xl flex items-center gap-3 shadow-sm">
+              <div className="bg-green-100 p-2 rounded-full">
+                <CheckCircle className="h-5 w-5 text-green-600" />
               </div>
-            )}
-
-            {/* Download Button */}
-            <div className="flex gap-4">
-              <Button
-                onClick={handleDownload}
-                disabled={!parsedUrl || downloadState.progress?.status === 'downloading' || downloadState.progress?.status === 'connecting'}
-                className="flex-1"
-              >
-                {downloadState.progress?.status === 'downloading' || downloadState.progress?.status === 'connecting' ? "Processing..." : "Download Content"}
-              </Button>
+              <div>
+                <h3 className="font-semibold">Success!</h3>
+                <p className="text-sm text-green-700">{downloadState.result.message}</p>
+              </div>
             </div>
 
-            {/* Result Display */}
-            {downloadState.result && (
-              <div className="mt-6 space-y-4">
-                <div className="bg-green-50 border border-green-200 text-green-800 p-4 rounded-lg">
-                  <p className="font-medium">
-                    <CheckCircle className="inline h-4 w-4 mr-2" />
-                    {downloadState.result.message}
-                  </p>
-                </div>
+            <Card className="overflow-hidden border-2 border-primary/10 shadow-lg">
+              <CardContent className="p-0">
+                <div className="grid md:grid-cols-5 gap-0">
+                  {/* Preview Section */}
+                  <div className="md:col-span-2 bg-muted/30 p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-border">
+                    {downloadState.result.data.thumbnail && (
+                      <div className="relative w-full aspect-square max-w-[250px] rounded-lg overflow-hidden shadow-md">
+                        <Image
+                          src={downloadState.result.data.thumbnail}
+                          alt="Content Thumbnail"
+                          fill
+                          className="object-cover"
+                          unoptimized
+                        />
+                      </div>
+                    )}
+                  </div>
 
-                {downloadState.result.data && (
-                  <div className="border rounded-lg p-6 bg-card">
-                    <div className="space-y-3">
-                      <div className="flex items-center gap-4">
-                        {downloadState.result.data.thumbnail && (
-                          <div className="w-24 h-24 bg-muted rounded-lg overflow-hidden relative">
-                            <Image
-                              src={downloadState.result.data.thumbnail}
-                              alt="Content thumbnail"
-                              className="object-cover"
-                              fill
-                              unoptimized
-                            />
-                          </div>
-                        )}
-                        <div className="flex-1">
-                          <h3 className="font-medium text-lg mb-1">
-                            {generateContentDescription(parsedUrl!)}
-                          </h3>
-                          <p className="text-sm text-muted-foreground">
-                            Type: <span className="capitalize">{downloadState.result.data.type}</span>
-                          </p>
-                          {downloadState.result.data.title && (
-                            <p className="text-sm text-muted-foreground">
-                              Title: {downloadState.result.data.title}
-                            </p>
-                          )}
+                  {/* Details Section */}
+                  <div className="md:col-span-3 p-6 flex flex-col justify-center">
+                    <div className="mb-6">
+                      <h3 className="text-xl font-bold mb-2 line-clamp-2">
+                        {downloadState.result.data.title || generateContentDescription(parsedUrl!)}
+                      </h3>
+                      <div className="flex flex-wrap gap-2 mt-2">
+                        <span className="px-2 py-1 bg-muted rounded text-xs font-medium uppercase">
+                          {downloadState.result.data.type}
+                        </span>
+                        <span className="px-2 py-1 bg-muted rounded text-xs font-medium uppercase">
+                          {platformInfo?.name}
+                        </span>
+                      </div>
+                    </div>
+
+                    {downloadState.result.data.formats && downloadState.result.data.formats.length > 0 && (
+                      <div className="space-y-3">
+                        <h4 className="font-medium text-sm text-muted-foreground">Available Downloads:</h4>
+                        <div className="grid grid-cols-1 gap-2 max-h-[200px] overflow-y-auto pr-2">
+                          {downloadState.result.data.formats.map((format, index) => (
+                            <div key={index} className="flex items-center gap-2">
+                              <FileDownloadButton 
+                                url={format.url} 
+                                filename={`${generateContentDescription(parsedUrl!)}.${format.format}`}
+                                label={`Download ${format.quality} (${format.format.toUpperCase()})`}
+                                className="w-full justify-start"
+                                size="sm"
+                                variant="outline"
+                              />
+                            </div>
+                          ))}
                         </div>
                       </div>
-
-                      {downloadState.result.data.formats && downloadState.result.data.formats.length > 1 && (
-                        <div>
-                          <h4 className="font-medium mb-3">Available Formats:</h4>
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            {downloadState.result.data.formats.map((format, index) => (
-                              <div key={index} className="p-3 border rounded-lg flex flex-col gap-2">
-                                <div className="flex justify-between items-center">
-                                  <span className="text-sm font-medium">{format.quality}</span>
-                                  <span className="text-xs text-muted-foreground">{format.format}</span>
-                                </div>
-                                {format.dimensions && (
-                                  <p className="text-xs text-muted-foreground">
-                                    {format.dimensions.width} × {format.dimensions.height}
-                                  </p>
-                                )}
-                                {format.size && (
-                                  <p className="text-xs text-muted-foreground">
-                                    Size: {formatBytes(format.size)}
-                                  </p>
-                                )}
-                                <FileDownloadButton 
-                                  url={format.url} 
-                                  filename={`${generateContentDescription(parsedUrl!)}.${format.format}`}
-                                  label="Download"
-                                  className="w-full"
-                                />
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
+                    )}
                   </div>
-                )}
-              </div>
-            )}
-          </CardContent>
-        </Card>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Supported Platforms</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-3">
-                <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-sm">Instagram (Photos, Videos, Reels, Stories)</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-sm">TikTok (Videos with watermark removal)</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-sm">YouTube (Thumbnails, metadata)</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-sm">Facebook (Videos, Photos)</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-sm">X/Twitter (Videos, Images, GIFs)</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-sm">Pinterest (Images, Pins)</span>
-                </li>
-              </ul>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Example URLs</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-2 text-sm text-gray-600">
-                <div>
-                  <strong>Instagram:</strong> https://www.instagram.com/p/ABC123/
                 </div>
-                <div>
-                  <strong>TikTok:</strong> https://www.tiktok.com/@username/video/1234567890123456789
-                </div>
-                <div>
-                  <strong>YouTube:</strong> https://www.youtube.com/watch?v=dQw4w9WgXcQ
-                </div>
-                <div>
-                  <strong>Facebook:</strong> https://www.facebook.com/user/posts/123456789
-                </div>
-                <div>
-                  <strong>Twitter/X:</strong> https://twitter.com/user/status/123456789
-                </div>
-                <div>
-                  <strong>Pinterest:</strong> https://www.pinterest.com/pin/123456789
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        <Card className="bg-yellow-50 border-yellow-200">
-          <CardContent className="p-6">
-            <div className="flex items-start gap-3">
-              <span className="text-yellow-600 text-xl">⚠️</span>
-              <div>
-                <h3 className="font-semibold text-foreground mb-2">Important Notice</h3>
-                <p className="text-sm text-foreground">
-                  This universal downloader works with multiple social media platforms. Please ensure you have
-                  permission to download and respect copyright laws. Always give credit to
-                  original content creators. Some features may be limited by platform policies.
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+              </CardContent>
+            </Card>
+          </div>
+        )}
       </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <InstructionCard platform="Any Platform" />
+        <FeatureCard 
+          features={[
+            "All-in-One Downloader",
+            "Auto-detect Platform",
+            "High Quality Downloads",
+            "No Watermark (TikTok)",
+            "Fast & Secure",
+            "No Login Required"
+          ]}
+        />
+      </div>
+
+      <FAQCard platform="AIO Downloader" />
     </div>
   );
 }
