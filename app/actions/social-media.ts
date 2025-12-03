@@ -1,5 +1,7 @@
 "use server";
 
+import { API_URLS } from "@/lib/constants";
+
 export interface MediaDownloadResult {
   success: boolean;
   url?: string;
@@ -24,8 +26,7 @@ export async function downloadMedia(url: string): Promise<MediaDownloadResult> {
     }
 
     // Call the backend API
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:3001';
-    const response = await fetch(`${backendUrl}/api/social-media/download`, {
+    const response = await fetch(`${API_URLS.default}/api/social-media/download`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

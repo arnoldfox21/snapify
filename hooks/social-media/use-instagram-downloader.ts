@@ -46,7 +46,7 @@ export function useInstagramDownloader() {
             id: downloadId,
             platform: 'instagram',
             title: 'Instagram Content',
-            url: url,
+            url,
             status: 'connecting',
             progress: 0,
             bytesDownloaded: 0,

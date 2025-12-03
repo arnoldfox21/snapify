@@ -360,7 +360,7 @@ export const pdfApi = {
     }
   },
 
-  };
+};
 
 
 // Utility functions
