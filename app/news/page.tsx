@@ -84,7 +84,7 @@ export default function NewsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+    <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-16">
         <div className="mb-8">
           <Button variant="ghost" asChild className="mb-6">
@@ -97,7 +97,7 @@ export default function NewsPage() {
 
         {/* Header */}
         <div className="text-center mb-16">
-          <h1 className="text-5xl font-bold text-gray-900 mb-6">
+          <h1 className="text-5xl font-bold text-gray-900 dark:text-gray-100 mb-6">
             News & <span className="text-blue-600">Updates</span>
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
@@ -122,14 +122,14 @@ export default function NewsPage() {
 
         {/* Featured News */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 flex items-center gap-3">
-            <TrendingUp className="h-8 w-8 text-blue-600" />
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8 flex items-center gap-3">
+            <TrendingUp className="h-8 w-8 text-blue-600 dark:text-blue-400" />
             Featured Stories
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {featuredNews.map((item) => (
               <Card key={item.id} className="group hover:shadow-xl transition-all duration-300 overflow-hidden">
-                <div className="aspect-video bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                <div className="aspect-video bg-linear-to-br from-blue-500 to-purple-600 flex items-center justify-center">
                   <FileText className="h-16 w-16 text-white opacity-50" />
                 </div>
                 <CardHeader>
@@ -180,7 +180,7 @@ export default function NewsPage() {
 
         {/* Latest News */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 flex items-center gap-3">
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-8 flex items-center gap-3">
             <Zap className="h-8 w-8 text-green-600" />
             Latest Updates
           </h2>

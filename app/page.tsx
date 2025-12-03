@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { TOOL_CATEGORIES } from "@/lib/constants";
 import FeaturedSection from "@/components/home/featured-section";
 import NewsletterSection from "@/components/home/newsletter-section";
@@ -32,37 +33,61 @@ export default function Home() {
           {TOOL_CATEGORIES.map((category) => {
             const Icon = category.icon;
             const tools = category.tools.slice(0, 3); // Show only 3 tools per category
+            const isSocialMedia = category.title === "Social Media";
+
             return (
-              <Card key={category.title} className="group hover:shadow-xl transition-all duration-500">
+              <Card key={category.title} className={`group transition-all duration-500 ${isSocialMedia ? "hover:shadow-xl" : "opacity-75"}`}>
                 <CardHeader>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className={`p-3 rounded-lg ${category.bgColor}`}>
-                      <Icon className={`h-6 w-6 ${category.color}`} />
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className={`p-3 rounded-lg ${category.bgColor}`}>
+                        <Icon className={`h-6 w-6 ${category.color}`} />
+                      </div>
+                      <CardTitle className="text-2xl">{category.title}</CardTitle>
                     </div>
-                    <CardTitle className="text-2xl">{category.title}</CardTitle>
+                    {!isSocialMedia && (
+                      <Badge variant="secondary" className="bg-yellow-100 text-yellow-800 hover:bg-yellow-100 text-nowrap">
+                        Under Construction
+                      </Badge>
+                    )}
                   </div>
                   <CardDescription className="text-base leading-relaxed">
                     {category.description}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-2 mb-6">
+                  <ul className="space-y-4 mb-6">
                     {tools.map((tool) => (
                       <li key={tool} className="flex items-center text-sm text-muted-foreground">
                         <div className="w-2 h-2 bg-muted rounded-full mr-3"></div>
                         <div className="flex-1">
                           <div className="font-medium">{tool}</div>
-                          <div className="text-xs text-muted-foreground">•</div>
                         </div>
                       </li>
                     ))}
                   </ul>
                   <div className="flex items-center justify-center">
-                    <Button size="lg" className="text-lg px-8 py-3 group-hover:bg-primary group-hover:text-primary-foreground transition-colors" asChild>
-                      <Link href={category.href}>
-                        Explore All Tools
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </Link>
+                    <Button 
+                      size="lg" 
+                      className={`text-lg px-8 py-3 transition-colors ${
+                        isSocialMedia 
+                          ? "group-hover:bg-primary group-hover:text-primary-foreground" 
+                          : "opacity-50 cursor-not-allowed"
+                      }`} 
+                      asChild={isSocialMedia}
+                      disabled={!isSocialMedia}
+                    >
+                      {isSocialMedia ? (
+                        <Link href={category.href}>
+                          Explore All Tools
+                          <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                      ) : (
+                        <span className="flex items-center">
+                          Explore All Tools
+                          <ArrowRight className="ml-2 h-4 w-4" />
+                        </span>
+                      )}
                     </Button>
                   </div>
                 </CardContent>

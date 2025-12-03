@@ -32,19 +32,19 @@ interface NavItemProps {
   icon: string;
   className?: string;
   onClick?: () => void;
+  disabled?: boolean;
 }
 
-function NavItem({ name, href, icon, className = "", onClick }: NavItemProps) {
+function NavItem({ name, href, icon, className = "", onClick, disabled }: NavItemProps) {
   const IconComponent = lucideIcons[
     icon as keyof typeof lucideIcons
   ] as React.ElementType;
 
   return (
     <Link
-      href={href}
+      href={disabled ? "#" : href}
       className={`
-        transition-colors hover:text-foreground/80
-        text-foreground/60
+        transition-colors 
         flex items-center
         gap-2
         text-sm
@@ -52,10 +52,20 @@ function NavItem({ name, href, icon, className = "", onClick }: NavItemProps) {
         px-3
         py-2
         rounded-md
-        hover:bg-accent/50
+        ${disabled 
+          ? "text-muted-foreground/50 cursor-not-allowed hover:bg-transparent" 
+          : "hover:text-foreground/80 text-foreground/60 hover:bg-accent/50"
+        }
         ${className}
       `.trim()}
-      onClick={onClick}
+      onClick={(e) => {
+        if (disabled) {
+          e.preventDefault();
+          return;
+        }
+        onClick?.();
+      }}
+      aria-disabled={disabled}
     >
       <IconComponent className="h-4 w-4" />
       {name}
@@ -74,7 +84,7 @@ function MobileMenu({
   if (!isOpen) return null;
 
   return (
-    <div className="absolute top-14 left-0 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 md:hidden">
+    <div className="absolute top-14 left-0 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60 md:hidden">
       <nav className="flex flex-col space-y-1 p-4">
         {/* Primary navigation */}
         <div className="space-y-2 mb-4">
@@ -86,6 +96,7 @@ function MobileMenu({
               icon={item.icon}
               onClick={onClose}
               className="w-full justify-start py-3"
+              disabled={item.name !== "Social Media"}
             />
           ))}
         </div>
@@ -152,6 +163,7 @@ export default function Navigation() {
               name={item.name}
               href={item.href}
               icon={item.icon}
+              disabled={item.name !== "Social Media"}
             />
           ))}
 
@@ -183,6 +195,7 @@ export default function Navigation() {
               name={item.name}
               href={item.href}
               icon={item.icon}
+              disabled={item.name !== "Social Media"}
             />
           ))}
 

@@ -87,7 +87,7 @@ export default function ContactPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+    <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-16">
         <div className="mb-8">
           <Button variant="ghost" asChild className="mb-6">
@@ -244,7 +244,7 @@ export default function ContactPage() {
         </div>
 
         {/* Office Hours */}
-        <div className="bg-blue-50 rounded-2xl p-8 mb-16">
+        <div className="bg-blue-50 dark:bg-blue-900 rounded-2xl p-8 mb-16">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
               <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -294,7 +294,7 @@ export default function ContactPage() {
         </div>
 
         {/* Community Section */}
-        <Card className="bg-gradient-to-r from-blue-50 to-purple-50">
+        <Card className="bg-background">
           <CardContent className="text-center py-12">
             <h2 className="text-2xl font-bold text-foreground mb-4">
               Join Our Community
