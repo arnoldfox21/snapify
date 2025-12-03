@@ -1,18 +1,52 @@
+"use client";
+
 import { FEATURED_TOOLS } from "@/lib/constants";
 import { Shield, FileText, Hash } from "lucide-react";
+import { motion } from "framer-motion";
+
+const container = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2
+    }
+  }
+};
+
+const item = {
+  hidden: { opacity: 0, scale: 0.9 },
+  show: { opacity: 1, scale: 1 }
+};
 
 export default function FeaturedSection() {
   return (
-    <div className="bg-background rounded-2xl shadow-xl p-8 mb-16">
-      <h2 className="text-3xl font-bold text-center text-foreground mb-12">
+    <motion.div 
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+      className="bg-background rounded-3xl shadow-xl p-8 md:p-12 mb-20 border border-border/50"
+    >
+      <h2 className="text-3xl md:text-4xl font-bold text-center text-foreground mb-16">
         Why Choose Snapify?
       </h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <motion.div 
+        variants={container}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true }}
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+      >
         {FEATURED_TOOLS.map((feature, index) => (
-          <div key={index} className="text-center p-6">
-            <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <motion.div 
+            key={index} 
+            variants={item}
+            className="text-center p-6 rounded-2xl hover:bg-muted/50 transition-colors duration-300"
+          >
+            <div className="w-20 h-20 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm transform hover:scale-110 transition-transform duration-300">
               <feature.icon
-                className={`h-8 w-8 ${
+                className={`h-10 w-10 ${
                   feature.icon === Shield
                     ? "text-green-600"
                     : feature.icon === FileText
@@ -23,13 +57,13 @@ export default function FeaturedSection() {
                 }`}
               />
             </div>
-            <h3 className="text-lg font-semibold text-foreground mb-2">
+            <h3 className="text-xl font-bold text-foreground mb-3">
               {feature.title}
             </h3>
-            <p className="text-muted-foreground">{feature.description}</p>
-          </div>
+            <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
+          </motion.div>
         ))}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }
