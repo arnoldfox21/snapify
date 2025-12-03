@@ -345,7 +345,7 @@ export default function AIODownloaderPage() {
         {/* Progress Display */}
         {downloadState.progress && !downloadState.result && (
           <ProgressCard 
-            status={downloadState.progress.status} 
+            status={downloadState.progress.status === 'pending' || downloadState.progress.status === 'paused' ? 'processing' : downloadState.progress.status} 
             progress={downloadState.progress.progress}
             error={downloadState.progress.error}
             details={{
