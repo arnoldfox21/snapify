@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useFacebookDownloader, FacebookDownloadResult } from "@/hooks/social-media/use-facebook-downloader";
 import Image from "next/image";
-import { saveAs } from "file-saver";
+import { FileDownloadButton } from "@/components/ui/file-download-button";
 
 export default function FacebookDownloaderPage() {
   const { mutate: downloadVideo, isPending } = useFacebookDownloader();
@@ -138,10 +138,12 @@ export default function FacebookDownloaderPage() {
               </div>
 
               <div className="flex flex-col gap-3">
-                 <Button onClick={() => saveAs(result.url, result.filename)} className="w-full">
-                    <Download className="h-4 w-4 mr-2" />
-                    Download Video
-                 </Button>
+                 <FileDownloadButton 
+                    url={result.url} 
+                    filename={result.filename || "facebook-video.mp4"}
+                    label="Download Video"
+                    className="w-full"
+                 />
               </div>
             </div>
           </CardContent>

@@ -10,7 +10,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useTiktokWatermarkRemover, TikTokDownloadResult } from "@/hooks/social-media/use-tiktok-watermark-remover";
-import { saveAs } from "file-saver";
+
+import { FileDownloadButton } from "@/components/ui/file-download-button";
 
 export default function TikTokDownloaderPage() {
   const { mutate: downloadVideo, isPending } = useTiktokWatermarkRemover();
@@ -138,10 +139,12 @@ export default function TikTokDownloaderPage() {
               </div>
 
               <div className="flex flex-col gap-3">
-                 <Button onClick={() => saveAs(result.url, result.filename)} className="w-full">
-                    <Download className="h-4 w-4 mr-2" />
-                    Download Video
-                 </Button>
+                 <FileDownloadButton 
+                    url={result.url} 
+                    filename={result.filename || "tiktok-video.mp4"}
+                    label="Download Video"
+                    className="w-full"
+                 />
               </div>
             </div>
           </CardContent>

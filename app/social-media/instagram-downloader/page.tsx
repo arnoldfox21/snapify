@@ -3,13 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Instagram, Download, Shield, CheckCircle } from "lucide-react";
+import { ArrowLeft, Instagram, Shield, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useInstagramDownloader, InstagramDownloadResult } from "@/hooks/social-media/use-instagram-downloader";
 import { DownloadItem } from "@/components/download-manager/download-manager";
-import { saveAs } from "file-saver";
+import { FileDownloadButton } from "@/components/ui/file-download-button";
 
 interface DownloadState {
   result?: InstagramDownloadResult;
@@ -95,17 +95,7 @@ export default function InstagramDownloaderPage() {
 
 
   // Handle direct file download
-  const handleFileDownload = async () => {
-    if (downloadState.result) {
-      try {
-        // Use saveAs from file-saver
-        // Note: This might trigger CORS if S3 is not configured, but user requested direct link
-        saveAs(downloadState.result.url, downloadState.result.filename || "instagram-content.mp4");
-      } catch (error) {
-        console.error("Download failed:", error);
-      }
-    }
-  };
+
 
   // Helper function to format bytes
   const formatBytes = (bytes: number): string => {
@@ -286,10 +276,10 @@ export default function InstagramDownloaderPage() {
                         </p>
                       )}
                     </div>
-                    <Button onClick={handleFileDownload}>
-                      <Download className="mr-2 h-4 w-4" />
-                      Download
-                    </Button>
+                    <FileDownloadButton 
+                      url={downloadState.result.url || ""} 
+                      filename={downloadState.result.filename || "instagram-content.mp4"}
+                    />
                   </div>
                 </div>
               </div>

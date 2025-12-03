@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Download, FolderOpen, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FileDownloadButton } from "@/components/ui/file-download-button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -134,12 +135,13 @@ export default function MediaFireDownloaderPage() {
                   </div>
                 </div>
 
-                <Button className="w-full" asChild>
-                  <Link href="#" className="flex items-center justify-center gap-2">
-                    <Download className="h-4 w-4" />
-                    Download File
-                  </Link>
-                </Button>
+                <FileDownloadButton 
+                  url="#" // Replace with actual URL when API is ready
+                  filename={result.fileName}
+                  label="Download File"
+                  className="w-full"
+                  disabled={true} // Disabled since it's mock
+                />
               </div>
             </div>
           </CardContent>

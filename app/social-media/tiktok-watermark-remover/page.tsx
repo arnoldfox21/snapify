@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Music, Download, Wand2, CheckCircle, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FileDownloadButton } from "@/components/ui/file-download-button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useTiktokWatermarkRemover, TikTokDownloadResult } from "@/hooks/social-media/use-tiktok-watermark-remover";
@@ -88,32 +89,7 @@ export default function TikTokWatermarkRemoverPage() {
     }
   };
 
-  // Handle direct file downloads
-  const handleVideoDownload = () => {
-    if (downloadState.result) {
-      // Create a temporary download link
-      const link = document.createElement("a");
-      link.href = downloadState.result.url;
-      link.download = downloadState.result.filename;
-      link.target = "_blank";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-  };
 
-  const handleAudioDownload = () => {
-    if (downloadState.result?.audioUrl) {
-      // Create a temporary download link for audio
-      const link = document.createElement("a");
-      link.href = downloadState.result.audioUrl;
-      link.download = downloadState.result.filename.replace('.mp4', '-audio.mp3');
-      link.target = "_blank";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-  };
 
   // Helper function to format bytes
   const formatBytes = (bytes: number): string => {
@@ -333,15 +309,19 @@ export default function TikTokWatermarkRemoverPage() {
 
                   {/* Download Buttons */}
                   <div className="flex gap-3">
-                    <Button onClick={handleVideoDownload} className="flex-1">
-                      <Download className="mr-2 h-4 w-4" />
-                      Download Video
-                    </Button>
+                    <FileDownloadButton 
+                      url={downloadState.result.url}
+                      filename={downloadState.result.filename}
+                      label="Download Video"
+                      className="flex-1"
+                    />
                     {downloadState.result.audioUrl && (
-                      <Button onClick={handleAudioDownload} variant="outline">
-                        <Volume2 className="mr-2 h-4 w-4" />
-                        Download Audio
-                      </Button>
+                      <FileDownloadButton 
+                        url={downloadState.result.audioUrl}
+                        filename={downloadState.result.filename.replace('.mp4', '-audio.mp3')}
+                        label="Download Audio"
+                        className="bg-secondary text-secondary-foreground hover:bg-secondary/80"
+                      />
                     )}
                   </div>
                 </div>

@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { useYoutubeThumbnailDownloader, YouTubeThumbnailResult } from "@/hooks/social-media/use-youtube-thumbnail-downloader";
 import { DownloadProgress } from "@/components/download-manager/download-manager";
 import { saveAs } from "file-saver";
+import { FileDownloadButton } from "@/components/ui/file-download-button";
 
 interface DownloadState {
   result?: YouTubeThumbnailResult;
@@ -91,9 +92,9 @@ export default function YoutubeThumbnailDownloaderPage() {
   };
 
   // Handle individual thumbnail download
-  const handleThumbnailDownload = (thumbnail: YouTubeThumbnailResult['thumbnails'][number]) => {
-    saveAs(thumbnail.url, `youtube-${downloadState.result?.videoId}-${thumbnail.quality}.jpg`);
-  };
+  // const handleThumbnailDownload = (thumbnail: YouTubeThumbnailResult['thumbnails'][number]) => {
+  //   saveAs(thumbnail.url, `youtube-${downloadState.result?.videoId}-${thumbnail.quality}.jpg`);
+  // };
 
   // Handle ZIP download
   const handleZipDownload = async () => {
@@ -356,14 +357,12 @@ export default function YoutubeThumbnailDownloaderPage() {
                             </p>
                           )}
                         </div>
-                        <Button
-                          size="sm"
-                          onClick={() => handleThumbnailDownload(thumbnail)}
+                        <FileDownloadButton 
+                          url={thumbnail.url} 
+                          filename={`youtube-${downloadState.result?.videoId}-${thumbnail.quality}.jpg`}
+                          label="Download"
                           className="w-full"
-                        >
-                          <Download className="mr-2 h-3 w-3" />
-                          Download
-                        </Button>
+                        />
                       </div>
                     ))}
                   </div>

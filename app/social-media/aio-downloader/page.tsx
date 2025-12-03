@@ -10,7 +10,8 @@ import { Input } from "@/components/ui/input";
 import { parseUrl, validateUrl, generateContentDescription, ParsedUrl } from "@/lib/platform-detection";
 import { DownloadProgress } from "@/components/download-manager/download-manager";
 import { downloadMedia } from "@/app/actions/social-media";
-import { saveAs } from "file-saver";
+
+import { FileDownloadButton } from "@/components/ui/file-download-button";
 
 interface DownloadResultData {
   thumbnail?: string;
@@ -207,18 +208,18 @@ export default function AIODownloaderPage() {
       }));
 
       // Trigger download using file-saver
-      try {
-        saveAs(URL.createObjectURL(blob), filename);
-      } catch (error) {
-        console.error("FileSaver failed, falling back to anchor:", error);
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = filename;
-        link.target = "_blank";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-      }
+      // try {
+      //   saveAs(URL.createObjectURL(blob), filename);
+      // } catch (error) {
+      //   console.error("FileSaver failed, falling back to anchor:", error);
+      //   const link = document.createElement("a");
+      //   link.href = URL.createObjectURL(blob);
+      //   link.download = filename;
+      //   link.target = "_blank";
+      //   document.body.appendChild(link);
+      //   link.click();
+      //   document.body.removeChild(link);
+      // }
 
       setDownloadState(prev => ({
         ...prev,
@@ -512,8 +513,8 @@ export default function AIODownloaderPage() {
                           <h4 className="font-medium mb-3">Available Formats:</h4>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             {downloadState.result.data.formats.map((format, index) => (
-                              <div key={index} className="p-3 border rounded-lg">
-                                <div className="flex justify-between items-center mb-2">
+                              <div key={index} className="p-3 border rounded-lg flex flex-col gap-2">
+                                <div className="flex justify-between items-center">
                                   <span className="text-sm font-medium">{format.quality}</span>
                                   <span className="text-xs text-muted-foreground">{format.format}</span>
                                 </div>
@@ -527,6 +528,12 @@ export default function AIODownloaderPage() {
                                     Size: {formatBytes(format.size)}
                                   </p>
                                 )}
+                                <FileDownloadButton 
+                                  url={format.url} 
+                                  filename={`${generateContentDescription(parsedUrl!)}.${format.format}`}
+                                  label="Download"
+                                  className="w-full"
+                                />
                               </div>
                             ))}
                           </div>

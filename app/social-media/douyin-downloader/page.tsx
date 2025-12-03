@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Download, PlayCircle, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FileDownloadButton } from "@/components/ui/file-download-button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -141,12 +142,14 @@ export default function DouyinDownloaderPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {result.downloads.map((quality: string, index: number) => (
-                  <Button key={index} variant="outline" asChild>
-                    <Link href="#" className="flex items-center justify-center gap-2">
-                      <Download className="h-4 w-4" />
-                      {quality}
-                    </Link>
-                  </Button>
+                  <FileDownloadButton 
+                    key={index}
+                    url="#" // Replace with actual URL when API is ready
+                    filename={`douyin-video-${index}.mp4`}
+                    label={quality}
+                    className="w-full"
+                    disabled={true} // Disabled since it's mock
+                  />
                 ))}
               </div>
             </div>
