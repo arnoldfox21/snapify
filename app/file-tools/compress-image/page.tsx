@@ -196,7 +196,7 @@ export default function CompressImagePage() {
                         <Label>Output Format</Label>
                         <Select
                           value={outputFormat}
-                          onValueChange={(value: any) => setOutputFormat(value)}
+                          onValueChange={(value: never) => setOutputFormat(value)}
                         >
                           <SelectTrigger>
                             <SelectValue placeholder="Select format" />
