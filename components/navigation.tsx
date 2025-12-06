@@ -96,7 +96,6 @@ function MobileMenu({
               icon={item.icon}
               onClick={onClose}
               className="w-full justify-start py-3"
-              disabled={item.name !== "Social Media"}
             />
           ))}
         </div>
@@ -163,7 +162,6 @@ export default function Navigation() {
               name={item.name}
               href={item.href}
               icon={item.icon}
-              disabled={item.name !== "Social Media"}
             />
           ))}
 
@@ -195,7 +193,6 @@ export default function Navigation() {
               name={item.name}
               href={item.href}
               icon={item.icon}
-              disabled={item.name !== "Social Media"}
             />
           ))}
 

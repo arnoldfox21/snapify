@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+
 import { TOOL_CATEGORIES } from "@/lib/constants";
 import FeaturedSection from "@/components/home/featured-section";
 import NewsletterSection from "@/components/home/newsletter-section";
@@ -78,11 +78,10 @@ export default function Home() {
           {TOOL_CATEGORIES.map((category) => {
             const Icon = category.icon;
             const tools = category.tools.slice(0, 3);
-            const isSocialMedia = category.title === "Social Media";
 
             return (
               <motion.div key={category.title} variants={item}>
-                <Card className={`group h-full transition-all duration-500 border-2 hover:border-primary/20 ${isSocialMedia ? "hover:shadow-2xl hover:-translate-y-2" : "opacity-80 grayscale-[0.5] hover:opacity-100 hover:grayscale-0"}`}>
+                <Card className={`group h-full transition-all duration-500 border-2 hover:border-primary/20 hover:shadow-2xl hover:-translate-y-2`}>
                   <CardHeader>
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-4">
@@ -91,11 +90,6 @@ export default function Home() {
                         </div>
                         <CardTitle className="text-2xl font-bold">{category.title}</CardTitle>
                       </div>
-                      {!isSocialMedia && (
-                        <Badge variant="secondary" className="bg-yellow-100 text-yellow-800 hover:bg-yellow-100 text-nowrap px-3 py-1">
-                          Under Construction
-                        </Badge>
-                      )}
                     </div>
                     <CardDescription className="text-base leading-relaxed">
                       {category.description}
@@ -105,7 +99,7 @@ export default function Home() {
                     <ul className="space-y-3 mb-8">
                       {tools.map((tool) => (
                         <li key={tool} className="flex items-center text-sm text-muted-foreground group-hover:text-foreground transition-colors">
-                          <div className={`w-2 h-2 rounded-full mr-3 ${isSocialMedia ? "bg-primary" : "bg-muted-foreground"}`}></div>
+                          <div className={`w-2 h-2 rounded-full mr-3 bg-primary`}></div>
                           <div className="flex-1 font-medium">{tool}</div>
                         </li>
                       ))}
@@ -113,25 +107,13 @@ export default function Home() {
                     <div className="flex items-center justify-center mt-auto">
                       <Button 
                         size="lg" 
-                        className={`w-full text-lg py-6 transition-all duration-300 rounded-xl ${
-                          isSocialMedia 
-                            ? "bg-gradient-to-r from-blue-600 to-purple-600 hover:shadow-lg hover:scale-[1.02]" 
-                            : "opacity-50 cursor-not-allowed"
-                        }`} 
-                        asChild={isSocialMedia}
-                        disabled={!isSocialMedia}
+                        className="w-full text-lg py-6 transition-all duration-300 rounded-xl bg-linear-to-r from-blue-600 to-purple-600 hover:shadow-lg hover:scale-[1.02]" 
+                        asChild
                       >
-                        {isSocialMedia ? (
-                          <Link href={category.href}>
-                            Explore Tools
-                            <ArrowRight className="ml-2 h-5 w-5" />
-                          </Link>
-                        ) : (
-                          <span className="flex items-center justify-center">
-                            Explore Tools
-                            <ArrowRight className="ml-2 h-5 w-5" />
-                          </span>
-                        )}
+                        <Link href={category.href}>
+                          Explore Tools
+                          <ArrowRight className="ml-2 h-5 w-5" />
+                        </Link>
                       </Button>
                     </div>
                   </CardContent>

@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { saveAs } from 'file-saver';
+import FileSaver from 'file-saver';
 
 interface DownloadStats {
   loaded: number;
@@ -52,7 +52,7 @@ export function useFileDownloader(): UseFileDownloaderReturn {
       }
 
       const blob = new Blob(chunks);
-      saveAs(blob, filename);
+      FileSaver.saveAs(blob, filename);
     } catch (err) {
       console.error("Download failed:", err);
       setError(err instanceof Error ? err.message : 'Download failed');
