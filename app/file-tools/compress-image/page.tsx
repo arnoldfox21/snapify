@@ -105,14 +105,16 @@ export default function CompressImagePage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                {...getRootProps()}
-                className={cn(
-                  "border-3 border-dashed rounded-3xl p-12 text-center cursor-pointer transition-all duration-300 group",
-                  isDragActive
-                    ? "border-blue-500 bg-blue-500/5 scale-[1.02]"
-                    : "border-muted-foreground/20 hover:border-blue-500/50 hover:bg-muted/50"
-                )}
               >
+                <div
+                  {...getRootProps()}
+                  className={cn(
+                    "border-3 border-dashed rounded-3xl p-12 text-center cursor-pointer transition-all duration-300 group",
+                    isDragActive
+                      ? "border-blue-500 bg-blue-500/5 scale-[1.02]"
+                      : "border-muted-foreground/20 hover:border-blue-500/50 hover:bg-muted/50"
+                  )}
+                >
                 <input {...getInputProps()} />
                 <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                   <Upload className="w-10 h-10 text-blue-600 dark:text-blue-400" />
@@ -126,6 +128,7 @@ export default function CompressImagePage() {
                 <p className="text-sm text-muted-foreground mt-4">
                   Supports PNG, JPG, WebP up to 20MB
                 </p>
+                </div>
               </motion.div>
             ) : (
               <motion.div
@@ -174,9 +177,9 @@ export default function CompressImagePage() {
                     <div className="space-y-4">
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <Label>Quality: {quality}%</Label>
+                          <Label>Quality: {quality[0]}%</Label>
                           <span className="text-sm text-muted-foreground">
-                            {quality > 80 ? 'High' : quality > 50 ? 'Medium' : 'Low'}
+                            {quality[0] > 80 ? 'High' : quality[0] > 50 ? 'Medium' : 'Low'}
                           </span>
                         </div>
                         <Slider
