@@ -12,12 +12,21 @@ export default function JsonFormatterPage() {
   const [outputJson, setOutputJson] = useState("");
   const [isValid, setIsValid] = useState<boolean | null>(null);
   const [error, setError] = useState("");
-
-  const formatJson = () => {
+  
+  const handleProcess = (type: 'format' | 'minify') => {
     try {
+      if (!inputJson.trim()) return;
+      
       const parsed = JSON.parse(inputJson);
-      const formatted = JSON.stringify(parsed, null, 2);
-      setOutputJson(formatted);
+      let result = '';
+      
+      if (type === 'format') {
+        result = JSON.stringify(parsed, null, 2);
+      } else {
+        result = JSON.stringify(parsed);
+      }
+      
+      setOutputJson(result);
       setIsValid(true);
       setError("");
     } catch (e) {
@@ -27,19 +36,8 @@ export default function JsonFormatterPage() {
     }
   };
 
-  const minifyJson = () => {
-    try {
-      const parsed = JSON.parse(inputJson);
-      const minified = JSON.stringify(parsed);
-      setOutputJson(minified);
-      setIsValid(true);
-      setError("");
-    } catch (e) {
-      setIsValid(false);
-      setError(e instanceof Error ? e.message : "Invalid JSON");
-      setOutputJson("");
-    }
-  };
+  const formatJson = () => handleProcess('format');
+  const minifyJson = () => handleProcess('minify');
 
   const handleCopy = () => {
     navigator.clipboard.writeText(outputJson);

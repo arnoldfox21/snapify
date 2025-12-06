@@ -162,10 +162,10 @@ export const API_ENDPOINTS = {
   },
   developer: {
     base64: "/api/developer/base64",
-    hashGenerator: "/api/developer/hash-generator",
-    jwtDecoder: "/api/developer/jwt-decoder",
-    jsonFormatter: "/api/developer/json-formatter",
-    uuidGenerator: "/api/developer/uuid-generator"
+    hashGenerator: "/api/developer/hash",
+    jwtDecoder: "/api/developer/jwt",
+    jsonFormatter: "/api/developer/json",
+    uuidGenerator: "/api/developer/uuid"
   },
   social: {
     instagram: "/api/social/instagram",

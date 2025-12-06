@@ -9,25 +9,36 @@ import { Input } from "@/components/ui/input";
 
 export default function JwtDecoderPage() {
   const [jwtInput, setJwtInput] = useState("");
-  const [decodedHeader, setDecodedHeader] = useState<any>(null);
-  const [decodedPayload, setDecodedPayload] = useState<any>(null);
+  const [decodedHeader, setDecodedHeader] = useState<Record<string, unknown> | null>(null);
+  const [decodedPayload, setDecodedPayload] = useState<Record<string, unknown> | null>(null);
   const [isValid, setIsValid] = useState<boolean | null>(null);
   const [error, setError] = useState("");
-
+  
   const decodeJWT = () => {
     try {
-      const parts = jwtInput.split('.');
-      if (parts.length !== 3) {
-        throw new Error("Invalid JWT format");
-      }
+        if (!jwtInput) return;
+        
+        const parts = jwtInput.split('.');
+        if (parts.length !== 3) {
+            throw new Error("Invalid JWT format: Token must have 3 parts");
+        }
+        
+        const decodePart = (part: string) => {
+            const base64 = part.replace(/-/g, '+').replace(/_/g, '/');
+            const jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
+                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join(''));
+            return JSON.parse(jsonPayload);
+        };
 
-      const header = JSON.parse(atob(parts[0]));
-      const payload = JSON.parse(atob(parts[1]));
-
-      setDecodedHeader(header);
-      setDecodedPayload(payload);
-      setIsValid(true);
-      setError("");
+        const header = decodePart(parts[0]);
+        const payload = decodePart(parts[1]);
+        
+        setDecodedHeader(header);
+        setDecodedPayload(payload);
+        setIsValid(true);
+        setError("");
+        
     } catch (e) {
       setIsValid(false);
       setError(e instanceof Error ? e.message : "Failed to decode JWT");

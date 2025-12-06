@@ -184,9 +184,8 @@ export default function Navigation() {
           </div>
         </nav>
 
-        {/* Tablet Navigation - Simplified */}
-        <nav className="hidden md:flex lg:hidden items-center space-x-1 text-sm font-medium">
-          {/* Primary Navigation Only */}
+        {/* Tablet Navigation - Removed in favor of BottomNav for tablets */}
+        {/* <nav className="hidden md:flex lg:hidden items-center space-x-1 text-sm font-medium">
           {primaryNavigation.map((item) => (
             <NavItem
               key={item.name}
@@ -196,17 +195,16 @@ export default function Navigation() {
             />
           ))}
 
-          {/* Theme Toggle */}
           <div className="ml-2">
             <ThemeToggle />
           </div>
-        </nav>
+        </nav> */}
 
-        {/* Mobile Menu Button - Right positioned */}
+        {/* Mobile Menu Button - HIDDEN because we use BottomNav now */}
         <Button
           variant="ghost"
           size="icon"
-          className="absolute right-4 md:hidden lg:hidden"
+          className="absolute right-4 hidden" // Permanently hidden for now as we use BottomNav
           onClick={toggleMobileMenu}
           aria-label="Toggle mobile menu"
         >
@@ -218,8 +216,10 @@ export default function Navigation() {
           )}
         </Button>
 
-        {/* Mobile Menu */}
+        {/* Mobile Menu - kept for logic but won't be triggered */}
         <MobileMenu isOpen={mobileMenuOpen} onClose={closeMobileMenu} />
+        
+        {/* BottomNav removed from here to avoid fixed position issues inside sticky header */}
       </div>
     </header>
   );

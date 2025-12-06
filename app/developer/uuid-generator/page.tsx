@@ -2,30 +2,27 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Hash, Copy, Plus } from "lucide-react";
+import { ArrowLeft, Hash, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function UuidGeneratorPage() {
   const [uuids, setUuids] = useState<string[]>([]);
-
-  const generateUUID = () => {
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-      const r = Math.random() * 16 | 0;
-      const v = c === 'x' ? r : (r & 0x3 | 0x8);
-      return v.toString(16);
-    });
+  
+  const generateUUIDs = (count: number) => {
+    try {
+        const newUuids = [];
+        for (let i = 0; i < count; i++) {
+            newUuids.push(crypto.randomUUID());
+        }
+        setUuids(newUuids);
+    } catch (e) {
+        console.error("Failed to generate UUID", e);
+    }
   };
 
-  const generateSingle = () => {
-    const newUuid = generateUUID();
-    setUuids([newUuid]);
-  };
-
-  const generateMultiple = (count: number) => {
-    const newUuids = Array.from({ length: count }, () => generateUUID());
-    setUuids(newUuids);
-  };
+  const generateSingle = () => generateUUIDs(1);
+  const generateMultiple = (count: number) => generateUUIDs(count);
 
   const copyToClipboard = (uuid: string) => {
     navigator.clipboard.writeText(uuid);
@@ -87,8 +84,8 @@ export default function UuidGeneratorPage() {
                 </div>
                 <div className="space-y-2">
                   {uuids.map((uuid, index) => (
-                    <div key={index} className="flex items-center gap-2 p-3 border rounded-lg bg-gray-50">
-                      <code className="flex-1 font-mono text-sm">{uuid}</code>
+                    <div key={index} className="flex items-center gap-2 p-3 border rounded-lg bg-background">
+                      <code className="flex-1 font-mono text-foreground text-sm">{uuid}</code>
                       <Button
                         variant="ghost"
                         size="sm"

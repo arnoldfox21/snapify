@@ -4,34 +4,35 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Shield, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-import crypto from 'crypto-js';
 
 interface HashResult {
   algorithm: string;
   hash: string;
 }
 
+import CryptoJS from "crypto-js";
+
 export default function HashGeneratorPage() {
   const [inputText, setInputText] = useState("");
   const [hashes, setHashes] = useState<HashResult[]>([]);
-  const [selectedAlgo, setSelectedAlgo] = useState("md5");
-
+  
   const generateHashes = () => {
     if (!inputText) return;
-
-    const results: HashResult[] = [
-      { algorithm: 'MD5', hash: crypto.MD5(inputText).toString() },
-      { algorithm: 'SHA1', hash: crypto.SHA1(inputText).toString() },
-      { algorithm: 'SHA256', hash: crypto.SHA256(inputText).toString() },
-      { algorithm: 'SHA512', hash: crypto.SHA512(inputText).toString() },
-    ];
-
-    setHashes(results);
+    
+    try {
+        const results: HashResult[] = [
+            { algorithm: 'MD5', hash: CryptoJS.MD5(inputText).toString() },
+            { algorithm: 'SHA1', hash: CryptoJS.SHA1(inputText).toString() },
+            { algorithm: 'SHA256', hash: CryptoJS.SHA256(inputText).toString() },
+            { algorithm: 'SHA512', hash: CryptoJS.SHA512(inputText).toString() },
+        ];
+        setHashes(results);
+    } catch (error) {
+        console.error('Failed to generate hashes', error);
+    }
   };
 
   const copyHash = (hash: string) => {
