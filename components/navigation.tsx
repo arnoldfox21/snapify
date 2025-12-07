@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import * as lucideIcons from "lucide-react";
 import Image from "next/image";
 import { ThemeToggle } from "./theme-toggle";
-import { PwaInstallButton } from "./pwa-install-button";
 
 // Primary navigation items
 const primaryNavigation = [
@@ -85,7 +84,7 @@ function MobileMenu({
   if (!isOpen) return null;
 
   return (
-    <div className="absolute top-14 left-0 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60 md:hidden">
+    <div className="absolute top-14 left-0 w-full border-b border-border/40 bg-background/95 dark:bg-gray-800 backdrop-blur supports-backdrop-filter:bg-background/60 md:hidden">
       <nav className="flex flex-col space-y-1 p-4">
         {/* Primary navigation */}
         <div className="space-y-2 mb-4">
@@ -147,7 +146,7 @@ export default function Navigation() {
   };
 
   return (
-    <header className="relative lg:sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
+    <header className="relative lg:sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 dark:bg-gray-800 backdrop-blur supports-backdrop-filter:bg-background/60">
       <div className="container mx-auto w-full px-10 py-4 flex items-center justify-between">
         {/* Logo - Left positioned */}
         <Link href="/" className="flex items-center space-x-2">
@@ -181,11 +180,6 @@ export default function Navigation() {
             />
           ))}
 
-          {/* PWA Install Button */}
-          <div className="ml-2">
-            <PwaInstallButton />
-          </div>
-
           {/* Theme Toggle */}
           <div className="ml-2">
             <ThemeToggle />
@@ -210,7 +204,6 @@ export default function Navigation() {
 
         {/* Mobile PWA Install & Theme Toggle - visible when desktop nav is hidden */}
         <div className="lg:hidden ml-auto mr-2 flex items-center gap-2">
-          <PwaInstallButton />
           <ThemeToggle />
         </div>
 
