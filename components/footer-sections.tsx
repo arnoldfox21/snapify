@@ -76,7 +76,7 @@ const legalLinks = [
     description: "Information about cookie usage on our platform"
   },
   {
-    href: "/sitemap",
+    href: "/site-map",
     label: "Sitemap",
     description: "Complete structure and navigation of all Snapify pages"
   },

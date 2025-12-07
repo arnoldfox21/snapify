@@ -2,10 +2,11 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowLeft, Type, FileText, Clock, Hash, Copy, Download } from "lucide-react";
+import { ArrowLeft, FileText, Clock, Hash, Copy, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { useFileDownloader } from "@/hooks/use-file-downloader";
 
 interface TextStats {
   characters: number;
@@ -28,6 +29,7 @@ export default function WordCounterPage() {
     readingTime: 0,
     speakingTime: 0,
   });
+  const { downloadFile, isDownloading } = useFileDownloader();
 
   useEffect(() => {
     const calculateStats = () => {
@@ -82,7 +84,7 @@ Speaking time: ${stats.speakingTime} min`;
     navigator.clipboard.writeText(statsText);
   };
 
-  const handleExport = () => {
+  const handleExport = async () => {
     const exportData = {
       text: text,
       stats: stats,
@@ -94,10 +96,7 @@ Speaking time: ${stats.speakingTime} min`;
     });
 
     const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "word-count-analysis.json";
-    link.click();
+    await downloadFile(url, "word-count-analysis.json");
     URL.revokeObjectURL(url);
   };
 
@@ -228,10 +227,10 @@ Speaking time: ${stats.speakingTime} min`;
                   variant="outline"
                   className="w-full"
                   onClick={handleExport}
-                  disabled={!text}
+                  disabled={!text || isDownloading}
                 >
                   <Download className="mr-2 h-4 w-4" />
-                  Export Analysis
+                  {isDownloading ? "Downloading..." : "Export Analysis"}
                 </Button>
               </div>
             </CardContent>

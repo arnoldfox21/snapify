@@ -19,10 +19,13 @@ const caseTypes = [
   { value: "kebab", label: "kebab-case", description: "all-lowercase-with-hyphens" }
 ];
 
+import { useFileDownloader } from "@/hooks/use-file-downloader";
+
 export default function CaseConverterPage() {
   const [inputText, setInputText] = useState("");
   const [outputText, setOutputText] = useState("");
   const [selectedCase, setSelectedCase] = useState("uppercase");
+  const { downloadFile, isDownloading } = useFileDownloader();
 
   const convertCase = (text: string, caseType: string): string => {
     switch (caseType) {
@@ -68,13 +71,10 @@ export default function CaseConverterPage() {
     }
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     const blob = new Blob([outputText], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `converted-text-${selectedCase}.txt`;
-    link.click();
+    await downloadFile(url, `converted-text-${selectedCase}.txt`);
     URL.revokeObjectURL(url);
   };
 
@@ -185,9 +185,9 @@ export default function CaseConverterPage() {
                       <Copy className="mr-2 h-4 w-4" />
                       Copy Result
                     </Button>
-                    <Button onClick={handleDownload}>
+                    <Button onClick={handleDownload} disabled={isDownloading}>
                       <Download className="mr-2 h-4 w-4" />
-                      Download
+                      {isDownloading ? "Downloading..." : "Download"}
                     </Button>
                   </div>
                 </div>
@@ -236,7 +236,7 @@ export default function CaseConverterPage() {
             <CardContent>
               <div className="space-y-2 text-sm">
                 <div className="p-2 bg-gray-50 rounded font-mono text-xs">
-                  "Hello World Example Text"
+                  &quot;Hello World Example Text&quot;
                 </div>
                 {selectedCase && (
                   <div className="p-2 bg-blue-50 rounded font-mono text-xs text-blue-800">

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Providers from "@/components/providers";
 import JsonLd from "@/components/json-ld";
@@ -106,6 +107,13 @@ export default function RootLayout({
           </SiteLayout>
           <Toaster />
         </Providers>
+        <Script id="infolinks-vars" strategy="afterInteractive">
+          {`
+            var infolinks_pid = 3442025;
+            var infolinks_wsid = 0;
+          `}
+        </Script>
+        <Script src="//resources.infolinks.com/js/infolinks_main.js" strategy="afterInteractive" />
       </body>
     </html>
   );

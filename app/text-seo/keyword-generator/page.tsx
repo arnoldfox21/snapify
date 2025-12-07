@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Hash, Search, Copy } from "lucide-react";
+import { ArrowLeft, Hash, Search, Copy, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { useFileDownloader } from "@/hooks/use-file-downloader";
 
 const keywordSuggestions = [
   "web development", "frontend tools", "online converter", "file processor",
@@ -16,6 +17,7 @@ const keywordSuggestions = [
 export default function KeywordGeneratorPage() {
   const [seedKeyword, setSeedKeyword] = useState("");
   const [generatedKeywords, setGeneratedKeywords] = useState<string[]>([]);
+  const { downloadFile, isDownloading } = useFileDownloader();
 
   const generateKeywords = () => {
     if (!seedKeyword.trim()) return;
@@ -38,6 +40,13 @@ export default function KeywordGeneratorPage() {
 
   const handleCopy = () => {
     navigator.clipboard.writeText(generatedKeywords.join('\n'));
+  };
+
+  const handleDownload = async () => {
+    const blob = new Blob([generatedKeywords.join('\n')], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    await downloadFile(url, `keywords-${seedKeyword.replace(/\s+/g, '-')}.txt`);
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -88,6 +97,10 @@ export default function KeywordGeneratorPage() {
                   <Button variant="outline" onClick={handleCopy}>
                     <Copy className="mr-2 h-4 w-4" />
                     Copy All
+                  </Button>
+                  <Button onClick={handleDownload} disabled={isDownloading}>
+                    <Download className="mr-2 h-4 w-4" />
+                    {isDownloading ? "Downloading..." : "Download"}
                   </Button>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">

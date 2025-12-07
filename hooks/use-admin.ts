@@ -105,3 +105,15 @@ export const useAdminTexts = () => {
 
   return { ...query, updateTexts: mutation.mutate, isUpdating: mutation.isPending };
 };
+
+export const useAdminContacts = () => {
+  const query = useQuery({
+    queryKey: ["admin", "contacts"],
+    queryFn: async () => {
+      const { data } = await adminApi.get("/contacts");
+      return data;
+    },
+  });
+
+  return query;
+};

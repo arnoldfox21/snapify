@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import * as lucideIcons from "lucide-react";
 import Image from "next/image";
 import { ThemeToggle } from "./theme-toggle";
-import { useConfig } from "@/components/providers/config-provider";
 
 // Primary navigation items
 const primaryNavigation = [
@@ -136,7 +135,6 @@ function MobileMenu({
 
 // Main header component
 export default function Navigation() {
-  const { config } = useConfig();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const toggleMobileMenu = () => {

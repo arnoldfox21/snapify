@@ -53,7 +53,7 @@ export const FOOTER_LINKS = {
     { href: "/privacy", label: "Privacy Policy" },
     { href: "/terms", label: "Terms of Service" },
     { href: "/cookies", label: "Cookie Policy" },
-    { href: "/sitemap", label: "Sitemap" },
+    { href: "/site-map", label: "Sitemap" },
   ] as const
 } as const;
 

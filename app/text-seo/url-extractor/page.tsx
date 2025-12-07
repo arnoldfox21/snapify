@@ -2,14 +2,16 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Link as LinkIcon, Copy } from "lucide-react";
+import { ArrowLeft, Link as LinkIcon, Copy, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { useFileDownloader } from "@/hooks/use-file-downloader";
 
 export default function UrlExtractorPage() {
   const [inputText, setInputText] = useState("");
   const [extractedUrls, setExtractedUrls] = useState<string[]>([]);
+  const { downloadFile, isDownloading } = useFileDownloader();
 
   const extractUrls = () => {
     const urlRegex = /(https?:\/\/[^\s]+)/g;
@@ -19,6 +21,13 @@ export default function UrlExtractorPage() {
 
   const handleCopy = () => {
     navigator.clipboard.writeText(extractedUrls.join('\n'));
+  };
+
+  const handleDownload = async () => {
+    const blob = new Blob([extractedUrls.join('\n')], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    await downloadFile(url, 'extracted-urls.txt');
+    URL.revokeObjectURL(url);
   };
 
   const handleClear = () => {
@@ -80,6 +89,10 @@ export default function UrlExtractorPage() {
                   <Button variant="outline" onClick={handleCopy}>
                     <Copy className="mr-2 h-4 w-4" />
                     Copy All
+                  </Button>
+                  <Button onClick={handleDownload} disabled={isDownloading}>
+                    <Download className="mr-2 h-4 w-4" />
+                    {isDownloading ? "Downloading..." : "Download"}
                   </Button>
                 </div>
                 <div className="space-y-2">

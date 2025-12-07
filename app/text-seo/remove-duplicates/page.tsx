@@ -6,12 +6,14 @@ import { ArrowLeft, TextCursor, Copy, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { useFileDownloader } from "@/hooks/use-file-downloader";
 
 export default function RemoveDuplicatesPage() {
   const [inputText, setInputText] = useState("");
   const [outputText, setOutputText] = useState("");
   const [caseSensitive, setCaseSensitive] = useState(false);
   const [preserveOrder, setPreserveOrder] = useState(true);
+  const { downloadFile, isDownloading } = useFileDownloader();
 
   const handleRemoveDuplicates = () => {
     const lines = inputText.split('\n');
@@ -43,13 +45,10 @@ export default function RemoveDuplicatesPage() {
     navigator.clipboard.writeText(outputText);
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     const blob = new Blob([outputText], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'removed-duplicates.txt';
-    link.click();
+    await downloadFile(url, 'removed-duplicates.txt');
     URL.revokeObjectURL(url);
   };
 
@@ -143,9 +142,9 @@ export default function RemoveDuplicatesPage() {
                       <Copy className="mr-2 h-4 w-4" />
                       Copy
                     </Button>
-                    <Button onClick={handleDownload}>
+                    <Button onClick={handleDownload} disabled={isDownloading}>
                       <Download className="mr-2 h-4 w-4" />
-                      Download
+                      {isDownloading ? "Downloading..." : "Download"}
                     </Button>
                   </div>
                 </div>
