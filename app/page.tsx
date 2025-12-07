@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { useConfig } from "@/components/providers/config-provider";
+import PageLoader from "@/components/ui/page-loader";
 
 import { TOOL_CATEGORIES } from "@/lib/constants";
 import FeaturedSection from "@/components/home/featured-section";
@@ -26,6 +28,12 @@ const item = {
 };
 
 export default function Home() {
+  const { texts, isLoading } = useConfig();
+  
+  if (isLoading) {
+    return <PageLoader />;
+  }
+
   return (
     <div className="min-h-screen bg-linear-to-br from-background to-muted/50">
       <main className="container mx-auto px-4 py-16 md:py-24">
@@ -42,7 +50,11 @@ export default function Home() {
             transition={{ delay: 0.2, duration: 0.5 }}
             className="text-5xl md:text-7xl font-bold text-foreground mb-6 tracking-tight"
           >
-            Welcome to <span className="text-primary bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">Snapify</span>
+            {texts['welcome_title'] ? (
+              <span dangerouslySetInnerHTML={{ __html: texts['welcome_title'] }} />
+            ) : (
+             <>Welcome to <span className="text-primary bg-clip-text bg-linear-to-r from-blue-600 to-purple-600">Snapify</span></>
+            )}
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -50,8 +62,7 @@ export default function Home() {
             transition={{ delay: 0.3, duration: 0.5 }}
             className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed"
           >
-            Your one-stop destination for powerful online tools. Convert files, optimize content,
-            boost productivity, and manage social media - all in one place.
+            {texts['welcome_description'] || "Your one-stop destination for powerful online tools. Convert files, optimize content, boost productivity, and manage social media - all in one place."}
           </motion.p>
           <motion.div 
             initial={{ opacity: 0, y: 20 }}

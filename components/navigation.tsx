@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import * as lucideIcons from "lucide-react";
 import Image from "next/image";
 import { ThemeToggle } from "./theme-toggle";
+import { useConfig } from "@/components/providers/config-provider";
 
 // Primary navigation items
 const primaryNavigation = [
@@ -135,6 +136,7 @@ function MobileMenu({
 
 // Main header component
 export default function Navigation() {
+  const { config } = useConfig();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const toggleMobileMenu = () => {
@@ -150,7 +152,11 @@ export default function Navigation() {
       <div className="container w-full px-10 py-4 flex items-center justify-between">
         {/* Logo - Left positioned */}
         <Link href="/" className="flex items-center space-x-2">
-          <Image src="/images/snapify-logo.png" alt="Snapify" width={100} height={40} className="h-10 w-auto" />
+          {config.site_settings?.site_name ? (
+             <span className="font-bold text-xl">{config.site_settings.site_name}</span>
+          ) : (
+             <Image src="/images/snapify-logo.png" alt="Snapify" width={100} height={40} className="h-10 w-auto" />
+          )}
         </Link>
 
         {/* Desktop Navigation - Centered */}

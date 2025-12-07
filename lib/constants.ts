@@ -2,6 +2,7 @@
 export const APP_NAME = "Snapify";
 export const APP_DESCRIPTION = "Free online tools for file conversion, text processing, development, and social media";
 export const APP_VERSION = "2.0";
+export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
 // Navigation items
 export const PRIMARY_NAVIGATION = [

@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/header";
-import Footer from "@/components/footer";
 import Providers from "@/components/providers";
 import JsonLd from "@/components/json-ld";
+import SiteLayout from "@/components/layouts/site-layout";
 import { Toaster } from "sonner";
-import { APP_NAME, APP_DESCRIPTION } from "@/lib/constants";
+import { APP_NAME, APP_DESCRIPTION, APP_URL } from "@/lib/constants";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,7 +25,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://snapify.cloud"),
+  metadataBase: new URL(APP_URL),
   title: {
     default: `${APP_NAME} - Online Tools Hub`,
     template: `%s | ${APP_NAME}`,
@@ -43,7 +42,7 @@ export const metadata: Metadata = {
     "free tools",
     "snapify"
   ],
-  authors: [{ name: "Snapify Team", url: "https://snapify.cloud" }],
+  authors: [{ name: "Snapify Team", url: APP_URL }],
   creator: "Snapify Team",
   publisher: "Snapify",
   robots: {
@@ -60,7 +59,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://snapify.cloud",
+    url: APP_URL,
     title: `${APP_NAME} - Online Tools Hub`,
     description: APP_DESCRIPTION,
     siteName: APP_NAME,
@@ -81,7 +80,7 @@ export const metadata: Metadata = {
     creator: "@snapify_tools",
   },
   alternates: {
-    canonical: "https://snapify.cloud",
+    canonical: APP_URL,
   },
   icons: {
     icon: "/favicon.ico",
@@ -102,11 +101,9 @@ export default function RootLayout({
       >
         <Providers>
           <JsonLd />
-          <Header />
-          <main className="flex-1 pb-20 md:pb-0">
+          <SiteLayout>
             {children}
-          </main>
-          <Footer />
+          </SiteLayout>
           <Toaster />
         </Providers>
       </body>

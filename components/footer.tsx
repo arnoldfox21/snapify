@@ -9,20 +9,21 @@ import {
 } from "./footer-sections";
 import { Github, Twitter, Linkedin, Mail } from "lucide-react";
 import { SOCIAL_LINKS, CONTACT_EMAILS } from "../lib/constants";
+import { useConfig } from "@/components/providers/config-provider";
 
 export default function Footer() {
+  const { texts, config } = useConfig();
+  const siteName = config.site_settings?.site_name || "Snapify";
+
   return (
-    <footer className="border-t border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <footer className="border-t border-border/40 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
       <div className="container py-12 text-center md:px-18 px-6">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
           {/* About Snapify */}
           <div className="lg:col-span-1 text-center lg:text-left">
-            <h3 className="font-semibold text-lg mb-4">About Snapify</h3>
+            <h3 className="font-semibold text-lg mb-4">About {siteName}</h3>
             <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-              The most complete online platform for file management, text
-              processing, development utilities, and social media optimization.
-              Enjoy convenience and efficiency working with our professional
-              tools.
+              {texts['footer_about'] || "The most complete online platform for file management, text processing, development utilities, and social media optimization. Enjoy convenience and efficiency working with our professional tools."}
             </p>
 
             {/* Social Links */}
@@ -58,7 +59,7 @@ export default function Footer() {
             </div>
 
             <div className="text-sm text-muted-foreground">
-              <span>© 2024 Snapify. All rights reserved.</span>
+              <span>{texts['footer_copyright'] || `© ${new Date().getFullYear()} ${siteName}. All rights reserved.`}</span>
             </div>
           </div>
 
