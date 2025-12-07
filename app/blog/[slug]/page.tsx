@@ -134,10 +134,13 @@ export default function BlogDetailPage() {
 
             {/* Ad Slot - Content Bottom */}
             <div className="mt-12">
-              <AdSlot
-                placementKey="blog-detail-bottom"
-                className="w-full bg-gray-50 dark:bg-gray-900/50 rounded-lg p-6 border border-dashed border-gray-200 dark:border-gray-800 flex justify-center"
-              />
+              <div className="mt-12">
+                <AdSlot
+                  placementKey="landscape"
+                  type="landscape"
+                  className="w-full bg-gray-50 dark:bg-gray-900/50 rounded-lg p-6 border border-dashed border-gray-200 dark:border-gray-800 flex justify-center"
+                />
+              </div>
             </div>
 
           </article>
@@ -150,7 +153,8 @@ export default function BlogDetailPage() {
               {/* NEW Ad Slot - Sidebar Square (1:1) */}
               <div className="flex justify-center">
                 <AdSlot
-                  placementKey="sidebar-square"
+                  placementKey="square"
+                  type="square"
                   className="w-[300px] h-[300px] bg-gray-100 dark:bg-gray-800 rounded-md flex items-center justify-center text-muted-foreground text-sm"
                 />
               </div>
@@ -206,7 +210,7 @@ export default function BlogDetailPage() {
 
               {/* Ad Slot - Sidebar Bottom (Optional) */}
               <div className="flex justify-center my-4">
-                <AdSlot placementKey="blog-sidebar" />
+                <AdSlot placementKey="square" />
               </div>
 
             </div>

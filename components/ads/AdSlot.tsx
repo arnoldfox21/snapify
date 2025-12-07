@@ -6,9 +6,10 @@ import { useActiveAds } from "@/hooks/use-ads";
 interface AdSlotProps {
   placementKey: string;
   className?: string;
+  type?: "square" | "landscape";
 }
 
-export function AdSlot({ placementKey, className = "" }: AdSlotProps) {
+export function AdSlot({ placementKey, className = "", type = "square" }: AdSlotProps) {
   const { data: ads } = useActiveAds();
   const adCode = ads?.find(ad => ad.placement_key === placementKey)?.ad_code;
 
@@ -27,13 +28,15 @@ export function AdSlot({ placementKey, className = "" }: AdSlotProps) {
 
   if (!adCode) return null;
 
+  const height = type === "landscape" ? "90" : "300";
+
   return (
     <div className={`ad-slot-container ${className} flex justify-center items-center my-4`}>
       <iframe
         ref={iframeRef}
         title={`Ad ${placementKey}`}
         width="100%"
-        height="300"
+        height={height}
         style={{ border: "none", overflow: "hidden" }}
         sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
       />

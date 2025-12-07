@@ -64,7 +64,7 @@ export default function KeywordGeneratorPage() {
       </div>
 
       <div className="max-w-4xl mx-auto space-y-8">
-        <AdSlot placementKey="text-seo-top" className="w-full bg-gray-50 flex justify-center py-4 rounded-lg" />
+        <AdSlot placementKey="landscape" type="landscape" className="w-full bg-gray-50 flex justify-center py-4 rounded-lg" />
 
         <Card>
           <CardHeader>
@@ -123,7 +123,7 @@ export default function KeywordGeneratorPage() {
           </CardContent>
         </Card>
 
-        <AdSlot placementKey="text-seo-middle" className="w-full bg-gray-50 flex justify-center py-4 rounded-lg" />
+        <AdSlot placementKey="landscape" type="landscape" className="w-full bg-gray-50 flex justify-center py-4 rounded-lg" />
 
         <Card>
           <CardHeader>

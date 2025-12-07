@@ -3,7 +3,6 @@
 import { useAdminAds } from "@/hooks/use-admin";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
@@ -11,18 +10,19 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 
 export default function AdsManagementPage() {
-  const { ads, updateAd, createAd, isLoading, isUpdating } = useAdminAds();
-  const [newAd, setNewAd] = useState({ placement_key: "", label: "", ad_code: "" });
+  const { ads, updateAd, createAd, isLoading } = useAdminAds();
+
+  const ALLOWED_SLOTS = [
+    { key: "square", label: "Global Square Ad (300x300)" },
+    { key: "landscape", label: "Global Landscape Ad (Responsive/90px)" },
+  ];
 
   const handleUpdate = async (id: string, updates: any) => {
     await updateAd({ id, data: updates });
   };
 
-  const handleCreate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newAd.placement_key || !newAd.label) return;
-    await createAd(newAd);
-    setNewAd({ placement_key: "", label: "", ad_code: "" });
+  const handleCreate = async (key: string, label: string) => {
+    await createAd({ placement_key: key, label, ad_code: "" });
   };
 
   if (isLoading) return <div>Loading ads...</div>;
@@ -31,76 +31,57 @@ export default function AdsManagementPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold">Ad Management</h1>
-        <p className="text-muted-foreground">Manage ad slots and codes across the website.</p>
+        <p className="text-muted-foreground">Manage specific ad slots for the website.</p>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Create New Ad Slot</CardTitle>
-          <CardDescription>Define a new placement area.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleCreate} className="flex gap-4 items-end">
-            <div className="space-y-2 flex-1">
-              <Label>Label</Label>
-              <Input
-                placeholder="e.g. Header Banner"
-                value={newAd.label}
-                onChange={e => setNewAd({ ...newAd, label: e.target.value })}
-              />
-            </div>
-            <div className="space-y-2 flex-1">
-              <Label>Placement Key</Label>
-              <Input
-                placeholder="e.g. header-banner"
-                value={newAd.placement_key}
-                onChange={e => setNewAd({ ...newAd, placement_key: e.target.value })}
-              />
-            </div>
-            <Button type="submit"><Plus className="w-4 h-4 mr-2" /> Add Slot</Button>
-          </form>
-        </CardContent>
-      </Card>
-
       <div className="grid gap-6">
-        {ads.map((ad: any) => (
-          <Card key={ad.id}>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <div className="space-y-1">
-                <CardTitle className="text-base font-semibold">{ad.label}</CardTitle>
-                <p className="text-sm text-muted-foreground font-mono bg-muted px-2 py-0.5 rounded inline-block">
-                  {ad.placement_key}
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <Label htmlFor={`active-${ad.id}`} className="text-sm">Active</Label>
-                <Switch
-                  id={`active-${ad.id}`}
-                  checked={ad.is_active}
-                  onCheckedChange={(checked) => handleUpdate(ad.id, { is_active: checked })}
-                />
-              </div>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-2">
-                <Label>Ad Code (HTML/JS)</Label>
-                <Textarea
-                  className="font-mono text-xs h-32"
-                  value={ad.ad_code || ""}
-                  onChange={(e) => {
-                    // For better UX, we might want to debounce this or use a save button.
-                    // For now, let's assume we update on blur or have a save button.
-                    // A save button per card is safer.
-                  }}
-                // Let's make it controlled with local state if we want real-time editing, 
-                // or better, just use a form per card or a "Update" button.
-                // To keep it simple, I'll add a local state wrapper or just an update button.
-                />
-                <AdCodeEditor ad={ad} onSave={(code) => handleUpdate(ad.id, { ad_code: code })} />
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+        {ALLOWED_SLOTS.map((slot) => {
+          const existingAd = ads.find((a: any) => a.placement_key === slot.key);
+
+          if (!existingAd) {
+            return (
+              <Card key={slot.key} className="border-dashed">
+                <CardHeader>
+                  <CardTitle>{slot.label}</CardTitle>
+                  <CardDescription>Slot {slot.key} is not configured yet.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Button onClick={() => handleCreate(slot.key, slot.label)}>
+                    <Plus className="w-4 h-4 mr-2" /> Initialize Slot
+                  </Button>
+                </CardContent>
+              </Card>
+            );
+          }
+
+          return (
+            <Card key={existingAd.id}>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <div className="space-y-1">
+                  <CardTitle className="text-base font-semibold">{slot.label}</CardTitle>
+                  <p className="text-sm text-muted-foreground font-mono bg-muted px-2 py-0.5 rounded inline-block">
+                    {existingAd.placement_key}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Label htmlFor={`active-${existingAd.id}`} className="text-sm">Active</Label>
+                  <Switch
+                    id={`active-${existingAd.id}`}
+                    checked={existingAd.is_active}
+                    onCheckedChange={(checked) => handleUpdate(existingAd.id, { is_active: checked })}
+                  />
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2">
+                  <Label>Ad Code (HTML/JS)</Label>
+                  {/* Using AdCodeEditor for updates */}
+                  <AdCodeEditor ad={existingAd} onSave={(code) => handleUpdate(existingAd.id, { ad_code: code })} />
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
       </div>
     </div>
   );
