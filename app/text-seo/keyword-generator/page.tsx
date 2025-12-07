@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { useFileDownloader } from "@/hooks/use-file-downloader";
 import { toast } from "sonner";
 import { useGenerateKeywords } from "@/hooks/use-seo";
+import { AdSlot } from "@/components/ads/AdSlot";
 
 const keywordSuggestions = [
   "web development", "frontend tools", "online converter", "file processor",
@@ -63,6 +64,8 @@ export default function KeywordGeneratorPage() {
       </div>
 
       <div className="max-w-4xl mx-auto space-y-8">
+        <AdSlot placementKey="text-seo-top" className="w-full bg-gray-50 flex justify-center py-4 rounded-lg" />
+
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -119,6 +122,8 @@ export default function KeywordGeneratorPage() {
             )}
           </CardContent>
         </Card>
+
+        <AdSlot placementKey="text-seo-middle" className="w-full bg-gray-50 flex justify-center py-4 rounded-lg" />
 
         <Card>
           <CardHeader>

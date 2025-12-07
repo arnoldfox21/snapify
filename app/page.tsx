@@ -9,6 +9,7 @@ import PageLoader from "@/components/ui/page-loader";
 
 import { TOOL_CATEGORIES } from "@/lib/constants";
 import FeaturedSection from "@/components/home/featured-section";
+import FeaturedPostsSection from "@/components/home/featured-posts-section";
 import NewsletterSection from "@/components/home/newsletter-section";
 import { motion } from "framer-motion";
 
@@ -29,7 +30,7 @@ const item = {
 
 export default function Home() {
   const { texts, isLoading } = useConfig();
-  
+
   if (isLoading) {
     return <PageLoader />;
   }
@@ -38,13 +39,13 @@ export default function Home() {
     <div className="min-h-screen bg-linear-to-br from-background to-muted/50">
       <main className="container mx-auto px-4 py-16 md:py-24">
         {/* Hero Section */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="text-center mb-20"
         >
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.5 }}
@@ -53,10 +54,10 @@ export default function Home() {
             {texts['welcome_title'] ? (
               <span dangerouslySetInnerHTML={{ __html: texts['welcome_title'] }} />
             ) : (
-             <>Welcome to <span className="text-primary bg-clip-text bg-linear-to-r from-blue-600 to-purple-600">Snapify</span></>
+              <>Welcome to <span className="text-primary bg-clip-text bg-linear-to-r from-blue-600 to-purple-600">Snapify</span></>
             )}
           </motion.h1>
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.5 }}
@@ -64,7 +65,7 @@ export default function Home() {
           >
             {texts['welcome_description'] || "Your one-stop destination for powerful online tools. Convert files, optimize content, boost productivity, and manage social media - all in one place."}
           </motion.p>
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.5 }}
@@ -80,7 +81,7 @@ export default function Home() {
         </motion.div>
 
         {/* Tool Categories */}
-        <motion.div 
+        <motion.div
           variants={container}
           initial="hidden"
           animate="show"
@@ -116,9 +117,9 @@ export default function Home() {
                       ))}
                     </ul>
                     <div className="flex items-center justify-center mt-auto">
-                      <Button 
-                        size="lg" 
-                        className="w-full text-lg py-6 transition-all duration-300 rounded-xl bg-linear-to-r from-blue-600 to-purple-600 hover:shadow-lg hover:scale-[1.02]" 
+                      <Button
+                        size="lg"
+                        className="w-full text-lg py-6 transition-all duration-300 rounded-xl bg-linear-to-r from-blue-600 to-purple-600 hover:shadow-lg hover:scale-[1.02]"
                         asChild
                       >
                         <Link href={category.href}>
@@ -134,6 +135,7 @@ export default function Home() {
           })}
         </motion.div>
 
+        <FeaturedPostsSection />
         <FeaturedSection />
         <NewsletterSection />
       </main>

@@ -3,12 +3,14 @@
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
-import { 
-  Settings, 
-  Newspaper, 
-  Type, 
+import {
+  Settings,
+  Newspaper,
+  Type,
   Menu,
-  Globe
+  Globe,
+  Hash,
+  MessageSquare,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -48,16 +50,21 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const navItems = [
     { href: "/admin/configuration", label: "Configuration", icon: Settings },
     { href: "/admin/news", label: "News", icon: Newspaper },
+    { href: "/admin/blog/posts", label: "Blog Posts", icon: Type },
+    { href: "/admin/blog/categories", label: "Categories", icon: Menu },
+    { href: "/admin/blog/tags", label: "Tags", icon: Hash },
+    { href: "/admin/ads", label: "Ad Management", icon: Globe },
     { href: "/admin/texts", label: "Website Texts", icon: Type },
+    { href: "/admin/messages", label: "Messages", icon: MessageSquare },
   ];
 
   return (
     <div className="flex min-h-screen flex-col bg-muted/40">
       <AdminHeader />
-      
-      <div className="flex flex-1 container md:px-4">
+
+      <div className="flex flex-1 container">
         {/* Desktop Sidebar */}
-        <aside className="hidden md:flex w-64 flex-col border-r bg-background/60 backdrop-blur-xl supports-backdrop-filter:bg-background/60 py-6 pr-6">
+        <aside className="hidden md:flex md:pl-4 w-64 flex-col border-r bg-background/60 backdrop-blur-xl supports-backdrop-filter:bg-background/60 py-6 pr-6">
           <nav className="flex-1 space-y-2">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -77,18 +84,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               );
             })}
           </nav>
-          
+
           <div className="mt-auto pt-6 border-t border-border/50">
-             <Button 
-               variant="outline" 
-               className="w-full justify-start gap-2 text-muted-foreground hover:text-foreground" 
-               asChild
-             >
-               <Link href="/" target="_blank">
-                 <Globe className="h-4 w-4" />
-                 View Website
-               </Link>
-             </Button>
+            <Button
+              variant="outline"
+              className="w-full justify-start gap-2 text-muted-foreground hover:text-foreground"
+              asChild
+            >
+              <Link href="/" target="_blank">
+                <Globe className="h-4 w-4" />
+                View Website
+              </Link>
+            </Button>
           </div>
         </aside>
 
@@ -101,30 +108,29 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               </Button>
             </SheetTrigger>
             <SheetContent side="left" className="flex flex-col">
-               <div className="flex items-center gap-2 mb-8 font-bold text-xl text-primary">
+              <div className="flex items-center gap-2 mb-8 font-bold text-xl text-primary">
                 <span>Snapify Admin</span>
               </div>
               <nav className="flex flex-col gap-2 flex-1">
                 {navItems.map((item) => (
-                   <Link 
-                     key={item.href} 
-                     href={item.href}
-                     className={`flex items-center gap-2 px-4 py-3 rounded-md transition-colors ${
-                       pathname === item.href 
-                         ? "bg-primary text-primary-foreground font-medium" 
-                         : "hover:bg-muted"
-                     }`}
-                   >
-                     <item.icon className="h-4 w-4" />
-                     {item.label}
-                   </Link>
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`flex items-center gap-2 px-4 py-3 rounded-md transition-colors ${pathname === item.href
+                      ? "bg-primary text-primary-foreground font-medium"
+                      : "hover:bg-muted"
+                      }`}
+                  >
+                    <item.icon className="h-4 w-4" />
+                    {item.label}
+                  </Link>
                 ))}
               </nav>
-              
+
               <div className="mt-auto pt-6 border-t border-border/50">
-                <Button 
-                  variant="outline" 
-                  className="w-full justify-start gap-2" 
+                <Button
+                  variant="outline"
+                  className="w-full justify-start gap-2"
                   asChild
                 >
                   <Link href="/" target="_blank">
@@ -143,7 +149,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
         </main>
       </div>
-      
+
       <AdminFooter />
     </div>
   );

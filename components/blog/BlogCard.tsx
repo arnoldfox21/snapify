@@ -1,0 +1,57 @@
+import Link from "next/link";
+import { format } from "date-fns";
+import { BlogPost } from "@/hooks/use-blog";
+import { Calendar, User } from "lucide-react";
+
+interface BlogCardProps {
+  post: BlogPost;
+}
+
+export function BlogCard({ post }: BlogCardProps) {
+  return (
+    <div className="group flex flex-col h-full bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden hover:shadow-md transition-shadow">
+      {post.featured_image && (
+        <div className="relative h-48 w-full overflow-hidden">
+          <img
+            src={post.featured_image}
+            alt={post.title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+        </div>
+      )}
+
+      <div className="flex flex-col flex-1 p-6">
+        <div className="flex items-center gap-4 text-xs text-gray-500 dark:text-gray-400 mb-3">
+          {post.categories && (
+            <span className="bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 px-2 py-1 rounded-full font-medium">
+              {post.categories.name}
+            </span>
+          )}
+          <span className="flex items-center gap-1">
+            <Calendar className="w-3 h-3" />
+            {post.published_at ? format(new Date(post.published_at), 'MMM d, yyyy') : 'Draft'}
+          </span>
+        </div>
+
+        <Link href={`/blog/${post.slug}`} className="group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
+            {post.title}
+          </h3>
+        </Link>
+
+        <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3 flex-1">
+          {post.excerpt}
+        </p>
+
+        <div className="mt-auto pt-4 border-t border-gray-100 dark:border-gray-700">
+          <Link
+            href={`/blog/${post.slug}`}
+            className="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700"
+          >
+            Read Article →
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}

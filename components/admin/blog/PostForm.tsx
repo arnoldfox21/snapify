@@ -1,0 +1,226 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useAdminBlog } from "@/hooks/use-admin";
+import { useRouter } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
+import { toast } from "sonner";
+
+interface PostFormProps {
+  initialData?: any;
+  isCustomEdit?: boolean;
+}
+
+export function PostForm({ initialData, isCustomEdit }: PostFormProps) {
+  const { createPost, updatePost, categories, tags, isCreatingPost, isUpdatingPost } = useAdminBlog();
+  const router = useRouter();
+
+  const [formData, setFormData] = useState({
+    title: initialData?.title || "",
+    slug: initialData?.slug || "",
+    excerpt: initialData?.excerpt || "",
+    content: initialData?.content || "",
+    featured_image: initialData?.featured_image || "",
+    status: initialData?.status || "draft",
+    category_id: initialData?.category_id || "",
+    tags: initialData?.tags || [],
+    meta_title: initialData?.meta_title || "",
+    meta_description: initialData?.meta_description || ""
+  });
+
+  // Removed useEffect as state is seeded from props
+
+  // Auto-generate slug from title if slug is empty
+  const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const title = e.target.value;
+    setFormData(prev => ({
+      ...prev,
+      title,
+      slug: !prev.slug ? title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '') : prev.slug
+    }));
+  };
+
+  // Toggle tag selection
+  const toggleTag = (tagId: string) => {
+    setFormData(prev => {
+      const currentTags = prev.tags || [];
+      if (currentTags.includes(tagId)) {
+        return { ...prev, tags: currentTags.filter((id: string) => id !== tagId) };
+      } else {
+        return { ...prev, tags: [...currentTags, tagId] };
+      }
+    });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!formData.category_id) {
+      toast.error("Please select a category");
+      return;
+    }
+
+    try {
+      if (initialData && isCustomEdit) {
+        await updatePost({ id: initialData.id, data: formData });
+      } else {
+        await createPost(formData);
+      }
+      router.push("/admin/blog/posts");
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const isSaving = isCreatingPost || isUpdatingPost;
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-8 max-w-4xl">
+      <div className="flex items-center gap-4 mb-6">
+        <Link href="/admin/blog/posts">
+          <Button variant="ghost" size="icon">
+            <ArrowLeft className="w-4 h-4" />
+          </Button>
+        </Link>
+        <h1 className="text-2xl font-bold">{initialData ? 'Edit Post' : 'Create New Post'}</h1>
+      </div>
+
+      <div className="grid gap-6 p-6 border rounded-lg bg-card">
+        {/* Title & Slug */}
+        <div className="grid md:grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <Label htmlFor="title">Title</Label>
+            <Input id="title" value={formData.title} onChange={handleTitleChange} required />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="slug">Slug (URL)</Label>
+            <Input id="slug" value={formData.slug} onChange={e => setFormData({ ...formData, slug: e.target.value })} required />
+          </div>
+        </div>
+
+        {/* Category & Status */}
+        <div className="grid md:grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <Label htmlFor="category">Category</Label>
+            <Select
+              value={formData.category_id}
+              onValueChange={(val) => setFormData({ ...formData, category_id: val })}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Select category" />
+              </SelectTrigger>
+              <SelectContent>
+                {categories.map((cat: any) => (
+                  <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p className="text-xs text-muted-foreground">Manage categories in blog settings</p>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="status">Status</Label>
+            <Select
+              value={formData.status}
+              onValueChange={(val) => setFormData({ ...formData, status: val })}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Select status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="draft">Draft</SelectItem>
+                <SelectItem value="published">Published</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        {/* Tags Selection */}
+        <div className="space-y-2">
+          <Label>Tags</Label>
+          <div className="flex flex-wrap gap-2 p-4 border rounded-md bg-background">
+            {tags.map((tag: any) => {
+              const isSelected = formData.tags?.includes(tag.id);
+              return (
+                <Badge
+                  key={tag.id}
+                  variant={isSelected ? "default" : "outline"}
+                  className="cursor-pointer hover:opacity-80 select-none"
+                  onClick={() => toggleTag(tag.id)}
+                >
+                  {tag.name}
+                </Badge>
+              );
+            })}
+            {tags.length === 0 && <span className="text-sm text-muted-foreground">No tags available. Create tags first.</span>}
+          </div>
+          <p className="text-xs text-muted-foreground">Manage tags in blog settings</p>
+        </div>
+
+        {/* Excerpt */}
+        <div className="space-y-2">
+          <Label htmlFor="excerpt">Excerpt</Label>
+          <Textarea
+            id="excerpt"
+            value={formData.excerpt}
+            onChange={e => setFormData({ ...formData, excerpt: e.target.value })}
+            placeholder="Short summary for preview cards..."
+            className="h-20"
+          />
+        </div>
+
+        {/* Featured Image */}
+        <div className="space-y-2">
+          <Label htmlFor="image">Featured Image URL</Label>
+          <Input
+            id="image"
+            value={formData.featured_image}
+            onChange={e => setFormData({ ...formData, featured_image: e.target.value })}
+            placeholder="https://..."
+          />
+        </div>
+
+        {/* Content - Rich Text Editor Replacement (Textarea for now) */}
+        <div className="space-y-2">
+          <Label htmlFor="content">Content (HTML Support)</Label>
+          <Textarea
+            id="content"
+            value={formData.content}
+            onChange={e => setFormData({ ...formData, content: e.target.value })}
+            className="min-h-[400px] font-mono text-sm"
+            placeholder="<p>Write your content here...</p>"
+          />
+          <p className="text-xs text-muted-foreground">Pro-tip: You can write HTML directly.</p>
+        </div>
+
+        {/* SEO Metadata */}
+        <div className="border-t pt-6 mt-2">
+          <h3 className="font-semibold mb-4">SEO Settings</h3>
+          <div className="grid gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="meta_title">Meta Title</Label>
+              <Input id="meta_title" value={formData.meta_title} onChange={e => setFormData({ ...formData, meta_title: e.target.value })} />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="meta_desc">Meta Description</Label>
+              <Textarea id="meta_desc" value={formData.meta_description} onChange={e => setFormData({ ...formData, meta_description: e.target.value })} />
+            </div>
+          </div>
+        </div>
+
+        <div className="flex justify-end gap-4 pt-4">
+          <Button type="button" variant="outline" onClick={() => router.back()}>Cancel</Button>
+          <Button type="submit" disabled={isSaving}>
+            {isSaving ? 'Saving...' : (initialData ? 'Update Post' : 'Create Post')}
+          </Button>
+        </div>
+      </div>
+    </form>
+  );
+}

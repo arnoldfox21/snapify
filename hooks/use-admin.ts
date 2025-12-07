@@ -117,3 +117,198 @@ export const useAdminContacts = () => {
 
   return query;
 };
+
+export const useAdminBlog = () => {
+  const queryClient = useQueryClient();
+
+  const postsQuery = useQuery({
+    queryKey: ["admin", "posts"],
+    queryFn: async () => {
+      const { data } = await adminApi.get("/posts");
+      return data;
+    },
+  });
+
+  const categoriesQuery = useQuery({
+    queryKey: ["admin", "categories"],
+    queryFn: async () => {
+      const { data } = await adminApi.get("/categories");
+      return data;
+    }
+  });
+
+  const tagsQuery = useQuery({
+    queryKey: ["admin", "tags"],
+    queryFn: async () => {
+      const { data } = await adminApi.get("/tags");
+      return data;
+    }
+  });
+
+  const createPostMutation = useMutation({
+    mutationFn: async (postData: any) => {
+      const { data } = await adminApi.post("/posts", postData);
+      return data;
+    },
+    onSuccess: () => {
+      toast.success("Post created successfully");
+      queryClient.invalidateQueries({ queryKey: ["admin", "posts"] });
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.error || "Failed to create post");
+    },
+  });
+
+  const updatePostMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: string; data: any }) => {
+      const response = await adminApi.put(`/posts/${id}`, data);
+      return response.data;
+    },
+    onSuccess: () => {
+      toast.success("Post updated successfully");
+      queryClient.invalidateQueries({ queryKey: ["admin", "posts"] });
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.error || "Failed to update post");
+    }
+  });
+
+  const deletePostMutation = useMutation({
+    mutationFn: async (id: string) => {
+      await adminApi.delete(`/posts/${id}`);
+    },
+    onSuccess: () => {
+      toast.success("Post deleted successfully");
+      queryClient.invalidateQueries({ queryKey: ["admin", "posts"] });
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.error || "Failed to delete post");
+    },
+  });
+
+  const createCategoryMutation = useMutation({
+    mutationFn: async (catData: any) => {
+      await adminApi.post('/categories', catData);
+    },
+    onSuccess: () => {
+      toast.success("Category created");
+      queryClient.invalidateQueries({ queryKey: ["admin", "categories"] });
+    },
+    onError: (error: any) => toast.error(error.response?.data?.error || "Failed")
+  });
+
+  const deleteCategoryMutation = useMutation({
+    mutationFn: async (id: string) => {
+      await adminApi.delete(`/categories/${id}`);
+    },
+    onSuccess: () => {
+      toast.success("Category deleted");
+      queryClient.invalidateQueries({ queryKey: ["admin", "categories"] });
+    },
+    onError: (error: any) => toast.error(error.response?.data?.error || "Failed")
+  });
+
+  return {
+    posts: postsQuery.data?.data || [], // Handle pagination structure if needed
+    isLoadingPosts: postsQuery.isLoading,
+    categories: categoriesQuery.data || [],
+    isLoadingCategories: categoriesQuery.isLoading,
+    tags: tagsQuery.data || [],
+    createPost: createPostMutation.mutateAsync,
+    updatePost: updatePostMutation.mutateAsync,
+    deletePost: deletePostMutation.mutateAsync,
+    createCategory: createCategoryMutation.mutateAsync,
+    deleteCategory: deleteCategoryMutation.mutateAsync,
+    isCreatingPost: createPostMutation.isPending,
+    isUpdatingPost: updatePostMutation.isPending,
+  };
+};
+
+export const useAdminAds = () => {
+  const queryClient = useQueryClient();
+
+  const query = useQuery({
+    queryKey: ["admin", "ads"],
+    queryFn: async () => {
+      const { data } = await adminApi.get("/ads");
+      return data;
+    }
+  });
+
+  const updateAdMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: string; data: any }) => {
+      const res = await adminApi.put(`/ads/${id}`, data);
+      return res.data;
+    },
+    onSuccess: () => {
+      toast.success("Ad updated");
+      queryClient.invalidateQueries({ queryKey: ["admin", "ads"] });
+    },
+    onError: (error: any) => toast.error(error.response?.data?.error || "Update failed")
+  });
+
+  const createAdMutation = useMutation({
+    mutationFn: async (data: any) => {
+      const res = await adminApi.post(`/ads`, data);
+      return res.data;
+    },
+    onSuccess: () => {
+      toast.success("Ad created");
+      queryClient.invalidateQueries({ queryKey: ["admin", "ads"] });
+    },
+    onError: (error: any) => toast.error(error.response?.data?.error || "Creation failed")
+  });
+
+  return {
+    ads: query.data || [],
+    isLoading: query.isLoading,
+    updateAd: updateAdMutation.mutateAsync,
+    createAd: createAdMutation.mutateAsync,
+    isUpdating: updateAdMutation.isPending
+  };
+};
+
+export const useAdminMessages = () => {
+  const queryClient = useQueryClient();
+
+  const query = useQuery({
+    queryKey: ["admin", "messages"],
+    queryFn: async () => {
+      const { data } = await adminApi.get("/messages");
+      return data;
+    }
+  });
+
+  const markAsReadMutation = useMutation({
+    mutationFn: async ({ id, is_read }: { id: string; is_read: boolean }) => {
+      const { data } = await adminApi.put(`/messages/${id}/read`, { is_read });
+      return data;
+    },
+    onSuccess: () => {
+      // toast.success("Message status updated");
+      queryClient.invalidateQueries({ queryKey: ["admin", "messages"] });
+    },
+    onError: (error: any) => toast.error(error.response?.data?.error || "Update failed")
+  });
+
+  const deleteMessageMutation = useMutation({
+    mutationFn: async (id: string) => {
+      await adminApi.delete(`/messages/${id}`);
+    },
+    onSuccess: () => {
+      toast.success("Message deleted");
+      queryClient.invalidateQueries({ queryKey: ["admin", "messages"] });
+    },
+    onError: (error: any) => toast.error(error.response?.data?.error || "Delete failed")
+  });
+
+  return {
+    messages: query.data?.data || [],
+    metadata: query.data?.metadata,
+    isLoading: query.isLoading,
+    markAsRead: markAsReadMutation.mutateAsync,
+    deleteMessage: deleteMessageMutation.mutateAsync,
+    isUpdating: markAsReadMutation.isPending,
+    isDeleting: deleteMessageMutation.isPending
+  };
+};
