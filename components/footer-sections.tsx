@@ -1,4 +1,3 @@
-import Link from "next/link";
 import FooterLink from "./footer-links";
 
 // Footer section component for better organization
@@ -52,9 +51,9 @@ const companyLinks = [
     description: "Send questions or suggestions to our support team"
   },
   {
-    href: "/careers",
-    label: "Careers",
-    description: "Join the Snapify team for a promising career"
+    href: "/blog",
+    label: "Blog",
+    description: "Read our latest news and updates"
   },
 ];
 
@@ -135,14 +134,9 @@ const supportLinks = [
     description: "Frequently asked questions"
   },
   {
-    href: "/feedback",
+    href: "/contact",
     label: "Feedback & Suggestions",
     description: "Provide input for service development"
-  },
-  {
-    href: "/api-status",
-    label: "API Status",
-    description: "Real-time service status monitoring"
   },
 ];
 
