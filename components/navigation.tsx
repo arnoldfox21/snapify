@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import * as lucideIcons from "lucide-react";
 import Image from "next/image";
 import { ThemeToggle } from "./theme-toggle";
+import { PwaInstallButton } from "./pwa-install-button";
 
 // Primary navigation items
 const primaryNavigation = [
@@ -180,6 +181,11 @@ export default function Navigation() {
             />
           ))}
 
+          {/* PWA Install Button */}
+          <div className="ml-2">
+            <PwaInstallButton />
+          </div>
+
           {/* Theme Toggle */}
           <div className="ml-2">
             <ThemeToggle />
@@ -202,8 +208,9 @@ export default function Navigation() {
           </div>
         </nav> */}
 
-        {/* Mobile Theme Toggle - visible when desktop nav is hidden */}
-        <div className="lg:hidden ml-auto mr-2">
+        {/* Mobile PWA Install & Theme Toggle - visible when desktop nav is hidden */}
+        <div className="lg:hidden ml-auto mr-2 flex items-center gap-2">
+          <PwaInstallButton />
           <ThemeToggle />
         </div>
 
