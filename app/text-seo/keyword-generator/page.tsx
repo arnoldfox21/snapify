@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Hash, Search, Copy, Download } from "lucide-react";
+import { ArrowLeft, Hash, Search, Copy, Download, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useFileDownloader } from "@/hooks/use-file-downloader";
+import { toast } from "sonner";
+import { useGenerateKeywords } from "@/hooks/use-seo";
 
 const keywordSuggestions = [
   "web development", "frontend tools", "online converter", "file processor",
@@ -18,28 +20,24 @@ export default function KeywordGeneratorPage() {
   const [seedKeyword, setSeedKeyword] = useState("");
   const [generatedKeywords, setGeneratedKeywords] = useState<string[]>([]);
   const { downloadFile, isDownloading } = useFileDownloader();
+  const { mutate: generateKeywords, isPending: isGenerating } = useGenerateKeywords();
 
-  const generateKeywords = () => {
+  const handleGenerate = () => {
     if (!seedKeyword.trim()) return;
 
-    const keywords = [
-      seedKeyword,
-      `${seedKeyword} tools`,
-      `best ${seedKeyword}`,
-      `${seedKeyword} online`,
-      `free ${seedKeyword}`,
-      `${seedKeyword} software`,
-      `${seedKeyword} generator`,
-      `${seedKeyword} analyzer`,
-      `${seedKeyword} converter`,
-      `${seedKeyword} processor`
-    ];
+    // Clear previous results while generating new ones
+    setGeneratedKeywords([]);
 
-    setGeneratedKeywords(keywords);
+    generateKeywords(seedKeyword, {
+      onSuccess: (data) => {
+        setGeneratedKeywords(data.keywords);
+      }
+    });
   };
 
   const handleCopy = () => {
     navigator.clipboard.writeText(generatedKeywords.join('\n'));
+    toast.success("Keywords copied to clipboard!");
   };
 
   const handleDownload = async () => {
@@ -58,8 +56,8 @@ export default function KeywordGeneratorPage() {
             Back to Text & SEO Tools
           </Link>
         </Button>
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Keyword Generator</h1>
-        <p className="text-xl text-gray-600 max-w-3xl">
+        <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">Keyword Generator</h1>
+        <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl">
           Generate relevant keywords for your content and SEO strategy.
         </p>
       </div>
@@ -82,30 +80,37 @@ export default function KeywordGeneratorPage() {
                 onChange={(e) => setSeedKeyword(e.target.value)}
                 placeholder="Enter a keyword to generate related terms..."
                 className="max-w-md"
+                onKeyDown={(e) => e.key === 'Enter' && handleGenerate()}
               />
             </div>
 
-            <Button onClick={generateKeywords} disabled={!seedKeyword.trim()}>
-              <Hash className="mr-2 h-4 w-4" />
-              Generate Keywords
+            <Button onClick={handleGenerate} disabled={!seedKeyword.trim() || isGenerating}>
+              {isGenerating ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : (
+                <Hash className="mr-2 h-4 w-4" />
+              )}
+              {isGenerating ? "Generating..." : "Generate Keywords"}
             </Button>
 
             {generatedKeywords.length > 0 && (
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-lg font-medium">Generated Keywords ({generatedKeywords.length})</h3>
-                  <Button variant="outline" onClick={handleCopy}>
-                    <Copy className="mr-2 h-4 w-4" />
-                    Copy All
-                  </Button>
-                  <Button onClick={handleDownload} disabled={isDownloading}>
-                    <Download className="mr-2 h-4 w-4" />
-                    {isDownloading ? "Downloading..." : "Download"}
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button variant="outline" onClick={handleCopy}>
+                      <Copy className="mr-2 h-4 w-4" />
+                      Copy All
+                    </Button>
+                    <Button onClick={handleDownload} disabled={isDownloading}>
+                      <Download className="mr-2 h-4 w-4" />
+                      {isDownloading ? "Downloading..." : "Download"}
+                    </Button>
+                  </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                   {generatedKeywords.map((keyword, index) => (
-                    <div key={index} className="p-3 border rounded-lg bg-gray-50">
+                    <div key={index} className="p-3 border rounded-lg bg-background text-foreground">
                       {keyword}
                     </div>
                   ))}

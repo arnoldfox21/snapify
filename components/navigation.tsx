@@ -17,14 +17,6 @@ const primaryNavigation = [
   { name: "Social Media", href: "/social-media", icon: "Share2" },
 ];
 
-// Secondary navigation items
-const secondaryNavigation = [
-  { name: "About", href: "/about", icon: "Info" },
-  { name: "News", href: "/news", icon: "Newspaper" },
-  { name: "Contact", href: "/contact", icon: "Mail" },
-  { name: "Privacy", href: "/privacy", icon: "Shield" },
-];
-
 // Mobile navigation item component
 interface NavItemProps {
   name: string;
@@ -107,20 +99,6 @@ function MobileMenu({
           </h3>
         </div>
 
-        {/* Secondary navigation */}
-        <div className="space-y-1">
-          {secondaryNavigation.map((item) => (
-            <NavItem
-              key={item.name}
-              name={item.name}
-              href={item.href}
-              icon={item.icon}
-              onClick={onClose}
-              className="w-full justify-start py-2"
-            />
-          ))}
-        </div>
-
         {/* Theme Toggle in mobile menu */}
         <div className="border-t border-border/40 pt-4">
           <div className="flex items-center justify-between">
@@ -169,16 +147,6 @@ export default function Navigation() {
 
           {/* Separator */}
           <div className="h-6 w-px bg-border/40 mx-2"></div>
-
-          {/* Secondary Navigation */}
-          {secondaryNavigation.map((item) => (
-            <NavItem
-              key={item.name}
-              name={item.name}
-              href={item.href}
-              icon={item.icon}
-            />
-          ))}
 
           {/* Theme Toggle */}
           <div className="ml-2">
