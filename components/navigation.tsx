@@ -53,8 +53,8 @@ function NavItem({ name, href, icon, className = "", onClick, disabled }: NavIte
         px-3
         py-2
         rounded-md
-        ${disabled 
-          ? "text-muted-foreground/50 cursor-not-allowed hover:bg-transparent" 
+        ${disabled
+          ? "text-muted-foreground/50 cursor-not-allowed hover:bg-transparent"
           : "hover:text-foreground/80 text-foreground/60 hover:bg-accent/50"
         }
         ${className}
@@ -148,15 +148,13 @@ export default function Navigation() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
-      <div className="container w-full px-10 py-4 flex items-center justify-between">
+    <header className="relative lg:sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
+      <div className="container mx-auto w-full px-10 py-4 flex items-center justify-between">
         {/* Logo - Left positioned */}
         <Link href="/" className="flex items-center space-x-2">
-          {config.site_settings?.site_name ? (
-             <span className="font-bold text-xl">{config.site_settings.site_name}</span>
-          ) : (
-             <Image src="/images/snapify-logo.png" alt="Snapify" width={100} height={40} className="h-10 w-auto" />
-          )}
+
+          <Image src="/images/snapify-logo.png" alt="Snapify" width={100} height={40} className="h-10 w-auto" />
+
         </Link>
 
         {/* Desktop Navigation - Centered */}
@@ -206,6 +204,11 @@ export default function Navigation() {
           </div>
         </nav> */}
 
+        {/* Mobile Theme Toggle - visible when desktop nav is hidden */}
+        <div className="lg:hidden ml-auto mr-2">
+          <ThemeToggle />
+        </div>
+
         {/* Mobile Menu Button - HIDDEN because we use BottomNav now */}
         <Button
           variant="ghost"
@@ -224,7 +227,7 @@ export default function Navigation() {
 
         {/* Mobile Menu - kept for logic but won't be triggered */}
         <MobileMenu isOpen={mobileMenuOpen} onClose={closeMobileMenu} />
-        
+
         {/* BottomNav removed from here to avoid fixed position issues inside sticky header */}
       </div>
     </header>

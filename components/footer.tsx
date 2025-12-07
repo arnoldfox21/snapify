@@ -17,10 +17,10 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-border/40 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
-      <div className="container py-12 text-center md:px-18 px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+      <div className="container mx-auto py-12 px-10">
+        <div className="flex flex-col lg:flex-row justify-between gap-8 mb-12">
           {/* About Snapify */}
-          <div className="lg:col-span-1 text-center lg:text-left">
+          <div className="text-center lg:text-left max-w-sm">
             <h3 className="font-semibold text-lg mb-4">About {siteName}</h3>
             <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
               {texts['footer_about'] || "The most complete online platform for file management, text processing, development utilities, and social media optimization. Enjoy convenience and efficiency working with our professional tools."}
@@ -33,10 +33,10 @@ export default function Footer() {
                   social.icon.toLowerCase() === "github"
                     ? Github
                     : social.icon.toLowerCase() === "twitter"
-                    ? Twitter
-                    : social.icon.toLowerCase() === "linkedin"
-                    ? Linkedin
-                    : Mail;
+                      ? Twitter
+                      : social.icon.toLowerCase() === "linkedin"
+                        ? Linkedin
+                        : Mail;
 
                 return (
                   <Link
@@ -64,7 +64,7 @@ export default function Footer() {
           </div>
 
           {/* Company & Support */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:col-span-2 text-center md:text-left">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-center md:text-left">
             <FooterSection title="Company" links={companyLinks} />
             <FooterSection title="Support" links={supportLinks} />
           </div>
