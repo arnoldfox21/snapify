@@ -137,7 +137,6 @@ export default function Home() {
 
         <FeaturedPostsSection />
         <FeaturedSection />
-        <NewsletterSection />
       </main>
     </div>
   );
