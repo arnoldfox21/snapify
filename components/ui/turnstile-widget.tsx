@@ -15,9 +15,9 @@ interface TurnstileWidgetProps {
 }
 
 export function TurnstileWidget({ onVerify, onError }: TurnstileWidgetProps) {
-  // if (!TURNSFILE_API_KEY) {
-  //   return null;
-  // }
+  if (!TURNSFILE_API_KEY) {
+    return null;
+  }
 
   return (
     <div className="my-4 flex justify-center">
