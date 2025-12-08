@@ -10,7 +10,6 @@ import PageLoader from "@/components/ui/page-loader";
 import { TOOL_CATEGORIES } from "@/lib/constants";
 import FeaturedSection from "@/components/home/featured-section";
 import FeaturedPostsSection from "@/components/home/featured-posts-section";
-import NewsletterSection from "@/components/home/newsletter-section";
 import { motion } from "framer-motion";
 
 const container = {
