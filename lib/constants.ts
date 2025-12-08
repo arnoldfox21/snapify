@@ -4,7 +4,7 @@ export const APP_DESCRIPTION = "Free online tools for file conversion, text proc
 export const APP_VERSION = "2.0";
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 export const TURNSFILE_API_KEY = '0x4AAAAAACFXZ3uMq76ZHgnp';
-export const ENABLE_TURNSTILE = process.env.NEXT_PUBLIC_ENABLE_TURNSTILE ?? false;
+export const ENABLE_TURNSTILE = process.env.NEXT_PUBLIC_ENABLE_TURNSTILE === 'true';
 
 // Navigation items
 export const PRIMARY_NAVIGATION = [

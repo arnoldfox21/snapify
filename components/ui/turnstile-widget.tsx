@@ -15,7 +15,6 @@ interface TurnstileWidgetProps {
 }
 
 export function TurnstileWidget({ onVerify, onError }: TurnstileWidgetProps) {
-  console.log(ENABLE_TURNSTILE);
   if (!ENABLE_TURNSTILE) {
     return null;
   }

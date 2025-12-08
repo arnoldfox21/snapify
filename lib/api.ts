@@ -73,11 +73,11 @@ export class ApiClient {
 
     try {
       const response = await fetch(url, {
+        ...options,
         headers: {
           'Content-Type': 'application/json',
           ...options.headers,
         },
-        ...options,
       });
 
       const data = await response.json();
