@@ -11,6 +11,7 @@ import {
   Globe,
   Hash,
   MessageSquare,
+  Bot,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -49,6 +50,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   const navItems = [
     { href: "/admin/configuration", label: "Configuration", icon: Settings },
+    { href: "/admin/ai-config", label: "AI Configuration", icon: Bot },
     { href: "/admin/news", label: "News", icon: Newspaper },
     { href: "/admin/blog/posts", label: "Blog Posts", icon: Type },
     { href: "/admin/blog/categories", label: "Categories", icon: Menu },

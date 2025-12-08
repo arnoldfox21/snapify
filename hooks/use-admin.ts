@@ -312,3 +312,67 @@ export const useAdminMessages = () => {
     isDeleting: deleteMessageMutation.isPending
   };
 };
+
+export const useAdminAiModels = () => {
+  const queryClient = useQueryClient();
+
+  const query = useQuery({
+    queryKey: ["admin", "ai-models"],
+    queryFn: async () => {
+      const { data } = await adminApi.get("/ai-models");
+      return data;
+    },
+  });
+
+  const createMutation = useMutation({
+    mutationFn: async (modelData: any) => {
+      const { data } = await adminApi.post("/ai-models", modelData);
+      return data;
+    },
+    onSuccess: () => {
+      toast.success("Model added successfully");
+      queryClient.invalidateQueries({ queryKey: ["admin", "ai-models"] });
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.error || "Failed to add model");
+    },
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: string; data: any }) => {
+      const { data: result } = await adminApi.put(`/ai-models/${id}`, data);
+      return result;
+    },
+    onSuccess: () => {
+      toast.success("Model updated successfully");
+      queryClient.invalidateQueries({ queryKey: ["admin", "ai-models"] });
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.error || "Failed to update model");
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: async (id: string) => {
+      await adminApi.delete(`/ai-models/${id}`);
+    },
+    onSuccess: () => {
+      toast.success("Model deleted successfully");
+      queryClient.invalidateQueries({ queryKey: ["admin", "ai-models"] });
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.error || "Failed to delete model");
+    },
+  });
+
+  return {
+    models: query.data || [],
+    isLoading: query.isLoading,
+    createModel: createMutation.mutateAsync,
+    updateModel: updateMutation.mutateAsync,
+    deleteModel: deleteMutation.mutateAsync,
+    isCreating: createMutation.isPending,
+    isUpdating: updateMutation.isPending,
+    isDeleting: deleteMutation.isPending
+  };
+};
