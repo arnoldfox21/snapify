@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { TURNSFILE_API_KEY, ENABLE_TURNSTILE } from "@/lib/constants";
+import { TURNSFILE_API_KEY } from "@/lib/constants";
 
 // Dynamically import Turnstile with SSR disabled to prevent hydration mismatch
 const Turnstile = dynamic(() => import("react-turnstile"), {
@@ -15,7 +15,7 @@ interface TurnstileWidgetProps {
 }
 
 export function TurnstileWidget({ onVerify, onError }: TurnstileWidgetProps) {
-  if (!ENABLE_TURNSTILE) {
+  if (!TURNSFILE_API_KEY) {
     return null;
   }
 
