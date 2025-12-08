@@ -114,9 +114,9 @@ const toolCategories = [
     title: "Social Media",
     links: [
       { href: "/social-media/instagram-downloader", label: "Instagram Downloader", description: "Download photos and videos from Instagram" },
-      { href: "/social-media/tiktok-watermark-remover", label: "TikTok Watermark Remover", description: "Remove watermark from TikTok videos" },
-      { href: "/social-media/youtube-thumbnail", label: "YouTube Thumbnail", description: "Download YouTube video thumbnails" },
-      { href: "/social-media/facebook-downloader", label: "Facebook Downloader", description: "Download videos from Facebook" },
+      { href: "/social-media/xiaohongshu-downloader", label: "Xiaohongsu Downloader", description: "Download content from Xiaohongshu" },
+      { href: "/social-media/douyin-downloader", label: "Douyin Downloader", description: "Download videos from Douyin" },
+      { href: "/social-media/snackvideo-downloader", label: "SnackVideo Downloader", description: "Download videos from SnackVideo" },
     ]
   }
 ];

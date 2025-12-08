@@ -6,74 +6,81 @@ import { ArrowLeft, PlayCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { useDouyinDownloader, DouyinDownloadResult } from "@/hooks/social-media/use-douyin-downloader";
+import { DownloadItem } from "@/components/download-manager/download-manager";
 import { ProgressCard } from "@/components/social-media/progress-card";
 import { ResultCard } from "@/components/social-media/result-card";
 import { InstructionCard } from "@/components/social-media/instruction-card";
 import { FeatureCard } from "@/components/social-media/feature-card";
 import { FAQCard } from "@/components/social-media/faq-card";
 
-// Mock types
-interface DouyinResult {
-  url: string;
-  thumbnail: string;
-  title: string;
-  duration: string;
-  filename: string;
-  mediaType: string;
-  quality: string;
-  message: string;
+interface DownloadState {
+  result?: DouyinDownloadResult;
+  progress?: DownloadItem;
 }
 
 export default function DouyinDownloaderPage() {
-  const [url, setUrl] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<DouyinResult | null>(null);
-  const [progress, setProgress] = useState(0);
-  const [error, setError] = useState("");
+  const [url, setUrl] = useState<string>("");
+  const [downloadState, setDownloadState] = useState<DownloadState>({});
+
+  const douyinDownloader = useDouyinDownloader();
+
+  const handleProgress = (progress: DownloadItem) => {
+    setDownloadState(prev => ({ ...prev, progress }));
+  };
 
   const handleDownload = async () => {
-    if (!url) {
-      setError("Please enter a Douyin URL");
+    if (!url.trim()) {
+      setDownloadState(prev => ({
+        ...prev,
+        progress: {
+          id: 'error',
+          platform: 'douyin',
+          title: 'Download Failed',
+          url: url,
+          status: 'error',
+          progress: 0,
+          bytesDownloaded: 0,
+          totalBytes: 0,
+          speed: 0,
+          eta: 0,
+          startTime: Date.now(),
+          retries: 0,
+          error: "Please enter a valid Douyin URL"
+        }
+      }));
       return;
     }
 
-    setLoading(true);
-    setResult(null);
-    setError("");
-    setProgress(0);
-
-    // Mock progress simulation
-    const interval = setInterval(() => {
-      setProgress(prev => {
-        if (prev >= 90) {
-          clearInterval(interval);
-          return 90;
-        }
-        return prev + 10;
-      });
-    }, 200);
-
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      clearInterval(interval);
-      setProgress(100);
+      setDownloadState(prev => ({
+        ...prev,
+        progress: {
+          id: 'processing',
+          platform: 'douyin',
+          title: 'Douyin Content',
+          url: url,
+          status: 'connecting',
+          progress: 0,
+          bytesDownloaded: 0,
+          totalBytes: 0,
+          speed: 0,
+          eta: 0,
+          startTime: Date.now(),
+          retries: 0
+        },
+        result: undefined
+      }));
 
-      setResult({
-        url: "#", // Placeholder
-        thumbnail: "https://via.placeholder.com/400x400?text=Douyin+Video",
-        title: "Douyin Video",
-        duration: "0:15",
-        filename: "douyin-video.mp4",
-        mediaType: "video",
-        quality: "HD",
-        message: "Video processed successfully!"
+      const result = await douyinDownloader.mutateAsync({
+        url: url.trim(),
+        onProgress: handleProgress
       });
-    } catch (err) {
-      setError("Failed to download video. Please check the URL and try again.");
-    } finally {
-      setLoading(false);
+
+      setDownloadState(prev => ({ ...prev, result }));
+
+    } catch (error) {
+      console.error('Download failed:', error);
     }
   };
 
@@ -87,15 +94,15 @@ export default function DouyinDownloaderPage() {
           </Link>
         </Button>
         <div className="flex items-center justify-center gap-3 mb-4">
-          <div className="p-3 bg-black rounded-2xl shadow-lg">
+          <div className="p-3 bg-linear-to-br from-black/80 to-black/60 rounded-2xl shadow-lg">
             <PlayCircle className="h-8 w-8 text-white" />
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground">
+          <h1 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-linear-to-r from-black to-gray-600 dark:from-white dark:to-gray-400">
             Douyin Downloader
           </h1>
         </div>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-          Download Douyin videos without watermark. Fast and free.
+          Download Douyin videos without watermark in high quality. Fast, free, and secure.
         </p>
       </div>
 
@@ -110,61 +117,51 @@ export default function DouyinDownloaderPage() {
                 <Input
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
-                  placeholder="https://www.douyin.com/video/..."
+                  placeholder="https://v.douyin.com/..."
                   className="flex-1 h-12 text-lg"
                 />
                 <Button
                   onClick={handleDownload}
-                  disabled={loading || !url}
+                  disabled={douyinDownloader.isPending || !url}
                   size="lg"
-                  className="h-12 px-8 text-lg font-semibold bg-black hover:bg-gray-800 transition-all shadow-md hover:shadow-lg"
+                  className="h-12 px-8 text-lg font-semibold bg-primary hover:bg-primary/90 transition-all shadow-md hover:shadow-lg"
                 >
-                  {loading ? "Processing..." : "Generate"}
+                  {douyinDownloader.isPending ? "Processing..." : "Generate"}
                 </Button>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        {/* Progress Display */}
-        {loading && (
-          <ProgressCard 
-            status="processing"
-            progress={progress}
+        {downloadState.progress && !downloadState.result && (
+          <ProgressCard
+            status={downloadState.progress.status === 'pending' || downloadState.progress.status === 'paused' ? 'processing' : downloadState.progress.status}
+            progress={downloadState.progress.progress}
+            error={downloadState.progress.error}
             details={{
-              bytesDownloaded: 0,
-              totalBytes: 0,
-              speed: 0,
-              eta: 0
+              bytesDownloaded: downloadState.progress.bytesDownloaded,
+              totalBytes: downloadState.progress.totalBytes,
+              speed: downloadState.progress.speed,
+              eta: downloadState.progress.eta
             }}
           />
         )}
 
-        {/* Error Display */}
-        {error && (
-          <ProgressCard 
-            status="error"
-            progress={0}
-            error={error}
-          />
-        )}
-
-        {/* Result Display */}
-        {result && (
-          <ResultCard result={result} />
+        {downloadState.result && (
+          <ResultCard result={downloadState.result} />
         )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
         <InstructionCard platform="Douyin" />
-        <FeatureCard 
+        <FeatureCard
           features={[
             "No Watermark",
-            "HD Quality",
-            "Fast Download",
-            "No Login Required",
-            "Secure & Private",
-            "Free to Use"
+            "Original Quality",
+            "Fast Server",
+            "MP4 Format",
+            "Unlimited Downloads",
+            "User Friendly"
           ]}
         />
       </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Share2, Instagram, Music, Youtube, Video, MessageCircle, FolderOpen, Image, PlayCircle, ShoppingBag, Globe, Headphones, Download } from "lucide-react";
+import { ArrowLeft, Instagram, ShoppingBag, PlayCircle, Video } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -14,58 +14,13 @@ const socialMediaTools = [
     features: ["No login required", "High quality download", "Private processing"]
   },
   {
-    title: "TikTok Watermark Remover",
-    description: "Remove watermarks from TikTok videos easily",
-    icon: Music,
-    color: "text-black",
-    bgColor: "bg-gray-50",
-    href: "/social-media/tiktok-downloader",
-    features: ["Clean videos", "Original quality", "Fast processing"]
-  },
-  {
-    title: "Facebook Video Downloader",
-    description: "Download Facebook videos in high quality",
-    icon: Video,
-    color: "text-blue-600",
-    bgColor: "bg-blue-50",
-    href: "/social-media/facebook-downloader",
-    features: ["HD video quality", "No login required", "Fast processing"]
-  },
-  {
-    title: "X (Twitter) Downloader",
-    description: "Download videos and GIFs from X (Twitter)",
-    icon: MessageCircle,
-    color: "text-black",
-    bgColor: "bg-gray-50",
-    href: "/social-media/x-downloader",
-    features: ["Videos & GIFs", "High quality", "No account needed"]
-  },
-  {
-    title: "MediaFire Downloader",
-    description: "Download files from MediaFire without delays",
-    icon: FolderOpen,
-    color: "text-orange-600",
-    bgColor: "bg-orange-50",
-    href: "/social-media/mediafire-downloader",
-    features: ["Direct downloads", "No waiting time", "All file types"]
-  },
-  {
-    title: "CapCut Downloader",
-    description: "Download CapCut videos and templates",
-    icon: Video,
-    color: "text-purple-600",
-    bgColor: "bg-purple-50",
-    href: "/social-media/capcut-downloader",
-    features: ["Template downloads", "HD video", "No watermark"]
-  },
-  {
-    title: "Pinterest Image Downloader",
-    description: "Download high-quality images from Pinterest",
-    icon: Image,
+    title: "Xiaohongshu Downloader",
+    description: "Download content from Xiaohongshu (Little Red Book)",
+    icon: ShoppingBag,
     color: "text-red-600",
     bgColor: "bg-red-50",
-    href: "/social-media/pinterest-downloader",
-    features: ["Original size", "Multiple formats", "Fast download"]
+    href: "/social-media/xiaohongshu-downloader",
+    features: ["Images & videos", "High quality", "Multiple formats"]
   },
   {
     title: "Douyin Downloader",
@@ -77,15 +32,6 @@ const socialMediaTools = [
     features: ["Watermark removed", "Original quality", "Fast processing"]
   },
   {
-    title: "Xiaohongshu Downloader",
-    description: "Download content from Xiaohongshu (Little Red Book)",
-    icon: ShoppingBag,
-    color: "text-red-600",
-    bgColor: "bg-red-50",
-    href: "/social-media/xiaohongshu-downloader",
-    features: ["Images & videos", "High quality", "Multiple formats"]
-  },
-  {
     title: "SnackVideo Downloader",
     description: "Download SnackVideo videos without watermark",
     icon: Video,
@@ -93,51 +39,6 @@ const socialMediaTools = [
     bgColor: "bg-yellow-50",
     href: "/social-media/snackvideo-downloader",
     features: ["No watermark", "HD quality", "Fast download"]
-  },
-  {
-    title: "Cocofun Downloader",
-    description: "Download Cocofun videos without watermark",
-    icon: PlayCircle,
-    color: "text-green-600",
-    bgColor: "bg-green-50",
-    href: "/social-media/cocofun-downloader",
-    features: ["Clean videos", "Original quality", "Free to use"]
-  },
-  {
-    title: "Spotify Music Downloader",
-    description: "Download music from Spotify in MP3 format",
-    icon: Headphones,
-    color: "text-green-600",
-    bgColor: "bg-green-50",
-    href: "/social-media/spotify-downloader",
-    features: ["High quality MP3", "Multiple bitrates", "Metadata included"]
-  },
-  {
-    title: "SoundCloud Downloader",
-    description: "Download music and audio from SoundCloud",
-    icon: Headphones,
-    color: "text-orange-600",
-    bgColor: "bg-orange-50",
-    href: "/social-media/soundcloud-downloader",
-    features: ["High quality audio", "Multiple formats", "Fast processing"]
-  },
-  {
-    title: "YouTube Thumbnail Downloader",
-    description: "Download high-quality thumbnails from YouTube videos",
-    icon: Youtube,
-    color: "text-red-600",
-    bgColor: "bg-red-50",
-    href: "/social-media/youtube-thumbnail-downloader",
-    features: ["Multiple resolutions", "HD quality", "Instant download"]
-  },
-  {
-    title: "AIO Downloader",
-    description: "All-in-One downloader for multiple platforms",
-    icon: Globe,
-    color: "text-purple-600",
-    bgColor: "bg-purple-50",
-    href: "/social-media/aio-downloader",
-    features: ["Auto detect platform", "Supports 10+ platforms", "Multiple formats"]
   }
 ];
 
