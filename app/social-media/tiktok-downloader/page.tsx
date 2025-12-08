@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, PlayCircle } from "lucide-react";
+import { ArrowLeft, Music2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { useDouyinDownloader, DouyinDownloadResult } from "@/hooks/social-media/use-douyin-downloader";
+import { useTikTokDownloader, TikTokDownloadResult } from "@/hooks/social-media/use-tiktok-downloader";
 import { DownloadItem } from "@/components/download-manager/download-manager";
 import { ProgressCard } from "@/components/social-media/progress-card";
 import { ResultCard } from "@/components/social-media/result-card";
@@ -15,15 +15,15 @@ import { FeatureCard } from "@/components/social-media/feature-card";
 import { FAQCard } from "@/components/social-media/faq-card";
 
 interface DownloadState {
-  result?: DouyinDownloadResult;
+  result?: TikTokDownloadResult;
   progress?: DownloadItem;
 }
 
-export default function DouyinDownloaderPage() {
+export default function TikTokDownloaderPage() {
   const [url, setUrl] = useState<string>("");
   const [downloadState, setDownloadState] = useState<DownloadState>({});
 
-  const douyinDownloader = useDouyinDownloader();
+  const tiktokDownloader = useTikTokDownloader();
 
   const handleProgress = (progress: DownloadItem) => {
     setDownloadState(prev => ({ ...prev, progress }));
@@ -35,7 +35,7 @@ export default function DouyinDownloaderPage() {
         ...prev,
         progress: {
           id: 'error',
-          platform: 'douyin',
+          platform: 'tiktok',
           title: 'Download Failed',
           url: url,
           status: 'error',
@@ -46,7 +46,7 @@ export default function DouyinDownloaderPage() {
           eta: 0,
           startTime: Date.now(),
           retries: 0,
-          error: "Please enter a valid Douyin URL"
+          error: "Please enter a valid TikTok URL"
         }
       }));
       return;
@@ -57,8 +57,8 @@ export default function DouyinDownloaderPage() {
         ...prev,
         progress: {
           id: 'processing',
-          platform: 'douyin',
-          title: 'Douyin Content',
+          platform: 'tiktok',
+          title: 'TikTok Content',
           url: url,
           status: 'connecting',
           progress: 0,
@@ -72,7 +72,7 @@ export default function DouyinDownloaderPage() {
         result: undefined
       }));
 
-      const result = await douyinDownloader.mutateAsync({
+      const result = await tiktokDownloader.mutateAsync({
         url: url.trim(),
         onProgress: handleProgress
       });
@@ -94,15 +94,15 @@ export default function DouyinDownloaderPage() {
           </Link>
         </Button>
         <div className="flex items-center justify-center gap-3 mb-4">
-          <div className="p-3 bg-linear-to-br from-black/80 to-black/60 rounded-2xl shadow-lg">
-            <PlayCircle className="h-8 w-8 text-white" />
+          <div className="p-3 bg-linear-to-br from-black to-gray-800 rounded-2xl shadow-lg border border-gray-700">
+            <Music2 className="h-8 w-8 text-white" />
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-linear-to-r from-black to-gray-600 dark:from-white dark:to-gray-400">
-            Douyin Downloader
+          <h1 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-linear-to-r from-cyan-400 to-pink-500">
+            TikTok Downloader
           </h1>
         </div>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-          Download Douyin videos without watermark in high quality. Fast, free, and secure.
+          Download TikTok videos without watermark in high quality. Fast, free, and secure.
         </p>
       </div>
 
@@ -111,22 +111,22 @@ export default function DouyinDownloaderPage() {
           <CardContent className="p-6 md:p-8">
             <div className="space-y-4">
               <label className="text-sm font-medium text-foreground ml-1">
-                Paste Douyin Link Here
+                Paste TikTok Link Here
               </label>
               <div className="flex flex-col md:flex-row gap-3">
                 <Input
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
-                  placeholder="https://v.douyin.com/..."
+                  placeholder="https://www.tiktok.com/@user/video/..."
                   className="flex-1 h-12 text-lg"
                 />
                 <Button
                   onClick={handleDownload}
-                  disabled={douyinDownloader.isPending || !url}
+                  disabled={tiktokDownloader.isPending || !url}
                   size="lg"
-                  className="h-12 px-8 text-lg font-semibold bg-primary hover:bg-primary/90 transition-all shadow-md hover:shadow-lg"
+                  className="h-12 px-8 text-lg font-semibold bg-linear-to-r from-cyan-400 to-pink-500 text-white transition-all shadow-md hover:shadow-lg"
                 >
-                  {douyinDownloader.isPending ? "Processing..." : "Generate"}
+                  {tiktokDownloader.isPending ? "Processing..." : "Generate"}
                 </Button>
               </div>
             </div>
@@ -153,7 +153,7 @@ export default function DouyinDownloaderPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-        <InstructionCard platform="Douyin" />
+        <InstructionCard platform="TikTok" />
         <FeatureCard
           features={[
             "No Watermark",
@@ -166,7 +166,7 @@ export default function DouyinDownloaderPage() {
         />
       </div>
 
-      <FAQCard platform="Douyin" />
+      <FAQCard platform="TikTok" />
     </div>
   );
 }

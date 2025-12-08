@@ -3,11 +3,12 @@ import { toast } from "sonner";
 import { DownloadItem } from "@/components/download-manager/download-manager";
 import { validateUrl } from "@/lib/platform-detection";
 
-export interface DouyinDownloadResult {
+export interface TikTokDownloadResult {
   success: boolean;
   message: string;
   mediaType: 'video' | 'image' | 'audio';
   filename: string;
+  title: string;
   url: string;
   thumbnail?: string;
   duration?: string;
@@ -17,30 +18,30 @@ export interface DouyinDownloadResult {
   blobUrl?: string;
 }
 
-interface DouyinDownloadVariables {
+interface TikTokDownloadVariables {
   url: string;
   onProgress?: (progress: DownloadItem) => void;
 }
 
-export function useDouyinDownloader(): UseMutationResult<DouyinDownloadResult, Error, DouyinDownloadVariables> {
+export function useTikTokDownloader(): UseMutationResult<TikTokDownloadResult, Error, TikTokDownloadVariables> {
   return useMutation({
-    mutationFn: async ({ url, onProgress }: DouyinDownloadVariables) => {
+    mutationFn: async ({ url, onProgress }: TikTokDownloadVariables) => {
       // Validate URL
       const validation = validateUrl(url);
-      if (!validation.isValid && !url.includes('douyin')) {
-        // Basic fallback check if platform detection doesn't support douyin explicitly yet
-        if (!url.includes('douyin.com')) {
-          throw new Error('Invalid Douyin URL');
+      if (!validation.isValid && !url.includes('tiktok')) {
+        // Basic fallback check if platform detection doesn't support tiktok explicitly yet
+        if (!url.includes('tiktok.com')) {
+          throw new Error('Invalid TikTok URL');
         }
       }
 
-      const downloadId = `dy-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+      const downloadId = `tt-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
 
       if (onProgress) {
         onProgress({
           id: downloadId,
-          platform: 'douyin',
-          title: 'Douyin Video',
+          platform: 'tiktok',
+          title: 'TikTok Video',
           url: url,
           status: 'connecting',
           progress: 10,
@@ -60,8 +61,8 @@ export function useDouyinDownloader(): UseMutationResult<DouyinDownloadResult, E
         if (onProgress) {
           onProgress({
             id: downloadId,
-            platform: 'douyin',
-            title: 'Douyin Video',
+            platform: 'tiktok',
+            title: 'TikTok Video',
             url: url,
             status: 'downloading',
             progress: 50,
@@ -83,8 +84,8 @@ export function useDouyinDownloader(): UseMutationResult<DouyinDownloadResult, E
         if (onProgress) {
           onProgress({
             id: downloadId,
-            platform: 'douyin',
-            title: result.title || 'Douyin Video',
+            platform: 'tiktok',
+            title: result.title || 'TikTok Video',
             url: url,
             status: 'completed',
             progress: 100,
@@ -99,9 +100,10 @@ export function useDouyinDownloader(): UseMutationResult<DouyinDownloadResult, E
 
         return {
           success: true,
-          message: 'Douyin video downloaded successfully!',
+          message: 'TikTok video downloaded successfully!',
           mediaType: 'video',
-          filename: `${result.title || 'douyin'}.mp4`,
+          filename: `${result.title || 'tiktok'}.mp4`,
+          title: result.title || 'TikTok Video',
           url: media.url,
           thumbnail: result.thumbnail,
           size: media.size ? `${(media.size / 1024 / 1024).toFixed(2)} MB` : undefined,
@@ -111,7 +113,7 @@ export function useDouyinDownloader(): UseMutationResult<DouyinDownloadResult, E
         if (onProgress) {
           onProgress({
             id: 'error',
-            platform: 'douyin',
+            platform: 'tiktok',
             title: 'Download Failed',
             url: url,
             status: 'error',
@@ -132,7 +134,7 @@ export function useDouyinDownloader(): UseMutationResult<DouyinDownloadResult, E
       toast.success(data.message);
     },
     onError: (error) => {
-      toast.error(error.message || 'Douyin download failed');
+      toast.error(error.message || 'TikTok download failed');
     }
   });
 }

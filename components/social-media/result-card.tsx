@@ -4,11 +4,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { FileDownloadButton } from "@/components/ui/file-download-button";
 
+
 interface ResultCardProps {
   result: {
     url?: string;
     thumbnail?: string;
     filename?: string;
+    title?: string;
     mediaType?: 'video' | 'image' | 'audio' | string;
     quality?: string;
     size?: string;
@@ -42,9 +44,9 @@ export function ResultCard({ result, onDownload }: ResultCardProps) {
             <div className="md:col-span-2 bg-muted/30 p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-border">
               {result.mediaType === 'video' && result.url ? (
                 <div className="w-full rounded-lg overflow-hidden shadow-md bg-black">
-                  <video 
-                    controls 
-                    className="w-full aspect-video object-contain" 
+                  <video
+                    controls
+                    className="w-full aspect-video object-contain"
                     src={result.url}
                     poster={result.thumbnail}
                   >
@@ -72,10 +74,10 @@ export function ResultCard({ result, onDownload }: ResultCardProps) {
             <div className="md:col-span-3 p-6 flex flex-col justify-center">
               <div className="mb-6">
                 <h3 className="text-2xl font-bold mb-2 flex items-center gap-2">
-                  {result.mediaType === 'video' ? <FileVideo className="h-6 w-6 text-primary" /> : 
-                   result.mediaType === 'audio' ? <FileAudio className="h-6 w-6 text-primary" /> :
-                   <FileImage className="h-6 w-6 text-primary" />}
-                  Ready to Download
+                  {result.mediaType === 'video' ? <FileVideo className="h-6 w-6 text-primary" /> :
+                    result.mediaType === 'audio' ? <FileAudio className="h-6 w-6 text-primary" /> :
+                      <FileImage className="h-6 w-6 text-primary" />}
+                  {result.title || "Ready to Download"}
                 </h3>
                 <div className="grid grid-cols-2 gap-4 mt-4">
                   {result.quality && (
@@ -104,17 +106,17 @@ export function ResultCard({ result, onDownload }: ResultCardProps) {
               </div>
 
               <div className="flex flex-col gap-3">
-                <FileDownloadButton 
-                  url={result.url || ""} 
+                <FileDownloadButton
+                  url={result.url || ""}
                   filename={result.filename || "download"}
                   label="Download Now"
                   className="w-full"
                   size="lg"
                 />
-                
+
                 {result.audioUrl && (
-                  <FileDownloadButton 
-                    url={result.audioUrl} 
+                  <FileDownloadButton
+                    url={result.audioUrl}
                     filename={result.filename?.replace('.mp4', '.mp3') || "audio.mp3"}
                     label="Download Audio Only (MP3)"
                     variant="outline"

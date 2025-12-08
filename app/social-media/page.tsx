@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Instagram, ShoppingBag, PlayCircle, Video } from "lucide-react";
+import { ArrowLeft, Instagram, ShoppingBag, Music2, Video } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -23,12 +23,12 @@ const socialMediaTools = [
     features: ["Images & videos", "High quality", "Multiple formats"]
   },
   {
-    title: "Douyin Downloader",
-    description: "Download Douyin videos without watermark",
-    icon: PlayCircle,
-    color: "text-black",
-    bgColor: "bg-black/10",
-    href: "/social-media/douyin-downloader",
+    title: "TikTok Downloader",
+    description: "Download TikTok videos without watermark",
+    icon: Music2,
+    color: "text-pink-500",
+    bgColor: "bg-pink-50",
+    href: "/social-media/tiktok-downloader",
     features: ["Watermark removed", "Original quality", "Fast processing"]
   },
   {

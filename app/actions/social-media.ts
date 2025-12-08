@@ -42,16 +42,16 @@ export async function downloadMedia(url: string): Promise<MediaDownloadResult> {
 
     return {
       success: true,
-      url: data.url, // This is the S3 URL
+      url: data.url, // This is now the direct URL from the provider
       title: data.title,
       thumbnail: data.thumbnail,
-      source: "S3",
+      source: "Direct",
       medias: [
         {
           url: data.url,
-          quality: "HD", // Assuming HD for now as we process it in backend
-          extension: "mp4",
-          size: data.size
+          quality: "HD", // Assuming HD for now
+          extension: "mp4", // This might need better detection if possible, but backend stripped validation
+          size: data.size || 0 // Use size from backend or 0 if missing
         }
       ]
     };
