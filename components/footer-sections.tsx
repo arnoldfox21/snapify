@@ -114,9 +114,7 @@ const toolCategories = [
     title: "Social Media",
     links: [
       { href: "/social-media/instagram-downloader", label: "Instagram Downloader", description: "Download photos and videos from Instagram" },
-      { href: "/social-media/xiaohongshu-downloader", label: "Xiaohongsu Downloader", description: "Download content from Xiaohongshu" },
       { href: "/social-media/tiktok-downloader", label: "TikTok Downloader", description: "Download videos from TikTok" },
-      { href: "/social-media/snackvideo-downloader", label: "SnackVideo Downloader", description: "Download videos from SnackVideo" },
     ]
   }
 ];

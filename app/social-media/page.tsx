@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Instagram, ShoppingBag, Music2, Video } from "lucide-react";
+import { ArrowLeft, Instagram, Music2 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -14,15 +14,6 @@ const socialMediaTools = [
     features: ["No login required", "High quality download", "Private processing"]
   },
   {
-    title: "Xiaohongshu Downloader",
-    description: "Download content from Xiaohongshu (Little Red Book)",
-    icon: ShoppingBag,
-    color: "text-red-600",
-    bgColor: "bg-red-50",
-    href: "/social-media/xiaohongshu-downloader",
-    features: ["Images & videos", "High quality", "Multiple formats"]
-  },
-  {
     title: "TikTok Downloader",
     description: "Download TikTok videos without watermark",
     icon: Music2,
@@ -30,15 +21,6 @@ const socialMediaTools = [
     bgColor: "bg-pink-50",
     href: "/social-media/tiktok-downloader",
     features: ["Watermark removed", "Original quality", "Fast processing"]
-  },
-  {
-    title: "SnackVideo Downloader",
-    description: "Download SnackVideo videos without watermark",
-    icon: Video,
-    color: "text-yellow-600",
-    bgColor: "bg-yellow-50",
-    href: "/social-media/snackvideo-downloader",
-    features: ["No watermark", "HD quality", "Fast download"]
   }
 ];
 
