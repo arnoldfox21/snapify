@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Instagram, Music2 } from "lucide-react";
+import { ArrowLeft, Instagram, Music2, MessageSquareText, ScrollText, Hash, Lightbulb, MessageCircle, Image as ImageIcon } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -21,6 +21,60 @@ const socialMediaTools = [
     bgColor: "bg-pink-50",
     href: "/social-media/tiktok-downloader",
     features: ["Watermark removed", "Original quality", "Fast processing"]
+  },
+  {
+    title: "Caption Generator",
+    description: "Generate engaging captions with hashtags",
+    icon: MessageSquareText,
+    color: "text-blue-600",
+    bgColor: "bg-blue-50",
+    href: "/social-media/caption-generator",
+    features: ["Platform specific", "Hashtag suggestions", "Tone customization"]
+  },
+  {
+    title: "Reel/TikTok Script",
+    description: "Create viral video scripts with hooks",
+    icon: ScrollText,
+    color: "text-pink-600",
+    bgColor: "bg-pink-50",
+    href: "/social-media/script-generator",
+    features: ["Hook & CTA", "Duration based", "Tone customization"]
+  },
+  {
+    title: "Hashtag Generator",
+    description: "Get optimized hashtags for reach",
+    icon: Hash,
+    color: "text-purple-600",
+    bgColor: "bg-purple-50",
+    href: "/social-media/hashtag-generator",
+    features: ["Niche specific", "Platform optimized", "Mixed popularity"]
+  },
+  {
+    title: "Story Ideas",
+    description: "Creative ideas for Instagram/FB Stories",
+    icon: Lightbulb,
+    color: "text-yellow-600",
+    bgColor: "bg-yellow-50",
+    href: "/social-media/story-idea-generator",
+    features: ["Engagement focused", "Poll/Quiz ideas", "Goal oriented"]
+  },
+  {
+    title: "Comment Generator",
+    description: "Write thoughtful replies instantly",
+    icon: MessageCircle,
+    color: "text-green-600",
+    bgColor: "bg-green-50",
+    href: "/social-media/comment-generator",
+    features: ["Context aware", "Multiple tones", "Time saver"]
+  },
+  {
+    title: "Visual Caption",
+    description: "Generate caption from image (OCR)",
+    icon: ImageIcon,
+    color: "text-indigo-600",
+    bgColor: "bg-indigo-50",
+    href: "/social-media/visual-caption",
+    features: ["Image analysis", "Text context", "Auto-captioning"]
   }
 ];
 

@@ -15,6 +15,7 @@ export default function AdsManagementPage() {
   const ALLOWED_SLOTS = [
     { key: "square", label: "Global Square Ad (300x300)" },
     { key: "landscape", label: "Global Landscape Ad (Responsive/90px)" },
+    { key: "vertical", label: "Global Vertical Ad (300x600)" },
   ];
 
   const handleUpdate = async (id: string, updates: any) => {

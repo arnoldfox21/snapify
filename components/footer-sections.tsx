@@ -115,6 +115,12 @@ const toolCategories = [
     links: [
       { href: "/social-media/instagram-downloader", label: "Instagram Downloader", description: "Download photos and videos from Instagram" },
       { href: "/social-media/tiktok-downloader", label: "TikTok Downloader", description: "Download videos from TikTok" },
+      { href: "/social-media/caption-generator", label: "Caption Generator", description: "Generate AI captions" },
+      { href: "/social-media/script-generator", label: "Script Generator", description: "Create viral scripts" },
+      { href: "/social-media/hashtag-generator", label: "Hashtag Generator", description: "Get optimized hashtags" },
+      { href: "/social-media/story-idea-generator", label: "Story Ideas", description: "Creative Story concepts" },
+      { href: "/social-media/comment-generator", label: "Comment Generator", description: "Auto-generate replies" },
+      { href: "/social-media/visual-caption", label: "Visual Caption", description: "Image to Caption AI" },
     ]
   }
 ];
