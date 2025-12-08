@@ -15,14 +15,14 @@ interface TurnstileWidgetProps {
 }
 
 export function TurnstileWidget({ onVerify, onError }: TurnstileWidgetProps) {
-  if (!TURNSFILE_API_KEY) {
-    return null;
-  }
+  // if (!TURNSFILE_API_KEY) {
+  //   return null;
+  // }
 
   return (
     <div className="my-4 flex justify-center">
       <Turnstile
-        sitekey={TURNSFILE_API_KEY}
+        sitekey={TURNSFILE_API_KEY || ""}
         onVerify={onVerify}
         onError={onError}
         theme="light"
