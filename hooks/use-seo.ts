@@ -1,7 +1,7 @@
-import { API_URLS } from "@/lib/constants";
 import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
 import { toast } from "sonner";
+import apiClient from "@/lib/api";
+import { API_ENDPOINTS } from "@/lib/constants";
 
 interface GenerateKeywordsResponse {
   keywords: string[];
@@ -10,12 +10,19 @@ interface GenerateKeywordsResponse {
 
 export const useGenerateKeywords = () => {
   return useMutation({
-    mutationFn: async (seedKeyword: string) => {
-      const response = await axios.post<GenerateKeywordsResponse>(
-        `${API_URLS.default}/api/seo/keywords`,
-        { seedKeyword }
-      );
-      return response.data;
+    mutationFn: async ({ seedKeyword, token }: { seedKeyword: string; token?: string }) => {
+      const headers: Record<string, string> = {};
+
+      if (token) {
+        headers['x-turnstile-token'] = token;
+      }
+
+      const response = await apiClient.request<GenerateKeywordsResponse>(API_ENDPOINTS.seo.keywordGenerator, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ seedKeyword })
+      });
+      return response.data!;
     },
     onSuccess: (data) => {
       if (data.keywords.length === 0) {

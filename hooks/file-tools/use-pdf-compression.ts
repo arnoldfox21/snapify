@@ -1,11 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { API_URLS, API_ENDPOINTS } from "@/lib/constants";
+import { pdfApi } from "@/lib/api";
 
 interface CompressionResult {
   success: boolean;
   message: string;
   filename: string;
+  downloadUrl: string;
   originalSize: number;
   compressedSize: number;
   compressionRatio: number;
@@ -20,33 +21,31 @@ interface CompressionVariables {
 export function usePdfCompression() {
   return useMutation<CompressionResult, Error, CompressionVariables>({
     mutationFn: async ({ file, quality }: CompressionVariables) => {
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('quality', quality);
+      // Map quality string to allowed types if necessary, though pdfApi accepts string in FormData usually.
+      // pdfApi type definition says 'low' | 'medium' | 'high'.
+      // If quality is just a string, we might need to cast or validate.
+      // Assuming quality from UI matches.
 
-      const response = await fetch(`${API_URLS.default}${API_ENDPOINTS.pdf.compress}`, {
-        method: 'POST',
-        body: formData,
-      });
+      const result = await pdfApi.compress(file, quality as 'low' | 'medium' | 'high');
 
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Compression failed');
-      }
+      const downloadUrl = URL.createObjectURL(result.blob);
 
-      return response.json();
+      return {
+        success: true,
+        message: 'PDF compressed successfully',
+        filename: result.filename,
+        downloadUrl,
+        originalSize: result.originalSize,
+        compressedSize: result.compressedSize,
+        compressionRatio: result.compressionRatio,
+        data: result.blob
+      };
     },
     onSuccess: (data) => {
       toast.success(data.message || 'PDF compressed successfully!');
     },
     onError: (error) => {
-      console.error('❌ Compression error:', error);
-      if (error instanceof Error) {
-        console.error('❌ Error message:', error.message);
-        toast.error(error.message || 'Compression failed');
-      } else {
-        toast.error('Compression failed');
-      }
+      toast.error(error.message || 'Failed to compress PDF');
     },
   });
 }

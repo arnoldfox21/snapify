@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { useFileDownloader } from "@/hooks/use-file-downloader";
 import { toast } from "sonner";
 import { useGenerateKeywords } from "@/hooks/use-seo";
+import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import { AdSlot } from "@/components/ads/AdSlot";
 
 const keywordSuggestions = [
@@ -23,17 +24,26 @@ export default function KeywordGeneratorPage() {
   const { downloadFile, isDownloading } = useFileDownloader();
   const { mutate: generateKeywords, isPending: isGenerating } = useGenerateKeywords();
 
+  const [token, setToken] = useState<string>("");
+
   const handleGenerate = () => {
     if (!seedKeyword.trim()) return;
 
     // Clear previous results while generating new ones
     setGeneratedKeywords([]);
 
-    generateKeywords(seedKeyword, {
-      onSuccess: (data) => {
-        setGeneratedKeywords(data.keywords);
+    generateKeywords(
+      { seedKeyword, token },
+      {
+        onSuccess: (data) => {
+          setGeneratedKeywords(data.keywords);
+          setToken(""); // Reset token after use
+        },
+        onError: () => {
+          setToken(""); // Reset token on error too
+        }
       }
-    });
+    );
   };
 
   const handleCopy = () => {
@@ -86,6 +96,8 @@ export default function KeywordGeneratorPage() {
                 onKeyDown={(e) => e.key === 'Enter' && handleGenerate()}
               />
             </div>
+
+            <TurnstileWidget onVerify={setToken} />
 
             <Button onClick={handleGenerate} disabled={!seedKeyword.trim() || isGenerating}>
               {isGenerating ? (

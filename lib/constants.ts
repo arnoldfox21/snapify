@@ -3,6 +3,8 @@ export const APP_NAME = "Snapify";
 export const APP_DESCRIPTION = "Free online tools for file conversion, text processing, development, and social media";
 export const APP_VERSION = "2.0";
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+export const TURNSFILE_API_KEY = '0x4AAAAAACFXZ3uMq76ZHgnp';
+export const ENABLE_TURNSTILE = process.env.NEXT_PUBLIC_ENABLE_TURNSTILE ?? false;
 
 // Navigation items
 export const PRIMARY_NAVIGATION = [
@@ -22,23 +24,11 @@ export const SECONDARY_NAVIGATION = [
 // Social links
 export const SOCIAL_LINKS = [
   {
-    name: "GitHub",
-    href: "https://github.com/snapify",
-    icon: "Github",
-    color: "hover:text-gray-900"
-  },
-  {
     name: "Twitter",
     href: "https://twitter.com/snapify_tools",
     icon: "Twitter",
     color: "hover:text-blue-600"
   },
-  {
-    name: "LinkedIn",
-    href: "https://linkedin.com/company/snapify",
-    icon: "Linkedin",
-    color: "hover:text-blue-700"
-  }
 ] as const;
 
 // Footer links
@@ -156,7 +146,7 @@ export const API_ENDPOINTS = {
   },
   seo: {
     caseConverter: "/api/seo/case-converter",
-    keywordGenerator: "/api/seo/keyword-generator",
+    keywordGenerator: "/api/seo/keywords",
     removeDuplicates: "/api/seo/remove-duplicates",
     urlExtractor: "/api/seo/url-extractor",
     wordCounter: "/api/seo/word-counter"
@@ -172,6 +162,19 @@ export const API_ENDPOINTS = {
     instagram: "/api/social/instagram",
     tiktok: "/api/social/tiktok",
     youtube: "/api/social/youtube"
+  },
+  ai: {
+    generateCaption: "/api/ai/generate-caption",
+    generateHashtags: "/api/ai/generate-hashtags",
+    generatePost: "/api/ai/generate-post",
+    generateBio: "/api/ai/generate-bio",
+    generateIdeas: "/api/ai/generate-ideas",
+    generateScript: "/api/ai/generate-script",
+    generateComments: "/api/ai/generate-comments",
+    image: {
+      generateCaption: "/api/ai/image/generate-caption",
+      generateHashtags: "/api/ai/image/generate-hashtags"
+    }
   },
   health: "/api/health"
 } as const;

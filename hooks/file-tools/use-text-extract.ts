@@ -1,13 +1,16 @@
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { API_URLS, API_ENDPOINTS } from "@/lib/constants";
+import apiClient from "@/lib/api";
+import { API_ENDPOINTS } from "@/lib/constants";
 
 interface ExtractResult {
   success: boolean;
-  operationId: string;
+  message: string;
   text: string;
-  filename: string;
-  timestamp: string;
+  metadata?: {
+    pages?: number;
+    info?: any;
+  };
 }
 
 interface ExtractVariables {
@@ -17,31 +20,22 @@ interface ExtractVariables {
 export function useTextExtract() {
   return useMutation<ExtractResult, Error, ExtractVariables>({
     mutationFn: async ({ file }: ExtractVariables) => {
-      const formData = new FormData();
-      formData.append('file', file);
+      const response = await apiClient.uploadFile(
+        API_ENDPOINTS.text.extract,
+        file
+      );
 
-      const response = await fetch(`${API_URLS.default}${API_ENDPOINTS.text.extract}`, {
-        method: 'POST',
-        body: formData,
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.error || 'Extraction failed');
+      if (!response.success || !response.data) {
+        throw new Error(response.message || 'Extraction failed');
       }
 
-      return response.json();
+      return response.data as unknown as ExtractResult;
     },
-    onSuccess: (data) => {
+    onSuccess: () => {
       toast.success('Text extracted successfully!');
     },
     onError: (error) => {
-      console.error('❌ Extraction error:', error);
-      if (error instanceof Error) {
-        toast.error(error.message || 'Extraction failed');
-      } else {
-        toast.error('Extraction failed');
-      }
+      toast.error(error.message || 'Failed to extract text');
     },
   });
 }

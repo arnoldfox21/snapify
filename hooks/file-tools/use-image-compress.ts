@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { API_ENDPOINTS, API_URLS } from '@/lib/constants';
+import { API_ENDPOINTS } from '@/lib/constants';
+import apiClient from '@/lib/api';
 
 interface CompressVariables {
   file: File;
@@ -23,51 +24,34 @@ interface CompressResult {
 export function useImageCompress() {
   return useMutation<CompressResult, Error, CompressVariables>({
     mutationFn: async ({ file, quality, format }: CompressVariables) => {
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('quality', quality.toString());
-      formData.append('format', format);
-
-      const response = await fetch(`${API_URLS.default}${API_ENDPOINTS.image.compress}`, {
-        method: 'POST',
-        body: formData,
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.error || 'Compression failed');
-      }
-
-      // Get blob from response
-      const blob = await response.blob();
+      const { blob, filename } = await apiClient.uploadFileBlob(
+        API_ENDPOINTS.image.compress,
+        file,
+        { quality, format }
+      );
 
       // Create object URL
       const downloadUrl = URL.createObjectURL(blob);
 
-      // Get filename from header or generate one
-      const contentDisposition = response.headers.get('Content-Disposition');
-      let filename = 'compressed-image.' + (format === 'auto' ? file.type.split('/')[1] : format);
-      if (contentDisposition) {
-        const match = contentDisposition.match(/filename="?([^"]+)"?/);
-        if (match && match[1]) {
-          filename = match[1];
-        }
-      }
+      // Calculate stats (optional, as response headers might be missing if relying on blob only,
+      // but uploadFileBlob returns headers so we can parse them if needed.
+      // However, current apiClient.uploadFileBlob returns { blob, filename, headers }.
+      // So we can extract stats easily!)
 
-      // Calculate stats
-      const originalSize = file.size;
+      const responseFilename = filename || `compressed-image.${format === 'auto' ? file.type.split('/')[1] : format}`;
       const compressedSize = blob.size;
+      const originalSize = file.size;
       const compressionRatio = Math.round((1 - compressedSize / originalSize) * 100);
 
       return {
         success: true,
         message: 'Image compressed successfully',
-        filename,
+        filename: responseFilename,
         downloadUrl,
-        originalName: file.name,
+        originalName: file.name, // Keep originalName from the input file
         originalSize,
         compressedSize,
-        compressionRatio: compressionRatio > 0 ? compressionRatio : 0,
+        compressionRatio: compressionRatio > 0 ? compressionRatio : 0, // Ensure non-negative ratio
         format: format === 'auto' ? file.type.split('/')[1] : format
       };
     },

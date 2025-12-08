@@ -101,6 +101,145 @@ export class ApiClient {
     }
   }
 
+  public async requestBlob(
+    endpoint: string,
+    options: RequestInit = {}
+  ): Promise<Blob> {
+    const url = `${this.baseUrl}${endpoint}`;
+
+    try {
+      const response = await fetch(url, {
+        headers: {
+          ...options.headers,
+        },
+        ...options,
+      });
+
+      if (!response.ok) {
+        // Try to parse error as JSON even if we expected blob
+        const errorData = await response.json().catch(() => ({}));
+        throw new ApiError(
+          errorData.error || errorData.message || 'Request failed',
+          response.status,
+          errorData.operationId
+        );
+      }
+
+      const blob = await response.blob();
+
+      // Attach headers to blob (custom property) for filename extraction if needed
+      // Note: Blob is immutable, so we can't attach properties easily without a wrapper or just relying on side-channel params.
+      // But for simple consistency, we just return blob.
+      // Consumers might need headers (like Content-Disposition). 
+      // Current implementation of hooks using fetch extracts filename from headers.
+      // If we strictly return Blob, we lose headers. 
+      // We might need to return { blob, filename } or similar.
+
+      return blob;
+    } catch (error) {
+      if (error instanceof ApiError) {
+        throw error;
+      }
+      throw new ApiError(
+        error instanceof Error ? error.message : 'Unknown error'
+      );
+    }
+  }
+
+  // Request that returns both Blob and Headers (needed for filename extraction)
+  public async requestBlobWithHeaders(
+    endpoint: string,
+    options: RequestInit = {}
+  ): Promise<{ blob: Blob; filename?: string; headers: Headers }> {
+    const url = `${this.baseUrl}${endpoint}`;
+
+    try {
+      const response = await fetch(url, {
+        headers: {
+          ...options.headers,
+        },
+        ...options,
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new ApiError(
+          errorData.error || errorData.message || 'Request failed',
+          response.status,
+          errorData.operationId
+        );
+      }
+
+      const blob = await response.blob();
+
+      // Extract filename
+      // Get filename from header or generate one
+      const contentDisposition = response.headers.get('Content-Disposition');
+      const filename = contentDisposition?.split('filename="')[1]?.split('"')[0];
+
+      return { blob, filename, headers: response.headers };
+    } catch (error) {
+      if (error instanceof ApiError) {
+        throw error;
+      }
+      throw new ApiError(
+        error instanceof Error ? error.message : 'Unknown error'
+      );
+    }
+  }
+
+  // File upload helper returning Blob
+  async uploadFileBlob(
+    endpoint: string,
+    file: File,
+    additionalData?: Record<string, unknown>
+  ): Promise<{ blob: Blob; filename?: string; headers: Headers }> {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    // Add additional form data
+    if (additionalData) {
+      Object.entries(additionalData).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          formData.append(key, value.toString());
+        }
+      });
+    }
+
+    return this.requestBlobWithHeaders(endpoint, {
+      method: 'POST',
+      body: formData,
+      headers: {}, // Let browser set Content-Type for FormData
+    });
+  }
+
+  // Multiple files upload helper returning Blob
+  async uploadFilesBlob(
+    endpoint: string,
+    files: File[],
+    additionalData?: Record<string, unknown>
+  ): Promise<{ blob: Blob; filename?: string; headers: Headers }> {
+    const formData = new FormData();
+    files.forEach((file) => {
+      formData.append('files', file);
+    });
+
+    // Add additional form data
+    if (additionalData) {
+      Object.entries(additionalData).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) {
+          formData.append(key, value.toString());
+        }
+      });
+    }
+
+    return this.requestBlobWithHeaders(endpoint, {
+      method: 'POST',
+      body: formData,
+      headers: {}, // Let browser set Content-Type for FormData
+    });
+  }
+
   // File upload helper
   async uploadFile(
     endpoint: string,
@@ -200,37 +339,17 @@ export const pdfApi = {
     type: string;
     blob: Blob;
   }> => {
-    const formData = new FormData();
-    formData.append('file', file);
-
     try {
-      const response = await fetch(`${API_BASE_URL}${API_ENDPOINTS.pdf.toWord}`, {
-        method: 'POST',
-        body: formData,
-        // Don't set Content-Type header for FormData - browser does it automatically
-      });
+      const { blob, filename: responseFilename } = await apiClient.uploadFileBlob(
+        API_ENDPOINTS.pdf.toWord,
+        file
+      );
 
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Conversion failed');
-      }
-
-      // Get filename from Content-Disposition header or create default
-      const contentDisposition = response.headers.get('Content-Disposition');
-      let filename = DOWNLOAD_TEMPLATES.pdfConverted(file.name);
-
-      if (contentDisposition) {
-        const filenameMatch = contentDisposition.match(/filename="([^"]+)"/);
-        if (filenameMatch && filenameMatch[1]) {
-          filename = filenameMatch[1];
-        }
-      }
-
-      // Convert response to blob and return it without auto-downloading
-      const blob = await response.blob();
+      // Determine filename
+      let filename = responseFilename || DOWNLOAD_TEMPLATES.pdfConverted(file.name);
 
       if (blob.size === 0) {
-        throw new Error('Server returned empty file');
+        throw new ApiError('Server returned empty file');
       }
 
       return {
@@ -241,9 +360,6 @@ export const pdfApi = {
         blob: blob
       };
     } catch (error) {
-      if (error instanceof TypeError && error.message.includes('fetch')) {
-        throw new Error('Network error: Please check your internet connection and try again');
-      }
       throw error;
     }
   },
@@ -258,40 +374,18 @@ export const pdfApi = {
     type: string;
     blob: Blob;
   }> => {
-    const formData = new FormData();
-    formData.append('file', file);
-    if (quality) {
-      formData.append('quality', quality);
-    }
-
     try {
-      const response = await fetch(`${API_BASE_URL}${API_ENDPOINTS.pdf.compress}`, {
-        method: 'POST',
-        body: formData,
-      });
+      const { blob, filename: responseFilename, headers } = await apiClient.uploadFileBlob(
+        API_ENDPOINTS.pdf.compress,
+        file,
+        quality ? { quality } : undefined
+      );
 
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Compression failed');
-      }
+      let filename = responseFilename || DOWNLOAD_TEMPLATES.pdfCompressed(file.name);
 
-      // Get filename and metadata from headers
-      const contentDisposition = response.headers.get('Content-Disposition');
-      let filename = DOWNLOAD_TEMPLATES.pdfCompressed(file.name);
-
-      if (contentDisposition) {
-        const filenameMatch = contentDisposition.match(/filename="([^"]+)"/);
-        if (filenameMatch && filenameMatch[1]) {
-          filename = filenameMatch[1];
-        }
-      }
-
-      const originalSize = parseInt(response.headers.get('X-Original-Size') || '0', 10);
-      const compressedSize = parseInt(response.headers.get('X-Compressed-Size') || '0', 10);
-      const compressionRatio = parseInt(response.headers.get('X-Compression-Ratio') || '0', 10);
-
-      // Convert response to blob and return it without auto-downloading
-      const blob = await response.blob();
+      const originalSize = parseInt(headers.get('X-Original-Size') || '0', 10);
+      const compressedSize = parseInt(headers.get('X-Compressed-Size') || '0', 10);
+      const compressionRatio = parseInt(headers.get('X-Compression-Ratio') || '0', 10);
 
       return {
         success: true,
@@ -314,46 +408,24 @@ export const pdfApi = {
     filesMerged: number;
     size: number;
     type: string;
+    data: Blob;
   }> => {
-    const formData = new FormData();
-    files.forEach((file) => {
-      formData.append('files', file);
-    });
-
     try {
-      const response = await fetch(`${API_BASE_URL}${API_ENDPOINTS.pdf.merge}`, {
-        method: 'POST',
-        body: formData,
-      });
+      const { blob, filename: responseFilename, headers } = await apiClient.uploadFilesBlob(
+        API_ENDPOINTS.pdf.merge,
+        files
+      );
 
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Merge failed');
-      }
-
-      // Get filename from response
-      const contentDisposition = response.headers.get('Content-Disposition');
-      let filename = DOWNLOAD_TEMPLATES.pdfMerged();
-
-      if (contentDisposition) {
-        const filenameMatch = contentDisposition.match(/filename="([^"]+)"/);
-        if (filenameMatch && filenameMatch[1]) {
-          filename = filenameMatch[1];
-        }
-      }
-
-      const filesMerged = parseInt(response.headers.get('X-Files-Merged') || files.length.toString());
-
-      // Convert response to blob and download
-      const blob = await response.blob();
-      saveAs(blob, filename);
+      let filename = responseFilename || DOWNLOAD_TEMPLATES.pdfMerged();
+      const filesMerged = parseInt(headers.get('X-Files-Merged') || files.length.toString());
 
       return {
         success: true,
         filename,
         filesMerged,
         size: blob.size,
-        type: blob.type
+        type: blob.type,
+        data: blob
       };
     } catch (error) {
       throw error;
