@@ -14,9 +14,8 @@ import { BlogPost, Category, Tag } from '@/hooks/use-blog';
 export const dynamic = 'force-dynamic';
 
 type Props = {
-  params: Promise<{ slug: string }>;
+  params: { slug: string };
 };
-
 
 import { API_URLS } from '@/lib/constants';
 
@@ -50,10 +49,7 @@ async function fetchServerData<T>(endpoint: string): Promise<T | null> {
 }
 
 async function getPost(slug: string): Promise<BlogPost | null> {
-
   const post = await fetchServerData<BlogPost>(`/api/blog/posts?slug=${slug}`);
-
-
   return post || null;
 }
 
@@ -68,7 +64,7 @@ async function getTags(): Promise<Tag[]> {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug } = params;
   const post = await getPost(slug);
 
   if (!post) {
@@ -98,15 +94,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BlogPostPage({ params }: Props) {
-  const { slug } = await params;
+  const { slug } = params;
 
-  // Parallel fetching for performance
   const [post, categories, tags] = await Promise.all([
     getPost(slug),
     getCategories(),
     getTags()
   ]);
-  console.log(post, categories, tags);
+
   if (!post) {
     notFound();
   }
@@ -159,7 +154,6 @@ export default async function BlogPostPage({ params }: Props) {
 
           {/* Main Content Column */}
           <article className="lg:col-span-8">
-            {/* Header Section */}
             <header className="mb-8">
               {post.categories && (
                 <Badge variant="secondary" className="mb-4 hover:bg-secondary/80 text-primary bg-primary/10 border-none">
@@ -192,7 +186,6 @@ export default async function BlogPostPage({ params }: Props) {
               </div>
             </header>
 
-            {/* Featured Image */}
             {post.featured_image && (
               <figure className="relative aspect-video rounded-xl overflow-hidden mb-10 shadow-lg border border-gray-100 dark:border-gray-800">
                 <Image
@@ -205,7 +198,6 @@ export default async function BlogPostPage({ params }: Props) {
               </figure>
             )}
 
-            {/* Post Content */}
             <div className="bg-white dark:bg-gray-900 rounded-xl p-0 sm:p-0">
               <div
                 className="prose prose-lg dark:prose-invert max-w-none 
@@ -217,25 +209,19 @@ export default async function BlogPostPage({ params }: Props) {
               />
             </div>
 
-            {/* Ad Slot - Content Bottom */}
             <div className="mt-12">
-              <div className="mt-12">
-                <AdSlot
-                  placementKey="landscape"
-                  type="landscape"
-                  className="w-full bg-gray-50 dark:bg-gray-900/50 rounded-lg p-6 border border-dashed border-gray-200 dark:border-gray-800 flex justify-center"
-                />
-              </div>
+              <AdSlot
+                placementKey="landscape"
+                type="landscape"
+                className="w-full bg-gray-50 dark:bg-gray-900/50 rounded-lg p-6 border border-dashed border-gray-200 dark:border-gray-800 flex justify-center"
+              />
             </div>
 
           </article>
 
-          {/* Sidebar Column */}
           <aside className="lg:col-span-4 space-y-8">
-            {/* Sticky Container */}
             <div className="lg:sticky lg:top-24 space-y-8">
 
-              {/* NEW Ad Slot - Sidebar Square (1:1) */}
               <div className="flex justify-center">
                 <AdSlot
                   placementKey="square"
@@ -244,7 +230,6 @@ export default async function BlogPostPage({ params }: Props) {
                 />
               </div>
 
-              {/* Categories Widget */}
               <Card className="shadow-sm border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
                 <CardHeader className="pb-3 border-b border-gray-100 dark:border-gray-800">
                   <CardTitle className="flex items-center gap-2 text-lg font-bold">
@@ -269,7 +254,6 @@ export default async function BlogPostPage({ params }: Props) {
                 </CardContent>
               </Card>
 
-              {/* Tags Widget */}
               <Card className="shadow-sm border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
                 <CardHeader className="pb-3 border-b border-gray-100 dark:border-gray-800">
                   <CardTitle className="flex items-center gap-2 text-lg font-bold">
@@ -293,7 +277,6 @@ export default async function BlogPostPage({ params }: Props) {
                 </CardContent>
               </Card>
 
-              {/* Ad Slot - Sidebar Bottom (Optional) */}
               <div className="flex justify-center my-4">
                 <AdSlot placementKey="square" />
               </div>
