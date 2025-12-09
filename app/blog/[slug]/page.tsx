@@ -19,7 +19,7 @@ type Props = {
 };
 
 
-async function getPost(slug: string): Promise<BlogPost | any> {
+async function getPost(slug: string): Promise<BlogPost | null> {
   try {
     // First try the specific slug endpoint
     try {
@@ -27,10 +27,12 @@ async function getPost(slug: string): Promise<BlogPost | any> {
 
       return res;
     } catch (error) {
-      return error;
+      console.error("Failed to fetch post", error);
+      return null;
     }
   } catch (error) {
-    return error;
+    console.error("Failed to fetch post", error);
+    return null;
   }
 }
 
