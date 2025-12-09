@@ -1,6 +1,6 @@
 "use server";
 
-import { API_URLS } from "@/lib/constants";
+import { API_URLS, USER_AGENT } from "@/lib/constants";
 
 export interface MediaDownloadResult {
   success: boolean;
@@ -30,6 +30,7 @@ export async function downloadMedia(url: string): Promise<MediaDownloadResult> {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        'User-Agent': USER_AGENT,
       },
       body: JSON.stringify({ url }),
     });

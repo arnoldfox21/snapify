@@ -4,6 +4,7 @@ export const APP_DESCRIPTION = "Free online tools for file conversion, text proc
 export const APP_VERSION = "2.0";
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 export const TURNSFILE_API_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+export const USER_AGENT = 'Mozilla/5.0 (compatible; SnapifyBot/1.0)'
 
 // Navigation items
 export const PRIMARY_NAVIGATION = [

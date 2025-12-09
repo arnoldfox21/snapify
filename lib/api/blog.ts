@@ -1,4 +1,4 @@
-import { API_URLS } from "@/lib/constants";
+import { API_URLS, USER_AGENT } from "@/lib/constants";
 
 export interface BlogPost {
   id: string;
@@ -47,7 +47,7 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
     const res = await fetch(`${API_URLS.default}/api/blog/posts/${slug}`, {
       next: { revalidate: REVALIDATE_TIME },
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; SnapifyBot/1.0)',
+        'User-Agent': USER_AGENT,
         'Content-Type': 'application/json'
       }
     });
@@ -70,7 +70,7 @@ export async function getAllBlogPosts(page = 1, limit = 100): Promise<BlogListRe
     const res = await fetch(`${API_URLS.default}/api/blog/posts?page=${page}&limit=${limit}&status=published`, {
       next: { revalidate: REVALIDATE_TIME },
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; SnapifyBot/1.0)',
+        'User-Agent': USER_AGENT,
         'Content-Type': 'application/json'
       }
     });
@@ -91,7 +91,7 @@ export async function getAllCategories(): Promise<Category[]> {
     const res = await fetch(`${API_URLS.default}/api/blog/categories`, {
       next: { revalidate: REVALIDATE_TIME },
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; SnapifyBot/1.0)',
+        'User-Agent': USER_AGENT,
         'Content-Type': 'application/json'
       }
     });
@@ -112,7 +112,7 @@ export async function getAllTags(): Promise<Tag[]> {
     const res = await fetch(`${API_URLS.default}/api/blog/tags`, {
       next: { revalidate: REVALIDATE_TIME },
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; SnapifyBot/1.0)',
+        'User-Agent': USER_AGENT,
         'Content-Type': 'application/json'
       }
     });
