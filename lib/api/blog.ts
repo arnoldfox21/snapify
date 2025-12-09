@@ -46,6 +46,10 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
   try {
     const res = await fetch(`${API_URLS.ssr}/api/blog/posts/${slug}`, {
       next: { revalidate: REVALIDATE_TIME },
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; SnapifyBot/1.0)',
+        'Content-Type': 'application/json'
+      }
     });
 
     if (!res.ok) {
@@ -65,6 +69,10 @@ export async function getAllBlogPosts(page = 1, limit = 100): Promise<BlogListRe
   try {
     const res = await fetch(`${API_URLS.ssr}/api/blog/posts?page=${page}&limit=${limit}&status=published`, {
       next: { revalidate: REVALIDATE_TIME },
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; SnapifyBot/1.0)',
+        'Content-Type': 'application/json'
+      }
     });
 
     if (!res.ok) {
