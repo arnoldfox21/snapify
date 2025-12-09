@@ -2,7 +2,7 @@
 import { API_ENDPOINTS, DOWNLOAD_TEMPLATES, API_URLS } from './constants';
 import { saveAs } from 'file-saver';
 
-const API_BASE_URL = API_URLS.default;
+const API_BASE_URL = API_URLS.default || 'http://localhost:3001';
 
 // API response types
 export interface ApiResponse<T = unknown> {
