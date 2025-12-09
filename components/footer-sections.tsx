@@ -120,7 +120,7 @@ const toolCategories = [
       { href: "/social-media/hashtag-generator", label: "Hashtag Generator", description: "Get optimized hashtags" },
       { href: "/social-media/story-idea-generator", label: "Story Ideas", description: "Creative Story concepts" },
       { href: "/social-media/comment-generator", label: "Comment Generator", description: "Auto-generate replies" },
-      { href: "/social-media/visual-caption", label: "Visual Caption", description: "Image to Caption AI" },
+
     ]
   }
 ];

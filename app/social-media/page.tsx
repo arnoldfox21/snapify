@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Instagram, Music2, MessageSquareText, ScrollText, Hash, Lightbulb, MessageCircle, Image as ImageIcon } from "lucide-react";
+import { ArrowLeft, Instagram, Music2, MessageSquareText, ScrollText, Hash, Lightbulb, MessageCircle } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -67,15 +67,7 @@ const socialMediaTools = [
     href: "/social-media/comment-generator",
     features: ["Context aware", "Multiple tones", "Time saver"]
   },
-  {
-    title: "Visual Caption",
-    description: "Generate caption from image (OCR)",
-    icon: ImageIcon,
-    color: "text-indigo-600",
-    bgColor: "bg-indigo-50",
-    href: "/social-media/visual-caption",
-    features: ["Image analysis", "Text context", "Auto-captioning"]
-  }
+
 ];
 
 export default function SocialMediaPage() {
