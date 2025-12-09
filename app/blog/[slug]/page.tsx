@@ -29,37 +29,22 @@ type Props = {
 };
 
 const base = API_URLS.default
-
+console.log(base)
 async function getPost(slug: string): Promise<BlogPost | null> {
-  const res = await fetch(`${base}/api/blog/posts?slug=${slug}`, {
-    cache: "no-store",
-  });
-
-  if (!res.ok) return null;
+  const res = await fetch(`${base}/api/blog/posts?slug=${slug}`);
+  console.log(res)
   return res.json();
 }
 
 async function getCategories(): Promise<Category[]> {
-  const res = await fetch(`${base}/api/blog/categories`, {
-    next: { revalidate: 300 },
-  });
-
-  if (!res.ok) return [];
+  const res = await fetch(`${base}/api/blog/categories`);
   return res.json();
 }
 
 async function getTags(): Promise<Tag[]> {
-  const res = await fetch(`${base}/api/blog/tags`, {
-    next: { revalidate: 300 },
-  });
-
-  if (!res.ok) return [];
+  const res = await fetch(`${base}/api/blog/tags`);
   return res.json();
 }
-
-// -------------------------------
-// Metadata
-// -------------------------------
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
