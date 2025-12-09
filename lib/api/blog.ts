@@ -90,6 +90,10 @@ export async function getAllCategories(): Promise<Category[]> {
   try {
     const res = await fetch(`${API_URLS.ssr}/api/blog/categories`, {
       next: { revalidate: REVALIDATE_TIME },
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; SnapifyBot/1.0)',
+        'Content-Type': 'application/json'
+      }
     });
 
     if (!res.ok) {
@@ -107,6 +111,10 @@ export async function getAllTags(): Promise<Tag[]> {
   try {
     const res = await fetch(`${API_URLS.ssr}/api/blog/tags`, {
       next: { revalidate: REVALIDATE_TIME },
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; SnapifyBot/1.0)',
+        'Content-Type': 'application/json'
+      }
     });
 
     if (!res.ok) {
