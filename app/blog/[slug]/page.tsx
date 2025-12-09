@@ -141,7 +141,7 @@ export default async function BlogPostPage({ params }: Props) {
             {post.categories && (
               <>
                 <ChevronRight className="w-4 h-4 mx-2" />
-                <Link href={`/blog?category=${post.categories?.id}`} className="hover:text-primary transition-colors">
+                <Link href={`/blog?category=${post.category_id}`} className="hover:text-primary transition-colors">
                   {post.categories.name}
                 </Link>
               </>

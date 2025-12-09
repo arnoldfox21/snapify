@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Mail, Phone, MapPin, Clock, Send, MessageCircle, Github, Twitter } from "lucide-react";
+import { ArrowLeft, Mail, Phone, MapPin, Clock, Send, MessageCircle, Github, Twitter, InstagramIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -61,7 +61,7 @@ export default function ContactPage() {
     {
       icon: Mail,
       title: "Email",
-      content: "hello@snapify.com",
+      content: "help@snapify.com",
       description: "Get in touch for general inquiries"
     },
     {
@@ -71,14 +71,8 @@ export default function ContactPage() {
       description: "Chat with our support team"
     },
     {
-      icon: Github,
-      title: "GitHub",
-      content: "github.com/snapify",
-      description: "Check out our open source projects"
-    },
-    {
-      icon: Twitter,
-      title: "Twitter",
+      icon: InstagramIcon,
+      title: "Instagram",
       content: "@snapify_tools",
       description: "Follow for updates and tips"
     }
@@ -154,7 +148,7 @@ export default function ContactPage() {
                           required
                           value={formData.name}
                           onChange={handleChange}
-                          placeholder="John Doe"
+                          placeholder="Your name"
                         />
                       </div>
                       <div>
@@ -168,7 +162,7 @@ export default function ContactPage() {
                           required
                           value={formData.email}
                           onChange={handleChange}
-                          placeholder="john@example.com"
+                          placeholder="user@example.com"
                         />
                       </div>
                     </div>

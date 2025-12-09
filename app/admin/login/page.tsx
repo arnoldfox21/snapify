@@ -24,7 +24,7 @@ export default function AdminLoginPage() {
 
     try {
       const response = await adminApi.post("/login", { email, password });
-      
+
       localStorage.setItem("adminToken", response.data.token);
       router.push("/admin/configuration");
     } catch (err: unknown) {
@@ -37,11 +37,11 @@ export default function AdminLoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-950 p-4">
-       <div className="w-full max-w-md space-y-8">
+      <div className="w-full max-w-md space-y-8">
         <div className="text-center space-y-2">
           <div className="flex justify-center">
             <div className="p-4 bg-primary/10 rounded-full">
-               <LayoutDashboard className="h-10 w-10 text-primary" />
+              <LayoutDashboard className="h-10 w-10 text-primary" />
             </div>
           </div>
           <h1 className="text-3xl font-bold tracking-tight">Welcome back</h1>
@@ -62,7 +62,7 @@ export default function AdminLoginPage() {
                   <Input
                     id="email"
                     type="email"
-                    placeholder="admin@snapify.com"
+                    placeholder="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -73,7 +73,7 @@ export default function AdminLoginPage() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <Label htmlFor="password">Password</Label>
-                   <Link href="#" className="text-xs text-primary hover:underline" onClick={(e) => e.preventDefault()}>
+                  <Link href="#" className="text-xs text-primary hover:underline" onClick={(e) => e.preventDefault()}>
                     Forgot password?
                   </Link>
                 </div>
@@ -89,10 +89,10 @@ export default function AdminLoginPage() {
                   />
                 </div>
               </div>
-              
+
               {error && (
                 <div className="p-3 text-sm text-red-500 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900 rounded-md font-medium flex items-center gap-2">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" /></svg>
                   {error}
                 </div>
               )}
@@ -104,7 +104,7 @@ export default function AdminLoginPage() {
             </form>
           </CardContent>
           <CardFooter className="justify-center border-t p-4 text-sm text-muted-foreground bg-muted/20">
-             Protected by Snapify Admin Security
+            Protected by Snapify Admin Security
           </CardFooter>
         </Card>
       </div>
