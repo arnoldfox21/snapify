@@ -13,6 +13,7 @@ import { ResultCard } from "@/components/social-media/result-card";
 import { InstructionCard } from "@/components/social-media/instruction-card";
 import { FeatureCard } from "@/components/social-media/feature-card";
 import { FAQCard } from "@/components/social-media/faq-card";
+import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 
 interface DownloadState {
   result?: TikTokDownloadResult;
@@ -28,6 +29,8 @@ export default function TikTokDownloaderPage() {
   const handleProgress = (progress: DownloadItem) => {
     setDownloadState(prev => ({ ...prev, progress }));
   };
+
+  const [token, setToken] = useState<string>("");
 
   const handleDownload = async () => {
     if (!url.trim()) {
@@ -74,6 +77,7 @@ export default function TikTokDownloaderPage() {
 
       const result = await tiktokDownloader.mutateAsync({
         url: url.trim(),
+        token,
         onProgress: handleProgress
       });
 
@@ -128,6 +132,10 @@ export default function TikTokDownloaderPage() {
                 >
                   {tiktokDownloader.isPending ? "Processing..." : "Generate"}
                 </Button>
+              </div>
+
+              <div className="flex justify-center mt-4">
+                <TurnstileWidget onVerify={setToken} />
               </div>
             </div>
           </CardContent>

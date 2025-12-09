@@ -16,12 +16,12 @@ export default function HashtagGeneratorPage() {
   const [language, setLanguage] = useState("English");
 
   const mutation = useMutation({
-    mutationFn: (data: { topic: string; platform: string; language: string }) =>
+    mutationFn: (data: { topic: string; platform: string; language: string; token: string }) =>
       aiService.generateHashtags(data)
   });
 
-  const handleGenerate = () => {
-    mutation.mutate({ topic, platform, language });
+  const handleGenerate = (token: string) => {
+    mutation.mutate({ topic, platform, language, token });
   };
 
   const inputComponent = (

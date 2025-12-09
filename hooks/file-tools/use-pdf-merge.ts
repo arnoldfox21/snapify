@@ -13,13 +13,14 @@ interface MergeResult {
 
 interface MergeVariables {
   files: File[];
+  token: string;
 }
 
 export function usePdfMerge() {
   return useMutation<MergeResult, Error, MergeVariables>({
-    mutationFn: async ({ files }: MergeVariables) => {
-      const result = await pdfApi.merge(files);
-      
+    mutationFn: async ({ files, token }: MergeVariables) => {
+      const result = await pdfApi.merge(files, token);
+
       return {
         success: true,
         message: 'PDFs merged successfully',

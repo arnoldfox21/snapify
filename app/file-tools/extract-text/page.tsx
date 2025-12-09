@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useTextExtract } from "@/hooks/file-tools/use-text-extract";
 import { useFileDownloader } from "@/hooks/use-file-downloader";
 import { motion, AnimatePresence } from "framer-motion";
+import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 
 const container = {
   hidden: { opacity: 0 },
@@ -31,7 +32,8 @@ const item = {
 export default function ExtractTextPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [outputFormat, setOutputFormat] = useState("text");
-  
+  const [token, setToken] = useState<string>("");
+
   const extractMutation = useTextExtract();
   const { downloadFile, isDownloading } = useFileDownloader();
 
@@ -45,12 +47,12 @@ export default function ExtractTextPage() {
 
   const handleExtract = () => {
     if (!selectedFile) return;
-    extractMutation.mutate({ file: selectedFile });
+    extractMutation.mutate({ file: selectedFile, token });
   };
 
   const handleDownload = async () => {
     if (!extractMutation.data) return;
-    
+
     const text = extractMutation.data.text;
     const originalName = selectedFile?.name || 'extracted';
     const baseName = originalName.substring(0, originalName.lastIndexOf('.')) || originalName;
@@ -103,7 +105,7 @@ export default function ExtractTextPage() {
   return (
     <div className="min-h-screen bg-linear-to-br from-background to-muted/50">
       <div className="container mx-auto px-4 py-8">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
@@ -123,7 +125,7 @@ export default function ExtractTextPage() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <motion.div 
+          <motion.div
             variants={container}
             initial="hidden"
             animate="show"
@@ -203,11 +205,12 @@ export default function ExtractTextPage() {
                         </div>
 
                         {!extractMutation.isSuccess ? (
-                          <div className="flex justify-center">
+                          <div className="flex flex-col items-center gap-4">
+                            <TurnstileWidget onVerify={setToken} />
                             <Button
                               size="lg"
                               onClick={handleExtract}
-                              disabled={extractMutation.isPending}
+                              disabled={extractMutation.isPending || !token}
                               className="w-full sm:w-auto min-w-[200px] h-12 text-lg font-medium bg-gradient-to-r from-green-600 to-teal-600 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                             >
                               {extractMutation.isPending ? (
@@ -257,9 +260,9 @@ export default function ExtractTextPage() {
                               </div>
 
                               <div className="flex items-end gap-3">
-                                <Button 
-                                  size="lg" 
-                                  onClick={handleDownload} 
+                                <Button
+                                  size="lg"
+                                  onClick={handleDownload}
                                   disabled={isDownloading}
                                   className="flex-1 h-12 bg-green-600 hover:bg-green-700 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                                 >
@@ -275,10 +278,10 @@ export default function ExtractTextPage() {
                                     </>
                                   )}
                                 </Button>
-                                <Button 
-                                  size="lg" 
-                                  variant="outline" 
-                                  onClick={handleCopy} 
+                                <Button
+                                  size="lg"
+                                  variant="outline"
+                                  onClick={handleCopy}
                                   className="h-12 px-4"
                                   title="Copy to Clipboard"
                                 >
@@ -346,7 +349,7 @@ export default function ExtractTextPage() {
             </motion.div>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             variants={container}
             initial="hidden"
             animate="show"

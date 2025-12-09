@@ -16,17 +16,18 @@ interface CompressionResult {
 interface CompressionVariables {
   file: File;
   quality: string;
+  token: string;
 }
 
 export function usePdfCompression() {
   return useMutation<CompressionResult, Error, CompressionVariables>({
-    mutationFn: async ({ file, quality }: CompressionVariables) => {
+    mutationFn: async ({ file, quality, token }: CompressionVariables) => {
       // Map quality string to allowed types if necessary, though pdfApi accepts string in FormData usually.
       // pdfApi type definition says 'low' | 'medium' | 'high'.
       // If quality is just a string, we might need to cast or validate.
       // Assuming quality from UI matches.
 
-      const result = await pdfApi.compress(file, quality as 'low' | 'medium' | 'high');
+      const result = await pdfApi.compress(file, quality as 'low' | 'medium' | 'high', token);
 
       const downloadUrl = URL.createObjectURL(result.blob);
 

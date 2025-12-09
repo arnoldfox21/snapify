@@ -16,12 +16,12 @@ export default function StoryIdeaGeneratorPage() {
   const [language, setLanguage] = useState("English");
 
   const mutation = useMutation({
-    mutationFn: (data: { topic: string; goal: string; language: string }) =>
+    mutationFn: (data: { topic: string; goal: string; language: string; token: string }) =>
       aiService.generateStoryIdeas(data)
   });
 
-  const handleGenerate = () => {
-    mutation.mutate({ topic, goal, language });
+  const handleGenerate = (token: string) => {
+    mutation.mutate({ topic, goal, language, token });
   };
 
   const inputComponent = (

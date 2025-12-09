@@ -15,14 +15,16 @@ interface ExtractResult {
 
 interface ExtractVariables {
   file: File;
+  token: string;
 }
 
 export function useTextExtract() {
   return useMutation<ExtractResult, Error, ExtractVariables>({
-    mutationFn: async ({ file }: ExtractVariables) => {
+    mutationFn: async ({ file, token }: ExtractVariables) => {
       const response = await apiClient.uploadFile(
         API_ENDPOINTS.text.extract,
-        file
+        file,
+        { token }
       );
 
       if (!response.success || !response.data) {

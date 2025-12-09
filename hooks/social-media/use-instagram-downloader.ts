@@ -24,12 +24,13 @@ export interface InstagramDownloadVariables {
     quality?: string;
     includeThumbnail?: boolean;
   };
+  token: string;
   onProgress?: (progress: DownloadProgress) => void;
 }
 
 export function useInstagramDownloader() {
   return useMutation<InstagramDownloadResult, Error, InstagramDownloadVariables>({
-    mutationFn: async ({ url, onProgress }: InstagramDownloadVariables) => {
+    mutationFn: async ({ url, onProgress, token }: InstagramDownloadVariables) => {
       try {
         // Validate URL
         const validation = validateUrl(url);
@@ -60,7 +61,7 @@ export function useInstagramDownloader() {
 
         // Call server action to get media info
         const { downloadMedia } = await import("@/app/actions/social-media");
-        const result = await downloadMedia(url);
+        const result = await downloadMedia(url, token);
 
         if (!result.success || !result.medias || result.medias.length === 0) {
           throw new Error(result.error || 'Failed to fetch Instagram content');

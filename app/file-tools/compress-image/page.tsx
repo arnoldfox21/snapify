@@ -4,6 +4,7 @@ import { useState, useCallback } from "react";
 import { useDropzone } from "react-dropzone";
 import { motion, AnimatePresence } from "framer-motion";
 import { Upload, FileImage, X, Download, ArrowRight, Loader2, Settings2, Image as ImageIcon } from "lucide-react";
+import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -24,6 +25,7 @@ export default function CompressImagePage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [quality, setQuality] = useState([70]);
   const [outputFormat, setOutputFormat] = useState<"auto" | "jpeg" | "png" | "webp">("auto");
+  const [token, setToken] = useState<string>("");
 
   const compressMutation = useImageCompress();
   const { downloadFile, isDownloading } = useFileDownloader();
@@ -46,19 +48,20 @@ export default function CompressImagePage() {
 
   const handleCompress = () => {
     if (!selectedFile) return;
-    compressMutation.mutate({ 
-      file: selectedFile, 
+    compressMutation.mutate({
+      file: selectedFile,
       quality: quality[0],
-      format: outputFormat 
+      format: outputFormat,
+      token
     });
   };
 
   const handleDownload = async () => {
     if (!compressMutation.data) return;
-    
+
     const downloadUrl = compressMutation.data.downloadUrl;
     const filename = compressMutation.data.filename;
-    
+
     try {
       await downloadFile(downloadUrl, filename);
     } catch (error) {
@@ -115,19 +118,19 @@ export default function CompressImagePage() {
                       : "border-muted-foreground/20 hover:border-blue-500/50 hover:bg-muted/50"
                   )}
                 >
-                <input {...getInputProps()} />
-                <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  <Upload className="w-10 h-10 text-blue-600 dark:text-blue-400" />
-                </div>
-                <h3 className="text-2xl font-semibold mb-3">
-                  {isDragActive ? "Drop image here" : "Upload Image"}
-                </h3>
-                <p className="text-muted-foreground text-lg">
-                  Drag & drop or click to select
-                </p>
-                <p className="text-sm text-muted-foreground mt-4">
-                  Supports PNG, JPG, WebP up to 20MB
-                </p>
+                  <input {...getInputProps()} />
+                  <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                    <Upload className="w-10 h-10 text-blue-600 dark:text-blue-400" />
+                  </div>
+                  <h3 className="text-2xl font-semibold mb-3">
+                    {isDragActive ? "Drop image here" : "Upload Image"}
+                  </h3>
+                  <p className="text-muted-foreground text-lg">
+                    Drag & drop or click to select
+                  </p>
+                  <p className="text-sm text-muted-foreground mt-4">
+                    Supports PNG, JPG, WebP up to 20MB
+                  </p>
                 </div>
               </motion.div>
             ) : (
@@ -173,7 +176,7 @@ export default function CompressImagePage() {
                       <Settings2 className="w-5 h-5 text-blue-500" />
                       <h3 className="font-semibold text-lg">Compression Settings</h3>
                     </div>
-                    
+
                     <div className="space-y-4">
                       <div className="space-y-2">
                         <div className="flex justify-between">
@@ -212,11 +215,15 @@ export default function CompressImagePage() {
                       </div>
                     </div>
 
+                    <div className="flex justify-center my-4">
+                      <TurnstileWidget onVerify={setToken} />
+                    </div>
+
                     <Button
                       size="lg"
                       className="w-full mt-4 bg-blue-600 hover:bg-blue-700"
                       onClick={handleCompress}
-                      disabled={compressMutation.isPending}
+                      disabled={compressMutation.isPending || !token}
                     >
                       {compressMutation.isPending ? (
                         <>
@@ -262,10 +269,10 @@ export default function CompressImagePage() {
                         <div className="bg-green-100 dark:bg-green-900/30 px-4 py-2 rounded-full text-green-700 dark:text-green-300 font-medium text-sm mb-8">
                           Saved {compressMutation.data.compressionRatio}% space
                         </div>
-                        
-                        <Button 
-                          size="lg" 
-                          onClick={handleDownload} 
+
+                        <Button
+                          size="lg"
+                          onClick={handleDownload}
                           disabled={isDownloading}
                           className="w-full h-12 text-lg font-medium bg-green-600 hover:bg-green-700 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                         >

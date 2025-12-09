@@ -7,6 +7,7 @@ interface CompressVariables {
   file: File;
   quality: number;
   format: 'auto' | 'jpeg' | 'png' | 'webp';
+  token: string;
 }
 
 interface CompressResult {
@@ -23,11 +24,11 @@ interface CompressResult {
 
 export function useImageCompress() {
   return useMutation<CompressResult, Error, CompressVariables>({
-    mutationFn: async ({ file, quality, format }: CompressVariables) => {
+    mutationFn: async ({ file, quality, format, token }: CompressVariables) => {
       const { blob, filename } = await apiClient.uploadFileBlob(
         API_ENDPOINTS.image.compress,
         file,
-        { quality, format }
+        { quality, format, token }
       );
 
       // Create object URL

@@ -17,12 +17,12 @@ export default function ScriptGeneratorPage() {
   const [language, setLanguage] = useState("English");
 
   const mutation = useMutation({
-    mutationFn: (data: { topic: string; duration: string; tone: string; language: string }) =>
+    mutationFn: (data: { topic: string; duration: string; tone: string; language: string; token: string }) =>
       aiService.generateScript(data)
   });
 
-  const handleGenerate = () => {
-    mutation.mutate({ topic, duration, tone, language });
+  const handleGenerate = (token: string) => {
+    mutation.mutate({ topic, duration, tone, language, token });
   };
 
   const inputComponent = (

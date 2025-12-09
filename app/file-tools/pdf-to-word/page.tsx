@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { pdfApi, formatFileSize } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
+import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 
 const container = {
   hidden: { opacity: 0 },
@@ -34,6 +35,7 @@ export default function PdfToWordPage() {
     downloadUrl: string;
     size: number;
   } | null>(null);
+  const [token, setToken] = useState<string>("");
 
   const handleConvert = async (file: File) => {
     setError(null);
@@ -41,7 +43,7 @@ export default function PdfToWordPage() {
 
     try {
       setOperationId('loading');
-      const result = await pdfApi.convertToWord(file);
+      const result = await pdfApi.convertToWord(file, token);
 
       if (result.success && result.blob) {
         const downloadUrl = URL.createObjectURL(result.blob);
@@ -103,7 +105,7 @@ export default function PdfToWordPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background to-muted/50">
       <div className="container mx-auto px-4 py-8">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
@@ -123,7 +125,7 @@ export default function PdfToWordPage() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <motion.div 
+          <motion.div
             variants={container}
             initial="hidden"
             animate="show"
@@ -210,13 +212,15 @@ export default function PdfToWordPage() {
                           </div>
                         )}
 
-                        {/* Action Buttons */}
-                        <div className="flex justify-center pt-4">
+                        <div className="flex justify-center pt-4 flex-col items-center">
+                          <div className="mb-4">
+                            <TurnstileWidget onVerify={setToken} />
+                          </div>
                           {!convertedFile ? (
                             <Button
                               size="lg"
                               onClick={() => handleConvert(selectedFile)}
-                              disabled={!!operationId}
+                              disabled={!!operationId || !token}
                               className="w-full sm:w-auto min-w-[200px] h-12 text-lg font-medium bg-gradient-to-r from-blue-600 to-indigo-600 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                             >
                               {operationId === 'loading' ? (
@@ -250,9 +254,9 @@ export default function PdfToWordPage() {
                                   </p>
                                 </div>
                               </div>
-                              <Button 
-                                size="lg" 
-                                onClick={handleDownload} 
+                              <Button
+                                size="lg"
+                                onClick={handleDownload}
                                 className="w-full h-12 text-lg font-medium bg-green-600 hover:bg-green-700 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                               >
                                 <FileText className="mr-2 h-5 w-5" />
@@ -307,7 +311,7 @@ export default function PdfToWordPage() {
             </motion.div>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             variants={container}
             initial="hidden"
             animate="show"

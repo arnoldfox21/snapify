@@ -13,6 +13,7 @@ import { ResultCard } from "@/components/social-media/result-card";
 import { InstructionCard } from "@/components/social-media/instruction-card";
 import { FeatureCard } from "@/components/social-media/feature-card";
 import { FAQCard } from "@/components/social-media/faq-card";
+import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 
 interface DownloadState {
   result?: InstagramDownloadResult;
@@ -30,6 +31,8 @@ export default function InstagramDownloaderPage() {
   const handleProgress = (progress: DownloadItem) => {
     setDownloadState(prev => ({ ...prev, progress }));
   };
+
+  const [token, setToken] = useState<string>("");
 
   // Handle download initiation
   const handleDownload = async () => {
@@ -85,6 +88,7 @@ export default function InstagramDownloaderPage() {
       const result = await instagramDownloader.mutateAsync({
         url: url.trim(),
         options,
+        token,
         onProgress: handleProgress
       });
 
@@ -144,6 +148,10 @@ export default function InstagramDownloaderPage() {
               <p className="text-xs text-muted-foreground ml-1">
                 Supports: Posts, Reels, IGTV, Stories
               </p>
+
+              <div className="flex justify-center mt-4">
+                <TurnstileWidget onVerify={setToken} />
+              </div>
             </div>
           </CardContent>
         </Card>

@@ -4,9 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Copy, Loader2, RefreshCw } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { marked } from "marked";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 
 import { LucideIcon } from "lucide-react";
 
@@ -17,7 +18,7 @@ interface AiToolLayoutProps {
   iconColor?: string;
   iconBgColor?: string;
   inputComponent: React.ReactNode;
-  onGenerate: () => void;
+  onGenerate: (token: string) => void;
   result?: string | string[] | null;
   isLoading: boolean;
   isError: boolean;
@@ -41,6 +42,7 @@ export default function AiToolLayout({
   resultTitle = "Generated Content",
   copyable = true,
 }: AiToolLayoutProps) {
+  const [token, setToken] = useState<string>("");
 
   useEffect(() => {
     if (isError && error) {
@@ -69,12 +71,12 @@ export default function AiToolLayout({
     <div className="container mx-auto px-4 py-12 min-h-screen bg-transparent">
       {/* Header Section with subtle gradient */}
       <div className="relative mb-12 text-center max-w-4xl mx-auto space-y-4">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-primary/5 via-purple-500/5 to-primary/5 blur-3xl opacity-50 rounded-[3rem]" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-primary/5 via-purple-500/5 to-primary/5 blur-3xl opacity-50 rounded-[3rem]" />
 
         <div className={`inline-flex p-4 rounded-2xl mb-4 ${iconBgColor} shadow-sm ring-1 ring-black/5`}>
           <Icon className={`h-10 w-10 ${iconColor}`} />
         </div>
-        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-300">
+        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-linear-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-300">
           {title}
         </h1>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
@@ -94,9 +96,13 @@ export default function AiToolLayout({
             <CardContent className="space-y-8 p-6 md:p-8">
               {inputComponent}
 
+              <div className="flex justify-center">
+                <TurnstileWidget onVerify={setToken} />
+              </div>
+
               <Button
-                onClick={onGenerate}
-                disabled={isLoading}
+                onClick={() => onGenerate(token)}
+                disabled={isLoading || !token}
                 className="w-full text-lg h-14 font-semibold shadow-lg transition-all hover:scale-[1.01] hover:shadow-xl bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 text-white border-0"
               >
                 {isLoading ? (

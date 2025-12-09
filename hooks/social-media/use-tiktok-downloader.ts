@@ -20,12 +20,13 @@ export interface TikTokDownloadResult {
 
 interface TikTokDownloadVariables {
   url: string;
+  token: string;
   onProgress?: (progress: DownloadItem) => void;
 }
 
 export function useTikTokDownloader(): UseMutationResult<TikTokDownloadResult, Error, TikTokDownloadVariables> {
   return useMutation({
-    mutationFn: async ({ url, onProgress }: TikTokDownloadVariables) => {
+    mutationFn: async ({ url, onProgress, token }: TikTokDownloadVariables) => {
       // Validate URL
       const validation = validateUrl(url);
       if (!validation.isValid && !url.includes('tiktok')) {
@@ -56,7 +57,7 @@ export function useTikTokDownloader(): UseMutationResult<TikTokDownloadResult, E
 
       try {
         const { downloadMedia } = await import("@/app/actions/social-media");
-        const result = await downloadMedia(url);
+        const result = await downloadMedia(url, token);
 
         if (onProgress) {
           onProgress({

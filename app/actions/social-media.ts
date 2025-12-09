@@ -19,7 +19,7 @@ export interface MediaDownloadResult {
   error?: string;
 }
 
-export async function downloadMedia(url: string): Promise<MediaDownloadResult> {
+export async function downloadMedia(url: string, token: string): Promise<MediaDownloadResult> {
   try {
     if (!url) {
       return { success: false, error: "URL is required" };
@@ -32,7 +32,7 @@ export async function downloadMedia(url: string): Promise<MediaDownloadResult> {
         'Content-Type': 'application/json',
         'User-Agent': USER_AGENT,
       },
-      body: JSON.stringify({ url }),
+      body: JSON.stringify({ url, token }),
     });
 
     const data = await response.json();

@@ -11,6 +11,8 @@ import { useImageConvert } from "@/hooks/file-tools/use-image-convert";
 import { useFileDownloader } from "@/hooks/use-file-downloader";
 import { motion, AnimatePresence } from "framer-motion";
 
+import { TurnstileWidget } from "@/components/ui/turnstile-widget";
+
 const supportedFormats = [
   { value: "jpg", label: "JPEG", extension: ".jpg" },
   { value: "png", label: "PNG", extension: ".png" },
@@ -38,7 +40,8 @@ const item = {
 export default function ImageConverterPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [outputFormat, setOutputFormat] = useState("jpg");
-  
+  const [token, setToken] = useState<string>("");
+
   const convertMutation = useImageConvert();
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -51,18 +54,18 @@ export default function ImageConverterPage() {
 
   const handleConvert = () => {
     if (!selectedFile) return;
-    convertMutation.mutate({ file: selectedFile, format: outputFormat });
+    convertMutation.mutate({ file: selectedFile, format: outputFormat, token });
   };
 
   const { downloadFile, isDownloading } = useFileDownloader();
 
   const handleDownload = async () => {
     if (!convertMutation.data) return;
-    
+
     // The downloadUrl is already a blob URL from the hook
     const downloadUrl = convertMutation.data.downloadUrl;
     const filename = convertMutation.data.filename;
-    
+
     try {
       await downloadFile(downloadUrl, filename);
     } catch (error) {
@@ -80,7 +83,7 @@ export default function ImageConverterPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background to-muted/50">
       <div className="container mx-auto px-4 py-8">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
@@ -100,7 +103,7 @@ export default function ImageConverterPage() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <motion.div 
+          <motion.div
             variants={container}
             initial="hidden"
             animate="show"
@@ -203,13 +206,18 @@ export default function ImageConverterPage() {
                               </SelectContent>
                             </Select>
                           </div>
-                          
+
+
+                          <div className="flex justify-center my-4">
+                            <TurnstileWidget onVerify={setToken} />
+                          </div>
+
                           <div className="flex items-end">
                             {!convertMutation.isSuccess ? (
                               <Button
                                 size="lg"
                                 onClick={handleConvert}
-                                disabled={convertMutation.isPending}
+                                disabled={convertMutation.isPending || !token}
                                 className="w-full h-12 text-lg font-medium bg-gradient-to-r from-blue-600 to-purple-600 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                               >
                                 {convertMutation.isPending ? (
@@ -225,9 +233,9 @@ export default function ImageConverterPage() {
                                 )}
                               </Button>
                             ) : (
-                              <Button 
-                                size="lg" 
-                                onClick={handleDownload} 
+                              <Button
+                                size="lg"
+                                onClick={handleDownload}
                                 disabled={isDownloading}
                                 className="w-full h-12 text-lg font-medium bg-green-600 hover:bg-green-700 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                               >
@@ -311,7 +319,7 @@ export default function ImageConverterPage() {
             </motion.div>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             variants={container}
             initial="hidden"
             animate="show"

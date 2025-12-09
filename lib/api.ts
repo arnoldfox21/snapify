@@ -332,7 +332,7 @@ const apiClient = new ApiClient();
 
 // PDF operations
 export const pdfApi = {
-  convertToWord: async (file: File): Promise<{
+  convertToWord: async (file: File, token: string): Promise<{
     success: boolean;
     filename: string;
     size: number;
@@ -342,7 +342,8 @@ export const pdfApi = {
     try {
       const { blob, filename: responseFilename } = await apiClient.uploadFileBlob(
         API_ENDPOINTS.pdf.toWord,
-        file
+        file,
+        { token }
       );
 
       // Determine filename
@@ -364,7 +365,7 @@ export const pdfApi = {
     }
   },
 
-  compress: async (file: File, quality?: 'low' | 'medium' | 'high'): Promise<{
+  compress: async (file: File, quality: 'low' | 'medium' | 'high' | undefined, token: string): Promise<{
     success: boolean;
     filename: string;
     originalSize: number;
@@ -378,7 +379,7 @@ export const pdfApi = {
       const { blob, filename: responseFilename, headers } = await apiClient.uploadFileBlob(
         API_ENDPOINTS.pdf.compress,
         file,
-        quality ? { quality } : undefined
+        { quality, token }
       );
 
       const filename = responseFilename || DOWNLOAD_TEMPLATES.pdfCompressed(file.name);
@@ -402,7 +403,7 @@ export const pdfApi = {
     }
   },
 
-  merge: async (files: File[]): Promise<{
+  merge: async (files: File[], token: string): Promise<{
     success: boolean;
     filename: string;
     filesMerged: number;
@@ -413,7 +414,8 @@ export const pdfApi = {
     try {
       const { blob, filename: responseFilename, headers } = await apiClient.uploadFilesBlob(
         API_ENDPOINTS.pdf.merge,
-        files
+        files,
+        { token }
       );
 
       const filename = responseFilename || DOWNLOAD_TEMPLATES.pdfMerged();
@@ -431,7 +433,6 @@ export const pdfApi = {
       throw error;
     }
   },
-
 };
 
 

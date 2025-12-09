@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Upload, Merge, Download, Loader2, X, Plus, FileText, GripVertical, CheckCircle2, Shield, Zap } from "lucide-react";
+import { ArrowLeft, Merge, Download, Loader2, X, Plus, FileText, GripVertical, CheckCircle2, Shield, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePdfMerge } from "@/hooks/file-tools/use-pdf-merge";
 import { useFileSaver } from "@/hooks/file-tools/use-file-saver";
 import { motion, AnimatePresence } from "framer-motion";
+import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 
 const container = {
   hidden: { opacity: 0 },
@@ -26,7 +27,8 @@ const item = {
 
 export default function MergePdfPage() {
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
-  
+  const [token, setToken] = useState<string>("");
+
   const mergeMutation = usePdfMerge();
   const { saveFile } = useFileSaver();
 
@@ -61,12 +63,12 @@ export default function MergePdfPage() {
 
   const handleMerge = () => {
     if (selectedFiles.length < 2) return;
-    mergeMutation.mutate({ files: selectedFiles });
+    mergeMutation.mutate({ files: selectedFiles, token });
   };
 
   const handleDownload = () => {
     if (!mergeMutation.data) return;
-    
+
     saveFile(mergeMutation.data.data, {
       filename: mergeMutation.data.filename,
       contentType: 'application/pdf'
@@ -83,7 +85,7 @@ export default function MergePdfPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background to-muted/50">
       <div className="container mx-auto px-4 py-8">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
@@ -103,7 +105,7 @@ export default function MergePdfPage() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <motion.div 
+          <motion.div
             variants={container}
             initial="hidden"
             animate="show"
@@ -214,12 +216,15 @@ export default function MergePdfPage() {
                           <Button variant="outline" onClick={handleReset} className="sm:w-auto w-full">
                             Clear All
                           </Button>
-                          <div className="flex-1 flex gap-4">
+                          <div className="flex-1 flex flex-col gap-4">
+                            <div className="flex justify-center">
+                              <TurnstileWidget onVerify={setToken} />
+                            </div>
                             {!mergeMutation.isSuccess ? (
                               <Button
                                 size="lg"
                                 onClick={handleMerge}
-                                disabled={selectedFiles.length < 2 || mergeMutation.isPending}
+                                disabled={selectedFiles.length < 2 || mergeMutation.isPending || !token}
                                 className="flex-1 bg-gradient-to-r from-red-600 to-orange-600 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                               >
                                 {mergeMutation.isPending ? (
@@ -235,9 +240,9 @@ export default function MergePdfPage() {
                                 )}
                               </Button>
                             ) : (
-                              <Button 
-                                size="lg" 
-                                onClick={handleDownload} 
+                              <Button
+                                size="lg"
+                                onClick={handleDownload}
                                 className="flex-1 bg-green-600 hover:bg-green-700 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                               >
                                 <Download className="mr-2 h-5 w-5" />
@@ -298,7 +303,7 @@ export default function MergePdfPage() {
             </motion.div>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             variants={container}
             initial="hidden"
             animate="show"
@@ -312,7 +317,7 @@ export default function MergePdfPage() {
                 <CardContent>
                   <div className="space-y-4">
                     <div className="flex gap-4">
-                      <div className="w-8 h-8 bg-red-100 dark:bg-red-900/50 rounded-full flex items-center justify-center flex-shrink-0 text-sm font-bold text-red-600 dark:text-red-400">1</div>
+                      <div className="w-8 h-8 bg-red-100 dark:bg-red-900/50 rounded-full flex items-center justify-center shrink-0 text-sm font-bold text-red-600 dark:text-red-400">1</div>
                       <div>
                         <div className="font-medium mb-1">Upload Files</div>
                         <div className="text-sm text-muted-foreground">Select 2 or more PDF files you want to combine</div>

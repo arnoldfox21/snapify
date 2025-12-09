@@ -16,12 +16,12 @@ export default function CommentGeneratorPage() {
   const [language, setLanguage] = useState("English");
 
   const mutation = useMutation({
-    mutationFn: (data: { content: string; tone: string; language: string }) =>
+    mutationFn: (data: { content: string; tone: string; language: string; token: string }) =>
       aiService.generateComments(data)
   });
 
-  const handleGenerate = () => {
-    mutation.mutate({ content, tone, language });
+  const handleGenerate = (token: string) => {
+    mutation.mutate({ content, tone, language, token });
   };
 
   const inputComponent = (

@@ -17,12 +17,12 @@ export default function CaptionGeneratorPage() {
   const [language, setLanguage] = useState("English");
 
   const mutation = useMutation({
-    mutationFn: (data: { topic: string; platform: string; tone: string; language: string }) =>
+    mutationFn: (data: { topic: string; platform: string; tone: string; language: string; token: string }) =>
       aiService.generateCaption(data)
   });
 
-  const handleGenerate = () => {
-    mutation.mutate({ topic, platform, tone, language });
+  const handleGenerate = (token: string) => {
+    mutation.mutate({ topic, platform, tone, language, token });
   };
 
   const inputComponent = (

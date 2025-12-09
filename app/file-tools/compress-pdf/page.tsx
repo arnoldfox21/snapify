@@ -11,6 +11,7 @@ import { ACCEPT_ATTRIBUTES } from "@/lib/constants";
 import { usePdfCompression } from "@/hooks/file-tools/use-pdf-compression";
 import { useFileSaver } from "@/hooks/file-tools/use-file-saver";
 import { motion, AnimatePresence } from "framer-motion";
+import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 
 const container = {
   hidden: { opacity: 0 },
@@ -30,6 +31,7 @@ const item = {
 export default function CompressPdfPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [compressionLevel, setCompressionLevel] = useState("medium");
+  const [token, setToken] = useState<string>("");
 
   const compressMutation = usePdfCompression();
   const { saveFile } = useFileSaver();
@@ -44,7 +46,7 @@ export default function CompressPdfPage() {
 
   const handleCompress = () => {
     if (!selectedFile) return;
-    compressMutation.mutate({ file: selectedFile, quality: compressionLevel });
+    compressMutation.mutate({ file: selectedFile, quality: compressionLevel, token });
   };
 
   const handleDownload = () => {
@@ -72,9 +74,9 @@ export default function CompressPdfPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-muted/50">
+    <div className="min-h-screen bg-linear-to-br from-background to-muted/50">
       <div className="container mx-auto px-4 py-8">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
@@ -85,7 +87,7 @@ export default function CompressPdfPage() {
               Back to File Tools
             </Link>
           </Button>
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-cyan-600">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-linear-to-r from-blue-600 to-cyan-600">
             PDF Compressor
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl">
@@ -94,7 +96,7 @@ export default function CompressPdfPage() {
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <motion.div 
+          <motion.div
             variants={container}
             initial="hidden"
             animate="show"
@@ -191,37 +193,42 @@ export default function CompressPdfPage() {
                             </Select>
                           </div>
 
-                          <div className="flex items-end">
-                            {!compressMutation.data ? (
-                              <Button
-                                size="lg"
-                                onClick={handleCompress}
-                                disabled={compressMutation.isPending}
-                                className="w-full h-12 text-lg font-medium bg-gradient-to-r from-blue-600 to-cyan-600 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
-                              >
-                                {compressMutation.isPending ? (
-                                  <>
-                                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                                    Compressing...
-                                  </>
-                                ) : (
-                                  <>
-                                    <Gauge className="mr-2 h-5 w-5" />
-                                    Compress PDF
-                                  </>
-                                )}
-                              </Button>
-                            ) : (
-                              <Button 
-                                size="lg" 
-                                onClick={handleDownload} 
-                                className="w-full h-12 text-lg font-medium bg-green-600 hover:bg-green-700 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
-                              >
-                                <Download className="mr-2 h-5 w-5" />
-                                Download Compressed
-                              </Button>
-                            )}
-                          </div>
+                        </div>
+
+                        <div className="flex justify-center my-4">
+                          <TurnstileWidget onVerify={setToken} />
+                        </div>
+
+                        <div className="flex items-end">
+                          {!compressMutation.data ? (
+                            <Button
+                              size="lg"
+                              onClick={handleCompress}
+                              disabled={compressMutation.isPending || !token}
+                              className="w-full h-12 text-lg font-medium bg-linear-to-r from-blue-600 to-cyan-600 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
+                            >
+                              {compressMutation.isPending ? (
+                                <>
+                                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                                  Compressing...
+                                </>
+                              ) : (
+                                <>
+                                  <Gauge className="mr-2 h-5 w-5" />
+                                  Compress PDF
+                                </>
+                              )}
+                            </Button>
+                          ) : (
+                            <Button
+                              size="lg"
+                              onClick={handleDownload}
+                              className="w-full h-12 text-lg font-medium bg-green-600 hover:bg-green-700 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
+                            >
+                              <Download className="mr-2 h-5 w-5" />
+                              Download Compressed
+                            </Button>
+                          )}
                         </div>
 
                         {compressMutation.data && (
@@ -288,7 +295,7 @@ export default function CompressPdfPage() {
             </motion.div>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             variants={container}
             initial="hidden"
             animate="show"
@@ -316,7 +323,7 @@ export default function CompressPdfPage() {
             </motion.div>
 
             <motion.div variants={item}>
-              <Card className="border shadow-md bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-950/30 dark:to-cyan-950/30">
+              <Card className="border shadow-md bg-linear-to-br from-blue-50 to-cyan-50 dark:from-blue-950/30 dark:to-cyan-950/30">
                 <CardHeader>
                   <CardTitle className="text-lg">Pro Tips</CardTitle>
                 </CardHeader>
