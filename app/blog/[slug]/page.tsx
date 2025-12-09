@@ -86,8 +86,7 @@ export default async function BlogPostPage({ params }: Props) {
     getCategories(),
     getTags(),
   ]);
-
-  if (!post) notFound();
+  console.log(post)
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 font-sans">
@@ -96,11 +95,11 @@ export default async function BlogPostPage({ params }: Props) {
         data={{
           "@context": "https://schema.org",
           "@type": "BlogPosting",
-          headline: post.title,
-          image: post.featured_image ? [post.featured_image] : [],
-          datePublished: post.published_at,
-          dateModified: post.published_at,
-          description: post.excerpt,
+          headline: post?.title,
+          image: post?.featured_image ? [post.featured_image] : [],
+          datePublished: post?.published_at,
+          dateModified: post?.published_at,
+          description: post?.excerpt,
           author: {
             "@type": "Organization",
             name: "Snapify Team",
