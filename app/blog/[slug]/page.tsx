@@ -16,15 +16,12 @@ export const dynamicParams = true; // Allow rendering pages not found in generat
 
 // 1. Generate Static Params for SSG
 export async function generateStaticParams() {
-  console.log("Generating static params...");
   try {
     const { data: posts } = await getAllBlogPosts(1, 100);
-    console.log(`Found ${posts?.length || 0} posts for static generation`);
     return posts.map((post) => ({
       slug: post.slug,
     }));
   } catch (error) {
-    console.error("Error in generateStaticParams:", error);
     return [];
   }
 }
