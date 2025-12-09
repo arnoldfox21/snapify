@@ -1,42 +1,67 @@
-"use client";
-
-import { useBlogPost, useCategories, useTags, Category, Tag } from "@/hooks/use-blog";
+import { getBlogPost, getAllBlogPosts, getAllCategories, getAllTags } from "@/lib/api/blog";
 import { AdSlot } from "@/components/ads/AdSlot";
 import Image from "next/image";
-import { Loader2, Calendar, Tag as TagIcon, Folder, User, Clock, ChevronRight, Home } from "lucide-react";
-import { useParams } from "next/navigation";
+import { Calendar, Tag as TagIcon, Folder, User, Clock, ChevronRight, Home } from "lucide-react";
 import { format } from "date-fns";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { notFound } from "next/navigation";
+import { Metadata } from "next";
 
-export default function BlogDetailPage() {
-  const { slug } = useParams();
-  const { data: post, isLoading, error } = useBlogPost(slug as string);
-  const { data: categories = [] } = useCategories();
-  const { data: tags = [] } = useTags();
+// 1. Generate Static Params for SSG
+export async function generateStaticParams() {
+  const { data: posts } = await getAllBlogPosts(1, 100); // Fetch first 100 posts for static generation
+  return posts.map((post) => ({
+    slug: post.slug,
+  }));
+}
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col">
-        <div className="flex-1 flex justify-center items-center">
-          <Loader2 className="w-10 h-10 animate-spin text-primary" />
-        </div>
-      </div>
-    );
+// 2. Generate Metadata for SEO
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getBlogPost(slug);
+
+  if (!post) {
+    return {
+      title: "Post Not Found",
+    };
   }
 
-  if (error || !post) {
-    return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col justify-center items-center text-center p-4">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">Post not found</h1>
-        <p className="text-muted-foreground mb-6">The article you are looking for does not exist or has been removed.</p>
-        <Link href="/blog" className="text-primary hover:underline">
-          &larr; Back to Blog
-        </Link>
-      </div>
-    );
+  return {
+    title: post.title,
+    description: post.excerpt,
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: "article",
+      publishedTime: post.published_at,
+      authors: ["Admin"], // Or post.author_id if you have name mapping
+      images: post.featured_image ? [post.featured_image] : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: post.featured_image ? [post.featured_image] : [],
+    },
+  };
+}
+
+// 3. Server Component
+export default async function BlogDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+
+  // Parallel fetching for performance
+  const postData = getBlogPost(slug);
+  const categoriesData = getAllCategories();
+  const tagsData = getAllTags();
+
+  const [post, categories, tags] = await Promise.all([postData, categoriesData, tagsData]);
+
+  if (!post) {
+    notFound();
   }
 
   return (
@@ -167,7 +192,7 @@ export default function BlogDetailPage() {
                 </CardHeader>
                 <CardContent className="pt-4">
                   <ul className="space-y-1">
-                    {categories.map((cat: Category) => (
+                    {categories.map((cat) => (
                       <li key={cat.id}>
                         <Link
                           href={`/blog?category=${cat.id}`}
@@ -192,7 +217,7 @@ export default function BlogDetailPage() {
                 </CardHeader>
                 <CardContent className="pt-4">
                   <div className="flex flex-wrap gap-2">
-                    {tags.map((tag: Tag) => (
+                    {tags.map((tag) => (
                       <Link key={tag.id} href={`/blog?tag=${tag.id}`}>
                         <Badge
                           variant="secondary"
