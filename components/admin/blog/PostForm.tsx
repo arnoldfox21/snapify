@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,7 +19,7 @@ interface PostFormProps {
 }
 
 export function PostForm({ initialData, isCustomEdit }: PostFormProps) {
-  const { createPost, updatePost, categories, tags, isCreatingPost, isUpdatingPost } = useAdminBlog();
+  const { createPost, updatePost, categories, tags, isCreatingPost, isUpdatingPost, uploadImage } = useAdminBlog();
   const router = useRouter();
 
   const [formData, setFormData] = useState({
@@ -59,6 +59,27 @@ export function PostForm({ initialData, isCustomEdit }: PostFormProps) {
     });
   };
 
+
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!e.target.files || e.target.files.length === 0) return;
+
+    const file = e.target.files[0];
+    setSelectedFile(file);
+
+    // Create preview URL
+    const previewUrl = URL.createObjectURL(file);
+    setFormData(prev => ({ ...prev, featured_image: previewUrl }));
+  };
+
+  const handleRemoveImage = () => {
+    setSelectedFile(null);
+    setFormData(prev => ({ ...prev, featured_image: "" }));
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -68,19 +89,36 @@ export function PostForm({ initialData, isCustomEdit }: PostFormProps) {
     }
 
     try {
+      let imageUrl = formData.featured_image;
+
+      // If there's a new file selected, upload it first
+      if (selectedFile) {
+        const result = await uploadImage(selectedFile);
+        imageUrl = result.url;
+      }
+
+      // Check if we are using a blob URL (preview) but no file selected (shouldn't happen if logic is correct, but safe check)
+      // If imageUrl starts with blob: and we don't have selectedFile, it means something is wrong or we shouldn't send it.
+      // But we update imageUrl above.
+
+      const finalData = {
+        ...formData,
+        featured_image: imageUrl
+      };
+
       if (initialData && isCustomEdit) {
-        await updatePost({ id: initialData.id, data: formData });
+        await updatePost({ id: initialData.id, data: finalData });
       } else {
-        await createPost(formData);
+        await createPost(finalData);
       }
       router.push("/admin/blog/posts");
     } catch (error) {
       console.error(error);
+      toast.error("Failed to save post");
     }
   };
 
   const isSaving = isCreatingPost || isUpdatingPost;
-
   return (
     <form onSubmit={handleSubmit} className="space-y-8 max-w-4xl">
       <div className="flex items-center gap-4 mb-6">
@@ -177,13 +215,37 @@ export function PostForm({ initialData, isCustomEdit }: PostFormProps) {
 
         {/* Featured Image */}
         <div className="space-y-2">
-          <Label htmlFor="image">Featured Image URL</Label>
+          <Label htmlFor="image">Featured Image</Label>
           <Input
-            id="image"
-            value={formData.featured_image}
-            onChange={e => setFormData({ ...formData, featured_image: e.target.value })}
-            placeholder="https://..."
+            type="file"
+            accept="image/*"
+            onChange={handleFileChange}
+            ref={fileInputRef}
+            className="cursor-pointer"
+            disabled={isSaving}
           />
+
+          {formData.featured_image && (
+            <div className="mt-4 relative group w-fit">
+              <div className="relative rounded-md overflow-hidden border">
+                <img
+                  src={formData.featured_image}
+                  alt="Preview"
+                  className="h-48 w-auto object-cover"
+                />
+              </div>
+              <Button
+                type="button"
+                variant="destructive"
+                size="sm"
+                className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity"
+                onClick={handleRemoveImage}
+              >
+                Remove
+              </Button>
+              <p className="text-xs text-muted-foreground mt-1 truncate max-w-[300px]">{formData.featured_image}</p>
+            </div>
+          )}
         </div>
 
         {/* Content - Rich Text Editor Replacement (Textarea for now) */}
@@ -224,3 +286,4 @@ export function PostForm({ initialData, isCustomEdit }: PostFormProps) {
     </form>
   );
 }
+

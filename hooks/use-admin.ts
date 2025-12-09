@@ -208,6 +208,15 @@ export const useAdminBlog = () => {
     onError: (error: any) => toast.error(error.response?.data?.error || "Failed")
   });
 
+  const uploadImage = async (file: File) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    const { data } = await adminApi.post('/upload', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    });
+    return data;
+  };
+
   return {
     posts: postsQuery.data?.data || [], // Handle pagination structure if needed
     isLoadingPosts: postsQuery.isLoading,
@@ -221,6 +230,7 @@ export const useAdminBlog = () => {
     deleteCategory: deleteCategoryMutation.mutateAsync,
     isCreatingPost: createPostMutation.isPending,
     isUpdatingPost: updatePostMutation.isPending,
+    uploadImage,
   };
 };
 

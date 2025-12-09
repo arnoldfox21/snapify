@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { format } from "date-fns";
 import { BlogPost } from "@/hooks/use-blog";
 import { Calendar, User } from "lucide-react";
@@ -12,10 +13,12 @@ export function BlogCard({ post }: BlogCardProps) {
     <div className="group flex flex-col h-full bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden hover:shadow-md transition-shadow">
       {post.featured_image && (
         <div className="relative h-48 w-full overflow-hidden">
-          <img
+          <Image
             src={post.featured_image}
             alt={post.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            fill
+            className="object-cover group-hover:scale-105 transition-transform duration-300"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
         </div>
       )}
