@@ -32,17 +32,22 @@ const base = API_URLS.default
 console.log(base)
 async function getPost(slug: string): Promise<BlogPost | null> {
   const res = await fetch(`${base}/api/blog/posts?slug=${slug}`);
-  console.log(res)
+
+  if (!res.ok) return null;
   return res.json();
 }
 
 async function getCategories(): Promise<Category[]> {
   const res = await fetch(`${base}/api/blog/categories`);
+
+  if (!res.ok) return [];
   return res.json();
 }
 
 async function getTags(): Promise<Tag[]> {
   const res = await fetch(`${base}/api/blog/tags`);
+
+  if (!res.ok) return [];
   return res.json();
 }
 
@@ -86,7 +91,7 @@ export default async function BlogPostPage({ params }: Props) {
     getCategories(),
     getTags(),
   ]);
-
+  console.log(post)
   if (!post) notFound();
 
   return (
