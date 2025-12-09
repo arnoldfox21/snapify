@@ -1,47 +1,132 @@
-"use client";
-
-import { useBlogPost, useCategories, useTags, Category, Tag } from "@/hooks/use-blog";
+import { Metadata } from 'next';
+import apiClient from '@/lib/api';
 import { AdSlot } from "@/components/ads/AdSlot";
+import { JsonLd } from '@/components/seo/JsonLd';
 import Image from "next/image";
-import { Loader2, Calendar, Tag as TagIcon, Folder, User, Clock, ChevronRight, Home } from "lucide-react";
-import { useParams } from "next/navigation";
+import { Calendar, Tag as TagIcon, Folder, User, Clock, ChevronRight, Home } from "lucide-react";
 import { format } from "date-fns";
-import React from "react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { notFound } from 'next/navigation';
+import { BlogPost, Category, Tag } from '@/hooks/use-blog';
 
-export default function BlogDetailPage() {
-  const { slug } = useParams();
-  const { data: post, isLoading, error } = useBlogPost(slug as string);
-  const { data: categories = [] } = useCategories();
-  const { data: tags = [] } = useTags();
+export const dynamic = 'force-dynamic';
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col">
-        <div className="flex-1 flex justify-center items-center">
-          <Loader2 className="w-10 h-10 animate-spin text-primary" />
-        </div>
-      </div>
-    );
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+
+async function getPost(slug: string): Promise<BlogPost | null> {
+  try {
+    // First try the specific slug endpoint
+    try {
+      const res = await apiClient.request<BlogPost>(`/api/blog/posts/${slug}`) as any;
+
+      if (res && (res.slug || res.id)) return res as BlogPost;
+      if (res.data) return res.data as BlogPost;
+
+      return res as BlogPost;
+    } catch (err) {
+    }
+
+    const res = await apiClient.request<BlogPost>(`/api/blog/posts?slug=${slug}`) as any;
+
+    if (res && (res.slug || res.title)) {
+      return res as BlogPost;
+    }
+    if (Array.isArray(res)) return res[0] as BlogPost;
+    const data = res.data;
+    if (Array.isArray(data)) return data[0] as BlogPost;
+    if (data && (data.slug || data.title)) return data as BlogPost;
+
+    return (data || res) as BlogPost;
+  } catch (error) {
+    console.error("Failed to fetch post", error);
+    return null;
+  }
+}
+
+async function getCategories(): Promise<Category[]> {
+  try {
+    const res = await apiClient.request<Category[]>('/api/blog/categories');
+    return res.data || [];
+  } catch (error) {
+    return [];
+  }
+}
+
+async function getTags(): Promise<Tag[]> {
+  try {
+    const res = await apiClient.request<Tag[]>('/api/blog/tags');
+    return res.data || [];
+  } catch (error) {
+    return [];
+  }
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getPost(slug);
+
+  if (!post) {
+    return {
+      title: 'Post Not Found | Snapify',
+    };
   }
 
-  if (error || !post) {
-    return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col justify-center items-center text-center p-4">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">Post not found</h1>
-        <p className="text-muted-foreground mb-6">The article you are looking for does not exist or has been removed.</p>
-        <Link href="/blog" className="text-primary hover:underline">
-          &larr; Back to Blog
-        </Link>
-      </div>
-    );
+  return {
+    title: `${post.title} | Snapify Blog`,
+    description: post.excerpt,
+    openGraph: {
+      type: 'article',
+      title: post.title,
+      description: post.excerpt,
+      images: post.featured_image ? [{ url: post.featured_image }] : [],
+      publishedTime: post.published_at,
+      authors: ['Snapify Team'],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description: post.excerpt,
+      images: post.featured_image ? [post.featured_image] : [],
+    },
+  };
+}
+
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
+
+  // Parallel fetching for performance
+  const [post, categories, tags] = await Promise.all([
+    getPost(slug),
+    getCategories(),
+    getTags()
+  ]);
+
+  if (!post) {
+    notFound();
   }
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 font-sans">
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: post.title,
+        image: post.featured_image ? [post.featured_image] : [],
+        datePublished: post.published_at,
+        dateModified: post.published_at,
+        description: post.excerpt,
+        author: {
+          '@type': 'Organization',
+          name: 'Snapify Team'
+        }
+      }} />
+
       {/* Breadcrumb Navigation */}
       <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -56,7 +141,7 @@ export default function BlogDetailPage() {
             {post.categories && (
               <>
                 <ChevronRight className="w-4 h-4 mx-2" />
-                <Link href={`/blog?category=${post.categories.id}`} className="hover:text-primary transition-colors">
+                <Link href={`/blog?category=${post.categories?.id}`} className="hover:text-primary transition-colors">
                   {post.categories.name}
                 </Link>
               </>
