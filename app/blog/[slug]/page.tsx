@@ -1,5 +1,6 @@
 import { getBlogPost, getAllBlogPosts, getAllCategories, getAllTags } from "@/lib/api/blog";
 import { AdSlot } from "@/components/ads/AdSlot";
+import ClientOnly from "@/components/ClientOnly";
 import Image from "next/image";
 import { Calendar, Tag as TagIcon, Folder, User, Clock, ChevronRight, Home } from "lucide-react";
 import { format } from "date-fns";
@@ -120,7 +121,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
                 <Separator orientation="vertical" className="h-4 hidden sm:block" />
                 <div className="flex items-center gap-2">
                   <Calendar className="w-4 h-4" />
-                  <time dateTime={post.published_at}>
+                  <time dateTime={post.published_at} suppressHydrationWarning>
                     {post.published_at ? format(new Date(post.published_at), 'MMMM d, yyyy') : 'Draft'}
                   </time>
                 </div>
@@ -157,7 +158,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
             </div>
 
             {/* Ad Slot - Content Bottom */}
-            <div className="mt-12">
+            <ClientOnly>
               <div className="mt-12">
                 <AdSlot
                   placementKey="landscape"
@@ -165,7 +166,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
                   className="w-full bg-gray-50 dark:bg-gray-900/50 rounded-lg p-6 border border-dashed border-gray-200 dark:border-gray-800 flex justify-center"
                 />
               </div>
-            </div>
+            </ClientOnly>
 
           </article>
 
@@ -175,13 +176,15 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
             <div className="lg:sticky lg:top-24 space-y-8">
 
               {/* NEW Ad Slot - Sidebar Square (1:1) */}
-              <div className="flex justify-center">
-                <AdSlot
-                  placementKey="square"
-                  type="square"
-                  className="w-[300px] h-[300px] bg-gray-100 dark:bg-gray-800 rounded-md flex items-center justify-center text-muted-foreground text-sm"
-                />
-              </div>
+              <ClientOnly>
+                <div className="flex justify-center">
+                  <AdSlot
+                    placementKey="square"
+                    type="square"
+                    className="w-[300px] h-[300px] bg-gray-100 dark:bg-gray-800 rounded-md flex items-center justify-center text-muted-foreground text-sm"
+                  />
+                </div>
+              </ClientOnly>
 
               {/* Categories Widget */}
               <Card className="shadow-sm border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
@@ -233,9 +236,11 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
               </Card>
 
               {/* Ad Slot - Sidebar Bottom (Optional) */}
-              <div className="flex justify-center my-4">
-                <AdSlot placementKey="square" />
-              </div>
+              <ClientOnly>
+                <div className="flex justify-center my-4">
+                  <AdSlot placementKey="square" />
+                </div>
+              </ClientOnly>
 
             </div>
           </aside>

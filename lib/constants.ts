@@ -187,7 +187,8 @@ export const DOWNLOAD_TEMPLATES = {
 
 // API base URLs
 export const API_URLS = {
-  default: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001',
+  default: process.env.NEXT_PUBLIC_API_URL,
+  ssr: 'https://api.snapify.cloud',
   local: 'http://localhost:3001'
 } as const;
 

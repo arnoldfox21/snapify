@@ -2,7 +2,6 @@
 
 
 import { useActiveAds } from "@/hooks/use-ads";
-
 interface AdSlotProps {
   placementKey: string;
   className?: string;
