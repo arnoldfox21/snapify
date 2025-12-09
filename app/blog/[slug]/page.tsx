@@ -20,20 +20,15 @@ type Props = {
 
 import { API_URLS } from '@/lib/constants';
 
-// Custom SSR fetcher to avoid ApiClient issues
 async function fetchServerData<T>(endpoint: string): Promise<T | null> {
-  // Use explicit backend URL for SSR to avoid loopback issues
   const baseUrl = API_URLS.default;
-  // Ensure we hit the backend directly if possible, or fallback to configured URL
-  // If running in Docker/Container, localhost might refer to container, so specific handling might be needed
-  // For now, assuming localhost:3001 is the backend.
   const url = `${baseUrl}${endpoint}`;
 
   console.log(`[SSR] Fetching: ${url}`);
 
   try {
     const res = await fetch(url, {
-      cache: 'no-store', // Disable cache for fresh data
+      cache: 'no-store',
       headers: {
         'Content-Type': 'application/json',
       }
@@ -41,7 +36,6 @@ async function fetchServerData<T>(endpoint: string): Promise<T | null> {
 
     if (!res.ok) {
       console.error(`[SSR] Failed to fetch ${url}: ${res.status} ${res.statusText}`);
-      // Try to read error text if possible
       const text = await res.text();
       console.error(`[SSR] Response: ${text.slice(0, 100)}...`);
       return null;
@@ -56,20 +50,11 @@ async function fetchServerData<T>(endpoint: string): Promise<T | null> {
 }
 
 async function getPost(slug: string): Promise<BlogPost | null> {
-  // Try fetching by specific slug endpoint first
-  let post = await fetchServerData<BlogPost>(`/api/blog/posts/${slug}`);
 
-  // If not found or specific format issue, try query param fallback
-  if (!post) {
-    const posts = await fetchServerData<BlogPost[]>(`/api/blog/posts?slug=${slug}`);
-    if (Array.isArray(posts) && posts.length > 0) {
-      post = posts[0];
-    } else if (posts && (posts as any).slug) {
-      post = posts;
-    }
-  }
+  const post = await fetchServerData<BlogPost>(`/api/blog/posts?slug=${slug}`);
 
-  return post;
+
+  return post || null;
 }
 
 async function getCategories(): Promise<Category[]> {
