@@ -8,7 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAdminBlog } from "@/hooks/use-admin";
 import { useRouter } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Wand2, Loader2 } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
@@ -19,7 +20,7 @@ interface PostFormProps {
 }
 
 export function PostForm({ initialData, isCustomEdit }: PostFormProps) {
-  const { createPost, updatePost, categories, tags, isCreatingPost, isUpdatingPost, uploadImage } = useAdminBlog();
+  const { createPost, updatePost, categories, tags, isCreatingPost, isUpdatingPost, uploadImage, isUploading, generateBlogPost } = useAdminBlog();
   const router = useRouter();
 
   const [formData, setFormData] = useState({
@@ -57,6 +58,42 @@ export function PostForm({ initialData, isCustomEdit }: PostFormProps) {
         return { ...prev, tags: [...currentTags, tagId] };
       }
     });
+  };
+
+  // AI Generation State
+  const [showAiInput, setShowAiInput] = useState(false);
+  const [aiTopic, setAiTopic] = useState("");
+  const [aiLanguage, setAiLanguage] = useState("English");
+  const [isGenerating, setIsGenerating] = useState(false);
+
+  const handleGenerateContent = async () => {
+    if (!aiTopic) return;
+    setIsGenerating(true);
+    try {
+      const data = await generateBlogPost(aiTopic, aiLanguage);
+      if (!data.success) throw new Error(data.error || "Failed to generate");
+
+      const generated = data.data;
+
+      setFormData(prev => ({
+        ...prev,
+        title: generated.title,
+        slug: generated.slug,
+        excerpt: generated.excerpt,
+        content: generated.content,
+        meta_title: generated.meta_title,
+        meta_description: generated.meta_description,
+        tags: []
+      }));
+
+      toast.success("Content generated successfully!");
+      setShowAiInput(false);
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to generate content");
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
 
@@ -97,10 +134,6 @@ export function PostForm({ initialData, isCustomEdit }: PostFormProps) {
         imageUrl = result.url;
       }
 
-      // Check if we are using a blob URL (preview) but no file selected (shouldn't happen if logic is correct, but safe check)
-      // If imageUrl starts with blob: and we don't have selectedFile, it means something is wrong or we shouldn't send it.
-      // But we update imageUrl above.
-
       const finalData = {
         ...formData,
         featured_image: imageUrl
@@ -118,7 +151,7 @@ export function PostForm({ initialData, isCustomEdit }: PostFormProps) {
     }
   };
 
-  const isSaving = isCreatingPost || isUpdatingPost;
+  const isSaving = isCreatingPost || isUpdatingPost || isUploading;
   return (
     <form onSubmit={handleSubmit} className="space-y-8 max-w-4xl">
       <div className="flex items-center gap-4 mb-6">
@@ -131,6 +164,66 @@ export function PostForm({ initialData, isCustomEdit }: PostFormProps) {
       </div>
 
       <div className="grid gap-6 p-6 border rounded-lg bg-card">
+        {/* AI Generation Toggle */}
+        <div className="flex items-center justify-between p-4 border rounded-lg bg-muted/30">
+          <div className="space-y-0.5">
+            <Label className="text-base">AI Auto-Generate</Label>
+            <p className="text-sm text-muted-foreground">Automatically generate content based on a topic.</p>
+          </div>
+          <Switch
+            checked={showAiInput}
+            onCheckedChange={setShowAiInput}
+          />
+        </div>
+
+        {/* AI Input Section */}
+        {showAiInput && (
+          <div className="p-4 border rounded-lg bg-indigo-50/50 space-y-4 animate-in fade-in slide-in-from-top-4">
+            <div className="grid md:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label>Topic / Title Idea</Label>
+                <Input
+                  value={aiTopic}
+                  onChange={(e) => setAiTopic(e.target.value)}
+                  placeholder="e.g. The Future of AI in Web Development"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label>Language</Label>
+                <Select value={aiLanguage} onValueChange={setAiLanguage}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="English">English</SelectItem>
+                    <SelectItem value="Indonesian">Indonesian</SelectItem>
+                    <SelectItem value="Spanish">Spanish</SelectItem>
+                    <SelectItem value="French">French</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <Button
+              type="button"
+              onClick={handleGenerateContent}
+              disabled={isGenerating || !aiTopic}
+              className="w-full"
+            >
+              {isGenerating ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Generating Content...
+                </>
+              ) : (
+                <>
+                  <Wand2 className="mr-2 h-4 w-4" />
+                  Generate Post Content
+                </>
+              )}
+            </Button>
+          </div>
+        )}
+
         {/* Title & Slug */}
         <div className="grid md:grid-cols-2 gap-4">
           <div className="space-y-2">
@@ -279,7 +372,7 @@ export function PostForm({ initialData, isCustomEdit }: PostFormProps) {
         <div className="flex justify-end gap-4 pt-4">
           <Button type="button" variant="outline" onClick={() => router.back()}>Cancel</Button>
           <Button type="submit" disabled={isSaving}>
-            {isSaving ? 'Saving...' : (initialData ? 'Update Post' : 'Create Post')}
+            {isUploading ? 'Uploading Image...' : (isSaving ? 'Saving...' : (initialData ? 'Update Post' : 'Create Post'))}
           </Button>
         </div>
       </div>
