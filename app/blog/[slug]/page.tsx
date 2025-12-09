@@ -19,20 +19,18 @@ type Props = {
 };
 
 
-async function getPost(slug: string): Promise<BlogPost | null> {
+async function getPost(slug: string): Promise<BlogPost | any> {
   try {
     // First try the specific slug endpoint
     try {
       const res = await apiClient.request<BlogPost>(`/api/blog/posts?slug=${slug}`) as any;
 
-      return res || null;
+      return res;
     } catch (error) {
-      console.error("Failed to fetch post", error);
-      return null;
+      return error;
     }
   } catch (error) {
-    console.error("Failed to fetch post", error);
-    return null;
+    return error;
   }
 }
 
@@ -93,7 +91,7 @@ export default async function BlogPostPage({ params }: Props) {
     getCategories(),
     getTags()
   ]);
-
+  console.log(post, categories, tags);
   if (!post) {
     notFound();
   }
