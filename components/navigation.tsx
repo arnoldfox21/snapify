@@ -124,7 +124,7 @@ export default function Navigation() {
   };
 
   return (
-    <header className="relative lg:sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 dark:bg-gray-800 backdrop-blur supports-backdrop-filter:bg-background/60">
+    <header className="relative lg:sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 dark:bg-purple-600 backdrop-blur supports-backdrop-filter:bg-background/60">
       <div className="container mx-auto w-full px-10 py-4 flex items-center justify-between">
         {/* Logo - Left positioned */}
         <Link href="/" className="flex items-center space-x-2">
