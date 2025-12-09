@@ -346,7 +346,7 @@ export const pdfApi = {
       );
 
       // Determine filename
-      let filename = responseFilename || DOWNLOAD_TEMPLATES.pdfConverted(file.name);
+      const filename = responseFilename || DOWNLOAD_TEMPLATES.pdfConverted(file.name);
 
       if (blob.size === 0) {
         throw new ApiError('Server returned empty file');
@@ -381,7 +381,7 @@ export const pdfApi = {
         quality ? { quality } : undefined
       );
 
-      let filename = responseFilename || DOWNLOAD_TEMPLATES.pdfCompressed(file.name);
+      const filename = responseFilename || DOWNLOAD_TEMPLATES.pdfCompressed(file.name);
 
       const originalSize = parseInt(headers.get('X-Original-Size') || '0', 10);
       const compressedSize = parseInt(headers.get('X-Compressed-Size') || '0', 10);
@@ -416,7 +416,7 @@ export const pdfApi = {
         files
       );
 
-      let filename = responseFilename || DOWNLOAD_TEMPLATES.pdfMerged();
+      const filename = responseFilename || DOWNLOAD_TEMPLATES.pdfMerged();
       const filesMerged = parseInt(headers.get('X-Files-Merged') || files.length.toString());
 
       return {
