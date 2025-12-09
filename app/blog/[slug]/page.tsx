@@ -11,12 +11,22 @@ import { Separator } from "@/components/ui/separator";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 
+export const dynamicParams = true; // Allow rendering pages not found in generateStaticParams
+
+
 // 1. Generate Static Params for SSG
 export async function generateStaticParams() {
-  const { data: posts } = await getAllBlogPosts(1, 100); // Fetch first 100 posts for static generation
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
+  console.log("Generating static params...");
+  try {
+    const { data: posts } = await getAllBlogPosts(1, 100);
+    console.log(`Found ${posts?.length || 0} posts for static generation`);
+    return posts.map((post) => ({
+      slug: post.slug,
+    }));
+  } catch (error) {
+    console.error("Error in generateStaticParams:", error);
+    return [];
+  }
 }
 
 // 2. Generate Metadata for SEO

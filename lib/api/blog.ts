@@ -56,7 +56,7 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
     const data = await res.json();
     return data;
   } catch (error) {
-    console.error(`Error fetching blog post ${slug}:`, error);
+    console.error(`Error fetching blog post ${slug} from ${API_URLS.ssr}/api/blog/posts/${slug}:`, error);
     return null;
   }
 }
