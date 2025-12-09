@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import apiClient from '@/lib/api';
 import { AdSlot } from "@/components/ads/AdSlot";
 import { JsonLd } from '@/components/seo/JsonLd';
 import Image from "next/image";
@@ -19,39 +18,68 @@ type Props = {
 };
 
 
-async function getPost(slug: string): Promise<BlogPost | null> {
-  try {
-    // First try the specific slug endpoint
-    try {
-      const res = await apiClient.request<BlogPost>(`/api/blog/posts?slug=${slug}`) as any;
+import { API_URLS } from '@/lib/constants';
 
-      return res;
-    } catch (error) {
-      console.error("Failed to fetch post", error);
+// Custom SSR fetcher to avoid ApiClient issues
+async function fetchServerData<T>(endpoint: string): Promise<T | null> {
+  // Use explicit backend URL for SSR to avoid loopback issues
+  const baseUrl = API_URLS.default;
+  // Ensure we hit the backend directly if possible, or fallback to configured URL
+  // If running in Docker/Container, localhost might refer to container, so specific handling might be needed
+  // For now, assuming localhost:3001 is the backend.
+  const url = `${baseUrl}${endpoint}`;
+
+  console.log(`[SSR] Fetching: ${url}`);
+
+  try {
+    const res = await fetch(url, {
+      cache: 'no-store', // Disable cache for fresh data
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    });
+
+    if (!res.ok) {
+      console.error(`[SSR] Failed to fetch ${url}: ${res.status} ${res.statusText}`);
+      // Try to read error text if possible
+      const text = await res.text();
+      console.error(`[SSR] Response: ${text.slice(0, 100)}...`);
       return null;
     }
+
+    const data = await res.json();
+    return data;
   } catch (error) {
-    console.error("Failed to fetch post", error);
+    console.error(`[SSR] Error fetching ${url}:`, error);
     return null;
   }
 }
 
-async function getCategories(): Promise<Category[]> {
-  try {
-    const res = await apiClient.request<Category[]>('/api/blog/categories');
-    return res.data || [];
-  } catch (error) {
-    return [];
+async function getPost(slug: string): Promise<BlogPost | null> {
+  // Try fetching by specific slug endpoint first
+  let post = await fetchServerData<BlogPost>(`/api/blog/posts/${slug}`);
+
+  // If not found or specific format issue, try query param fallback
+  if (!post) {
+    const posts = await fetchServerData<BlogPost[]>(`/api/blog/posts?slug=${slug}`);
+    if (Array.isArray(posts) && posts.length > 0) {
+      post = posts[0];
+    } else if (posts && (posts as any).slug) {
+      post = posts;
+    }
   }
+
+  return post;
+}
+
+async function getCategories(): Promise<Category[]> {
+  const data = await fetchServerData<Category[]>('/api/blog/categories');
+  return Array.isArray(data) ? data : [];
 }
 
 async function getTags(): Promise<Tag[]> {
-  try {
-    const res = await apiClient.request<Tag[]>('/api/blog/tags');
-    return res.data || [];
-  } catch (error) {
-    return [];
-  }
+  const data = await fetchServerData<Tag[]>('/api/blog/tags');
+  return Array.isArray(data) ? data : [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
