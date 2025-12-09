@@ -29,7 +29,6 @@ type Props = {
 };
 
 const base = API_URLS.default
-console.log(base)
 async function getPost(slug: string): Promise<BlogPost | null> {
   const res = await fetch(`${base}/api/blog/posts?slug=${slug}`);
 
@@ -79,10 +78,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// -------------------------------
-// Page Component
-// -------------------------------
-
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
 
@@ -91,7 +86,7 @@ export default async function BlogPostPage({ params }: Props) {
     getCategories(),
     getTags(),
   ]);
-  console.log(post)
+
   if (!post) notFound();
 
   return (
