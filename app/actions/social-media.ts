@@ -58,6 +58,16 @@ export async function downloadMedia(url: string): Promise<MediaDownloadResult> {
 
   } catch (error: any) {
     console.error("Download error:", error);
+
+    // Check if it's a JSON parse error, indicating HTML response
+    if (error instanceof SyntaxError && error.message.includes('JSON')) {
+      console.error("Received HTML instead of JSON. Likely 404 (wrong API URL) or Cloudflare block.");
+      return {
+        success: false,
+        error: "Server connection failed. Please check API configuration."
+      };
+    }
+
     return {
       success: false,
       error: error.message || "An unexpected error occurred during download."

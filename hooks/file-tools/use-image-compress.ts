@@ -33,11 +33,6 @@ export function useImageCompress() {
       // Create object URL
       const downloadUrl = URL.createObjectURL(blob);
 
-      // Calculate stats (optional, as response headers might be missing if relying on blob only,
-      // but uploadFileBlob returns headers so we can parse them if needed.
-      // However, current apiClient.uploadFileBlob returns { blob, filename, headers }.
-      // So we can extract stats easily!)
-
       const responseFilename = filename || `compressed-image.${format === 'auto' ? file.type.split('/')[1] : format}`;
       const compressedSize = blob.size;
       const originalSize = file.size;
@@ -54,9 +49,6 @@ export function useImageCompress() {
         compressionRatio: compressionRatio > 0 ? compressionRatio : 0, // Ensure non-negative ratio
         format: format === 'auto' ? file.type.split('/')[1] : format
       };
-    },
-    onSuccess: (data) => {
-      toast.success(`Image compressed successfully! Saved ${data.compressionRatio}%`);
     },
     onError: (error) => {
       console.error('❌ Compression error:', error);

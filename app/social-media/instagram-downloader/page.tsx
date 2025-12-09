@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useInstagramDownloader, InstagramDownloadResult } from "@/hooks/social-media/use-instagram-downloader";
 import { DownloadItem } from "@/components/download-manager/download-manager";
@@ -150,8 +150,8 @@ export default function InstagramDownloaderPage() {
 
         {/* Progress Display */}
         {downloadState.progress && !downloadState.result && (
-          <ProgressCard 
-            status={downloadState.progress.status === 'pending' || downloadState.progress.status === 'paused' ? 'processing' : downloadState.progress.status} 
+          <ProgressCard
+            status={downloadState.progress.status === 'pending' || downloadState.progress.status === 'paused' ? 'processing' : downloadState.progress.status}
             progress={downloadState.progress.progress}
             error={downloadState.progress.error}
             details={{
@@ -171,7 +171,7 @@ export default function InstagramDownloaderPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
         <InstructionCard platform="Instagram" />
-        <FeatureCard 
+        <FeatureCard
           features={[
             "Download Photos & Videos",
             "Save Reels & Stories",
