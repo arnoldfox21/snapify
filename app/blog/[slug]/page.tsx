@@ -23,26 +23,13 @@ async function getPost(slug: string): Promise<BlogPost | null> {
   try {
     // First try the specific slug endpoint
     try {
-      const res = await apiClient.request<BlogPost>(`/api/blog/posts/${slug}`) as any;
+      const res = await apiClient.request<BlogPost>(`/api/blog/posts?slug=${slug}`) as any;
 
-      if (res && (res.slug || res.id)) return res as BlogPost;
-      if (res.data) return res.data as BlogPost;
-
-      return res as BlogPost;
-    } catch (err) {
+      return res || null;
+    } catch (error) {
+      console.error("Failed to fetch post", error);
+      return null;
     }
-
-    const res = await apiClient.request<BlogPost>(`/api/blog/posts?slug=${slug}`) as any;
-
-    if (res && (res.slug || res.title)) {
-      return res as BlogPost;
-    }
-    if (Array.isArray(res)) return res[0] as BlogPost;
-    const data = res.data;
-    if (Array.isArray(data)) return data[0] as BlogPost;
-    if (data && (data.slug || data.title)) return data as BlogPost;
-
-    return (data || res) as BlogPost;
   } catch (error) {
     console.error("Failed to fetch post", error);
     return null;
