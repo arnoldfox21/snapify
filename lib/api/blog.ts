@@ -44,7 +44,7 @@ const REVALIDATE_TIME = 60;
 
 export async function getBlogPost(slug: string): Promise<BlogPost | null> {
   try {
-    const res = await fetch(`${API_URLS.ssr}/api/blog/posts/${slug}`, {
+    const res = await fetch(`${API_URLS.default}/api/blog/posts/${slug}`, {
       next: { revalidate: REVALIDATE_TIME },
       headers: {
         'User-Agent': 'Mozilla/5.0 (compatible; SnapifyBot/1.0)',
@@ -60,14 +60,14 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
     const data = await res.json();
     return data;
   } catch (error) {
-    console.error(`Error fetching blog post ${slug} from ${API_URLS.ssr}/api/blog/posts/${slug}:`, error);
+    console.error(`Error fetching blog post ${slug} from ${API_URLS.default}/api/blog/posts/${slug}:`, error);
     return null;
   }
 }
 
 export async function getAllBlogPosts(page = 1, limit = 100): Promise<BlogListResponse> {
   try {
-    const res = await fetch(`${API_URLS.ssr}/api/blog/posts?page=${page}&limit=${limit}&status=published`, {
+    const res = await fetch(`${API_URLS.default}/api/blog/posts?page=${page}&limit=${limit}&status=published`, {
       next: { revalidate: REVALIDATE_TIME },
       headers: {
         'User-Agent': 'Mozilla/5.0 (compatible; SnapifyBot/1.0)',
@@ -88,7 +88,7 @@ export async function getAllBlogPosts(page = 1, limit = 100): Promise<BlogListRe
 
 export async function getAllCategories(): Promise<Category[]> {
   try {
-    const res = await fetch(`${API_URLS.ssr}/api/blog/categories`, {
+    const res = await fetch(`${API_URLS.default}/api/blog/categories`, {
       next: { revalidate: REVALIDATE_TIME },
       headers: {
         'User-Agent': 'Mozilla/5.0 (compatible; SnapifyBot/1.0)',
@@ -109,7 +109,7 @@ export async function getAllCategories(): Promise<Category[]> {
 
 export async function getAllTags(): Promise<Tag[]> {
   try {
-    const res = await fetch(`${API_URLS.ssr}/api/blog/tags`, {
+    const res = await fetch(`${API_URLS.default}/api/blog/tags`, {
       next: { revalidate: REVALIDATE_TIME },
       headers: {
         'User-Agent': 'Mozilla/5.0 (compatible; SnapifyBot/1.0)',
