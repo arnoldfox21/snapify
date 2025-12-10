@@ -1,5 +1,3 @@
-"use client";
-
 import { useState, useCallback } from "react";
 import { useDropzone } from "react-dropzone";
 import { motion, AnimatePresence } from "framer-motion";
@@ -13,6 +11,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useImageCompress } from "@/hooks/file-tools/use-image-compress";
 import { useFileDownloader } from "@/hooks/use-file-downloader";
 import { cn } from "@/lib/utils";
+import ToolLayout from "@/components/tool-layout";
+import { FeatureCard } from "@/components/social-media/feature-card";
 
 const supportedFormats = [
   { value: "auto", label: "Auto (Keep Original)" },
@@ -85,21 +85,27 @@ export default function CompressImagePage() {
   };
 
   return (
-    <div className="container mx-auto py-12 px-4 max-w-5xl">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center mb-12"
-      >
-        <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-linear-to-r from-blue-600 to-cyan-600 dark:from-blue-400 dark:to-cyan-400">
-          Image Compressor
-        </h1>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Compress your images efficiently while maintaining quality. Support for JPG, PNG, and WebP.
-        </p>
-      </motion.div>
-
-      <div className="grid gap-8 lg:grid-cols-1">
+    <ToolLayout
+      title="Image Compressor"
+      description="Compress your images efficiently while maintaining quality. Support for JPG, PNG, and WebP."
+      icon={ImageIcon}
+      iconBgColor="bg-linear-to-r from-blue-600 to-cyan-600 dark:from-blue-400 dark:to-cyan-400"
+      backHref="/file-tools"
+      backLabel="Back to File Tools"
+      sidebarContent={
+        <FeatureCard
+          features={[
+            "Fast Processing",
+            "Secure Local Processing",
+            "High Quality Output",
+            "Supports JPG, PNG, WebP",
+            "Real-time Preview",
+            "Custom Quality Settings"
+          ]}
+        />
+      }
+    >
+      <div className="space-y-8">
         <Card className="p-6 md:p-8 bg-card/50 backdrop-blur-sm border-muted/50 shadow-xl">
           <AnimatePresence mode="wait">
             {!selectedFile ? (
@@ -149,10 +155,10 @@ export default function CompressImagePage() {
                     </div>
                     <div>
                       <p className="font-medium truncate max-w-[200px] sm:max-w-[300px]">
-                        {selectedFile.name}
+                        {selectedFile?.name}
                       </p>
                       <p className="text-sm text-muted-foreground">
-                        {formatFileSize(selectedFile.size)}
+                        {formatFileSize(selectedFile?.size || 0)}
                       </p>
                     </div>
                   </div>
@@ -199,7 +205,7 @@ export default function CompressImagePage() {
                         <Label>Output Format</Label>
                         <Select
                           value={outputFormat}
-                          onValueChange={(value: never) => setOutputFormat(value)}
+                          onValueChange={(value) => setOutputFormat(value as "auto" | "jpeg" | "png" | "webp")}
                         >
                           <SelectTrigger>
                             <SelectValue placeholder="Select format" />
@@ -306,6 +312,6 @@ export default function CompressImagePage() {
           </AnimatePresence>
         </Card>
       </div>
-    </div>
+    </ToolLayout>
   );
 }

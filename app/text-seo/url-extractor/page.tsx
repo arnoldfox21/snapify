@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, Link as LinkIcon, Copy, Download } from "lucide-react";
+import { Link as LinkIcon, Copy, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { useFileDownloader } from "@/hooks/use-file-downloader";
+import ToolLayout from "@/components/tool-layout";
+import { FeatureCard } from "@/components/social-media/feature-card";
 
 export default function UrlExtractorPage() {
   const [inputText, setInputText] = useState("");
@@ -36,21 +37,26 @@ export default function UrlExtractorPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="mb-8">
-        <Button variant="ghost" asChild className="mb-4">
-          <Link href="/text-seo" className="flex items-center gap-2">
-            <ArrowLeft className="h-4 w-4" />
-            Back to Text & SEO Tools
-          </Link>
-        </Button>
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">URL Extractor</h1>
-        <p className="text-xl text-gray-600 max-w-3xl">
-          Extract and validate URLs from text content.
-        </p>
-      </div>
-
-      <div className="max-w-4xl mx-auto space-y-8">
+    <ToolLayout
+      title="URL Extractor"
+      description="Extract and validate URLs from any text content instantly. Automatically removes duplicates."
+      icon={LinkIcon}
+      backHref="/text-seo"
+      backLabel="Back to Text & SEO Tools"
+      sidebarContent={
+        <FeatureCard
+          features={[
+            "Extract URLs from Text",
+            "Auto-Remove Duplicates",
+            "Bulk Extraction",
+            "Valid URL Detection",
+            "Copy All Links",
+            "Download URL List"
+          ]}
+        />
+      }
+    >
+      <div className="space-y-8">
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -86,14 +92,16 @@ export default function UrlExtractorPage() {
                   <h3 className="text-lg font-medium">
                     Extracted URLs ({extractedUrls.length})
                   </h3>
-                  <Button variant="outline" onClick={handleCopy}>
-                    <Copy className="mr-2 h-4 w-4" />
-                    Copy All
-                  </Button>
-                  <Button onClick={handleDownload} disabled={isDownloading}>
-                    <Download className="mr-2 h-4 w-4" />
-                    {isDownloading ? "Downloading..." : "Download"}
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button variant="outline" onClick={handleCopy}>
+                      <Copy className="mr-2 h-4 w-4" />
+                      Copy All
+                    </Button>
+                    <Button onClick={handleDownload} disabled={isDownloading}>
+                      <Download className="mr-2 h-4 w-4" />
+                      {isDownloading ? "Downloading..." : "Download"}
+                    </Button>
+                  </div>
                 </div>
                 <div className="space-y-2">
                   {extractedUrls.map((url, index) => (
@@ -107,6 +115,6 @@ export default function UrlExtractorPage() {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </ToolLayout>
   );
 }

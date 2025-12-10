@@ -65,7 +65,7 @@ export default function Footer() {
 
           {/* Company & Support */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-center md:text-left">
-            <FooterSection title="Company" links={companyLinks} />
+            <FooterSection title="Information" links={companyLinks} />
             <FooterSection title="Support" links={supportLinks} />
           </div>
         </div>

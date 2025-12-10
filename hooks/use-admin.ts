@@ -398,3 +398,64 @@ export const useAdminAiModels = () => {
     isDeleting: deleteMutation.isPending
   };
 };
+
+export const useAdminAiConfig = () => {
+  const queryClient = useQueryClient();
+
+  // First fetch the stored config to get the API Key
+  const { data: config } = useQuery({
+    queryKey: ["admin", "config"],
+    queryFn: async () => {
+      const { data } = await adminApi.get("/config");
+      return data;
+    },
+  });
+
+  const apiKey = config?.ai_settings?.apiKey;
+
+  // Then fetch key info from OpenRouter using the key
+  const query = useQuery({
+    queryKey: ["admin", "ai-key-status", apiKey],
+    queryFn: async () => {
+      if (!apiKey) return null;
+      try {
+        const response = await fetch("https://openrouter.ai/api/v1/key", {
+          headers: {
+            "Authorization": `Bearer ${apiKey}`
+          }
+        });
+
+        if (!response.ok) throw new Error("Failed to fetch OpenRouter status");
+        return await response.json();
+      } catch (error) {
+        console.error("OpenRouter fetch error:", error);
+        return null;
+      }
+    },
+    enabled: !!apiKey, // Only run if we have a key
+    retry: false
+  });
+
+  const updateIsUpdatingSettingsMutation = useMutation({
+    mutationFn: async (settings: { apiKey?: string; model?: string }) => {
+      const { data } = await adminApi.post("/ai/config", settings);
+      return data;
+    },
+    onSuccess: () => {
+      toast.success("AI Settings updated successfully");
+      queryClient.invalidateQueries({ queryKey: ["admin", "config"] });
+      // If API key was updated, status will refresh automatically via key prop change
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.error || "Failed to update settings");
+    },
+  });
+
+  return {
+    keyInfo: query.data,
+    isLoadingKeyInfo: query.isLoading,
+    updateKey: updateIsUpdatingSettingsMutation.mutateAsync, // Alias for backward compatibility if needed, or replace usage
+    updateSettings: updateIsUpdatingSettingsMutation.mutateAsync,
+    isUpdating: updateIsUpdatingSettingsMutation.isPending
+  };
+};

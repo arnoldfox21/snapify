@@ -111,7 +111,7 @@ export default function TextSeoPage() {
               <span className="text-xl font-bold text-green-600">🚀</span>
             </div>
             <h3 className="font-semibold mb-2">Boost SEO</h3>
-            <p className="text-sm text-muted-foreground">Improve your content's visibility with keyword analysis and optimization.</p>
+            <p className="text-sm text-muted-foreground">Improve your content&apos;s visibility with keyword analysis and optimization.</p>
           </div>
           <div className="text-center">
             <div className="bg-green-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">

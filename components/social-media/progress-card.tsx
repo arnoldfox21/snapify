@@ -1,8 +1,6 @@
-import { CheckCircle, Shield, Loader2, AlertCircle } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
+import { CheckCircle, Loader2, AlertCircle } from "lucide-react";
 
-interface ProgressCardProps {
+export interface ProgressCardProps {
   status: 'idle' | 'connecting' | 'downloading' | 'processing' | 'completed' | 'error';
   progress: number;
   error?: string;
@@ -79,9 +77,8 @@ export function ProgressCard({ status, progress, error, details }: ProgressCardP
         {status !== 'error' && (
           <div className="w-full bg-black/10 rounded-full h-3 mb-4 overflow-hidden">
             <div
-              className={`h-full transition-all duration-500 ease-out ${
-                status === 'completed' ? 'bg-green-500' : 'bg-blue-500'
-              }`}
+              className={`h-full transition-all duration-500 ease-out ${status === 'completed' ? 'bg-green-500' : 'bg-blue-500'
+                }`}
               style={{ width: `${progress}%` }}
             />
           </div>

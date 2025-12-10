@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, TextCursor, Copy, Download } from "lucide-react";
+import { TextCursor, Copy, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { useFileDownloader } from "@/hooks/use-file-downloader";
+import ToolLayout from "@/components/tool-layout";
+import { FeatureCard } from "@/components/social-media/feature-card";
 
 export default function RemoveDuplicatesPage() {
   const [inputText, setInputText] = useState("");
@@ -58,101 +59,104 @@ export default function RemoveDuplicatesPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="mb-8">
-        <Button variant="ghost" asChild className="mb-4">
-          <Link href="/text-seo" className="flex items-center gap-2">
-            <ArrowLeft className="h-4 w-4" />
-            Back to Text & SEO Tools
-          </Link>
-        </Button>
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Remove Duplicate Lines</h1>
-        <p className="text-xl text-gray-600 max-w-3xl">
-          Remove duplicate lines from your text while preserving order or sorting the result.
-        </p>
-      </div>
+    <ToolLayout
+      title="Remove Duplicate Lines"
+      description="Clean up your text by removing duplicate lines instantly. Options for case sensitivity and sorting."
+      icon={TextCursor}
+      backHref="/text-seo"
+      backLabel="Back to Text & SEO Tools"
+      sidebarContent={
+        <FeatureCard
+          features={[
+            "Remove Duplicate Lines",
+            "Case Sensitive Option",
+            "Preserve Order Support",
+            "Line Statistics",
+            "Instant Processing",
+            "Copy & Download Clean Text"
+          ]}
+        />
+      }
+    >
+      <div className="space-y-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <TextCursor className="h-5 w-5" />
+              Remove Duplicates
+            </CardTitle>
+            <CardDescription>
+              Paste your text and remove duplicate lines
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <div>
+              <label className="text-sm font-medium text-gray-700 mb-2 block">
+                Input Text
+              </label>
+              <Textarea
+                value={inputText}
+                onChange={(e) => setInputText(e.target.value)}
+                placeholder="Enter your text with duplicate lines here..."
+                className="min-h-[200px] resize-none"
+              />
+            </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <TextCursor className="h-5 w-5" />
+            <div className="space-y-4">
+              <label className="flex items-center space-x-2">
+                <input
+                  type="checkbox"
+                  checked={caseSensitive}
+                  onChange={(e) => setCaseSensitive(e.target.checked)}
+                  className="rounded border-gray-300"
+                />
+                <span className="text-sm">Case sensitive</span>
+              </label>
+              <label className="flex items-center space-x-2">
+                <input
+                  type="checkbox"
+                  checked={preserveOrder}
+                  onChange={(e) => setPreserveOrder(e.target.checked)}
+                  className="rounded border-gray-300"
+                />
+                <span className="text-sm">Preserve order</span>
+              </label>
+            </div>
+
+            <div className="flex gap-4 justify-center">
+              <Button variant="outline" onClick={handleClear}>
+                Clear
+              </Button>
+              <Button onClick={handleRemoveDuplicates} disabled={!inputText}>
                 Remove Duplicates
-              </CardTitle>
-              <CardDescription>
-                Paste your text and remove duplicate lines
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
+              </Button>
+            </div>
+
+            {outputText && (
               <div>
                 <label className="text-sm font-medium text-gray-700 mb-2 block">
-                  Input Text
+                  Result ({outputText.split('\n').length} unique lines)
                 </label>
                 <Textarea
-                  value={inputText}
-                  onChange={(e) => setInputText(e.target.value)}
-                  placeholder="Enter your text with duplicate lines here..."
-                  className="min-h-[200px] resize-none"
+                  value={outputText}
+                  readOnly
+                  className="min-h-[200px] resize-none bg-gray-50"
                 />
-              </div>
-
-              <div className="space-y-4">
-                <label className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    checked={caseSensitive}
-                    onChange={(e) => setCaseSensitive(e.target.checked)}
-                    className="rounded border-gray-300"
-                  />
-                  <span className="text-sm">Case sensitive</span>
-                </label>
-                <label className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    checked={preserveOrder}
-                    onChange={(e) => setPreserveOrder(e.target.checked)}
-                    className="rounded border-gray-300"
-                  />
-                  <span className="text-sm">Preserve order</span>
-                </label>
-              </div>
-
-              <div className="flex gap-4 justify-center">
-                <Button variant="outline" onClick={handleClear}>
-                  Clear
-                </Button>
-                <Button onClick={handleRemoveDuplicates} disabled={!inputText}>
-                  Remove Duplicates
-                </Button>
-              </div>
-
-              {outputText && (
-                <div>
-                  <label className="text-sm font-medium text-gray-700 mb-2 block">
-                    Result ({outputText.split('\n').length} unique lines)
-                  </label>
-                  <Textarea
-                    value={outputText}
-                    readOnly
-                    className="min-h-[200px] resize-none bg-gray-50"
-                  />
-                  <div className="mt-4 flex gap-4 justify-center">
-                    <Button variant="outline" onClick={handleCopy}>
-                      <Copy className="mr-2 h-4 w-4" />
-                      Copy
-                    </Button>
-                    <Button onClick={handleDownload} disabled={isDownloading}>
-                      <Download className="mr-2 h-4 w-4" />
-                      {isDownloading ? "Downloading..." : "Download"}
-                    </Button>
-                  </div>
+                <div className="mt-4 flex gap-4 justify-center">
+                  <Button variant="outline" onClick={handleCopy}>
+                    <Copy className="mr-2 h-4 w-4" />
+                    Copy
+                  </Button>
+                  <Button onClick={handleDownload} disabled={isDownloading}>
+                    <Download className="mr-2 h-4 w-4" />
+                    {isDownloading ? "Downloading..." : "Download"}
+                  </Button>
                 </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
+              </div>
+            )}
+          </CardContent>
+        </Card>
       </div>
-    </div>
+    </ToolLayout>
   );
 }

@@ -1,19 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, Instagram } from "lucide-react";
+import { Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useInstagramDownloader, InstagramDownloadResult } from "@/hooks/social-media/use-instagram-downloader";
 import { DownloadItem } from "@/components/download-manager/download-manager";
-import { ProgressCard } from "@/components/social-media/progress-card";
+import { ProgressCard, ProgressCardProps } from "@/components/social-media/progress-card";
 import { ResultCard } from "@/components/social-media/result-card";
 import { InstructionCard } from "@/components/social-media/instruction-card";
 import { FeatureCard } from "@/components/social-media/feature-card";
 import { FAQCard } from "@/components/social-media/faq-card";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
+import ToolLayout from "@/components/tool-layout";
 
 interface DownloadState {
   result?: InstagramDownloadResult;
@@ -100,28 +100,29 @@ export default function InstagramDownloaderPage() {
     }
   };
 
-  return (
-    <div className="container mx-auto px-4 py-8 max-w-6xl">
-      <div className="mb-10 text-center">
-        <Button variant="ghost" asChild className="mb-6 hover:bg-transparent p-0">
-          <Link href="/social-media" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
-            <ArrowLeft className="h-4 w-4" />
-            Back to Social Media Tools
-          </Link>
-        </Button>
-        <div className="flex items-center justify-center gap-3 mb-4">
-          <div className="p-3 bg-linear-to-br from-purple-600 to-pink-600 rounded-2xl shadow-lg">
-            <Instagram className="h-8 w-8 text-white" />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-linear-to-r from-purple-600 to-pink-600">
-            Instagram Downloader
-          </h1>
-        </div>
-        <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-          Download Instagram videos, reels, photos, and stories in high quality. Fast, free, and secure.
-        </p>
-      </div>
+  const { progress, result } = downloadState;
 
+  return (
+    <ToolLayout
+      title="Instagram Downloader"
+      description="Download Instagram videos, reels, photos, and stories in high quality. Fast, free, and secure."
+      icon={Instagram}
+      iconBgColor="bg-linear-to-br from-purple-600 to-pink-600"
+      backHref="/social-media"
+      backLabel="Back to Social Media Tools"
+      sidebarContent={
+        <FeatureCard
+          features={[
+            "Download Photos & Videos",
+            "Save Reels & Stories",
+            "High Quality (HD/4K)",
+            "No Watermark",
+            "Fast & Secure",
+            "No Login Required"
+          ]}
+        />
+      }
+    >
       <div className="max-w-3xl mx-auto space-y-8 mb-16">
         <Card className="border-2 shadow-xl">
           <CardContent className="p-6 md:p-8">
@@ -157,41 +158,29 @@ export default function InstagramDownloaderPage() {
         </Card>
 
         {/* Progress Display */}
-        {downloadState.progress && !downloadState.result && (
+        {progress && !result && (
           <ProgressCard
-            status={downloadState.progress.status === 'pending' || downloadState.progress.status === 'paused' ? 'processing' : downloadState.progress.status}
-            progress={downloadState.progress.progress}
-            error={downloadState.progress.error}
+            status={(progress.status === 'pending' || progress.status === 'paused') ? 'processing' : (progress.status as ProgressCardProps['status'])}
+            progress={progress.progress}
+            error={progress.error}
             details={{
-              bytesDownloaded: downloadState.progress.bytesDownloaded,
-              totalBytes: downloadState.progress.totalBytes,
-              speed: downloadState.progress.speed,
-              eta: downloadState.progress.eta
+              bytesDownloaded: progress.bytesDownloaded,
+              totalBytes: progress.totalBytes,
+              speed: progress.speed,
+              eta: progress.eta
             }}
           />
         )}
 
         {/* Result Display */}
-        {downloadState.result && (
-          <ResultCard result={downloadState.result} />
+        {result && (
+          <ResultCard result={result} />
         )}
-      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
         <InstructionCard platform="Instagram" />
-        <FeatureCard
-          features={[
-            "Download Photos & Videos",
-            "Save Reels & Stories",
-            "High Quality (HD/4K)",
-            "No Watermark",
-            "Fast & Secure",
-            "No Login Required"
-          ]}
-        />
-      </div>
 
-      <FAQCard platform="Instagram" />
-    </div>
+        <FAQCard platform="Instagram" />
+      </div>
+    </ToolLayout>
   );
 }

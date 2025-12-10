@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, Hash, Search, Copy, Download, Loader2 } from "lucide-react";
+import { Hash, Search, Copy, Download, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -10,7 +9,8 @@ import { useFileDownloader } from "@/hooks/use-file-downloader";
 import { toast } from "sonner";
 import { useGenerateKeywords } from "@/hooks/use-seo";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
-import { AdSlot } from "@/components/ads/AdSlot";
+import ToolLayout from "@/components/tool-layout";
+import { FeatureCard } from "@/components/social-media/feature-card";
 
 const keywordSuggestions = [
   "web development", "frontend tools", "online converter", "file processor",
@@ -59,23 +59,26 @@ export default function KeywordGeneratorPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="mb-8">
-        <Button variant="ghost" asChild className="mb-4">
-          <Link href="/text-seo" className="flex items-center gap-2">
-            <ArrowLeft className="h-4 w-4" />
-            Back to Text & SEO Tools
-          </Link>
-        </Button>
-        <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">Keyword Generator</h1>
-        <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl">
-          Generate relevant keywords for your content and SEO strategy.
-        </p>
-      </div>
-
-      <div className="max-w-4xl mx-auto space-y-8">
-        <AdSlot placementKey="landscape" type="landscape" className="w-full bg-gray-50 flex justify-center py-4 rounded-lg" />
-
+    <ToolLayout
+      title="Keyword Generator"
+      description="Generate relevant, high-traffic keywords for your content and SEO strategy using advanced AI algorithms."
+      icon={Search}
+      backHref="/text-seo"
+      backLabel="Back to Text & SEO Tools"
+      sidebarContent={
+        <FeatureCard
+          features={[
+            "AI-Powered Suggestions",
+            "SEO Optimized Results",
+            "Real-time Generation",
+            "Copy & Download Support",
+            "Competitor Analysis",
+            "Long-tail Keywords"
+          ]}
+        />
+      }
+    >
+      <div className="space-y-8">
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -135,8 +138,6 @@ export default function KeywordGeneratorPage() {
           </CardContent>
         </Card>
 
-        <AdSlot placementKey="landscape" type="landscape" className="w-full bg-gray-50 flex justify-center py-4 rounded-lg" />
-
         <Card>
           <CardHeader>
             <CardTitle>Popular Keyword Ideas</CardTitle>
@@ -157,6 +158,6 @@ export default function KeywordGeneratorPage() {
           </CardContent>
         </Card>
       </div>
-    </div>
+    </ToolLayout>
   );
 }

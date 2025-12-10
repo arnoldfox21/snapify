@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, CaseSensitive, Copy, Download, RefreshCw } from "lucide-react";
+import { CaseSensitive, Copy, Download, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import ToolLayout from "@/components/tool-layout";
+import { FeatureCard } from "@/components/social-media/feature-card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const caseTypes = [
@@ -89,114 +90,25 @@ export default function CaseConverterPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="mb-8">
-        <Button variant="ghost" asChild className="mb-4">
-          <Link href="/text-seo" className="flex items-center gap-2">
-            <ArrowLeft className="h-4 w-4" />
-            Back to Text & SEO Tools
-          </Link>
-        </Button>
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">Case Converter</h1>
-        <p className="text-xl text-gray-600 max-w-3xl">
-          Convert text between different case formats including uppercase, lowercase, title case, and programming conventions.
-        </p>
-      </div>
+    <ToolLayout
+      title="Case Converter"
+      description="Convert text between different case formats including uppercase, lowercase, title case, and programming conventions."
+      icon={CaseSensitive}
+      backHref="/text-seo"
+      backLabel="Back to Text & SEO Tools"
+      sidebarContent={
+        <>
+          <FeatureCard
+            features={[
+              "8 Case Formats Supported",
+              "Programming Case Conversion",
+              "Instant Live Preview",
+              "Swap Input/Output",
+              "Copy & Download Result",
+              "Preserves Special Characters"
+            ]}
+          />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <CaseSensitive className="h-5 w-5" />
-                Text Converter
-              </CardTitle>
-              <CardDescription>
-                Enter your text and select a case format to convert
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div>
-                <label className="text-sm font-medium text-gray-700 mb-2 block">
-                  Input Text
-                </label>
-                <Textarea
-                  value={inputText}
-                  onChange={(e) => setInputText(e.target.value)}
-                  placeholder="Enter your text here to convert case..."
-                  className="min-h-[200px] resize-none"
-                />
-              </div>
-
-              <div>
-                <label className="text-sm font-medium text-gray-700 mb-2 block">
-                  Case Format
-                </label>
-                <Select value={selectedCase} onValueChange={setSelectedCase}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {caseTypes.map((caseType) => (
-                      <SelectItem key={caseType.value} value={caseType.value}>
-                        <div>
-                          <div className="font-medium">{caseType.label}</div>
-                          <div className="text-xs text-gray-500">{caseType.description}</div>
-                        </div>
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="flex gap-4 justify-center">
-                <Button variant="outline" onClick={handleClear}>
-                  Clear All
-                </Button>
-                <Button
-                  size="lg"
-                  onClick={handleConvert}
-                  disabled={!inputText}
-                  className="min-w-[200px]"
-                >
-                  <RefreshCw className="mr-2 h-4 w-4" />
-                  Convert Case
-                </Button>
-              </div>
-
-              {outputText && (
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <label className="text-sm font-medium text-gray-700">
-                      Converted Text
-                    </label>
-                    <Button variant="ghost" size="sm" onClick={handleSwap}>
-                      <RefreshCw className="mr-2 h-4 w-4" />
-                      Swap
-                    </Button>
-                  </div>
-                  <Textarea
-                    value={outputText}
-                    readOnly
-                    className="min-h-[200px] resize-none bg-gray-50"
-                  />
-                  <div className="mt-4 flex gap-4 justify-center">
-                    <Button variant="outline" onClick={handleCopy}>
-                      <Copy className="mr-2 h-4 w-4" />
-                      Copy Result
-                    </Button>
-                    <Button onClick={handleDownload} disabled={isDownloading}>
-                      <Download className="mr-2 h-4 w-4" />
-                      {isDownloading ? "Downloading..." : "Download"}
-                    </Button>
-                  </div>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="space-y-6">
           <Card>
             <CardHeader>
               <CardTitle>Available Cases</CardTitle>
@@ -246,34 +158,100 @@ export default function CaseConverterPage() {
               </div>
             </CardContent>
           </Card>
+        </>
+      }
+    >
+      <div className="space-y-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <CaseSensitive className="h-5 w-5" />
+              Text Converter
+            </CardTitle>
+            <CardDescription>
+              Enter your text and select a case format to convert
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <div>
+              <label className="text-sm font-medium text-gray-700 mb-2 block">
+                Input Text
+              </label>
+              <Textarea
+                value={inputText}
+                onChange={(e) => setInputText(e.target.value)}
+                placeholder="Enter your text here to convert case..."
+                className="min-h-[200px] resize-none"
+              />
+            </div>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Features</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-3">
-                <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-sm">8 case formats</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-sm">Programming conventions</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-sm">Live preview</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                  <span className="text-sm">Swap input/output</span>
-                </li>
-              </ul>
-            </CardContent>
-          </Card>
-        </div>
+            <div>
+              <label className="text-sm font-medium text-gray-700 mb-2 block">
+                Case Format
+              </label>
+              <Select value={selectedCase} onValueChange={setSelectedCase}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {caseTypes.map((caseType) => (
+                    <SelectItem key={caseType.value} value={caseType.value}>
+                      <div>
+                        <div className="font-medium">{caseType.label}</div>
+                        <div className="text-xs text-gray-500">{caseType.description}</div>
+                      </div>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex gap-4 justify-center">
+              <Button variant="outline" onClick={handleClear}>
+                Clear All
+              </Button>
+              <Button
+                size="lg"
+                onClick={handleConvert}
+                disabled={!inputText}
+                className="min-w-[200px]"
+              >
+                <RefreshCw className="mr-2 h-4 w-4" />
+                Convert Case
+              </Button>
+            </div>
+
+            {outputText && (
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <label className="text-sm font-medium text-gray-700">
+                    Converted Text
+                  </label>
+                  <Button variant="ghost" size="sm" onClick={handleSwap}>
+                    <RefreshCw className="mr-2 h-4 w-4" />
+                    Swap
+                  </Button>
+                </div>
+                <Textarea
+                  value={outputText}
+                  readOnly
+                  className="min-h-[200px] resize-none bg-gray-50"
+                />
+                <div className="mt-4 flex gap-4 justify-center">
+                  <Button variant="outline" onClick={handleCopy}>
+                    <Copy className="mr-2 h-4 w-4" />
+                    Copy Result
+                  </Button>
+                  <Button onClick={handleDownload} disabled={isDownloading}>
+                    <Download className="mr-2 h-4 w-4" />
+                    {isDownloading ? "Downloading..." : "Download"}
+                  </Button>
+                </div>
+              </div>
+            )}
+          </CardContent>
+        </Card>
       </div>
-    </div>
+    </ToolLayout>
   );
 }

@@ -17,11 +17,9 @@ export function AdSlot({ placementKey, className = "", type = "square" }: AdSlot
   useEffect(() => {
     if (!containerRef.current || !adCode) return;
 
-    // Hapus script lama
     const oldScripts = containerRef.current.querySelectorAll("script");
     oldScripts.forEach(script => script.remove());
 
-    // Buat temporary container untuk parsing script
     const temp = document.createElement("div");
     temp.innerHTML = adCode;
 
@@ -30,17 +28,14 @@ export function AdSlot({ placementKey, className = "", type = "square" }: AdSlot
     scripts.forEach(oldScript => {
       const newScript = document.createElement("script");
 
-      // Copy attribute (type, src, dll)
       [...oldScript.attributes].forEach(attr => {
         newScript.setAttribute(attr.name, attr.value);
       });
 
-      // Copy script content
       if (oldScript.innerHTML) {
         newScript.innerHTML = oldScript.innerHTML;
       }
 
-      // append sebagai script asli ke container
       containerRef.current?.appendChild(newScript);
     });
 
