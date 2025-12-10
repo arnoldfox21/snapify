@@ -10,6 +10,7 @@ import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import ToolLayout from "@/components/tool-layout";
 
 import { LucideIcon } from "lucide-react";
+import { TURNSFILE_API_KEY } from "@/lib/constants";
 
 interface AiToolLayoutProps {
   title: string;
@@ -67,11 +68,12 @@ export default function AiToolLayout({
     }
   };
 
-  // We are using UnifiedToolLayout now, so we don't need to manually define the grid here
-  // But AiToolLayout has a specific "Advertisement" section in logic? 
-  // UnifiedToolLayout handles AdSlot automatically in the sidebar.
-  // AiToolLayout was putting AdSlot in sidebar.
-  // So we just pass the main content as children.
+  const getDisabledState = () => {
+    if (isLoading) return true;
+    if (!token && TURNSFILE_API_KEY) return true;
+
+    return false;
+  };
 
   return (
     <ToolLayout
@@ -98,7 +100,7 @@ export default function AiToolLayout({
 
           <Button
             onClick={() => onGenerate(token)}
-            disabled={isLoading || !token}
+            disabled={getDisabledState()}
             className="w-full text-lg h-14 font-semibold shadow-lg transition-all hover:scale-[1.01] hover:shadow-xl bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 text-white border-0"
           >
             {isLoading ? (

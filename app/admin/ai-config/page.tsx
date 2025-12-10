@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAdminConfig, useAdminAiModels, useAdminAiConfig, useAdminAiProviders } from "@/hooks/use-admin";
-import { Save, Trash2, Plus, CloudCog, Server } from "lucide-react";
+import { Save, Trash2, Plus, CloudCog, Server, Eye, EyeOff } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
@@ -63,6 +63,7 @@ function AiConfigContent({
   // Provider Form State
   const [isAddProviderOpen, setIsAddProviderOpen] = useState(false);
   const [newProvider, setNewProvider] = useState({ name: "", base_url: "", api_key: "", info_url: "" });
+  const [showApiKey, setShowApiKey] = useState(false);
 
   // Model Form State
   const [newModel, setNewModel] = useState({ label: "", value: "" });
@@ -225,7 +226,21 @@ function AiConfigContent({
                   <div className="grid gap-2">
                     <Label>API Key</Label>
                     <div className="flex gap-2">
-                      <Input type="password" value={apiKey} onChange={(e) => setApiKey(e.target.value)} className="font-mono flex-1" />
+                      <div className="relative flex-1">
+                        <Input
+                          type={showApiKey ? "text" : "password"}
+                          value={apiKey}
+                          onChange={(e) => setApiKey(e.target.value)}
+                          className="font-mono pr-10"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowApiKey(!showApiKey)}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                        >
+                          {showApiKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                        </button>
+                      </div>
                       <Button onClick={handleSaveSettings} disabled={isUpdatingSettings}>
                         <Save className="w-4 h-4 mr-2" /> Save
                       </Button>
