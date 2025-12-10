@@ -110,70 +110,7 @@ export default function ExtractTextPage() {
       iconBgColor="bg-linear-to-r from-green-600 to-teal-600"
       backHref="/file-tools"
       backLabel="Back to File Tools"
-      sidebarContent={
-        <>
-          <FeatureCard
-            features={[
-              "Smart OCR Technology",
-              "Private & Secure",
-              "Multi-Format Export",
-              "Extract from Images & PDF",
-              "Copy to Clipboard",
-              "Instant Preview"
-            ]}
-          />
 
-          <Card className="border shadow-md">
-            <CardHeader>
-              <CardTitle className="text-lg">Supported Files</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
-                  <div className="p-2 bg-red-100 dark:bg-red-900/50 rounded-lg">
-                    <FileText className="h-4 w-4 text-red-600" />
-                  </div>
-                  <div>
-                    <div className="font-medium text-sm">PDF Documents</div>
-                    <div className="text-xs text-muted-foreground">Scanned or digital</div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
-                  <div className="p-2 bg-blue-100 dark:bg-blue-900/50 rounded-lg">
-                    <FileType className="h-4 w-4 text-blue-600" />
-                  </div>
-                  <div>
-                    <div className="font-medium text-sm">Images</div>
-                    <div className="text-xs text-muted-foreground">JPG, PNG, TIFF, BMP</div>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border shadow-md bg-gradient-to-br from-green-50 to-teal-50 dark:from-green-950/30 dark:to-teal-950/30">
-            <CardHeader>
-              <CardTitle className="text-lg">Pro Tips</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-3">
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-green-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>Ensure images are clear and well-lit for best results</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-green-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>For handwritten text, accuracy may vary</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-green-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>Use JSON format for programmatic access to data</span>
-                </li>
-              </ul>
-            </CardContent>
-          </Card>
-        </>
-      }
     >
       <div className="space-y-8">
         <motion.div
@@ -375,6 +312,69 @@ export default function ExtractTextPage() {
             </motion.div>
           )}
         </motion.div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <FeatureCard
+            features={[
+              "Smart OCR Technology",
+              "Private & Secure",
+              "Multi-Format Export",
+              "Extract from Images & PDF",
+              "Copy to Clipboard",
+              "Instant Preview"
+            ]}
+          />
+
+          <Card className="border shadow-md">
+            <CardHeader>
+              <CardTitle className="text-lg">Supported Files</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+                  <div className="p-2 bg-red-100 dark:bg-red-900/50 rounded-lg">
+                    <FileText className="h-4 w-4 text-red-600" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-sm">PDF Documents</div>
+                    <div className="text-xs text-muted-foreground">Scanned or digital</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
+                  <div className="p-2 bg-blue-100 dark:bg-blue-900/50 rounded-lg">
+                    <FileType className="h-4 w-4 text-blue-600" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-sm">Images</div>
+                    <div className="text-xs text-muted-foreground">JPG, PNG, TIFF, BMP</div>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border shadow-md bg-gradient-to-br from-green-50 to-teal-50 dark:from-green-950/30 dark:to-teal-950/30">
+            <CardHeader>
+              <CardTitle className="text-lg">Pro Tips</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3">
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <div className="w-1.5 h-1.5 bg-green-500 rounded-full mt-1.5 shrink-0"></div>
+                  <span>Ensure images are clear and well-lit for best results</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <div className="w-1.5 h-1.5 bg-green-500 rounded-full mt-1.5 shrink-0"></div>
+                  <span>For handwritten text, accuracy may vary</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <div className="w-1.5 h-1.5 bg-green-500 rounded-full mt-1.5 shrink-0"></div>
+                  <span>Use JSON format for programmatic access to data</span>
+                </li>
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </ToolLayout>
   );

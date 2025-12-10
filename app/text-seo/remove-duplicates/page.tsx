@@ -65,18 +65,7 @@ export default function RemoveDuplicatesPage() {
       icon={TextCursor}
       backHref="/text-seo"
       backLabel="Back to Text & SEO Tools"
-      sidebarContent={
-        <FeatureCard
-          features={[
-            "Remove Duplicate Lines",
-            "Case Sensitive Option",
-            "Preserve Order Support",
-            "Line Statistics",
-            "Instant Processing",
-            "Copy & Download Clean Text"
-          ]}
-        />
-      }
+
     >
       <div className="space-y-6">
         <Card>
@@ -156,6 +145,19 @@ export default function RemoveDuplicatesPage() {
             )}
           </CardContent>
         </Card>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <FeatureCard
+            features={[
+              "Remove Duplicate Lines",
+              "Case Sensitive Option",
+              "Preserve Order Support",
+              "Line Statistics",
+              "Instant Processing",
+              "Copy & Download Clean Text"
+            ]}
+          />
+        </div>
       </div>
     </ToolLayout>
   );

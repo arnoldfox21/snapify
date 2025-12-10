@@ -89,41 +89,6 @@ export default function ImageConverterPage() {
       iconBgColor="bg-gradient-to-br from-blue-600 to-purple-600"
       backHref="/file-tools"
       backLabel="Back to File Tools"
-      sidebarContent={
-        <>
-          <FeatureCard
-            features={[
-              "Convert to JPG, PNG, WebP",
-              "High Quality Output",
-              "Batch Processing",
-              "Secure & Private",
-              "No File Size Limit",
-              "Fast Conversion"
-            ]}
-          />
-          <Card className="border shadow-md bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/30 dark:to-indigo-950/30">
-            <CardHeader>
-              <CardTitle className="text-lg">Pro Tips</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-3">
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>Use <strong>WebP</strong> for better compression on the web</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span><strong>PNG</strong> is best for images with transparency</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span><strong>JPG</strong> is ideal for photographs and complex images</span>
-                </li>
-              </ul>
-            </CardContent>
-          </Card>
-        </>
-      }
     >
       <motion.div
         variants={container}
@@ -240,7 +205,7 @@ export default function ImageConverterPage() {
                             size="lg"
                             onClick={handleConvert}
                             disabled={convertMutation.isPending || !token}
-                            className="w-full h-12 text-lg font-medium bg-gradient-to-r from-blue-600 to-purple-600 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
+                            className="w-full h-12 text-lg font-medium bg-linear-to-r from-blue-600 to-purple-600 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                           >
                             {convertMutation.isPending ? (
                               <>
@@ -291,7 +256,7 @@ export default function ImageConverterPage() {
                             <h3 className="font-semibold text-green-800 dark:text-green-300 text-lg mb-2">
                               Conversion Successful!
                             </h3>
-                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
+                            <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-sm">
                               <div className="bg-background/50 p-3 rounded-lg">
                                 <p className="text-muted-foreground text-xs uppercase tracking-wider">Original Size</p>
                                 <p className="font-mono font-medium">{(convertMutation.data.originalSize / 1024).toFixed(2)} KB</p>
@@ -316,7 +281,7 @@ export default function ImageConverterPage() {
           </Card>
         </motion.div>
 
-        <motion.div variants={item} className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <motion.div variants={item} className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
             <div className="bg-blue-100 dark:bg-blue-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
               <Zap className="h-6 w-6 text-blue-600 dark:text-blue-400" />
@@ -340,6 +305,41 @@ export default function ImageConverterPage() {
           </div>
         </motion.div>
       </motion.div>
+
+      <div className="grid md:grid-cols-2 gap-6">
+        <FeatureCard
+          features={[
+            "Convert to PNG, JPG, WebP, GIF",
+            "Maintain Image Quality",
+            "Bulk Conversion Support",
+            "Custom Quality Settings",
+            "No File Size Limit",
+            "Secure Processing"
+          ]}
+        />
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Format Guide</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-2">
+              <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
+                <span><strong>WebP</strong> for better compression on the web</span>
+              </li>
+              <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
+                <span><strong>PNG</strong> is best for images with transparency</span>
+              </li>
+              <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
+                <span><strong>JPG</strong> is ideal for photographs and complex images</span>
+              </li>
+            </ul>
+          </CardContent>
+        </Card>
+      </div>
     </ToolLayout>
   );
 }

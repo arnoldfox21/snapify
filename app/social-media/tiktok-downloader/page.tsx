@@ -96,18 +96,6 @@ export default function TikTokDownloaderPage() {
       iconBgColor="bg-linear-to-br from-black to-gray-800"
       backHref="/social-media"
       backLabel="Back to Social Media Tools"
-      sidebarContent={
-        <FeatureCard
-          features={[
-            "No Watermark",
-            "Original Quality",
-            "Fast Server",
-            "MP4 Format",
-            "Unlimited Downloads",
-            "User Friendly"
-          ]}
-        />
-      }
     >
       <div className="max-w-3xl mx-auto space-y-8 mb-16">
         <Card className="border-2 shadow-xl">
@@ -160,6 +148,16 @@ export default function TikTokDownloaderPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        <FeatureCard
+          features={[
+            "No Watermark",
+            "Original Quality",
+            "Fast Server",
+            "MP4 Format",
+            "Unlimited Downloads",
+            "User Friendly"
+          ]}
+        />
         <InstructionCard platform="TikTok" />
       </div>
 

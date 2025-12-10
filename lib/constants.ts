@@ -156,7 +156,8 @@ export const API_ENDPOINTS = {
     hashGenerator: "/api/developer/hash",
     jwtDecoder: "/api/developer/jwt",
     jsonFormatter: "/api/developer/json",
-    uuidGenerator: "/api/developer/uuid"
+    uuidGenerator: "/api/developer/uuid",
+    regexGenerator: "/api/ai/generate-regex"
   },
   social: {
     instagram: "/api/social/instagram",
@@ -238,7 +239,8 @@ export const TOOL_CATEGORIES = [
       "Base64 Encoder/Decoder",
       "Hash Generator",
       "URL Encoder",
-      "JWT Decoder"
+      "JWT Decoder",
+      "Regex Generator"
     ]
   },
   {

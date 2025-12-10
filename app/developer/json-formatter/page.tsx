@@ -84,66 +84,7 @@ export default function JsonFormatterPage() {
       iconColor="text-blue-600 dark:text-blue-400"
       backHref="/developer"
       backLabel="Back to Developer Tools"
-      sidebarContent={
-        <>
-          <FeatureCard
-            features={[
-              "Syntax Validation",
-              "Pretty Printing",
-              "Minification",
-              "Error Detection",
-              "File Size Stats",
-              "Copy & Download"
-            ]}
-          />
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Statistics</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                <div className="flex justify-between">
-                  <span className="text-sm font-medium">Characters</span>
-                  <span className="text-sm text-muted-foreground">{outputJson.length || 0}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-sm font-medium">Lines</span>
-                  <span className="text-sm text-muted-foreground">{outputJson.split('\n').length || 0}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-sm font-medium">File Size</span>
-                  <span className="text-sm text-muted-foreground">
-                    {(new Blob([outputJson]).size / 1024).toFixed(2)} KB
-                  </span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Keyboard Shortcuts</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span>Format</span>
-                  <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs">Ctrl+Enter</kbd>
-                </div>
-                <div className="flex justify-between">
-                  <span>Clear</span>
-                  <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs">Ctrl+K</kbd>
-                </div>
-                <div className="flex justify-between">
-                  <span>Copy</span>
-                  <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs">Ctrl+C</kbd>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </>
-      }
     >
       <div className="space-y-8">
         <Card className="h-full">
@@ -234,6 +175,65 @@ export default function JsonFormatterPage() {
             )}
           </CardContent>
         </Card>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <FeatureCard
+            features={[
+              "Syntax Validation",
+              "Pretty Printing",
+              "Minification",
+              "Error Detection",
+              "File Size Stats",
+              "Copy & Download"
+            ]}
+          />
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Statistics</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                <div className="flex justify-between">
+                  <span className="text-sm font-medium">Characters</span>
+                  <span className="text-sm text-muted-foreground">{outputJson.length || 0}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-sm font-medium">Lines</span>
+                  <span className="text-sm text-muted-foreground">{outputJson.split('\n').length || 0}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-sm font-medium">File Size</span>
+                  <span className="text-sm text-muted-foreground">
+                    {(new Blob([outputJson]).size / 1024).toFixed(2)} KB
+                  </span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Keyboard Shortcuts</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-2 text-sm">
+                <div className="flex justify-between">
+                  <span>Format</span>
+                  <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs">Ctrl+Enter</kbd>
+                </div>
+                <div className="flex justify-between">
+                  <span>Clear</span>
+                  <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs">Ctrl+K</kbd>
+                </div>
+                <div className="flex justify-between">
+                  <span>Copy</span>
+                  <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs">Ctrl+C</kbd>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </ToolLayout>
   );

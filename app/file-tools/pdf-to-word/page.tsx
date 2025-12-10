@@ -111,42 +111,6 @@ export default function PdfToWordPage() {
       iconBgColor="bg-gradient-to-r from-blue-600 to-indigo-600"
       backHref="/file-tools"
       backLabel="Back to File Tools"
-      sidebarContent={
-        <>
-          <FeatureCard
-            features={[
-              "Fast Conversion",
-              "Secure Local Processing",
-              "Fully Editable Output",
-              "Preserves Formatting",
-              "Maintains Layout",
-              "Extracts Images & Tables",
-              "Support for Scanned PDFs"
-            ]}
-          />
-
-          <Card className="border shadow-md bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/30 dark:to-indigo-950/30">
-            <CardHeader>
-              <CardTitle className="text-lg">Supported Formats</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div className="flex justify-between items-center p-3 bg-background/50 rounded-lg border">
-                  <span className="font-medium text-sm">Input</span>
-                  <span className="text-xs font-mono bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 px-2 py-1 rounded">.PDF</span>
-                </div>
-                <div className="flex justify-center">
-                  <ArrowRight className="h-4 w-4 rotate-90 md:rotate-0 text-muted-foreground" />
-                </div>
-                <div className="flex justify-between items-center p-3 bg-background/50 rounded-lg border">
-                  <span className="font-medium text-sm">Output</span>
-                  <span className="text-xs font-mono bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 px-2 py-1 rounded">.DOCX</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </>
-      }
     >
       <div className="space-y-8">
         <motion.div
@@ -310,6 +274,40 @@ export default function PdfToWordPage() {
             </Card>
           </motion.div>
         </motion.div>
+        <div className="grid md:grid-cols-2 gap-6">
+          <FeatureCard
+            features={[
+              "Fast Conversion",
+              "Secure Local Processing",
+              "Fully Editable Output",
+              "Preserves Formatting",
+              "Maintains Layout",
+              "Extracts Images & Tables",
+              "Support for Scanned PDFs"
+            ]}
+          />
+
+          <Card className="border shadow-md bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/30 dark:to-indigo-950/30">
+            <CardHeader>
+              <CardTitle className="text-lg">Supported Formats</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="flex justify-between items-center p-3 bg-background/50 rounded-lg border">
+                  <span className="font-medium text-sm">Input</span>
+                  <span className="text-xs font-mono bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 px-2 py-1 rounded">.PDF</span>
+                </div>
+                <div className="flex justify-center">
+                  <ArrowRight className="h-4 w-4 rotate-90 md:rotate-0 text-muted-foreground" />
+                </div>
+                <div className="flex justify-between items-center p-3 bg-background/50 rounded-lg border">
+                  <span className="font-medium text-sm">Output</span>
+                  <span className="text-xs font-mono bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 px-2 py-1 rounded">.DOCX</span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </ToolLayout>
   );

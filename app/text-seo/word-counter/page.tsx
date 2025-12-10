@@ -108,18 +108,7 @@ Speaking time: ${stats.speakingTime} min`;
       icon={FileText}
       backHref="/text-seo"
       backLabel="Back to Text & SEO Tools"
-      sidebarContent={
-        <FeatureCard
-          features={[
-            "Real-time Word Counting",
-            "Character Analysis",
-            "Reading Time Estimation",
-            "Speaking Time Calculation",
-            "Readability Scores",
-            "Export Detailed Stats"
-          ]}
-        />
-      }
+
     >
       <div className="space-y-6">
         <Card>
@@ -275,6 +264,19 @@ Speaking time: ${stats.speakingTime} min`;
               </CardContent>
             </Card>
           </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <FeatureCard
+            features={[
+              "Real-time Word Counting",
+              "Character Analysis",
+              "Reading Time Estimation",
+              "Speaking Time Calculation",
+              "Readability Scores",
+              "Export Detailed Stats"
+            ]}
+          />
         </div>
       </div>
     </ToolLayout>

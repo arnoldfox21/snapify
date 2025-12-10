@@ -91,73 +91,7 @@ export default function MergePdfPage() {
       iconBgColor="bg-gradient-to-r from-red-600 to-orange-600"
       backHref="/file-tools"
       backLabel="Back to File Tools"
-      sidebarContent={
-        <>
-          <FeatureCard
-            features={[
-              "Instant File Merging",
-              "Secure Loal Processing",
-              "Drag & Drop Reordering",
-              "Preserves Original Quality",
-              "Supports Mixed Page Sizes",
-              "No File Size Limits"
-            ]}
-          />
 
-          <Card className="border shadow-md">
-            <CardHeader>
-              <CardTitle className="text-lg">How to Use</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div className="flex gap-4">
-                  <div className="w-8 h-8 bg-red-100 dark:bg-red-900/50 rounded-full flex items-center justify-center shrink-0 text-sm font-bold text-red-600 dark:text-red-400">1</div>
-                  <div>
-                    <div className="font-medium mb-1">Upload Files</div>
-                    <div className="text-sm text-muted-foreground">Select 2 or more PDF files you want to combine</div>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="w-8 h-8 bg-red-100 dark:bg-red-900/50 rounded-full flex items-center justify-center flex-shrink-0 text-sm font-bold text-red-600 dark:text-red-400">2</div>
-                  <div>
-                    <div className="font-medium mb-1">Arrange Order</div>
-                    <div className="text-sm text-muted-foreground">Use drag handles or arrows to reorder pages</div>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="w-8 h-8 bg-red-100 dark:bg-red-900/50 rounded-full flex items-center justify-center flex-shrink-0 text-sm font-bold text-red-600 dark:text-red-400">3</div>
-                  <div>
-                    <div className="font-medium mb-1">Merge & Download</div>
-                    <div className="text-sm text-muted-foreground">Click merge to create your single PDF document</div>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border shadow-md bg-gradient-to-br from-red-50 to-orange-50 dark:from-red-950/30 dark:to-orange-950/30">
-            <CardHeader>
-              <CardTitle className="text-lg">Pro Tips</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-3">
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>You can merge PDFs of different page sizes</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>File order determines page order in the final PDF</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>Maximum file size per PDF is 50MB</span>
-                </li>
-              </ul>
-            </CardContent>
-          </Card>
-        </>
-      }
     >
       <div className="space-y-8">
         <motion.div
@@ -333,7 +267,7 @@ export default function MergePdfPage() {
             </Card>
           </motion.div>
 
-          <motion.div variants={item} className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <motion.div variants={item} className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
               <div className="bg-red-100 dark:bg-red-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Zap className="h-6 w-6 text-red-600 dark:text-red-400" />
@@ -349,7 +283,7 @@ export default function MergePdfPage() {
               <p className="text-sm text-muted-foreground">Files are processed locally and never stored</p>
             </div>
             <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
-              <div className="bg-yellow-100 dark:bg-yellow-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="bg-yellow-100 dark:bg-yellow-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 bg-linear-to-r">
                 <FileText className="h-6 w-6 text-yellow-600 dark:text-yellow-400" />
               </div>
               <h3 className="font-semibold mb-2">Preserve Quality</h3>
@@ -357,6 +291,72 @@ export default function MergePdfPage() {
             </div>
           </motion.div>
         </motion.div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <FeatureCard
+            features={[
+              "Instant File Merging",
+              "Secure Loal Processing",
+              "Drag & Drop Reordering",
+              "Preserves Original Quality",
+              "Supports Mixed Page Sizes",
+              "No File Size Limits"
+            ]}
+          />
+
+          <Card className="border shadow-md">
+            <CardHeader>
+              <CardTitle className="text-lg">How to Use</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="flex gap-4">
+                  <div className="w-8 h-8 bg-red-100 dark:bg-red-900/50 rounded-full flex items-center justify-center shrink-0 text-sm font-bold text-red-600 dark:text-red-400">1</div>
+                  <div>
+                    <div className="font-medium mb-1">Upload Files</div>
+                    <div className="text-sm text-muted-foreground">Select 2 or more PDF files you want to combine</div>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="w-8 h-8 bg-red-100 dark:bg-red-900/50 rounded-full flex items-center justify-center shrink-0 text-sm font-bold text-red-600 dark:text-red-400">2</div>
+                  <div>
+                    <div className="font-medium mb-1">Arrange Order</div>
+                    <div className="text-sm text-muted-foreground">Use drag handles or arrows to reorder pages</div>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="w-8 h-8 bg-red-100 dark:bg-red-900/50 rounded-full flex items-center justify-center shrink-0 text-sm font-bold text-red-600 dark:text-red-400">3</div>
+                  <div>
+                    <div className="font-medium mb-1">Merge & Download</div>
+                    <div className="text-sm text-muted-foreground">Click merge to create your single PDF document</div>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border shadow-md bg-linear-to-br from-red-50 to-orange-50 dark:from-red-950/30 dark:to-orange-950/30">
+            <CardHeader>
+              <CardTitle className="text-lg">Pro Tips</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3">
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-1.5 shrink-0"></div>
+                  <span>You can merge PDFs of different page sizes</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-1.5 shrink-0"></div>
+                  <span>File order determines page order in the final PDF</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-1.5 shrink-0"></div>
+                  <span>Maximum file size per PDF is 50MB</span>
+                </li>
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </ToolLayout>
   );

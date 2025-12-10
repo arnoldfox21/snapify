@@ -83,60 +83,7 @@ export default function CompressPdfPage() {
       iconBgColor="bg-linear-to-br from-red-500 to-orange-500"
       backHref="/file-tools"
       backLabel="Back to File Tools"
-      sidebarContent={
-        <>
-          <FeatureCard
-            features={[
-              "Significant Size Reduction",
-              "Maintain Quality",
-              "Batch Processing",
-              "Secure & Private",
-              "No File Size Limit",
-              "Fast Compression"
-            ]}
-          />
-          <Card className="border shadow-md mt-6">
-            <CardHeader>
-              <CardTitle className="text-lg">Compression Levels</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {compressionLevels.map((level) => (
-                  <div key={level.value} className="p-3 bg-muted/50 rounded-lg hover:bg-muted transition-colors">
-                    <div className="flex justify-between items-center mb-1">
-                      <span className="font-medium text-sm">{level.label}</span>
-                      <span className={`text-xs font-bold ${level.color}`}>{level.size}</span>
-                    </div>
-                    <div className="text-xs text-muted-foreground">{level.desc}</div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
 
-          <Card className="border shadow-md mt-6 bg-linear-to-br from-blue-50 to-cyan-50 dark:from-blue-950/30 dark:to-cyan-950/30">
-            <CardHeader>
-              <CardTitle className="text-lg">Pro Tips</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-3">
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>Use <strong>High Compression</strong> for web sharing</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span><strong>Low Compression</strong> is best for printing</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>Text-heavy PDFs compress better than scanned images</span>
-                </li>
-              </ul>
-            </CardContent>
-          </Card>
-        </>
-      }
     >
       <div className="space-y-8">
         <motion.div
@@ -287,7 +234,7 @@ export default function CompressPdfPage() {
                               <h3 className="font-semibold text-green-800 dark:text-green-300 text-lg mb-2">
                                 Compression Successful!
                               </h3>
-                              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
+                              <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-sm">
                                 <div className="bg-background/50 p-3 rounded-lg">
                                   <p className="text-muted-foreground text-xs uppercase tracking-wider">Original</p>
                                   <p className="font-mono font-medium">{(compressMutation.data.originalSize / 1024 / 1024).toFixed(2)} MB</p>
@@ -316,7 +263,7 @@ export default function CompressPdfPage() {
               The original file had these icons in main area. I'll keep them here for now as they add visual value. 
               But ToolLayout sidebar has features too. 
               Actually, I will keep them as they are good visual blockers. */}
-          <motion.div variants={item} className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <motion.div variants={item} className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
               <div className="bg-blue-100 dark:bg-blue-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Zap className="h-6 w-6 text-blue-600 dark:text-blue-400" />
@@ -340,6 +287,59 @@ export default function CompressPdfPage() {
             </div>
           </motion.div>
         </motion.div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <FeatureCard
+            features={[
+              "Significant Size Reduction",
+              "Maintain Quality",
+              "Batch Processing",
+              "Secure & Private",
+              "No File Size Limit",
+              "Fast Compression"
+            ]}
+          />
+          <Card className="border shadow-md">
+            <CardHeader>
+              <CardTitle className="text-lg">Compression Levels</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {compressionLevels.map((level) => (
+                  <div key={level.value} className="p-3 bg-muted/50 rounded-lg hover:bg-muted transition-colors">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-medium text-sm">{level.label}</span>
+                      <span className={`text-xs font-bold ${level.color}`}>{level.size}</span>
+                    </div>
+                    <div className="text-xs text-muted-foreground">{level.desc}</div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border shadow-md bg-linear-to-br from-blue-50 to-cyan-50 dark:from-blue-950/30 dark:to-cyan-950/30">
+            <CardHeader>
+              <CardTitle className="text-lg">Pro Tips</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3">
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
+                  <span>Use <strong>High Compression</strong> for web sharing</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
+                  <span><strong>Low Compression</strong> is best for printing</span>
+                </li>
+                <li className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
+                  <span>Text-heavy PDFs compress better than scanned images</span>
+                </li>
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </ToolLayout>
   );

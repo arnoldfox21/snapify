@@ -46,18 +46,7 @@ export default function HashGeneratorPage() {
       icon={Hash}
       backHref="/developer"
       backLabel="Back to Developer Tools"
-      sidebarContent={
-        <FeatureCard
-          features={[
-            "Multiple Algorithms (MD5, SHA1, SHA256, SHA512)",
-            "Secure Client-side Processing",
-            "Instant Hash Generation",
-            "One-click Copy functionality",
-            "No Server Uploads Required",
-            "Privacy Focused"
-          ]}
-        />
-      }
+
     >
       <div className="space-y-8">
         <div className="max-w-4xl mx-auto space-y-8">
@@ -105,6 +94,19 @@ export default function HashGeneratorPage() {
               )}
             </CardContent>
           </Card>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <FeatureCard
+            features={[
+              "Multiple Algorithms (MD5, SHA1, SHA256, SHA512)",
+              "Secure Client-side Processing",
+              "Instant Hash Generation",
+              "One-click Copy functionality",
+              "No Server Uploads Required",
+              "Privacy Focused"
+            ]}
+          />
         </div>
       </div>
     </ToolLayout>

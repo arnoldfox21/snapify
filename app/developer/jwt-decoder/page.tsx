@@ -71,18 +71,6 @@ export default function JwtDecoderPage() {
       icon={Shield}
       backHref="/developer"
       backLabel="Back to Developer Tools"
-      sidebarContent={
-        <FeatureCard
-          features={[
-            "Decode JWT Header & Payload",
-            "Secure Client-side Processing",
-            "No Server Uploads",
-            "Syntax Highlighting",
-            "Instant Validation",
-            "One-click Copy Data"
-          ]}
-        />
-      }
     >
       <div className="space-y-8">
         <div className="max-w-6xl mx-auto space-y-8">
@@ -189,6 +177,19 @@ export default function JwtDecoderPage() {
               </Card>
             </div>
           )}
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <FeatureCard
+            features={[
+              "Decode JWT Header & Payload",
+              "Secure Client-side Processing",
+              "No Server Uploads",
+              "Syntax Highlighting",
+              "Instant Validation",
+              "One-click Copy Data"
+            ]}
+          />
         </div>
       </div>
     </ToolLayout>

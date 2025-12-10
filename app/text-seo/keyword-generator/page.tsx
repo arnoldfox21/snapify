@@ -65,18 +65,7 @@ export default function KeywordGeneratorPage() {
       icon={Search}
       backHref="/text-seo"
       backLabel="Back to Text & SEO Tools"
-      sidebarContent={
-        <FeatureCard
-          features={[
-            "AI-Powered Suggestions",
-            "SEO Optimized Results",
-            "Real-time Generation",
-            "Copy & Download Support",
-            "Competitor Analysis",
-            "Long-tail Keywords"
-          ]}
-        />
-      }
+
     >
       <div className="space-y-8">
         <Card>
@@ -157,6 +146,19 @@ export default function KeywordGeneratorPage() {
             </div>
           </CardContent>
         </Card>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <FeatureCard
+            features={[
+              "AI-Powered Suggestions",
+              "SEO Optimized Results",
+              "Real-time Generation",
+              "Copy & Download Support",
+              "Competitor Analysis",
+              "Long-tail Keywords"
+            ]}
+          />
+        </div>
       </div>
     </ToolLayout>
   );

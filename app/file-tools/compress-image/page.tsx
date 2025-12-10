@@ -93,18 +93,7 @@ export default function CompressImagePage() {
       iconBgColor="bg-linear-to-r from-blue-600 to-cyan-600 dark:from-blue-400 dark:to-cyan-400"
       backHref="/file-tools"
       backLabel="Back to File Tools"
-      sidebarContent={
-        <FeatureCard
-          features={[
-            "Fast Processing",
-            "Secure Local Processing",
-            "High Quality Output",
-            "Supports JPG, PNG, WebP",
-            "Real-time Preview",
-            "Custom Quality Settings"
-          ]}
-        />
-      }
+
     >
       <div className="space-y-8">
         <Card className="p-6 md:p-8 bg-card/50 backdrop-blur-sm border-muted/50 shadow-xl">
@@ -312,6 +301,19 @@ export default function CompressImagePage() {
             )}
           </AnimatePresence>
         </Card>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <FeatureCard
+            features={[
+              "Fast Processing",
+              "Secure Local Processing",
+              "High Quality Output",
+              "Supports JPG, PNG, WebP",
+              "Real-time Preview",
+              "Custom Quality Settings"
+            ]}
+          />
+        </div>
       </div>
     </ToolLayout>
   );

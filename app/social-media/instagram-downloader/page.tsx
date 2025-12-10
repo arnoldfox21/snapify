@@ -110,18 +110,6 @@ export default function InstagramDownloaderPage() {
       iconBgColor="bg-linear-to-br from-purple-600 to-pink-600"
       backHref="/social-media"
       backLabel="Back to Social Media Tools"
-      sidebarContent={
-        <FeatureCard
-          features={[
-            "Download Photos & Videos",
-            "Save Reels & Stories",
-            "High Quality (HD/4K)",
-            "No Watermark",
-            "Fast & Secure",
-            "No Login Required"
-          ]}
-        />
-      }
     >
       <div className="max-w-3xl mx-auto space-y-8 mb-16">
         <Card className="border-2 shadow-xl">
@@ -177,7 +165,19 @@ export default function InstagramDownloaderPage() {
           <ResultCard result={result} />
         )}
 
-        <InstructionCard platform="Instagram" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+          <FeatureCard
+            features={[
+              "Download Photos & Videos",
+              "Save Reels & Stories",
+              "High Quality (HD/4K)",
+              "No Watermark",
+              "Fast & Secure",
+              "No Login Required"
+            ]}
+          />
+          <InstructionCard platform="Instagram" />
+        </div>
 
         <FAQCard platform="Instagram" />
       </div>

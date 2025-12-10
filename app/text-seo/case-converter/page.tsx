@@ -96,70 +96,7 @@ export default function CaseConverterPage() {
       icon={CaseSensitive}
       backHref="/text-seo"
       backLabel="Back to Text & SEO Tools"
-      sidebarContent={
-        <>
-          <FeatureCard
-            features={[
-              "8 Case Formats Supported",
-              "Programming Case Conversion",
-              "Instant Live Preview",
-              "Swap Input/Output",
-              "Copy & Download Result",
-              "Preserves Special Characters"
-            ]}
-          />
 
-          <Card>
-            <CardHeader>
-              <CardTitle>Available Cases</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {caseTypes.slice(0, 4).map((caseType) => (
-                  <div key={caseType.value} className={`p-3 rounded-lg border ${caseType.value === selectedCase ? 'border-blue-500 bg-blue-50' : 'border-gray-200'}`}>
-                    <div className="font-medium text-sm">{caseType.label}</div>
-                    <div className="text-xs text-gray-500 mt-1">{caseType.description}</div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Programming Cases</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3">
-                {caseTypes.slice(4).map((caseType) => (
-                  <div key={caseType.value} className={`p-3 rounded-lg border ${caseType.value === selectedCase ? 'border-blue-500 bg-blue-50' : 'border-gray-200'}`}>
-                    <div className="font-medium text-sm font-mono">{caseType.label}</div>
-                    <div className="text-xs text-gray-500 mt-1">{caseType.description}</div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle>Example</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-2 text-sm">
-                <div className="p-2 bg-gray-50 rounded font-mono text-xs">
-                  &quot;Hello World Example Text&quot;
-                </div>
-                {selectedCase && (
-                  <div className="p-2 bg-blue-50 rounded font-mono text-xs text-blue-800">
-                    {convertCase("Hello World Example Text", selectedCase)}
-                  </div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-        </>
-      }
     >
       <div className="space-y-6">
         <Card>
@@ -251,6 +188,69 @@ export default function CaseConverterPage() {
             )}
           </CardContent>
         </Card>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <FeatureCard
+            features={[
+              "8 Case Formats Supported",
+              "Programming Case Conversion",
+              "Instant Live Preview",
+              "Swap Input/Output",
+              "Copy & Download Result",
+              "Preserves Special Characters"
+            ]}
+          />
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Available Cases</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {caseTypes.slice(0, 4).map((caseType) => (
+                  <div key={caseType.value} className={`p-3 rounded-lg border ${caseType.value === selectedCase ? 'border-blue-500 bg-blue-50' : 'border-gray-200'}`}>
+                    <div className="font-medium text-sm">{caseType.label}</div>
+                    <div className="text-xs text-gray-500 mt-1">{caseType.description}</div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Programming Cases</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {caseTypes.slice(4).map((caseType) => (
+                  <div key={caseType.value} className={`p-3 rounded-lg border ${caseType.value === selectedCase ? 'border-blue-500 bg-blue-50' : 'border-gray-200'}`}>
+                    <div className="font-medium text-sm font-mono">{caseType.label}</div>
+                    <div className="text-xs text-gray-500 mt-1">{caseType.description}</div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Example</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-2 text-sm">
+                <div className="p-2 bg-gray-50 rounded font-mono text-xs">
+                  &quot;Hello World Example Text&quot;
+                </div>
+                {selectedCase && (
+                  <div className="p-2 bg-blue-50 rounded font-mono text-xs text-blue-800">
+                    {convertCase("Hello World Example Text", selectedCase)}
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </ToolLayout>
   );

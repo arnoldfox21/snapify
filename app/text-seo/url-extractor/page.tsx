@@ -43,18 +43,7 @@ export default function UrlExtractorPage() {
       icon={LinkIcon}
       backHref="/text-seo"
       backLabel="Back to Text & SEO Tools"
-      sidebarContent={
-        <FeatureCard
-          features={[
-            "Extract URLs from Text",
-            "Auto-Remove Duplicates",
-            "Bulk Extraction",
-            "Valid URL Detection",
-            "Copy All Links",
-            "Download URL List"
-          ]}
-        />
-      }
+
     >
       <div className="space-y-8">
         <Card>
@@ -114,6 +103,19 @@ export default function UrlExtractorPage() {
             )}
           </CardContent>
         </Card>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <FeatureCard
+            features={[
+              "Extract URLs from Text",
+              "Auto-Remove Duplicates",
+              "Bulk Extraction",
+              "Valid URL Detection",
+              "Copy All Links",
+              "Download URL List"
+            ]}
+          />
+        </div>
       </div>
     </ToolLayout>
   );
