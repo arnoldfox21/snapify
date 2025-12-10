@@ -1,64 +1,74 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useAdminConfig, useAdminAiModels, useAdminAiConfig, useAdminAiProviders } from "@/hooks/use-admin";
-import { Bot, Save, RefreshCw, Trash2, Plus, CloudCog, Check, Server } from "lucide-react";
+import { Save, Trash2, Plus, CloudCog, Server } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
-import { toast } from "sonner";
 
 export default function AiConfigurationPage() {
-  const { data: config, isLoading: isLoadingConfig } = useAdminConfig();
-  const { models, isLoading: isLoadingModels, createModel, deleteModel, isCreating, isDeleting } = useAdminAiModels();
-  const { providers, isLoading: isLoadingProviders, createProvider, updateProvider, deleteProvider, setActiveProvider, isCreating: isCreatingProvider } = useAdminAiProviders();
-  const { updateSettings, isUpdating } = useAdminAiConfig();
+  const configQuery = useAdminConfig();
+  const modelsQuery = useAdminAiModels();
+  const providersQuery = useAdminAiProviders();
+  const aiConfigQuery = useAdminAiConfig();
 
-  const [activeProviderId, setActiveProviderId] = useState<string>("");
-  const [model, setModel] = useState("");
+  const isLoading = configQuery.isLoading || providersQuery.isLoading;
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
+
+  return (
+    <AiConfigContent
+      config={configQuery.data}
+      modelsData={modelsQuery}
+      providersData={providersQuery}
+      aiConfigData={aiConfigQuery}
+    />
+  );
+}
+
+function AiConfigContent({
+  config,
+  modelsData,
+  providersData,
+  aiConfigData
+}: {
+  config: any,
+  modelsData: any,
+  providersData: any,
+  aiConfigData: any
+}) {
+  const { models, createModel, deleteModel, isCreating: isCreatingModel } = modelsData;
+  const { providers, createProvider, updateProvider, deleteProvider, setActiveProvider, isCreating: isCreatingProvider } = providersData;
+  const { updateSettings, isUpdating: isUpdatingSettings } = aiConfigData;
+
+  // Initialize state from props - safe because this component is only mounted after data is loaded
+  const active = providers.find((p: any) => p.is_active);
+  const [activeProviderId, setActiveProviderId] = useState<string>(active?.id || "");
+  const [apiKey, setApiKey] = useState(active?.api_key || "");
+  const [baseUrl, setBaseUrl] = useState(active?.base_url || "");
+  const [model, setModel] = useState(config?.ai_settings?.model || "amazon/nova-2-lite-v1:free");
 
   // Provider Form State
   const [isAddProviderOpen, setIsAddProviderOpen] = useState(false);
-  const [newProvider, setNewProvider] = useState({ name: "", base_url: "", api_key: "", info_url: "https://openrouter.ai/api/v1/key" });
+  const [newProvider, setNewProvider] = useState({ name: "", base_url: "", api_key: "", info_url: "" });
 
   // Model Form State
   const [newModel, setNewModel] = useState({ label: "", value: "" });
   const [isAddModelOpen, setIsAddModelOpen] = useState(false);
 
-  // Settings Form State
-  const [apiKey, setApiKey] = useState("");
-  const [baseUrl, setBaseUrl] = useState("");
-
-  const isInitialized = useRef(false);
-
-  useEffect(() => {
-    if (providers && providers.length > 0) {
-      const active = providers.find((p: any) => p.is_active);
-      if (active) {
-        setActiveProviderId(active.id);
-        setApiKey(active.api_key || "");
-        setBaseUrl(active.base_url || "");
-      } else if (providers.length > 0 && !activeProviderId) {
-        // Fallback if no active provider but list exists, maybe select first? 
-        // Or just leave empty
-      }
-    }
-  }, [providers]);
-
-  // Sync global selected model
-  useEffect(() => {
-    if (config && config.ai_settings && !isInitialized.current) {
-      setModel(config.ai_settings.model || "amazon/nova-2-lite-v1:free");
-      isInitialized.current = true;
-    }
-  }, [config]);
-
+  // Derived state
   const activeProvider = providers?.find((p: any) => p.id === activeProviderId);
   const filteredModels = models?.filter((m: any) => m.provider_id === activeProviderId) || [];
 
@@ -110,14 +120,6 @@ export default function AiConfigurationPage() {
       await deleteModel(id);
     }
   };
-
-  if (isLoadingConfig || isLoadingProviders) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500 pb-10">
@@ -218,13 +220,13 @@ export default function AiConfigurationPage() {
                 <CardContent className="space-y-4">
                   <div className="grid gap-2">
                     <Label>Base URL</Label>
-                    <Input value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} fontFamily="mono" />
+                    <Input value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} className="font-mono" />
                   </div>
                   <div className="grid gap-2">
                     <Label>API Key</Label>
                     <div className="flex gap-2">
                       <Input type="password" value={apiKey} onChange={(e) => setApiKey(e.target.value)} className="font-mono flex-1" />
-                      <Button onClick={handleSaveSettings} disabled={isUpdating}>
+                      <Button onClick={handleSaveSettings} disabled={isUpdatingSettings}>
                         <Save className="w-4 h-4 mr-2" /> Save
                       </Button>
                     </div>
@@ -276,7 +278,7 @@ export default function AiConfigurationPage() {
                         </div>
                       </div>
                       <DialogFooter>
-                        <Button onClick={handleAddModel} disabled={isCreating}>Add</Button>
+                        <Button onClick={handleAddModel} disabled={isCreatingModel}>Add</Button>
                       </DialogFooter>
                     </DialogContent>
                   </Dialog>
