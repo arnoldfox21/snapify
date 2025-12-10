@@ -402,40 +402,6 @@ export const useAdminAiModels = () => {
 export const useAdminAiConfig = () => {
   const queryClient = useQueryClient();
 
-  // First fetch the stored config to get the API Key
-  const { data: config } = useQuery({
-    queryKey: ["admin", "config"],
-    queryFn: async () => {
-      const { data } = await adminApi.get("/config");
-      return data;
-    },
-  });
-
-  const apiKey = config?.ai_settings?.apiKey;
-
-  // Then fetch key info from OpenRouter using the key
-  const query = useQuery({
-    queryKey: ["admin", "ai-key-status", apiKey],
-    queryFn: async () => {
-      if (!apiKey) return null;
-      try {
-        const response = await fetch("https://openrouter.ai/api/v1/key", {
-          headers: {
-            "Authorization": `Bearer ${apiKey}`
-          }
-        });
-
-        if (!response.ok) throw new Error("Failed to fetch OpenRouter status");
-        return await response.json();
-      } catch (error) {
-        console.error("OpenRouter fetch error:", error);
-        return null;
-      }
-    },
-    enabled: !!apiKey, // Only run if we have a key
-    retry: false
-  });
-
   const updateIsUpdatingSettingsMutation = useMutation({
     mutationFn: async (settings: { apiKey?: string; model?: string }) => {
       const { data } = await adminApi.post("/ai/config", settings);
@@ -444,7 +410,6 @@ export const useAdminAiConfig = () => {
     onSuccess: () => {
       toast.success("AI Settings updated successfully");
       queryClient.invalidateQueries({ queryKey: ["admin", "config"] });
-      // If API key was updated, status will refresh automatically via key prop change
     },
     onError: (error: any) => {
       toast.error(error.response?.data?.error || "Failed to update settings");
@@ -452,10 +417,88 @@ export const useAdminAiConfig = () => {
   });
 
   return {
-    keyInfo: query.data,
-    isLoadingKeyInfo: query.isLoading,
-    updateKey: updateIsUpdatingSettingsMutation.mutateAsync, // Alias for backward compatibility if needed, or replace usage
     updateSettings: updateIsUpdatingSettingsMutation.mutateAsync,
     isUpdating: updateIsUpdatingSettingsMutation.isPending
+  };
+};
+
+export const useAdminAiProviders = () => {
+  const queryClient = useQueryClient();
+
+  const query = useQuery({
+    queryKey: ["admin", "ai-providers"],
+    queryFn: async () => {
+      const { data } = await adminApi.get("/ai-providers");
+      return data;
+    },
+  });
+
+  const createMutation = useMutation({
+    mutationFn: async (providerData: any) => {
+      const { data } = await adminApi.post("/ai-providers", providerData);
+      return data;
+    },
+    onSuccess: () => {
+      toast.success("Provider added successfully");
+      queryClient.invalidateQueries({ queryKey: ["admin", "ai-providers"] });
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.error || "Failed to add provider");
+    },
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: string; data: any }) => {
+      const { data: result } = await adminApi.put(`/ai-providers/${id}`, data);
+      return result;
+    },
+    onSuccess: () => {
+      toast.success("Provider updated successfully");
+      queryClient.invalidateQueries({ queryKey: ["admin", "ai-providers"] });
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.error || "Failed to update provider");
+    },
+  });
+
+  const setActiveMutation = useMutation({
+    mutationFn: async (id: string) => {
+      const { data } = await adminApi.put(`/ai-providers/${id}/active`, {});
+      return data;
+    },
+    onSuccess: () => {
+      toast.success("Active provider changed");
+      queryClient.invalidateQueries({ queryKey: ["admin", "ai-providers"] });
+      queryClient.invalidateQueries({ queryKey: ["admin", "ai-models"] }); // Models depend on provider
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.error || "Failed to set active provider");
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: async (id: string) => {
+      await adminApi.delete(`/ai-providers/${id}`);
+    },
+    onSuccess: () => {
+      toast.success("Provider deleted successfully");
+      queryClient.invalidateQueries({ queryKey: ["admin", "ai-providers"] });
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.error || "Failed to delete provider");
+    },
+  });
+
+  return {
+    providers: query.data || [],
+    isLoading: query.isLoading,
+    createProvider: createMutation.mutateAsync,
+    updateProvider: updateMutation.mutateAsync,
+    setActiveProvider: setActiveMutation.mutateAsync,
+    deleteProvider: deleteMutation.mutateAsync,
+    isCreating: createMutation.isPending,
+    isUpdating: updateMutation.isPending,
+    isSettingActive: setActiveMutation.isPending,
+    isDeleting: deleteMutation.isPending
   };
 };

@@ -6,25 +6,52 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useAdminConfig, useAdminAiModels, useAdminAiConfig } from "@/hooks/use-admin";
-import { Bot, Save, RefreshCw, Trash2, Plus, CreditCard } from "lucide-react";
+import { useAdminConfig, useAdminAiModels, useAdminAiConfig, useAdminAiProviders } from "@/hooks/use-admin";
+import { Bot, Save, RefreshCw, Trash2, Plus, CloudCog, Check, Server } from "lucide-react";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
+import { toast } from "sonner";
 
 export default function AiConfigurationPage() {
   const { data: config, isLoading: isLoadingConfig } = useAdminConfig();
   const { models, isLoading: isLoadingModels, createModel, deleteModel, isCreating, isDeleting } = useAdminAiModels();
-  const { keyInfo, isLoadingKeyInfo, updateSettings, isUpdating } = useAdminAiConfig();
+  const { providers, isLoading: isLoadingProviders, createProvider, updateProvider, deleteProvider, setActiveProvider, isCreating: isCreatingProvider } = useAdminAiProviders();
+  const { updateSettings, isUpdating } = useAdminAiConfig();
 
+  const [activeProviderId, setActiveProviderId] = useState<string>("");
   const [model, setModel] = useState("");
+
+  // Provider Form State
+  const [isAddProviderOpen, setIsAddProviderOpen] = useState(false);
+  const [newProvider, setNewProvider] = useState({ name: "", base_url: "", api_key: "", info_url: "https://openrouter.ai/api/v1/key" });
+
+  // Model Form State
   const [newModel, setNewModel] = useState({ label: "", value: "" });
-  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+  const [isAddModelOpen, setIsAddModelOpen] = useState(false);
+
+  // Settings Form State
   const [apiKey, setApiKey] = useState("");
+  const [baseUrl, setBaseUrl] = useState("");
 
   const isInitialized = useRef(false);
 
-  // Sync state when data is loaded
+  useEffect(() => {
+    if (providers && providers.length > 0) {
+      const active = providers.find((p: any) => p.is_active);
+      if (active) {
+        setActiveProviderId(active.id);
+        setApiKey(active.api_key || "");
+        setBaseUrl(active.base_url || "");
+      } else if (providers.length > 0 && !activeProviderId) {
+        // Fallback if no active provider but list exists, maybe select first? 
+        // Or just leave empty
+      }
+    }
+  }, [providers]);
+
+  // Sync global selected model
   useEffect(() => {
     if (config && config.ai_settings && !isInitialized.current) {
       setModel(config.ai_settings.model || "amazon/nova-2-lite-v1:free");
@@ -32,34 +59,59 @@ export default function AiConfigurationPage() {
     }
   }, [config]);
 
-  const handleSaveModel = async () => {
+  const activeProvider = providers?.find((p: any) => p.id === activeProviderId);
+  const filteredModels = models?.filter((m: any) => m.provider_id === activeProviderId) || [];
+
+  const handleProviderChange = async (providerId: string) => {
+    await setActiveProvider(providerId);
+    setActiveProviderId(providerId);
+
+    // Update local inputs
+    const provider = providers.find((p: any) => p.id === providerId);
+    if (provider) {
+      setApiKey(provider.api_key || "");
+      setBaseUrl(provider.base_url || "");
+    }
+  };
+
+  const handleSaveSettings = async () => {
+    if (!activeProviderId) return;
+    await updateProvider({
+      id: activeProviderId,
+      data: { api_key: apiKey, base_url: baseUrl }
+    });
+    // Also update global selected model if needed
     await updateSettings({ model });
   };
 
-  const handleUpdateKey = async () => {
-    if (!apiKey.trim()) return;
-    await updateSettings({ apiKey });
-    setApiKey("");
+  const handleAddProvider = async () => {
+    if (!newProvider.name || !newProvider.base_url) return;
+    await createProvider(newProvider);
+    setNewProvider({ name: "", base_url: "", api_key: "", info_url: "" });
+    setIsAddProviderOpen(false);
   };
 
-  const handlePresetChange = (value: string) => {
-    setModel(value);
+  const handleDeleteProvider = async (id: string) => {
+    if (confirm("Are you sure? This will delete all associated models.")) {
+      await deleteProvider(id);
+      if (activeProviderId === id) setActiveProviderId("");
+    }
   };
 
   const handleAddModel = async () => {
-    if (!newModel.label || !newModel.value) return;
-    await createModel(newModel);
+    if (!newModel.label || !newModel.value || !activeProviderId) return;
+    await createModel({ ...newModel, provider_id: activeProviderId });
     setNewModel({ label: "", value: "" });
-    setIsAddDialogOpen(false);
+    setIsAddModelOpen(false);
   };
 
   const handleDeleteModel = async (id: string) => {
-    if (confirm("Are you sure you want to delete this model?")) {
+    if (confirm("Delete this model?")) {
       await deleteModel(id);
     }
   };
 
-  if (isLoadingConfig || isLoadingModels || isLoadingKeyInfo) {
+  if (isLoadingConfig || isLoadingProviders) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
@@ -67,286 +119,207 @@ export default function AiConfigurationPage() {
     );
   }
 
-  // Helper to format currency or numbers
-  const formatLimit = (val: number | null) => {
-    if (val === null) return "Unlimited";
-    return `$${val.toFixed(2)}`;
-  };
-
-  const formatCredit = (val: number | null) => {
-    if (val === null) return "0.00";
-    return `$${val.toFixed(4)}`;
-  };
-
-  const keyData = keyInfo?.data;
-
   return (
     <div className="space-y-8 animate-in fade-in duration-500 pb-10">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">AI Configuration</h1>
-          <p className="text-muted-foreground mt-1">Configure AI model settings and manage OpenRouter API integration.</p>
+          <h1 className="text-3xl font-bold tracking-tight">AI Service Configuration</h1>
+          <p className="text-muted-foreground mt-1">Manage AI providers, API keys, and models.</p>
         </div>
+        <Dialog open={isAddProviderOpen} onOpenChange={setIsAddProviderOpen}>
+          <DialogTrigger asChild>
+            <Button>
+              <Plus className="mr-2 h-4 w-4" /> Add Provider
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Add New AI Provider</DialogTitle>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid gap-2">
+                <Label>Provider Name</Label>
+                <Input value={newProvider.name} onChange={(e) => setNewProvider({ ...newProvider, name: e.target.value })} placeholder="e.g. My Custom LLM" />
+              </div>
+              <div className="grid gap-2">
+                <Label>Base URL</Label>
+                <Input value={newProvider.base_url} onChange={(e) => setNewProvider({ ...newProvider, base_url: e.target.value })} placeholder="https://api.example.com/v1" />
+              </div>
+              <div className="grid gap-2">
+                <Label>API Key (Optional)</Label>
+                <Input type="password" value={newProvider.api_key} onChange={(e) => setNewProvider({ ...newProvider, api_key: e.target.value })} />
+              </div>
+              <div className="grid gap-2">
+                <Label>Info URL (Optional)</Label>
+                <Input value={newProvider.info_url} onChange={(e) => setNewProvider({ ...newProvider, info_url: e.target.value })} />
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setIsAddProviderOpen(false)}>Cancel</Button>
+              <Button onClick={handleAddProvider} disabled={isCreatingProvider}>Add Provider</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        {/* API Key Status Card */}
-        <Card className="md:col-span-2 border-l-4 border-l-primary shadow-lg overflow-hidden">
-          <CardHeader className="bg-muted/10 pb-4">
-            <div className="flex items-center gap-2">
-              <CreditCard className="h-5 w-5 text-primary" />
-              <CardTitle>OpenRouter Credit Status</CardTitle>
-            </div>
-            <CardDescription>Real-time usage and limit information for your OpenRouter key.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {keyData ? (
-              <div className="space-y-6">
-                {/* Primary Stats */}
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                  <div>
-                    <Label className="text-muted-foreground text-xs uppercase tracking-wider">Label</Label>
-                    <p className="text-sm font-mono mt-1 truncate" title={keyData.label}>{keyData.label}</p>
-                  </div>
-                  <div>
-                    <Label className="text-muted-foreground text-xs uppercase tracking-wider">Credit Limit</Label>
-                    <p className="text-2xl font-bold mt-1">{formatLimit(keyData.limit)}</p>
-                  </div>
-                  <div>
-                    <Label className="text-muted-foreground text-xs uppercase tracking-wider">Remaining</Label>
-                    <p className="text-2xl font-bold mt-1 text-green-600">{formatLimit(keyData.limit_remaining)}</p>
-                  </div>
-                  <div>
-                    <Label className="text-muted-foreground text-xs uppercase tracking-wider">Total Usage</Label>
-                    <p className="text-2xl font-bold mt-1">{formatCredit(keyData.usage)}</p>
-                  </div>
+      <div className="grid gap-6 md:grid-cols-12">
+        {/* Provider List Sidebar */}
+        <div className="md:col-span-4 lg:col-span-3 space-y-4">
+          <h3 className="text-lg font-semibold flex items-center gap-2">
+            <Server className="w-5 h-5" /> Providers
+          </h3>
+          <div className="space-y-2">
+            {providers?.map((provider: any) => (
+              <div
+                key={provider.id}
+                onClick={() => handleProviderChange(provider.id)}
+                className={`p-3 rounded-lg border cursor-pointer transition-all flex items-center justify-between group ${activeProviderId === provider.id
+                  ? 'bg-primary/5 border-primary shadow-sm'
+                  : 'bg-card hover:bg-muted/50'
+                  }`}
+              >
+                <div className="flex items-center gap-3 overflow-hidden">
+                  <div className={`w-2 h-2 rounded-full ${provider.is_active ? 'bg-green-500' : 'bg-muted-foreground/30'}`} />
+                  <span className="font-medium truncate">{provider.name}</span>
                 </div>
-
-                <Separator />
-
-                {/* Usage Breakdown */}
-                <div>
-                  <h4 className="text-sm font-medium mb-4">Usage Breakdown</h4>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="bg-muted/30 p-3 rounded-md">
-                      <Label className="text-xs text-muted-foreground">Daily</Label>
-                      <p className="text-lg font-semibold">{formatCredit(keyData.usage_daily)}</p>
-                    </div>
-                    <div className="bg-muted/30 p-3 rounded-md">
-                      <Label className="text-xs text-muted-foreground">Weekly</Label>
-                      <p className="text-lg font-semibold">{formatCredit(keyData.usage_weekly)}</p>
-                    </div>
-                    <div className="bg-muted/30 p-3 rounded-md">
-                      <Label className="text-xs text-muted-foreground">Monthly</Label>
-                      <p className="text-lg font-semibold">{formatCredit(keyData.usage_monthly)}</p>
-                    </div>
-                    <div className="bg-muted/30 p-3 rounded-md">
-                      <Label className="text-xs text-muted-foreground">Is Free Tier?</Label>
-                      <p className={`text-lg font-semibold ${keyData.is_free_tier ? 'text-amber-500' : 'text-blue-500'}`}>
-                        {keyData.is_free_tier ? "Yes" : "No"}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <Separator />
-
-                {/* Details */}
-                <div>
-                  <h4 className="text-sm font-medium mb-2">Key Details</h4>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-y-4 gap-x-8 text-sm">
-                    <div>
-                      <span className="text-muted-foreground">Provisioning Key:</span>
-                      <span className="ml-2 font-medium">{keyData.is_provisioning_key ? "Yes" : "No"}</span>
-                    </div>
-                    <div>
-                      <span className="text-muted-foreground">Include BYOK in Limit:</span>
-                      <span className="ml-2 font-medium">{keyData.include_byok_in_limit ? "Yes" : "No"}</span>
-                    </div>
-                    <div>
-                      <span className="text-muted-foreground">Limit Reset:</span>
-                      <span className="ml-2 font-medium">{keyData.limit_reset || "Never"}</span>
-                    </div>
-                    <div>
-                      <span className="text-muted-foreground">Expires At:</span>
-                      <span className="ml-2 font-medium">{keyData.expires_at || "Never"}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Rate Limit Info (if needed/valid) */}
-                {keyData.rate_limit && (
-                  <div className="text-xs text-muted-foreground mt-2">
-                    <p>Rate Limit: {keyData.rate_limit.requests === -1 ? "Unlimited" : keyData.rate_limit.requests} requests per {keyData.rate_limit.interval}</p>
-                  </div>
+                {activeProviderId !== provider.id && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-6 w-6 opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-destructive"
+                    onClick={(e) => { e.stopPropagation(); handleDeleteProvider(provider.id); }}
+                  >
+                    <Trash2 className="w-3 h-3" />
+                  </Button>
                 )}
-
               </div>
-            ) : (
-              <div className="text-center py-6 text-muted-foreground bg-muted/20 rounded-lg">
-                Unable to fetch key status. Please check your API key.
+            ))}
+            {providers.length === 0 && (
+              <div className="text-center p-4 text-muted-foreground text-sm border border-dashed rounded-lg">
+                No providers found.
               </div>
             )}
+          </div>
+        </div>
 
-            <Separator className="my-6" />
-
-            <div className="max-w-xl">
-              <Label htmlFor="apiKey" className="mb-2 block">Update OpenRouter API Key</Label>
-              <div className="flex gap-3">
-                <Input
-                  id="apiKey"
-                  type="password"
-                  placeholder="sk-or-..."
-                  value={apiKey}
-                  onChange={(e) => setApiKey(e.target.value)}
-                  className="flex-1 font-mono"
-                />
-                <Button onClick={handleUpdateKey} disabled={isUpdating || !apiKey}>
-                  {isUpdating ? <RefreshCw className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
-                  Update Key
-                </Button>
-              </div>
-              <p className="text-xs text-muted-foreground mt-2">
-                The key is stored securely in the database. Leave empty to keep the existing key.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Model Selection Card */}
-        <Card>
-          <CardHeader>
-            <div className="flex items-center gap-2">
-              <Bot className="h-5 w-5 text-primary" />
-              <CardTitle>Active Model</CardTitle>
-            </div>
-            <CardDescription>Select the active AI model for text generation.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid gap-2">
-              <Label htmlFor="model-preset">Quick Select</Label>
-              <Select onValueChange={handlePresetChange} value={models.some((m: any) => m.value === model) ? model : undefined}>
-                <SelectTrigger id="model-preset">
-                  <SelectValue placeholder="Select a model..." />
-                </SelectTrigger>
-                <SelectContent>
-                  {models.map((m: any) => (
-                    <SelectItem key={m.id} value={m.value}>
-                      {m.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="grid gap-2">
-              <Label htmlFor="modelId" className="text-base font-medium">Model ID (Custom)</Label>
-              <Input
-                id="modelId"
-                value={model}
-                onChange={(e) => setModel(e.target.value)}
-                className="max-w-md font-mono"
-                placeholder="vendor/model-name:free"
-              />
-            </div>
-
-            <Button onClick={handleSaveModel} disabled={isUpdating} className="w-full mt-2">
-              {isUpdating ? "Saving..." : "Save Model Settings"}
-            </Button>
-          </CardContent>
-        </Card>
-
-        {/* Model Management Card */}
-        <Card className="row-span-2">
-          <CardHeader className="flex flex-row items-center justify-between">
-            <div>
-              <CardTitle>Manage Models</CardTitle>
-              <CardDescription className="mt-1">Add or remove models from the preset list.</CardDescription>
-            </div>
-            <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-              <DialogTrigger asChild>
-                <Button variant="outline" size="sm">
-                  <Plus className="mr-2 h-4 w-4" />
-                </Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Add New Model</DialogTitle>
-                </DialogHeader>
-                <div className="grid gap-4 py-4">
+        {/* Main Content Area */}
+        <div className="md:col-span-8 lg:col-span-9 space-y-6">
+          {activeProvider ? (
+            <>
+              {/* Active Provider Settings */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center justify-between">
+                    <span className="flex items-center gap-2"><CloudCog className="w-5 h-5 text-primary" /> Provider Settings</span>
+                    {activeProvider.is_active && <Badge variant="outline" className="bg-green-500/10 text-green-600 border-green-200">Active Service</Badge>}
+                  </CardTitle>
+                  <CardDescription>Configure connection details for {activeProvider.name}</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
                   <div className="grid gap-2">
-                    <Label htmlFor="name">Label</Label>
-                    <Input
-                      id="name"
-                      placeholder="e.g. GPT-4o Mini"
-                      value={newModel.label}
-                      onChange={(e) => setNewModel({ ...newModel, label: e.target.value })}
-                    />
+                    <Label>Base URL</Label>
+                    <Input value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} fontFamily="mono" />
                   </div>
                   <div className="grid gap-2">
-                    <Label htmlFor="value">Model ID</Label>
-                    <Input
-                      id="value"
-                      placeholder="e.g. openai/gpt-4o-mini"
-                      value={newModel.value}
-                      onChange={(e) => setNewModel({ ...newModel, value: e.target.value })}
-                    />
+                    <Label>API Key</Label>
+                    <div className="flex gap-2">
+                      <Input type="password" value={apiKey} onChange={(e) => setApiKey(e.target.value)} className="font-mono flex-1" />
+                      <Button onClick={handleSaveSettings} disabled={isUpdating}>
+                        <Save className="w-4 h-4 mr-2" /> Save
+                      </Button>
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Key info: <a href={activeProvider.info_url} target="_blank" className="text-primary hover:underline">{activeProvider.info_url || 'N/A'}</a>
+                    </p>
                   </div>
-                </div>
-                <DialogFooter>
-                  <Button variant="outline" onClick={() => setIsAddDialogOpen(false)}>Cancel</Button>
-                  <Button onClick={handleAddModel} disabled={isCreating}>Add Model</Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
-          </CardHeader>
-          <CardContent>
-            <div className="rounded-md border">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Label</TableHead>
-                    <TableHead className="w-[80px]">Action</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {models.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={2} className="text-center h-24 text-muted-foreground">
-                        No models found.
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    models.map((m: any) => {
-                      const isActive = m.value === model;
-                      return (
-                        <TableRow key={m.id} className={isActive ? "bg-muted/50" : ""}>
-                          <TableCell className="font-medium">
-                            <div className="flex flex-col">
-                              <span>{m.label}</span>
-                              <span className="text-[10px] text-muted-foreground font-mono">{m.value}</span>
-                            </div>
-                          </TableCell>
-                          <TableCell>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              className="text-destructive hover:text-destructive hover:bg-destructive/10"
-                              onClick={() => handleDeleteModel(m.id)}
-                              disabled={isDeleting}
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </Button>
-                          </TableCell>
+                  {/* Selected Model for Global Use */}
+                  <div className="grid gap-2 pt-2">
+                    <Label>Default Generation Model</Label>
+                    <Select value={model} onValueChange={(val) => { setModel(val); handleSaveSettings(); }}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select a model..." />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {filteredModels.map((m: any) => (
+                          <SelectItem key={m.id} value={m.value}>{m.label}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <p className="text-xs text-muted-foreground">This model will be used for AI features powered by this provider.</p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Models Table */}
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between">
+                  <div>
+                    <CardTitle>Provider Models</CardTitle>
+                    <CardDescription>Manage available models for {activeProvider.name}</CardDescription>
+                  </div>
+                  <Dialog open={isAddModelOpen} onOpenChange={setIsAddModelOpen}>
+                    <DialogTrigger asChild>
+                      <Button variant="outline" size="sm"><Plus className="w-4 h-4 mr-2" /> Add Model</Button>
+                    </DialogTrigger>
+                    <DialogContent>
+                      <DialogHeader>
+                        <DialogTitle>Add Model to {activeProvider.name}</DialogTitle>
+                      </DialogHeader>
+                      <div className="grid gap-4 py-4">
+                        <div className="grid gap-2">
+                          <Label>Friendly Name</Label>
+                          <Input value={newModel.label} onChange={(e) => setNewModel({ ...newModel, label: e.target.value })} placeholder="e.g. GPT-4o" />
+                        </div>
+                        <div className="grid gap-2">
+                          <Label>Model ID</Label>
+                          <Input value={newModel.value} onChange={(e) => setNewModel({ ...newModel, value: e.target.value })} placeholder="model-id-string" />
+                        </div>
+                      </div>
+                      <DialogFooter>
+                        <Button onClick={handleAddModel} disabled={isCreating}>Add</Button>
+                      </DialogFooter>
+                    </DialogContent>
+                  </Dialog>
+                </CardHeader>
+                <CardContent>
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Label</TableHead>
+                        <TableHead>Model ID</TableHead>
+                        <TableHead className="w-[50px]"></TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {filteredModels.length === 0 ? (
+                        <TableRow>
+                          <TableCell colSpan={3} className="text-center h-24 text-muted-foreground">No models configured for this provider.</TableCell>
                         </TableRow>
-                      );
-                    })
-                  )}
-                </TableBody>
-              </Table>
+                      ) : (
+                        filteredModels.map((m: any) => (
+                          <TableRow key={m.id}>
+                            <TableCell className="font-medium">{m.label}</TableCell>
+                            <TableCell className="font-mono text-xs text-muted-foreground">{m.value}</TableCell>
+                            <TableCell>
+                              <Button variant="ghost" size="icon" className="hover:text-destructive" onClick={() => handleDeleteModel(m.id)}>
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            </TableCell>
+                          </TableRow>
+                        ))
+                      )}
+                    </TableBody>
+                  </Table>
+                </CardContent>
+              </Card>
+            </>
+          ) : (
+            <div className="flex flex-col items-center justify-center h-[400px] border-2 border-dashed rounded-xl text-muted-foreground">
+              <Server className="w-12 h-12 mb-4 opacity-20" />
+              <p>Select a provider to configure settings</p>
             </div>
-          </CardContent>
-        </Card>
+          )}
+        </div>
       </div>
     </div>
   );
