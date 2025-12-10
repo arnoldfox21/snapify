@@ -1,16 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAdminConfig, useAdminAiModels, useAdminAiConfig, useAdminAiProviders } from "@/hooks/use-admin";
-import { Save, Trash2, Plus, CloudCog, Server, Eye, EyeOff } from "lucide-react";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Save, Eye, EyeOff, Play, CheckCircle2, AlertCircle, Bot, Zap, Settings2, Loader2, Server } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Textarea } from "@/components/ui/textarea";
+import { toast } from "sonner";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export default function AiConfigurationPage() {
   const configQuery = useAdminConfig();
@@ -34,308 +37,386 @@ export default function AiConfigurationPage() {
       modelsData={modelsQuery}
       providersData={providersQuery}
       aiConfigData={aiConfigQuery}
+      updateConfig={configQuery.updateConfig}
+      refetchConfig={configQuery.refetch}
     />
   );
+}
+
+interface ProviderDraft {
+  api_key: string;
+  base_url: string;
+  model: string;
+  is_active: boolean;
 }
 
 function AiConfigContent({
   config,
   modelsData,
   providersData,
-  aiConfigData
+  aiConfigData,
+  updateConfig,
+  refetchConfig
 }: {
   config: any,
   modelsData: any,
   providersData: any,
-  aiConfigData: any
+  aiConfigData: any,
+  updateConfig: (data: any) => Promise<any>,
+  refetchConfig: () => void
 }) {
-  const { models, createModel, deleteModel, isCreating: isCreatingModel } = modelsData;
-  const { providers, createProvider, updateProvider, deleteProvider, setActiveProvider, isCreating: isCreatingProvider } = providersData;
-  const { updateSettings, isUpdating: isUpdatingSettings } = aiConfigData;
+  const { models } = modelsData;
+  const { providers, updateProvider, setActiveProvider } = providersData;
+  const { testConnection, isTesting } = aiConfigData;
 
-  // Initialize state from props - safe because this component is only mounted after data is loaded
-  const active = providers.find((p: any) => p.is_active);
-  const [activeProviderId, setActiveProviderId] = useState<string>(active?.id || "");
-  const [apiKey, setApiKey] = useState(active?.api_key || "");
-  const [baseUrl, setBaseUrl] = useState(active?.base_url || "");
-  const [model, setModel] = useState(config?.ai_settings?.model || "amazon/nova-2-lite-v1:free");
+  // Global Config Key for Per-Provider Models
+  // Structure: { [providerId]: { model: "..." } }
+  const aiProviderConfigs = useMemo(() => {
+    try {
+      return config.ai_provider_config || {};
+    } catch {
+      return {};
+    }
+  }, [config]);
 
-  // Provider Form State
-  const [isAddProviderOpen, setIsAddProviderOpen] = useState(false);
-  const [newProvider, setNewProvider] = useState({ name: "", base_url: "", api_key: "", info_url: "" });
+  // View State
+  // Default to the active provider, or the first one
+  const activeProviderInDb = useMemo(() => providers.find((p: any) => p.is_active), [providers]);
+  const [viewedProviderId, setViewedProviderId] = useState<string>("");
+
+  useEffect(() => {
+    if (!viewedProviderId && providers.length > 0) {
+      setViewedProviderId(activeProviderInDb?.id || providers[0].id);
+    }
+  }, [providers, activeProviderInDb, viewedProviderId]);
+
+  // Draft State: Map of providerId -> Settings
+  const [drafts, setDrafts] = useState<Record<string, ProviderDraft>>({});
+
+  // Initialize Drafts when providers change (only for missing ones to preserve edits)
+  useEffect(() => {
+    if (providers.length > 0) {
+      setDrafts(prev => {
+        const next = { ...prev };
+        providers.forEach((p: any) => {
+          if (!next[p.id]) {
+            const savedModel = aiProviderConfigs[p.id]?.model || "";
+            next[p.id] = {
+              api_key: p.api_key || "",
+              base_url: p.base_url || "",
+              model: savedModel,
+              is_active: p.is_active || false
+            };
+          }
+        });
+        return next;
+      });
+    }
+  }, [providers, aiProviderConfigs]);
+
+  const currentDraft = drafts[viewedProviderId];
+  const updateDraft = (key: keyof ProviderDraft, value: any) => {
+    setDrafts(prev => ({
+      ...prev,
+      [viewedProviderId]: { ...prev[viewedProviderId], [key]: value }
+    }));
+  };
+
+  // UI State
   const [showApiKey, setShowApiKey] = useState(false);
+  const [activeTab, setActiveTab] = useState("settings");
 
-  // Model Form State
-  const [newModel, setNewModel] = useState({ label: "", value: "" });
-  const [isAddModelOpen, setIsAddModelOpen] = useState(false);
+  // Test State
+  const [testPrompt, setTestPrompt] = useState("Hello! Can you hear me?");
+  const [testResult, setTestResult] = useState<any>(null);
 
-  // Derived state
-  const activeProvider = providers?.find((p: any) => p.id === activeProviderId);
-  const filteredModels = models?.filter((m: any) => m.provider_id === activeProviderId) || [];
+  // Computed
+  const viewedProvider = providers.find((p: any) => p.id === viewedProviderId);
+  const filteredModels = models?.filter((m: any) => m.provider_id === viewedProviderId) || [];
 
-  const handleProviderChange = async (providerId: string) => {
-    await setActiveProvider(providerId);
-    setActiveProviderId(providerId);
+  const handleSave = async () => {
+    if (!currentDraft || !viewedProvider) return;
 
-    // Update local inputs
-    const provider = providers.find((p: any) => p.id === providerId);
-    if (provider) {
-      setApiKey(provider.api_key || "");
-      setBaseUrl(provider.base_url || "");
+    try {
+      // 1. Update Provider Basic Info
+      await updateProvider({
+        id: viewedProviderId,
+        data: {
+          api_key: currentDraft.api_key,
+          base_url: currentDraft.base_url
+        }
+      });
+
+      // 2. Handle Activation Logic
+      if (currentDraft.is_active && !viewedProvider.is_active) {
+        // User wants to enable this provider
+        await setActiveProvider(viewedProviderId);
+      } else if (!currentDraft.is_active && viewedProvider.is_active) {
+        // User wants to disable the currently active provider
+        await updateProvider({
+          id: viewedProviderId,
+          data: { is_active: false }
+        });
+      }
+
+      // 3. Save Per-Provider Model Choice
+      const nextProviderConfig = {
+        ...aiProviderConfigs,
+        [viewedProviderId]: { model: currentDraft.model }
+      };
+
+      await updateConfig({
+        ai_provider_config: nextProviderConfig
+      });
+
+      toast.success("Settings saved successfully");
+      refetchConfig(); // Refresh global config to sync new saved models
+    } catch (e: any) {
+      console.error(e);
+      toast.error("Failed to save settings: " + (e.message || "Unknown error"));
     }
   };
 
-  const handleSaveSettings = async () => {
-    if (!activeProviderId) return;
-    await updateProvider({
-      id: activeProviderId,
-      data: { api_key: apiKey, base_url: baseUrl }
-    });
-    // Also update global selected model if needed
-    await updateSettings({ model });
-  };
+  const handleTest = async () => {
+    if (!currentDraft) return;
+    setTestResult(null);
+    try {
+      const result = await testConnection({
+        api_key: currentDraft.api_key, // Passed as snake_case in interface but mapped in hook/backend?
+        // Wait, hook logic: mutationFn takes { api_key ... }
+        // Backend controller: req.body -> settings
+        // Service: settings.apiKey (CAMEL CASE expected!)
 
-  const handleAddProvider = async () => {
-    if (!newProvider.name || !newProvider.base_url) return;
-    await createProvider(newProvider);
-    setNewProvider({ name: "", base_url: "", api_key: "", info_url: "" });
-    setIsAddProviderOpen(false);
-  };
+        // We must map it here to be safe if backend service expects camelCase apiKey
+        // Actually, let's look at use-admin.ts hook I wrote:
+        // mutationFn: async (settings: { api_key: string ... }) => post(..., settings)
+        // So I send snake_case to backend.
+        // Backend controller receives snake_case.
+        // Service expects camelCase apiKey (this._getClient({ apiKey: ... }))
 
-  const handleDeleteProvider = async (id: string) => {
-    if (confirm("Are you sure? This will delete all associated models.")) {
-      await deleteProvider(id);
-      if (activeProviderId === id) setActiveProviderId("");
+        // So I need to send camelCase 'apiKey' to backend or service must handle snake_case.
+        // EASIEST FIX: Send 'apiKey' (camelCase) from here, and update hook type definition if needed or just cast.
+        // Let's send both to be safe or just apiKey.
+
+        apiKey: currentDraft.api_key, // Send camelCase for Service compatibility
+        baseUrl: currentDraft.base_url, // Send camelCase for Service compatibility
+        model: currentDraft.model
+      } as any);
+      setTestResult(result);
+    } catch (e: any) {
+      setTestResult({ success: false, message: e.message || "Test call failed" });
     }
   };
 
-  const handleAddModel = async () => {
-    if (!newModel.label || !newModel.value || !activeProviderId) return;
-    await createModel({ ...newModel, provider_id: activeProviderId });
-    setNewModel({ label: "", value: "" });
-    setIsAddModelOpen(false);
-  };
-
-  const handleDeleteModel = async (id: string) => {
-    if (confirm("Delete this model?")) {
-      await deleteModel(id);
-    }
-  };
+  if (!viewedProvider) return null;
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500 pb-10">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">AI Service Configuration</h1>
-          <p className="text-muted-foreground mt-1">Manage AI providers, API keys, and models.</p>
+    <div className="flex h-[calc(100vh-100px)] gap-6">
+      {/* Sidebar */}
+      <div className="w-64 flex-shrink-0 flex flex-col gap-2 border-r pr-6">
+        <div className="font-semibold text-lg mb-4 flex items-center gap-2">
+          <Server className="w-5 h-5 text-primary" /> Providers
         </div>
-        <Dialog open={isAddProviderOpen} onOpenChange={setIsAddProviderOpen}>
-          <DialogTrigger asChild>
-            <Button>
-              <Plus className="mr-2 h-4 w-4" /> Add Provider
-            </Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Add New AI Provider</DialogTitle>
-            </DialogHeader>
-            <div className="grid gap-4 py-4">
-              <div className="grid gap-2">
-                <Label>Provider Name</Label>
-                <Input value={newProvider.name} onChange={(e) => setNewProvider({ ...newProvider, name: e.target.value })} placeholder="e.g. My Custom LLM" />
-              </div>
-              <div className="grid gap-2">
-                <Label>Base URL</Label>
-                <Input value={newProvider.base_url} onChange={(e) => setNewProvider({ ...newProvider, base_url: e.target.value })} placeholder="https://api.example.com/v1" />
-              </div>
-              <div className="grid gap-2">
-                <Label>API Key (Optional)</Label>
-                <Input type="password" value={newProvider.api_key} onChange={(e) => setNewProvider({ ...newProvider, api_key: e.target.value })} />
-              </div>
-              <div className="grid gap-2">
-                <Label>Info URL (Optional)</Label>
-                <Input value={newProvider.info_url} onChange={(e) => setNewProvider({ ...newProvider, info_url: e.target.value })} />
-              </div>
-            </div>
-            <DialogFooter>
-              <Button variant="outline" onClick={() => setIsAddProviderOpen(false)}>Cancel</Button>
-              <Button onClick={handleAddProvider} disabled={isCreatingProvider}>Add Provider</Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+        {providers.map((p: any) => (
+          <button
+            key={p.id}
+            onClick={() => setViewedProviderId(p.id)}
+            className={`flex items-center justify-between p-3 rounded-lg border text-sm transition-all text-left ${viewedProviderId === p.id
+                ? 'bg-primary/10 border-primary ring-1 ring-primary/20'
+                : 'hover:bg-muted bg-card border-transparent'
+              }`}
+          >
+            <span className="font-medium truncate">{p.name}</span>
+            {p.is_active && (
+              <Badge variant="outline" className="bg-green-500/10 text-green-600 border-green-200 text-[10px] px-1 py-0 h-5">
+                Active
+              </Badge>
+            )}
+          </button>
+        ))}
+        {providers.length === 0 && (
+          <div className="text-muted-foreground text-sm italic p-2">No providers found</div>
+        )}
       </div>
 
-      <div className="grid gap-6 md:grid-cols-12">
-        {/* Provider List Sidebar */}
-        <div className="md:col-span-4 lg:col-span-3 space-y-4">
-          <h3 className="text-lg font-semibold flex items-center gap-2">
-            <Server className="w-5 h-5" /> Providers
-          </h3>
-          <div className="space-y-2">
-            {providers?.map((provider: any) => (
-              <div
-                key={provider.id}
-                onClick={() => handleProviderChange(provider.id)}
-                className={`p-3 rounded-lg border cursor-pointer transition-all flex items-center justify-between group ${activeProviderId === provider.id
-                  ? 'bg-primary/5 border-primary shadow-sm'
-                  : 'bg-card hover:bg-muted/50'
-                  }`}
-              >
-                <div className="flex items-center gap-3 overflow-hidden">
-                  <div className={`w-2 h-2 rounded-full ${provider.is_active ? 'bg-green-500' : 'bg-muted-foreground/30'}`} />
-                  <span className="font-medium truncate">{provider.name}</span>
-                </div>
-                {activeProviderId !== provider.id && (
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-6 w-6 opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-destructive"
-                    onClick={(e) => { e.stopPropagation(); handleDeleteProvider(provider.id); }}
-                  >
-                    <Trash2 className="w-3 h-3" />
-                  </Button>
-                )}
-              </div>
-            ))}
-            {providers.length === 0 && (
-              <div className="text-center p-4 text-muted-foreground text-sm border border-dashed rounded-lg">
-                No providers found.
-              </div>
-            )}
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+        {/* Header */}
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h2 className="text-2xl font-bold flex items-center gap-2">
+              <Bot className="w-8 h-8 text-primary" />
+              {viewedProvider.name}
+            </h2>
+            <p className="text-muted-foreground text-sm">Configure connection and model settings</p>
+          </div>
+          <div className="flex items-center gap-3 bg-card p-3 rounded-lg border shadow-sm">
+            <div className="flex flex-col items-end mr-1">
+              <span className="text-sm font-medium">Enable AI Service</span>
+              <span className="text-xs text-muted-foreground">{currentDraft?.is_active ? "Currently Active" : "Currently Inactive"}</span>
+            </div>
+            <Switch
+              checked={currentDraft?.is_active}
+              onCheckedChange={(val) => updateDraft('is_active', val)}
+            />
           </div>
         </div>
 
-        {/* Main Content Area */}
-        <div className="md:col-span-8 lg:col-span-9 space-y-6">
-          {activeProvider ? (
-            <>
-              {/* Active Provider Settings */}
+        {/* Content */}
+        <div className="flex-1 overflow-y-auto pr-2">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <TabsList className="grid w-full grid-cols-2 mb-6">
+              <TabsTrigger value="settings" className="flex items-center gap-2">
+                <Settings2 className="w-4 h-4" /> Configuration
+              </TabsTrigger>
+              <TabsTrigger value="test" className="flex items-center gap-2">
+                <Zap className="w-4 h-4" /> Test Playground
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Settings Tab */}
+            <TabsContent value="settings" className="space-y-6">
               <Card>
                 <CardHeader>
-                  <CardTitle className="flex items-center justify-between">
-                    <span className="flex items-center gap-2"><CloudCog className="w-5 h-5 text-primary" /> Provider Settings</span>
-                    {activeProvider.is_active && <Badge variant="outline" className="bg-green-500/10 text-green-600 border-green-200">Active Service</Badge>}
-                  </CardTitle>
-                  <CardDescription>Configure connection details for {activeProvider.name}</CardDescription>
+                  <CardTitle>Connection Settings</CardTitle>
+                  <CardDescription>
+                    Enter your API credentials. These are stored securely.
+                  </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="grid gap-2">
                     <Label>Base URL</Label>
-                    <Input value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} className="font-mono" />
+                    <Input
+                      value={currentDraft?.base_url || ""}
+                      onChange={(e) => updateDraft('base_url', e.target.value)}
+                      className="font-mono"
+                      placeholder="https://api.example.com/v1"
+                    />
                   </div>
                   <div className="grid gap-2">
                     <Label>API Key</Label>
-                    <div className="flex gap-2">
-                      <div className="relative flex-1">
-                        <Input
-                          type={showApiKey ? "text" : "password"}
-                          value={apiKey}
-                          onChange={(e) => setApiKey(e.target.value)}
-                          className="font-mono pr-10"
-                        />
-                        <button
-                          type="button"
-                          onClick={() => setShowApiKey(!showApiKey)}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                        >
-                          {showApiKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                        </button>
-                      </div>
-                      <Button onClick={handleSaveSettings} disabled={isUpdatingSettings}>
-                        <Save className="w-4 h-4 mr-2" /> Save
-                      </Button>
+                    <div className="relative">
+                      <Input
+                        type={showApiKey ? "text" : "password"}
+                        value={currentDraft?.api_key || ""}
+                        onChange={(e) => updateDraft('api_key', e.target.value)}
+                        className="font-mono pr-10"
+                        placeholder="sk-..."
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowApiKey(!showApiKey)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                      >
+                        {showApiKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </button>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      Key info: <a href={activeProvider.info_url} target="_blank" className="text-primary hover:underline">{activeProvider.info_url || 'N/A'}</a>
+                      See <a href={viewedProvider.info_url || "#"} target="_blank" className="text-primary hover:underline">provider documentation</a> for keys.
                     </p>
                   </div>
-                  {/* Selected Model for Global Use */}
-                  <div className="grid gap-2 pt-2">
-                    <Label>Default Generation Model</Label>
-                    <Select value={model} onValueChange={(val) => { setModel(val); handleSaveSettings(); }}>
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Model Selection</CardTitle>
+                  <CardDescription>
+                    Choose the default model to use for this provider.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid gap-2">
+                    <Label>Selected Model</Label>
+                    <Select
+                      value={currentDraft?.model || ""}
+                      onValueChange={(val) => updateDraft('model', val)}
+                    >
                       <SelectTrigger>
                         <SelectValue placeholder="Select a model..." />
                       </SelectTrigger>
                       <SelectContent>
                         {filteredModels.map((m: any) => (
-                          <SelectItem key={m.id} value={m.value}>{m.label}</SelectItem>
+                          <SelectItem key={m.id} value={m.value}>
+                            <span className="font-medium">{m.label}</span>
+                            <span className="ml-2 text-muted-foreground text-xs">({m.value})</span>
+                          </SelectItem>
                         ))}
+                        {filteredModels.length === 0 && (
+                          <div className="p-2 text-sm text-muted-foreground text-center">No models configured</div>
+                        )}
                       </SelectContent>
                     </Select>
-                    <p className="text-xs text-muted-foreground">This model will be used for AI features powered by this provider.</p>
                   </div>
                 </CardContent>
               </Card>
+            </TabsContent>
 
-              {/* Models Table */}
+            {/* Test Tab */}
+            <TabsContent value="test" className="space-y-6">
               <Card>
-                <CardHeader className="flex flex-row items-center justify-between">
-                  <div>
-                    <CardTitle>Provider Models</CardTitle>
-                    <CardDescription>Manage available models for {activeProvider.name}</CardDescription>
-                  </div>
-                  <Dialog open={isAddModelOpen} onOpenChange={setIsAddModelOpen}>
-                    <DialogTrigger asChild>
-                      <Button variant="outline" size="sm"><Plus className="w-4 h-4 mr-2" /> Add Model</Button>
-                    </DialogTrigger>
-                    <DialogContent>
-                      <DialogHeader>
-                        <DialogTitle>Add Model to {activeProvider.name}</DialogTitle>
-                      </DialogHeader>
-                      <div className="grid gap-4 py-4">
-                        <div className="grid gap-2">
-                          <Label>Friendly Name</Label>
-                          <Input value={newModel.label} onChange={(e) => setNewModel({ ...newModel, label: e.target.value })} placeholder="e.g. GPT-4o" />
-                        </div>
-                        <div className="grid gap-2">
-                          <Label>Model ID</Label>
-                          <Input value={newModel.value} onChange={(e) => setNewModel({ ...newModel, value: e.target.value })} placeholder="model-id-string" />
-                        </div>
-                      </div>
-                      <DialogFooter>
-                        <Button onClick={handleAddModel} disabled={isCreatingModel}>Add</Button>
-                      </DialogFooter>
-                    </DialogContent>
-                  </Dialog>
+                <CardHeader>
+                  <CardTitle>Connection Test</CardTitle>
+                  <CardDescription>Validate your settings before saving.</CardDescription>
                 </CardHeader>
-                <CardContent>
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Label</TableHead>
-                        <TableHead>Model ID</TableHead>
-                        <TableHead className="w-[50px]"></TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {filteredModels.length === 0 ? (
-                        <TableRow>
-                          <TableCell colSpan={3} className="text-center h-24 text-muted-foreground">No models configured for this provider.</TableCell>
-                        </TableRow>
-                      ) : (
-                        filteredModels.map((m: any) => (
-                          <TableRow key={m.id}>
-                            <TableCell className="font-medium">{m.label}</TableCell>
-                            <TableCell className="font-mono text-xs text-muted-foreground">{m.value}</TableCell>
-                            <TableCell>
-                              <Button variant="ghost" size="icon" className="hover:text-destructive" onClick={() => handleDeleteModel(m.id)}>
-                                <Trash2 className="w-4 h-4" />
-                              </Button>
-                            </TableCell>
-                          </TableRow>
-                        ))
+                <CardContent className="space-y-4">
+                  <div className="grid gap-2">
+                    <Label>Test Prompt</Label>
+                    <Textarea
+                      value={testPrompt}
+                      onChange={(e) => setTestPrompt(e.target.value)}
+                      placeholder="Type something to send..."
+                      rows={3}
+                    />
+                  </div>
+
+                  {testResult && (
+                    <div className={`p-4 rounded-lg border ${testResult.success ? 'bg-green-500/10 border-green-200' : 'bg-red-500/10 border-red-200'}`}>
+                      <div className="flex items-center gap-2 font-semibold mb-1">
+                        {testResult.success ? (
+                          <CheckCircle2 className="w-5 h-5 text-green-600" />
+                        ) : (
+                          <AlertCircle className="w-5 h-5 text-red-600" />
+                        )}
+                        <span className={testResult.success ? 'text-green-700' : 'text-red-700'}>
+                          {testResult.success ? 'Connection Successful' : 'Connection Failed'}
+                        </span>
+                      </div>
+                      {testResult.message && <p className="text-sm text-muted-foreground mb-2">{testResult.message}</p>}
+                      {testResult.response && (
+                        <div className="bg-background/50 p-3 rounded border text-xs font-mono whitespace-pre-wrap">
+                          {testResult.response}
+                        </div>
                       )}
-                    </TableBody>
-                  </Table>
+                    </div>
+                  )}
                 </CardContent>
+                <CardFooter>
+                  <Button onClick={handleTest} disabled={isTesting || !currentDraft?.api_key}>
+                    {isTesting ? (
+                      <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Testing...</>
+                    ) : (
+                      <><Play className="w-4 h-4 mr-2" /> Run Test</>
+                    )}
+                  </Button>
+                </CardFooter>
               </Card>
-            </>
-          ) : (
-            <div className="flex flex-col items-center justify-center h-[400px] border-2 border-dashed rounded-xl text-muted-foreground">
-              <Server className="w-12 h-12 mb-4 opacity-20" />
-              <p>Select a provider to configure settings</p>
-            </div>
-          )}
+            </TabsContent>
+          </Tabs>
+        </div>
+
+        {/* Global Action Bar */}
+        <div className="mt-4 pt-4 border-t flex items-center justify-between">
+          <div className="text-sm text-muted-foreground">
+            {currentDraft?.is_active !== viewedProvider.is_active && (
+              <span className="flex items-center gap-1 text-amber-600">
+                <AlertCircle className="w-4 h-4" /> Activation state changed
+              </span>
+            )}
+          </div>
+          <Button onClick={handleSave} size="lg" className="min-w-[150px]">
+            <Save className="w-4 h-4 mr-2" /> Save Changes
+          </Button>
         </div>
       </div>
     </div>

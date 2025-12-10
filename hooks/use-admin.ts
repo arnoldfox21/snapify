@@ -27,7 +27,7 @@ export const useAdminConfig = () => {
     },
   });
 
-  return { ...query, updateConfig: mutation.mutate, isUpdating: mutation.isPending };
+  return { ...query, updateConfig: mutation.mutateAsync, isUpdating: mutation.isPending };
 };
 
 export const useAdminNews = () => {
@@ -416,9 +416,21 @@ export const useAdminAiConfig = () => {
     },
   });
 
+  const testConnectionMutation = useMutation({
+    mutationFn: async (settings: { api_key: string; base_url: string; model?: string }) => {
+      const { data } = await adminApi.post("/ai/test-connection", settings);
+      return data;
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.error || "Connection test failed");
+    },
+  });
+
   return {
     updateSettings: updateIsUpdatingSettingsMutation.mutateAsync,
-    isUpdating: updateIsUpdatingSettingsMutation.isPending
+    isUpdating: updateIsUpdatingSettingsMutation.isPending,
+    testConnection: testConnectionMutation.mutateAsync,
+    isTesting: testConnectionMutation.isPending
   };
 };
 
