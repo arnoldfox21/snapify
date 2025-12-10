@@ -133,7 +133,7 @@ export default function FileToolsPage() {
               className="flex-1 relative w-full max-w-[500px]"
             >
               <div className="relative aspect-square w-full animate-float">
-                <div className="absolute inset-0 bg-linear-to-tr from-blue-500/20 to-cyan-500/20 rounded-[3rem] blur-3xl transform rotate-6" />
+                <div className="absolute inset-0 bg-linear-to-tr from-blue-500/20 to-cyan-500/20 rounded-[3rem] blur-3xl transform rotate-6 pointer-events-none" />
                 <Image
                   src="/images/file_tools_hero.png"
                   alt="File Management Tools 3D Illustration"
