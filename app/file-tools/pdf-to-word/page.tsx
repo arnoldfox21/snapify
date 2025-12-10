@@ -1,3 +1,5 @@
+'use client'
+
 import { useState } from "react";
 import { Upload, FileText, Loader2, CheckCircle2, FileType, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";

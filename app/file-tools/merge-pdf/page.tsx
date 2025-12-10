@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from "react";
 import { Merge, Download, Loader2, X, Plus, FileText, GripVertical, CheckCircle2, Shield, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";

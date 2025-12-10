@@ -1,3 +1,4 @@
+'use client'
 import { useState } from "react";
 import { toast } from "sonner";
 import { Upload, FileText, Download, Loader2, Copy, Eye, FileType, CheckCircle2, ScanText } from "lucide-react";
