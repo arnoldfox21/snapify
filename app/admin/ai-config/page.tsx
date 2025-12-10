@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { ManageModelsDialog } from "@/components/admin/manage-models-dialog";
 
 export default function AiConfigurationPage() {
   const configQuery = useAdminConfig();
@@ -222,8 +223,8 @@ function AiConfigContent({
             key={p.id}
             onClick={() => setViewedProviderId(p.id)}
             className={`flex items-center justify-between p-3 rounded-lg border text-sm transition-all text-left ${viewedProviderId === p.id
-                ? 'bg-primary/10 border-primary ring-1 ring-primary/20'
-                : 'hover:bg-muted bg-card border-transparent'
+              ? 'bg-primary/10 border-primary ring-1 ring-primary/20'
+              : 'hover:bg-muted bg-card border-transparent'
               }`}
           >
             <span className="font-medium truncate">{p.name}</span>
@@ -320,10 +321,21 @@ function AiConfigContent({
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Model Selection</CardTitle>
-                  <CardDescription>
-                    Choose the default model to use for this provider.
-                  </CardDescription>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <CardTitle>Model Selection</CardTitle>
+                      <CardDescription>
+                        Choose the default model to use for this provider.
+                      </CardDescription>
+                    </div>
+                    <ManageModelsDialog
+                      providerId={viewedProviderId}
+                      providerName={viewedProvider.name}
+                      models={models || []}
+                      onCreateModel={modelsData.createModel}
+                      onDeleteModel={modelsData.deleteModel}
+                    />
+                  </div>
                 </CardHeader>
                 <CardContent>
                   <div className="grid gap-2">

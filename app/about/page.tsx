@@ -1,7 +1,11 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowLeft, Users, Target, Shield, Zap, Code, FileText, Share2, Award } from "lucide-react";
+import Image from "next/image";
+import { ArrowLeft, Users, Target, Shield, Zap, Code, FileText, Share2, Award, Heart, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 export default function AboutPage() {
   const features = [
@@ -44,18 +48,13 @@ export default function AboutPage() {
     { number: "99.9%", label: "Uptime" }
   ];
 
-  const tools = [
-    { icon: FileText, category: "File Tools", count: 5, color: "text-blue-600" },
-    { icon: Code, category: "Text & SEO", count: 5, color: "text-green-600" },
-    { icon: Code, category: "Developer", count: 5, color: "text-purple-600" },
-    { icon: Share2, category: "Social Media", count: 3, color: "text-pink-600" }
-  ];
-
   return (
     <div className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 py-16">
-        <div className="mb-8">
-          <Button variant="ghost" asChild className="mb-6">
+      <div className="container mx-auto px-4 py-12">
+
+        {/* Navigation */}
+        <div className="mb-12">
+          <Button variant="ghost" asChild className="pl-0 hover:pl-2 transition-all">
             <Link href="/" className="flex items-center gap-2">
               <ArrowLeft className="h-4 w-4" />
               Back to Home
@@ -64,149 +63,93 @@ export default function AboutPage() {
         </div>
 
         {/* Hero Section */}
-        <div className="text-center mb-16">
-          <h1 className="text-5xl font-bold text-foreground mb-6">
-            About <span className="text-blue-600">Snapify</span>
-          </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-            Your comprehensive online toolkit for file management, text processing, development, and social media optimization.
-            We provide powerful, secure, and easy-to-use tools that respect your privacy.
-          </p>
+        <section className="flex flex-col lg:flex-row items-center gap-16 mb-24">
+          <div className="flex-1 space-y-6 text-center lg:text-left">
+            <Badge variant="secondary" className="px-4 py-1.5 text-sm rounded-full bg-blue-100 text-blue-700 hover:bg-blue-200 dark:bg-blue-900/30 dark:text-blue-300">
+              Our Story
+            </Badge>
+            <h1 className="text-5xl font-bold tracking-tight">
+              Simplicity meets <br />
+              <span className="text-blue-600">Power</span>
+            </h1>
+            <p className="text-xl text-muted-foreground leading-relaxed">
+              Snapify was born from a simple idea: powerful digital tools shouldn't be complicated or expensive. We're building the toolkit for the modern creator.
+            </p>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-3xl font-bold text-blue-600 mb-2">{stat.number}</div>
-                <div className="text-sm text-muted-foreground">{stat.label}</div>
-              </div>
-            ))}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t">
+              {stats.map((stat, index) => (
+                <div key={index} className="">
+                  <div className="text-3xl font-bold text-foreground mb-1">{stat.number}</div>
+                  <div className="text-sm text-muted-foreground font-medium">{stat.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
 
-        {/* Features Section */}
-        <div className="mb-16">
-          <h2 className="text-3xl font-bold text-center text-foreground mb-12">Why Choose Snapify?</h2>
+          <div className="flex-1 relative w-full aspect-square max-w-[500px] lg:max-w-none">
+            <div className="relative w-full h-full p-8 bg-linear-to-br from-blue-50/50 to-purple-50/50 rounded-full dark:from-blue-900/10 dark:to-purple-900/10">
+              <Image
+                src="/images/about_vision_illustration.png"
+                alt="Snapify Team Vision"
+                width={800}
+                height={800}
+                className="object-contain w-full h-full drop-shadow-xl hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Values / Features Grid */}
+        <section className="mb-24">
+          <div className="text-center mb-16 max-w-2xl mx-auto">
+            <h2 className="text-3xl font-bold mb-4">Why Choose Snapify?</h2>
+            <p className="text-muted-foreground text-lg">We don't just build tools; we build trust. Here is what makes us different.</p>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((feature, index) => {
               const Icon = feature.icon;
               return (
-                <Card key={index} className="group hover:shadow-lg transition-all duration-300">
+                <Card key={index} className="border-none shadow-lg shadow-gray-100/50 dark:shadow-none bg-card/50 hover:bg-card transition-colors">
                   <CardHeader>
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className="p-3 bg-blue-100 rounded-lg group-hover:bg-blue-200 transition-colors">
-                        <Icon className="h-6 w-6 text-blue-600" />
-                      </div>
-                      <CardTitle className="text-xl">{feature.title}</CardTitle>
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 text-primary">
+                      <Icon className="h-6 w-6" />
                     </div>
+                    <CardTitle className="text-xl">{feature.title}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
+                    <CardDescription className="text-base leading-relaxed">
+                      {feature.description}
+                    </CardDescription>
                   </CardContent>
                 </Card>
               );
             })}
           </div>
-        </div>
+        </section>
 
-        {/* Tools Overview */}
-        <div className="mb-16">
-          <h2 className="text-3xl font-bold text-center text-foreground mb-12">Our Tool Categories</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {tools.map((tool, index) => {
-              const Icon = tool.icon;
-              return (
-                <Card key={index} className="text-center hover:shadow-lg transition-shadow duration-300">
-                  <CardContent className="pt-6">
-                    <div className="flex justify-center mb-4">
-                      <div className="p-4 bg-gray-100 rounded-full">
-                        <Icon className={`h-8 w-8 ${tool.color}`} />
-                      </div>
-                    </div>
-                    <h3 className="font-semibold text-lg mb-2">{tool.category}</h3>
-                    <p className="text-sm text-muted-foreground mb-2">{tool.count} Professional Tools</p>
-                    <Button variant="outline" asChild className="w-full">
-                      <Link href={`/${tool.category.toLowerCase().replace(' & ', '-').replace(' ', '-')}`}>
-                        Explore Tools
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        </div>
+        {/* Mission Banner */}
+        <section className="relative overflow-hidden rounded-3xl bg-linear-to-r from-blue-600 to-purple-600 text-white p-12 md:p-20 text-center mb-24">
+          {/* Background Circles */}
+          <div className="absolute top-0 left-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
+          <div className="absolute bottom-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
 
-        {/* Mission Section */}
-        <div className="bg-background rounded-2xl shadow-xl p-8 md:p-12 mb-16">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold text-center text-foreground mb-8">Our Mission</h2>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <h3 className="text-xl font-semibold text-foreground mb-4">Empowering Digital Productivity</h3>
-                <p className="text-muted-foreground leading-relaxed mb-6">
-                  Snapify was created with a simple mission: to provide everyone with the tools they need to work
-                  more efficiently in the digital world. Whether you`re a developer, content creator, or casual user,
-                  our tools are designed to save you time and simplify complex tasks.
-                </p>
-                <p className="text-muted-foreground leading-relaxed">
-                  We believe that powerful tools should be accessible to everyone. That`s why we`ve made Snapify
-                  completely free, with no hidden costs or premium features. All our tools work directly in your browser,
-                  ensuring your privacy and security.
-                </p>
-              </div>
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                    <span className="text-green-600 font-bold text-sm">✓</span>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-foreground mb-1">Always Free</h4>
-                    <p className="text-sm text-muted-foreground">No subscriptions, no hidden fees, no premium tiers.</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                    <span className="text-green-600 font-bold text-sm">✓</span>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-foreground mb-1">Privacy Focused</h4>
-                    <p className="text-sm text-muted-foreground">Your data never leaves your browser.</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                    <span className="text-green-600 font-bold text-sm">✓</span>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-foreground mb-1">Continuously Improving</h4>
-                    <p className="text-sm text-muted-foreground">Regular updates with new features and improvements.</p>
-                  </div>
-                </div>
-              </div>
+          <div className="relative z-10 max-w-3xl mx-auto space-y-8">
+            <div className="inline-block p-3 rounded-full bg-white/20 backdrop-blur-sm mb-4">
+              <Heart className="w-8 h-8 text-white" />
+            </div>
+            <h2 className="text-3xl md:text-5xl font-bold">Free Forever. Private Always.</h2>
+            <p className="text-blue-100 text-lg md:text-xl leading-relaxed">
+              We believe that privacy is a right, and productivity shouldn't be paywalled.
+              That's why Snapify is open, free to use, and processes everything on your device.
+            </p>
+            <div className="flex justify-center gap-4 pt-4">
+              <Button size="lg" variant="secondary" className="rounded-full text-blue-700 hover:text-blue-800" asChild>
+                <Link href="/file-tools">Start Creating</Link>
+              </Button>
             </div>
           </div>
-        </div>
-
-        {/* CTA Section */}
-        <div className="text-center">
-          <h2 className="text-3xl font-bold text-foreground mb-4">Ready to Get Started?</h2>
-          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Join thousands of users who trust Snapify for their daily digital tasks.
-            Explore our tools and discover how we can help you work more efficiently.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" asChild className="text-lg px-8">
-              <Link href="/file-tools">
-                Start Using Tools
-              </Link>
-            </Button>
-            <Button size="lg" variant="outline" asChild className="text-lg px-8">
-              <Link href="/contact">
-                Contact Us
-              </Link>
-            </Button>
-          </div>
-        </div>
+        </section>
       </div>
     </div>
   );

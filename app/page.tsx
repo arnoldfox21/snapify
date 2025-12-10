@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Sparkles, Zap, Shield, Globe2 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useConfig } from "@/components/providers/config-provider";
 import PageLoader from "@/components/ui/page-loader";
-
 import { TOOL_CATEGORIES } from "@/lib/constants";
 import FeaturedSection from "@/components/home/featured-section";
 import FeaturedPostsSection from "@/components/home/featured-posts-section";
@@ -16,9 +16,7 @@ const container = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.1
-    }
+    transition: { staggerChildren: 0.1 }
   }
 };
 
@@ -35,107 +33,159 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-background to-muted/50">
-      <main className="container mx-auto px-4 py-16 md:py-24">
+    <div className="min-h-screen bg-background overflow-hidden selection:bg-primary/20">
+      {/* Abstract Background Elements */}
+      <div className="fixed inset-0 z-0 pointer-events-none">
+        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2" />
+        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-500/10 rounded-full blur-[100px] translate-x-1/2 translate-y-1/2" />
+      </div>
+
+      <main className="container relative z-10 mx-auto px-4 py-8 md:py-12">
+
         {/* Hero Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-20"
-        >
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-            className="text-5xl md:text-7xl font-bold text-foreground mb-6 tracking-tight"
-          >
-            {texts['welcome_title'] ? (
-              <span dangerouslySetInnerHTML={{ __html: texts['welcome_title'] }} />
-            ) : (
-              <>Welcome to <span className="text-primary bg-clip-text bg-linear-to-r from-blue-600 to-purple-600">Snapify</span></>
-            )}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
-            className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed"
-          >
-            {texts['welcome_description'] || "Your one-stop destination for powerful online tools. Convert files, optimize content, boost productivity, and manage social media - all in one place."}
-          </motion.p>
+        <section className="min-h-[80vh] flex flex-col lg:flex-row items-center justify-between gap-12 mb-20">
+          {/* Hero Content */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.5 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            className="flex-1 text-center lg:text-left space-y-8"
           >
-            <Button size="lg" className="text-lg px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 bg-gradient-to-r from-blue-600 to-purple-600 hover:scale-105" asChild>
-              <Link href="/social-media">
-                Get Started
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
+              <Sparkles className="w-4 h-4" />
+              <span>Next-Gen Digital Tools</span>
+            </div>
+
+            <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.1]">
+              Empower Your <br />
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-purple-600 animate-gradient">
+                Digital Workflow
+              </span>
+            </h1>
+
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              {texts['welcome_description'] || "Your comprehensive toolkit for file conversion, media optimization, and creative generation. All secure, all in your browser."}
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <Button size="lg" className="h-14 px-8 text-lg rounded-full shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all hover:scale-105" asChild>
+                <Link href="/file-tools">
+                  Explore Tools
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
+              <Button size="lg" variant="outline" className="h-14 px-8 text-lg rounded-full border-2 hover:bg-muted transition-all" asChild>
+                <Link href="/about">
+                  Learn More
+                </Link>
+              </Button>
+            </div>
+
+            {/* Trust Badges */}
+            <div className="pt-8 flex items-center justify-center lg:justify-start gap-6 text-muted-foreground text-sm font-medium">
+              <div className="flex items-center gap-2">
+                <Shield className="w-5 h-5 text-green-500" />
+                <span>Secure Processing</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Zap className="w-5 h-5 text-yellow-500" />
+                <span>Lightning Fast</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Globe2 className="w-5 h-5 text-blue-500" />
+                <span>100% Free</span>
+              </div>
+            </div>
           </motion.div>
-        </motion.div>
+
+          {/* Hero Image */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="flex-1 relative w-full aspect-square max-w-[600px] lg:max-w-none"
+          >
+            <div className="relative w-full h-full animate-float">
+              <Image
+                src="/images/home_hero_3d.png"
+                alt="Digital Productivity Illustration"
+                fill
+                className="object-contain drop-shadow-2xl"
+                priority
+              />
+            </div>
+          </motion.div>
+        </section>
 
         {/* Tool Categories */}
-        <motion.div
+        <motion.section
           variants={container}
           initial="hidden"
-          animate="show"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24"
+          whileInView="show"
+          viewport={{ once: true, margin: "-100px" }}
+          className="mb-32"
         >
-          {TOOL_CATEGORIES.map((category) => {
-            const Icon = category.icon;
-            const tools = category.tools.slice(0, 3);
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-bold mb-4">Powerful Tools for Everyone</h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Everything you need to manage files, optimize content, and boost your productivity.</p>
+          </div>
 
-            return (
-              <motion.div key={category.title} variants={item}>
-                <Card className={`group h-full transition-all duration-500 border-2 hover:border-primary/20 hover:shadow-2xl hover:-translate-y-2`}>
-                  <CardHeader>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center gap-4">
-                        <div className={`p-3.5 rounded-xl ${category.bgColor} group-hover:scale-110 transition-transform duration-300`}>
-                          <Icon className={`h-7 w-7 ${category.color}`} />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {TOOL_CATEGORIES.map((category) => {
+              const Icon = category.icon;
+              const tools = category.tools.slice(0, 3);
+
+              return (
+                <motion.div key={category.title} variants={item}>
+                  <Card className="group h-full bg-background/50 backdrop-blur-sm border-muted/60 transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 overflow-hidden relative">
+                    <div className={`absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity duration-500 bg-linear-to-br ${category.color.replace('text-', 'from-').replace('600', '500')} to-transparent`} />
+
+                    <CardHeader>
+                      <div className="flex items-center gap-4 mb-2">
+                        <div className={`p-4 rounded-2xl ${category.bgColor} group-hover:scale-110 transition-transform duration-300 ring-1 ring-inset ring-black/5 dark:ring-white/10`}>
+                          <Icon className={`h-8 w-8 ${category.color}`} />
                         </div>
                         <CardTitle className="text-2xl font-bold">{category.title}</CardTitle>
                       </div>
-                    </div>
-                    <CardDescription className="text-base leading-relaxed">
-                      {category.description}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-3 mb-8">
-                      {tools.map((tool) => (
-                        <li key={tool} className="flex items-center text-sm text-muted-foreground group-hover:text-foreground transition-colors">
-                          <div className={`w-2 h-2 rounded-full mr-3 bg-primary`}></div>
-                          <div className="flex-1 font-medium">{tool}</div>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="flex items-center justify-center mt-auto">
+                      <CardDescription className="text-base">
+                        {category.description}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="space-y-3 mb-8">
+                        {tools.map((tool) => (
+                          <li key={tool} className="flex items-center text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors">
+                            <div className="w-1.5 h-1.5 rounded-full mr-3 bg-primary/60 group-hover:bg-primary transition-colors"></div>
+                            {tool}
+                          </li>
+                        ))}
+                      </ul>
                       <Button
-                        size="lg"
-                        className="w-full text-lg py-6 transition-all duration-300 rounded-xl bg-linear-to-r from-blue-600 to-purple-600 hover:shadow-lg hover:scale-[1.02]"
+                        className="w-full rounded-xl group-hover:bg-primary group-hover:text-primary-foreground transition-all"
+                        variant="secondary"
                         asChild
                       >
                         <Link href={category.href}>
-                          Explore Tools
-                          <ArrowRight className="ml-2 h-5 w-5" />
+                          Explore Collection
+                          <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                         </Link>
                       </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            );
-          })}
-        </motion.div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              );
+            })}
+          </div>
+        </motion.section>
 
-        <FeaturedPostsSection />
-        <FeaturedSection />
+        <section className="mb-24">
+          <FeaturedPostsSection />
+        </section>
+
+        <section className="mb-24">
+          <FeaturedSection />
+        </section>
+
       </main>
     </div>
   );
