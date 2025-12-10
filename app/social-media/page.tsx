@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 const socialMediaTools = [
   {
     title: "Instagram Video Downloader",
-    description: "Download Instagram videos without login - fast and private",
+    description: "Download Instagram public videos",
     icon: Instagram,
     color: "text-pink-600",
     bgColor: "bg-pink-50",
@@ -15,12 +15,12 @@ const socialMediaTools = [
   },
   {
     title: "TikTok Downloader",
-    description: "Download TikTok videos without watermark",
+    description: "Download TikTok public videos",
     icon: Music2,
     color: "text-pink-500",
     bgColor: "bg-pink-50",
     href: "/social-media/tiktok-downloader",
-    features: ["Watermark removed", "Original quality", "Fast processing"]
+    features: ["Original quality", "Fast processing"]
   },
   {
     title: "Caption Generator",
