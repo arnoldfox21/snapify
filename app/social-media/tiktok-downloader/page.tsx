@@ -91,7 +91,7 @@ export default function TikTokDownloaderPage() {
   return (
     <ToolLayout
       title="TikTok Downloader"
-      description="Download TikTok videos without watermark in high quality. Fast, free, and secure."
+      description="Download TikTok public videos in high quality. Fast, free, and secure."
       icon={Music2}
       iconBgColor="bg-linear-to-br from-black to-gray-800"
       backHref="/social-media"
