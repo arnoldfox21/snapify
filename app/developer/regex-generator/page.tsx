@@ -10,18 +10,18 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import axios from "axios";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
+import { useMutation } from "@tanstack/react-query";
+import { aiService } from "@/services/aiService";
 
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
+import { TURNSFILE_API_KEY } from "@/lib/constants";
 
 export default function RegexGeneratorPage() {
   const [description, setDescription] = useState("");
   const [language, setLanguage] = useState("JavaScript");
   const [explanationLanguage, setExplanationLanguage] = useState("English");
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [result, setResult] = useState<any>(null);
   const [token, setToken] = useState<string>("");
   const [turnstileKey, setTurnstileKey] = useState(0);
 
@@ -29,55 +29,25 @@ export default function RegexGeneratorPage() {
   const [testString, setTestString] = useState("");
   const [testMatch, setTestMatch] = useState<boolean | null>(null);
 
-  const handleGenerate = async () => {
-    if (!description.trim()) return;
-
-    setIsGenerating(true);
-    setResult(null);
-    setTestMatch(null);
-
-    try {
-      // Call your backend API
-      const response = await axios.post("/api/ai/generate-regex", {
-        description,
-        language,
-        explanationLanguage,
-        token // Pass Turnstile token
-      });
-
-      const data = response.data;
-      if (data.success && data.data) {
-        // Parse the result if it comes as a string from AI
-        let parsedData = data.data;
-        if (typeof parsedData === 'string') {
-          try {
-            // Attempt to clean markdown code blocks if present
-            const cleanJson = parsedData.replace(/```json/g, '').replace(/```/g, '').trim();
-            parsedData = JSON.parse(cleanJson);
-          } catch (e) {
-            console.error("Failed to parse JSON", e);
-            // Fallback object
-            parsedData = {
-              pattern: "Error parsing output",
-              explanation: parsedData
-            };
-          }
-        }
-        setResult(parsedData);
-        setToken("");
-        setTurnstileKey(prev => prev + 1);
-      } else {
-        toast.error("Failed to generate regex");
-        setToken("");
-        setTurnstileKey(prev => prev + 1);
-      }
-    } catch (e: any) {
-      toast.error(e.response?.data?.error || "Error generating regex");
+  const { mutate, isPending, data: result, error, isError } = useMutation({
+    mutationFn: (data: { description: string; language: string; explanationLanguage: string; token: string }) =>
+      aiService.generateRegex(data),
+    onSuccess: () => {
       setToken("");
       setTurnstileKey(prev => prev + 1);
-    } finally {
-      setIsGenerating(false);
+      setTestMatch(null); // Reset test match on new result
+    },
+    onError: (error: any) => {
+      toast.error(error.message || "Failed to generate regex");
+      setToken("");
+      setTurnstileKey(prev => prev + 1);
     }
+  });
+
+  const handleGenerate = () => {
+    if (!description.trim()) return;
+    setTestMatch(null);
+    mutate({ description, language, explanationLanguage, token });
   };
 
   const handleCopy = () => {
@@ -100,6 +70,13 @@ export default function RegexGeneratorPage() {
       toast.error("Invalid regex for browser testing");
       setTestMatch(null);
     }
+  };
+
+  const getDisabledState = () => {
+    if (isPending || !description) return true;
+    if (!token && TURNSFILE_API_KEY) return true;
+
+    return false;
   };
 
   return (
@@ -180,10 +157,10 @@ export default function RegexGeneratorPage() {
 
             <Button
               onClick={handleGenerate}
-              disabled={isGenerating || !description || !token}
+              disabled={getDisabledState()}
               className="w-full bg-linear-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 transition-all font-semibold h-12"
             >
-              {isGenerating ? "Generating Pattern..." : "Generate Regex"}
+              {isPending ? "Generating Pattern..." : "Generate Regex"}
             </Button>
           </CardContent>
         </Card>
@@ -202,12 +179,12 @@ export default function RegexGeneratorPage() {
 
                 {/* Pattern Display */}
                 <div className="relative group">
-                  <div className="absolute top-2 right-2">
+                  <div className="absolute top-0 right-2">
                     <Button size="icon" variant="ghost" onClick={handleCopy}>
                       <Copy className="h-4 w-4" />
                     </Button>
                   </div>
-                  <pre className="bg-muted p-4 rounded-lg font-mono text-lg overflow-x-auto border-2 border-primary/10">
+                  <pre className="bg-muted p-4 pr-12 rounded-lg font-mono text-lg overflow-x-auto border-2 border-primary/10">
                     <code>{result.pattern}</code>
                     {result.flags && <span className="text-muted-foreground opacity-50 ml-1">{result.flags}</span>}
                   </pre>
@@ -259,7 +236,7 @@ export default function RegexGeneratorPage() {
                 />
                 <Button onClick={handleTest} variant="secondary">Check</Button>
                 {testMatch !== null && (
-                  <div className={`flex items-center px-4 rounded font-medium ${testMatch ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+                  <div className={`flex items-center text-xs text-nowrap px-4 rounded font-medium ${testMatch ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
                     {testMatch ? "Match" : "No Match"}
                   </div>
                 )}

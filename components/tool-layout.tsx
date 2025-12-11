@@ -57,7 +57,7 @@ export default function ToolLayout({
 
         <div className="lg:col-span-1 space-y-8">
           <div className="sticky top-24 space-y-6">
-            <div className="bg-card/50 backdrop-blur-sm rounded-xl p-4 border shadow-sm text-center">
+            <div className="bg-card/50 p-4 flex flex-col items-center text-center">
               <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Advertisement</span>
               <AdSlot placementKey="vertical" type="vertical" className="mx-auto shadow-md rounded-lg overflow-hidden mt-2" />
             </div>

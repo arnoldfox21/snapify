@@ -48,5 +48,32 @@ export const aiService = {
       body: data
     });
     return response.data;
+  },
+
+  generateRegex: async (data: { description: string; language: string; explanationLanguage: string; token: string }) => {
+    const response = await apiClient.request<any>(API_ENDPOINTS.developer.regexGenerator, {
+      method: 'POST',
+      body: JSON.stringify(data)
+    });
+
+    // Parse result logic moved here from component
+    // Parse result
+    const responseData = response.data;
+
+    if (typeof responseData === 'string') {
+      try {
+        const cleanJson = responseData.replace(/^```(?:json)?\s*/, '').replace(/\s*```$/, '');
+        return JSON.parse(cleanJson);
+      } catch (e) {
+        console.error("Failed to parse JSON", e);
+        return {
+          pattern: "Error parsing output",
+          explanation: responseData
+        };
+      }
+    }
+
+    // If it's already an object, return it
+    return responseData;
   }
 };
