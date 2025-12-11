@@ -214,7 +214,7 @@ function AiConfigContent({
   return (
     <div className="flex flex-col md:flex-row h-auto md:h-[calc(100vh-100px)] gap-6">
       {/* Sidebar */}
-      <div className="w-full md:w-64 flex-shrink-0 flex flex-col gap-2 border-b md:border-b-0 md:border-r pb-6 md:pb-0 pr-0 md:pr-6">
+      <div className="w-full md:w-64 shrink-0 flex flex-col gap-2 border-b md:border-b-0 md:border-r pb-6 md:pb-0 pr-0 md:pr-6">
         <div className="font-semibold text-lg mb-4 flex items-center gap-2">
           <Server className="w-5 h-5 text-primary" /> Providers
         </div>
@@ -395,6 +395,12 @@ function AiConfigContent({
                         </span>
                       </div>
                       {testResult.message && <p className="text-sm text-muted-foreground mb-2">{testResult.message}</p>}
+                      {testResult.details && (
+                        <div className="mt-2 text-xs font-mono bg-red-500/5 p-2 rounded border border-red-200 overflow-x-auto text-red-900">
+                          <p className="font-bold mb-1">Error Details:</p>
+                          <pre>{JSON.stringify(testResult.details, null, 2)}</pre>
+                        </div>
+                      )}
                       {testResult.response && (
                         <div className="bg-background/50 p-3 rounded border text-xs font-mono whitespace-pre-wrap">
                           {testResult.response}
