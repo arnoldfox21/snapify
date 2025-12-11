@@ -1011,9 +1011,9 @@ function AiConfigContent({
   if (!viewedProvider) return null;
 
   return (
-    <div className="flex h-[calc(100vh-100px)] gap-6">
+    <div className="flex flex-col md:flex-row h-auto md:h-[calc(100vh-100px)] gap-6">
       {/* Sidebar */}
-      <div className="w-64 flex-shrink-0 flex flex-col gap-2 border-r pr-6">
+      <div className="w-full md:w-64 flex-shrink-0 flex flex-col gap-2 border-b md:border-b-0 md:border-r pb-6 md:pb-0 pr-0 md:pr-6">
         <div className="font-semibold text-lg mb-4 flex items-center gap-2">
           <Server className="w-5 h-5 text-primary" /> Providers
         </div>
@@ -1040,9 +1040,9 @@ function AiConfigContent({
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 overflow-visible md:overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
           <div>
             <h2 className="text-2xl font-bold flex items-center gap-2">
               <Bot className="w-8 h-8 text-primary" />
@@ -1050,7 +1050,7 @@ function AiConfigContent({
             </h2>
             <p className="text-muted-foreground text-sm">Configure connection and model settings</p>
           </div>
-          <div className="flex items-center gap-3 bg-card p-3 rounded-lg border shadow-sm">
+          <div className="flex items-center justify-between w-full sm:w-auto gap-3 bg-card p-3 rounded-lg border shadow-sm">
             <div className="flex flex-col items-end mr-1">
               <span className="text-sm font-medium">Enable AI Service</span>
               <span className="text-xs text-muted-foreground">{currentDraft?.is_active ? "Currently Active" : "Currently Inactive"}</span>
@@ -1063,7 +1063,7 @@ function AiConfigContent({
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto pr-2">
+        <div className="flex-1 overflow-visible md:overflow-y-auto pr-0 md:pr-2">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-2 mb-6">
               <TabsTrigger value="settings" className="flex items-center gap-2">
@@ -1217,15 +1217,15 @@ function AiConfigContent({
         </div>
 
         {/* Global Action Bar */}
-        <div className="mt-4 pt-4 border-t flex items-center justify-between">
-          <div className="text-sm text-muted-foreground">
+        <div className="mt-4 pt-4 border-t flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-sm text-muted-foreground w-full sm:w-auto text-center sm:text-left">
             {currentDraft?.is_active !== viewedProvider.is_active && (
-              <span className="flex items-center gap-1 text-amber-600">
+              <span className="flex items-center justify-center sm:justify-start gap-1 text-amber-600">
                 <AlertCircle className="w-4 h-4" /> Activation state changed
               </span>
             )}
           </div>
-          <Button onClick={handleSave} size="lg" className="min-w-[150px]">
+          <Button onClick={handleSave} size="lg" className="w-full sm:w-auto min-w-[150px]">
             <Save className="w-4 h-4 mr-2" /> Save Changes
           </Button>
         </div>
