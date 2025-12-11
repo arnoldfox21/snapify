@@ -76,7 +76,7 @@ function MobileMenu({
   if (!isOpen) return null;
 
   return (
-    <div className="absolute top-14 left-0 w-full border-b border-border/40 bg-background/95 dark:bg-gray-800 backdrop-blur supports-backdrop-filter:bg-background/60 md:hidden">
+    <div className="absolute top-14 left-0 w-full border-b border-border/40 bg-background/95 dark:bg-zinc-900 backdrop-blur supports-backdrop-filter:bg-background/60 md:hidden">
       <nav className="flex flex-col space-y-1 p-4">
         {/* Primary navigation */}
         <div className="space-y-2 mb-4">
