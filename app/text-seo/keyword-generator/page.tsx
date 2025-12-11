@@ -25,6 +25,7 @@ export default function KeywordGeneratorPage() {
   const { mutate: generateKeywords, isPending: isGenerating } = useGenerateKeywords();
 
   const [token, setToken] = useState<string>("");
+  const [turnstileKey, setTurnstileKey] = useState(0);
 
   const handleGenerate = () => {
     if (!seedKeyword.trim()) return;
@@ -38,9 +39,11 @@ export default function KeywordGeneratorPage() {
         onSuccess: (data) => {
           setGeneratedKeywords(data.keywords);
           setToken(""); // Reset token after use
+          setTurnstileKey(prev => prev + 1); // Force reset widget
         },
         onError: () => {
           setToken(""); // Reset token on error too
+          setTurnstileKey(prev => prev + 1); // Force reset widget
         }
       }
     );
@@ -89,7 +92,7 @@ export default function KeywordGeneratorPage() {
               />
             </div>
 
-            <TurnstileWidget onVerify={setToken} />
+            <TurnstileWidget key={turnstileKey} onVerify={setToken} />
 
             <Button onClick={handleGenerate} disabled={!seedKeyword.trim() || isGenerating}>
               {isGenerating ? (

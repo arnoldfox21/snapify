@@ -1,19 +1,20 @@
-"use client";
+'use client';
 
 import { useState } from "react";
 import ToolLayout from "@/components/tool-layout";
 import { FeatureCard } from "@/components/social-media/feature-card";
-import { Code, Copy, RefreshCw, Zap, Check, AlertCircle, Play } from "lucide-react";
+import { Code, Copy, Zap, Check, AlertCircle, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import axios from "axios"; // Assuming axios is installed or use fetch
-import ReactMarkdown from "react-markdown"; // You might need to check if this is installed, otherwise just render text
+import axios from "axios";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
+
+import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 
 export default function RegexGeneratorPage() {
   const [description, setDescription] = useState("");
@@ -21,6 +22,8 @@ export default function RegexGeneratorPage() {
   const [explanationLanguage, setExplanationLanguage] = useState("English");
   const [isGenerating, setIsGenerating] = useState(false);
   const [result, setResult] = useState<any>(null);
+  const [token, setToken] = useState<string>("");
+  const [turnstileKey, setTurnstileKey] = useState(0);
 
   // Test Area State
   const [testString, setTestString] = useState("");
@@ -38,7 +41,8 @@ export default function RegexGeneratorPage() {
       const response = await axios.post("/api/ai/generate-regex", {
         description,
         language,
-        explanationLanguage
+        explanationLanguage,
+        token // Pass Turnstile token
       });
 
       const data = response.data;
@@ -60,11 +64,17 @@ export default function RegexGeneratorPage() {
           }
         }
         setResult(parsedData);
+        setToken("");
+        setTurnstileKey(prev => prev + 1);
       } else {
         toast.error("Failed to generate regex");
+        setToken("");
+        setTurnstileKey(prev => prev + 1);
       }
     } catch (e: any) {
       toast.error(e.response?.data?.error || "Error generating regex");
+      setToken("");
+      setTurnstileKey(prev => prev + 1);
     } finally {
       setIsGenerating(false);
     }
@@ -164,9 +174,13 @@ export default function RegexGeneratorPage() {
               </div>
             </div>
 
+            <div className="flex justify-center my-4">
+              <TurnstileWidget key={turnstileKey} onVerify={setToken} />
+            </div>
+
             <Button
               onClick={handleGenerate}
-              disabled={isGenerating || !description}
+              disabled={isGenerating || !description || !token}
               className="w-full bg-linear-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 transition-all font-semibold h-12"
             >
               {isGenerating ? "Generating Pattern..." : "Generate Regex"}

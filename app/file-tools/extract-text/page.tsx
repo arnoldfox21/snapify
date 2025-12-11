@@ -33,6 +33,7 @@ export default function ExtractTextPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [outputFormat, setOutputFormat] = useState("text");
   const [token, setToken] = useState<string>("");
+  const [turnstileKey, setTurnstileKey] = useState(0);
 
   const extractMutation = useTextExtract();
   const { downloadFile, isDownloading } = useFileDownloader();
@@ -47,7 +48,19 @@ export default function ExtractTextPage() {
 
   const handleExtract = () => {
     if (!selectedFile) return;
-    extractMutation.mutate({ file: selectedFile, token });
+    extractMutation.mutate(
+      { file: selectedFile, token },
+      {
+        onSuccess: () => {
+          setToken("");
+          setTurnstileKey(prev => prev + 1);
+        },
+        onError: () => {
+          setToken("");
+          setTurnstileKey(prev => prev + 1);
+        }
+      }
+    );
   };
 
   const handleDownload = async () => {
@@ -194,7 +207,7 @@ export default function ExtractTextPage() {
 
                       {!extractMutation.isSuccess ? (
                         <div className="flex flex-col items-center gap-4">
-                          <TurnstileWidget onVerify={setToken} />
+                          <TurnstileWidget key={turnstileKey} onVerify={setToken} />
                           <Button
                             size="lg"
                             onClick={handleExtract}

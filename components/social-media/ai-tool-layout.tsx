@@ -44,6 +44,13 @@ export default function AiToolLayout({
   copyable = true,
 }: AiToolLayoutProps) {
   const [token, setToken] = useState<string>("");
+  const [turnstileKey, setTurnstileKey] = useState(0);
+
+  const handleGenerate = () => {
+    onGenerate(token);
+    setToken(""); // Clear token
+    setTurnstileKey(prev => prev + 1); // Force reset widget
+  };
 
   useEffect(() => {
     if (isError && error) {
@@ -95,11 +102,11 @@ export default function AiToolLayout({
           {inputComponent}
 
           <div className="flex justify-center">
-            <TurnstileWidget onVerify={setToken} />
+            <TurnstileWidget key={turnstileKey} onVerify={setToken} />
           </div>
 
           <Button
-            onClick={() => onGenerate(token)}
+            onClick={handleGenerate}
             disabled={getDisabledState()}
             className="w-full text-lg h-14 font-semibold shadow-lg transition-all hover:scale-[1.01] hover:shadow-xl bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 text-white border-0"
           >
