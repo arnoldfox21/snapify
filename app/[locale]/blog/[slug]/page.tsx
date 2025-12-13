@@ -27,8 +27,8 @@ export async function generateStaticParams() {
 }
 
 // 2. Generate Metadata for SEO
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
+  const { locale, slug } = await params;
   const post = await getBlogPost(slug);
 
   if (!post) {
@@ -37,29 +37,32 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
   }
 
+  const title = (locale === 'id' && post.title_id) ? post.title_id : post.title;
+  const excerpt = (locale === 'id' && post.excerpt_id) ? post.excerpt_id : post.excerpt;
+
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: title,
+    description: excerpt,
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
+      title: title,
+      description: excerpt,
       type: "article",
       publishedTime: post.published_at,
-      authors: ["Admin"], // Or post.author_id if you have name mapping
+      authors: ["Admin"],
       images: post.featured_image ? [post.featured_image] : [],
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
+      title: title,
+      description: excerpt,
       images: post.featured_image ? [post.featured_image] : [],
     },
   };
 }
 
 // 3. Server Component
-export default async function BlogDetailPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export default async function BlogDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale, slug } = await params;
 
   // Parallel fetching for performance
   const postData = getBlogPost(slug);
@@ -71,6 +74,11 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
   if (!post) {
     notFound();
   }
+
+  // Determine localized content
+  const displayTitle = (locale === 'id' && post.title_id) ? post.title_id : post.title;
+  const displayContent = (locale === 'id' && post.content_id) ? post.content_id : post.content;
+  // Fallback to excerpt if needed for subtitle or just ignore
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 font-sans">
@@ -95,7 +103,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
             )}
             <ChevronRight className="w-4 h-4 mx-2" />
             <span className="truncate max-w-[200px] sm:max-w-xs text-gray-900 dark:text-gray-100 font-medium">
-              {post.title}
+              {displayTitle}
             </span>
           </nav>
         </div>
@@ -115,7 +123,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
               )}
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight leading-tight mb-6">
-                {post.title}
+                {displayTitle}
               </h1>
 
               <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
@@ -144,7 +152,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
               <figure className="relative aspect-video rounded-xl overflow-hidden mb-10 shadow-lg border border-gray-100 dark:border-gray-800">
                 <Image
                   src={post.featured_image}
-                  alt={post.title}
+                  alt={displayTitle}
                   fill
                   className="object-cover transition-transform hover:scale-105 duration-700"
                   priority
@@ -160,7 +168,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
                 prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-p:leading-relaxed
                 prose-a:text-primary hover:prose-a:text-primary/80 prose-a:no-underline hover:prose-a:underline
                 prose-img:rounded-lg prose-img:shadow-md"
-                dangerouslySetInnerHTML={{ __html: post.content }}
+                dangerouslySetInnerHTML={{ __html: displayContent }}
               />
             </div>
 

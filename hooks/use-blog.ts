@@ -5,15 +5,19 @@ import axios from "axios";
 export interface BlogPost {
   id: string;
   title: string;
+  title_id?: string;
   slug: string;
   excerpt: string;
+  excerpt_id?: string;
   content: string;
+  content_id?: string;
   featured_image: string;
   status: 'draft' | 'published';
   author_id: string;
   category_id: string;
   published_at: string;
   created_at: string;
+  type?: 'blog' | 'news';
   categories?: {
     name: string;
     slug: string;
@@ -47,12 +51,12 @@ export const useTags = () => {
   });
 };
 
-export const useBlogPosts = (page = 1, limit = 10, status = 'published') => {
+export const useBlogPosts = (page = 1, limit = 10, status = 'published', type = 'blog') => {
   return useQuery({
-    queryKey: ['blog-posts', page, limit, status],
+    queryKey: ['blog-posts', page, limit, status, type],
     queryFn: async () => {
       const response = await axios.get(`${API_URLS.default}/api/blog/posts`, {
-        params: { page, limit, status }
+        params: { page, limit, status, type }
       });
       return response.data;
     }

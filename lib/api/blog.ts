@@ -3,15 +3,19 @@ import { API_URLS, USER_AGENT } from "@/lib/constants";
 export interface BlogPost {
   id: string;
   title: string;
+  title_id?: string;
   slug: string;
   excerpt: string;
+  excerpt_id?: string;
   content: string;
+  content_id?: string;
   featured_image: string;
   status: 'draft' | 'published';
   author_id: string;
   category_id: string;
   published_at: string;
   created_at: string;
+  type?: 'blog' | 'news';
   categories?: {
     id: string;
     name: string;
@@ -65,9 +69,9 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
   }
 }
 
-export async function getAllBlogPosts(page = 1, limit = 100): Promise<BlogListResponse> {
+export async function getAllBlogPosts(page = 1, limit = 100, type = 'blog'): Promise<BlogListResponse> {
   try {
-    const res = await fetch(`${API_URLS.default}/api/blog/posts?page=${page}&limit=${limit}&status=published`, {
+    const res = await fetch(`${API_URLS.default}/api/blog/posts?page=${page}&limit=${limit}&status=published&type=${type}`, {
       next: { revalidate: REVALIDATE_TIME },
       headers: {
         'User-Agent': USER_AGENT,

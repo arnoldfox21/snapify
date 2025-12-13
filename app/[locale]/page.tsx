@@ -185,6 +185,10 @@ export default function Home() {
         </section>
 
         <section className="mb-24">
+          <FeaturedPostsSection type="news" />
+        </section>
+
+        <section className="mb-24">
           <FeaturedSection />
         </section>
 

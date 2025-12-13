@@ -3,19 +3,30 @@
 import { useBlogPosts } from "@/hooks/use-blog";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { Loader2 } from "lucide-react";
+import { BlogPost } from "@/lib/api/blog";
 
-export default function BlogList() {
-  const { data, isLoading } = useBlogPosts(1, 12);
+interface BlogListProps {
+  type?: 'blog' | 'news';
+}
+
+export default function BlogList({ type = 'blog' }: BlogListProps) {
+  const { data, isLoading } = useBlogPosts(1, 12, 'published', type);
+
+  const urlPrefix = type === 'news' ? '/news' : '/blog';
+  const title = type === 'news' ? 'Latest News' : 'Our Blog';
+  const description = type === 'news'
+    ? 'Stay updated with the latest announcements and features from Snapify.'
+    : 'Latest news, tutorials, and updates from the Snapify team.';
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-extrabold text-gray-900 dark:text-white sm:text-5xl mb-4">
-            Our Blog
+            {title}
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Latest news, tutorials, and updates from the Snapify team.
+            {description}
           </p>
         </div>
 
@@ -31,8 +42,8 @@ export default function BlogList() {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {data?.data?.map((post: any) => (
-                  <BlogCard key={post.id} post={post} />
+                {data?.data?.map((post: BlogPost) => (
+                  <BlogCard key={post.id} post={post} urlPrefix={urlPrefix} />
                 ))}
               </div>
             )}

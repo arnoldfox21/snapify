@@ -21,7 +21,10 @@
     "featured_section_title": "Why Choose Snapify?",
     "latest_blog_title": "Latest from the Blog",
     "latest_blog_description": "Tips, tutorials, and updates from the Snapify team.",
-    "view_all_posts": "View All Posts"
+    "view_all_posts": "View All Posts",
+    "latest_news_title": "Latest News",
+    "latest_news_description": "Stay updated with the newest features and announcements.",
+    "view_all_news": "View All News"
   },
   "footer": {
     "rights": "All rights reserved.",

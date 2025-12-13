@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import { Lock, FileText, Upload, Shield, Download, Eye, EyeOff, Loader2 } from 'lucide-react';
+import { Lock, FileText, Upload, Shield, Eye, EyeOff, Loader2 } from 'lucide-react';
 import ToolLayout from '@/components/tool-layout';
 import { FeatureCard } from '@/components/social-media/feature-card';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,19 +9,20 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
-import { TurnstileWidget } from '@/components/ui/turnstile-widget';
-import { usePdfProtect } from '@/hooks/file-tools/use-pdf-protect';
-import { useFileDownloader } from '@/hooks/use-file-downloader';
+// import { TurnstileWidget } from '@/components/ui/turnstile-widget';
+// import { usePdfProtect } from '@/hooks/file-tools/use-pdf-protect';
+// import { useFileDownloader } from '@/hooks/use-file-downloader';
+import { encryptPDF } from '@pdfsmaller/pdf-encrypt-lite';
+import { saveAs } from 'file-saver';
 
 export default function PdfProtectorClient() {
   const [file, setFile] = useState<File | null>(null);
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [token, setToken] = useState<string>("");
+  // const [token, setToken] = useState<string>(""); // Token not needed for client-side only
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const protectMutation = usePdfProtect();
-  const { downloadFile, isDownloading } = useFileDownloader();
+  const [isProtecting, setIsProtecting] = useState(false);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
@@ -31,35 +32,52 @@ export default function PdfProtectorClient() {
         return;
       }
       setFile(selectedFile);
-      protectMutation.reset();
     }
   };
 
-  const handleProtect = () => {
+  const handleProtect = async () => {
     if (!file || !password) {
       toast.error('Please provide both a file and a password');
       return;
     }
 
-    if (!token) {
-      toast.error('Please complete the security check');
-      return;
-    }
+    // Client-side processing, no token needed strictly effectively, but maybe keep for consistency?
+    // User requested FE only, so token might be irrelevant for protection logic itself.
 
-    protectMutation.mutate({ file, password, token });
-  };
-
-  const handleDownload = async () => {
-    if (!protectMutation.data) return;
-
+    setIsProtecting(true);
     try {
-      await downloadFile(protectMutation.data.downloadUrl, protectMutation.data.filename);
+      const arrayBuffer = await file.arrayBuffer();
+      const existingPdfBytes = new Uint8Array(arrayBuffer);
+
+      // Distinct owner password logic
+      const userPassword = password.trim();
+      const ownerPassword = userPassword + '_owner_' + Date.now();
+
+      const encryptedBytes = await encryptPDF(
+        existingPdfBytes,
+        userPassword,
+        ownerPassword
+      );
+
+      // Use Array.from for better compatibility if Uint8Array causes issues directly, 
+      // but new Blob([uint8array]) is standard. 
+      // The error 'SharedArrayBuffer' missing suggests a TS lib issue. 
+      // We can use 'encryptedBytes as any' or just pass the buffer.
+      const blob = new Blob([encryptedBytes as any], { type: 'application/pdf' });
+      const filename = file.name.replace(/\.pdf$/i, '') + '_protected.pdf';
+
+      saveAs(blob, filename);
+      toast.success('PDF protected and downloaded successfully!');
+
     } catch (error) {
-      console.error("Download failed:", error);
+      console.error('Protection failed:', error);
+      toast.error('Failed to protect PDF');
+    } finally {
+      setIsProtecting(false);
     }
   };
 
-  const isLoading = protectMutation.isPending;
+  const isLoading = isProtecting;
 
   return (
     <ToolLayout
@@ -128,14 +146,14 @@ export default function PdfProtectorClient() {
               </div>
             </div>
 
-            <div className="flex justify-center">
+            {/* <div className="flex justify-center">
               <TurnstileWidget onVerify={setToken} />
-            </div>
+            </div> */}
 
             <div className="flex gap-4 pt-2">
               <Button
                 onClick={handleProtect}
-                disabled={!file || !password || isLoading || !token}
+                disabled={!file || !password || isLoading}
                 className="flex-1"
                 size="lg"
               >
@@ -151,27 +169,7 @@ export default function PdfProtectorClient() {
                   </>
                 )}
               </Button>
-              {protectMutation.isSuccess && protectMutation.data && (
-                <Button
-                  onClick={handleDownload}
-                  variant="secondary"
-                  size="lg"
-                  className="flex-1"
-                  disabled={isDownloading}
-                >
-                  {isDownloading ? (
-                    <>
-                      <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                      Downloading...
-                    </>
-                  ) : (
-                    <>
-                      <Download className="w-4 h-4 mr-2" />
-                      Download
-                    </>
-                  )}
-                </Button>
-              )}
+              {/* Client-side tool downloads automatically upon completion */}
             </div>
           </CardContent>
         </Card>

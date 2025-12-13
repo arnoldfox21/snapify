@@ -119,15 +119,15 @@ export const useAdminContacts = () => {
   return query;
 };
 
-export const useAdminBlog = () => {
+export const useAdminBlog = (type: 'blog' | 'news' = 'blog') => {
   const queryClient = useQueryClient();
 
   const postsQuery = useQuery({
-    queryKey: ["admin", "posts"],
+    queryKey: ["admin", "posts", type],
     queryFn: async () => {
-      const { data } = await adminApi.get("/posts");
+      const { data } = await adminApi.get("/posts", { params: { type } });
       return data;
-    },
+    }
   });
 
   const categoriesQuery = useQuery({
@@ -228,6 +228,11 @@ export const useAdminBlog = () => {
     return data;
   };
 
+  const generateNewsPost = async (contentInput: string) => {
+    const { data } = await adminApi.post('/generate-news-post', { content: contentInput });
+    return data;
+  };
+
   return {
     posts: postsQuery.data?.data || [], // Handle pagination structure if needed
     isLoadingPosts: postsQuery.isLoading,
@@ -243,7 +248,8 @@ export const useAdminBlog = () => {
     isUpdatingPost: updatePostMutation.isPending,
     uploadImage: uploadImageMutation.mutateAsync,
     isUploading: uploadImageMutation.isPending,
-    generateBlogPost
+    generateBlogPost,
+    generateNewsPost
   };
 };
 

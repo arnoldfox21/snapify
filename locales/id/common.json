@@ -21,7 +21,10 @@
     "featured_section_title": "Mengapa Memilih Snapify?",
     "latest_blog_title": "Terbaru dari Blog",
     "latest_blog_description": "Tips, tutorial, dan pembaruan dari tim Snapify.",
-    "view_all_posts": "Lihat Semua Postingan"
+    "view_all_posts": "Lihat Semua Postingan",
+    "latest_news_title": "Berita Terbaru",
+    "latest_news_description": "Tetap update dengan fitur dan pengumuman terbaru.",
+    "view_all_news": "Lihat Berita"
   },
   "footer": {
     "rights": "Hak cipta dilindungi.",

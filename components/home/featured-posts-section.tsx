@@ -23,14 +23,24 @@ const item = {
   show: { opacity: 1, y: 0 }
 };
 
-export default function FeaturedPostsSection() {
-  const { data, isLoading } = useBlogPosts(1, 3);
+interface FeaturedPostsSectionProps {
+  type?: 'blog' | 'news';
+}
+
+export default function FeaturedPostsSection({ type = 'blog' }: FeaturedPostsSectionProps) {
+  const { data, isLoading } = useBlogPosts(1, 3, 'published', type);
   const posts = data?.data || [];
   const { t } = useTranslation();
 
   if (isLoading || posts.length === 0) {
     return null;
   }
+
+  const isNews = type === 'news';
+  const title = isNews ? t('home.latest_news_title') : t('home.latest_blog_title');
+  const description = isNews ? t('home.latest_news_description') : t('home.latest_blog_description');
+  const viewAllText = isNews ? t('home.view_all_news') : t('home.view_all_posts');
+  const viewAllLink = isNews ? '/news' : '/blog';
 
   return (
     <section className="mb-24">
@@ -42,14 +52,14 @@ export default function FeaturedPostsSection() {
         className="flex flex-col md:flex-row justify-between items-end mb-10 gap-4"
       >
         <div>
-          <h2 className="text-3xl font-bold tracking-tight mb-2">{t('home.latest_blog_title')}</h2>
+          <h2 className="text-3xl font-bold tracking-tight mb-2">{title}</h2>
           <p className="text-muted-foreground text-lg">
-            {t('home.latest_blog_description')}
+            {description}
           </p>
         </div>
         <Button variant="outline" className="hidden md:flex group" asChild>
-          <Link href="/blog">
-            {t('home.view_all_posts')}
+          <Link href={viewAllLink}>
+            {viewAllText}
             <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </Button>
@@ -64,15 +74,15 @@ export default function FeaturedPostsSection() {
       >
         {posts.map((post: BlogPost) => (
           <motion.div key={post.id} variants={item} className="h-full">
-            <BlogCard post={post} />
+            <BlogCard post={post} urlPrefix={viewAllLink} />
           </motion.div>
         ))}
       </motion.div>
 
       <div className="mt-8 text-center md:hidden">
         <Button variant="outline" className="w-full group" asChild>
-          <Link href="/blog">
-            {t('home.view_all_posts')}
+          <Link href={viewAllLink}>
+            {viewAllText}
             <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </Button>

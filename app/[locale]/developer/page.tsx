@@ -2,7 +2,8 @@ import initTranslations from "@/app/i18n";
 import DeveloperClient from "./client";
 import { Metadata } from "next";
 
-export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
   const { t } = await initTranslations(locale, ['common']);
 
   return {
