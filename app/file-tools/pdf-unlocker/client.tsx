@@ -62,7 +62,7 @@ export default function PdfUnlockerClient() {
       formData.append('file', file);
       formData.append('password', password);
 
-      const response = await axios.post(`${API_BASE_URL}/pdf/unlock`, formData, {
+      const response = await axios.post(`${API_BASE_URL}/api/pdf/unlock`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
           'cf-turnstile-response': token

@@ -54,7 +54,7 @@ export default function PdfProtectorClient() {
       formData.append('file', file);
       formData.append('password', password);
 
-      const response = await axios.post(`${API_BASE_URL}/pdf/protect`, formData, {
+      const response = await axios.post(`${API_BASE_URL}/api/pdf/protect`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
           'cf-turnstile-response': token
