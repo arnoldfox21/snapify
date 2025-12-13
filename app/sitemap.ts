@@ -1,11 +1,13 @@
 import { MetadataRoute } from "next";
-import { TOOL_CATEGORIES } from "@/lib/constants";
+import { ALL_TOOLS } from "@/lib/tools";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://snapify.cloud";
+  const locales = ['en', 'id'];
+  const defaultLocale = 'en';
 
   // Base routes
-  const routes = [
+  const baseRoutes = [
     "",
     "/about",
     "/contact",
@@ -13,20 +15,35 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/terms",
     "/cookies",
     "/news",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: route === "" ? 1 : 0.8,
-  }));
+    "/file-tools",
+    "/text-seo",
+    "/developer",
+    "/social-media",
+  ];
 
-  // Tool category routes
-  const toolRoutes = TOOL_CATEGORIES.map((category) => ({
-    url: `${baseUrl}${category.href}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: 0.9,
-  }));
+  let sitemapEntries: MetadataRoute.Sitemap = [];
 
-  return [...routes, ...toolRoutes];
+  for (const locale of locales) {
+    const localePrefix = locale === defaultLocale ? '' : `/${locale}`;
+
+    // Add base routes for this locale
+    const baseEntries = baseRoutes.map((route) => ({
+      url: `${baseUrl}${localePrefix}${route}`,
+      lastModified: new Date(),
+      changeFrequency: route === "" ? "daily" as const : "monthly" as const,
+      priority: route === "" ? 1 : 0.8,
+    }));
+
+    // Add tool routes for this locale
+    const toolEntries = ALL_TOOLS.map((tool) => ({
+      url: `${baseUrl}${localePrefix}${tool.href}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    }));
+
+    sitemapEntries = [...sitemapEntries, ...baseEntries, ...toolEntries];
+  }
+
+  return sitemapEntries;
 }
