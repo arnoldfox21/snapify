@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, FileText, Merge, File, Download, ArrowRight, Shield, Zap, CheckCircle2, Image as ImageIcon, FolderArchive } from "lucide-react";
+import { ArrowLeft, FileText, Merge, File, Download, ArrowRight, Shield, Zap, CheckCircle2, Image as ImageIcon, FolderArchive, FileCode } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
@@ -67,6 +67,16 @@ const fileTools = [
     borderColor: "group-hover:border-cyan-500/50",
     href: "/file-tools/extract-text",
     features: ["Layout analysis", "Format cleaning", "Txt export"]
+  },
+  {
+    title: "Image to Base64",
+    description: "Convert images to Base64 strings and vice-versa",
+    icon: FileCode,
+    color: "text-pink-500",
+    bgColor: "bg-pink-500/10",
+    borderColor: "group-hover:border-pink-500/50",
+    href: "/file-tools/image-base64",
+    features: ["Bidirectional", "Preview support", "Instant copy"]
   }
 ];
 

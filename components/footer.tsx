@@ -18,7 +18,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-border/40 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
       <div className="container mx-auto py-12 px-10">
-        <div className="flex flex-col lg:flex-row justify-between gap-8 mb-12">
+        <div className="flex flex-col lg:flex-row justify-between gap-8 mb-12 sm:order-1 order-2">
           {/* About Snapify */}
           <div className="text-center lg:text-left max-w-sm">
             <h3 className="font-semibold text-lg mb-4">About {siteName}</h3>
@@ -71,7 +71,7 @@ export default function Footer() {
         </div>
 
         {/* Legal Links */}
-        <div className="border-t border-border/40 pt-8">
+        <div className="border-t border-border/40 pt-8 sm:order-2 order-1">
           <div className="flex flex-col lg:flex-row items-center justify-center gap-4 text-center max-w-4xl mx-auto">
             <div className="flex flex-wrap justify-center gap-6">
               {legalLinks.map((link) => (

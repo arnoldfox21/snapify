@@ -1,186 +1,21 @@
-"use client";
+import type { Metadata } from "next";
+import InstagramDownloaderClient from "./client";
+import { APP_NAME } from "@/lib/constants";
 
-import { useState } from "react";
-import { Instagram } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { useInstagramDownloader, InstagramDownloadResult } from "@/hooks/social-media/use-instagram-downloader";
-import { DownloadItem } from "@/components/download-manager/download-manager";
-import { ProgressCard, ProgressCardProps } from "@/components/social-media/progress-card";
-import { ResultCard } from "@/components/social-media/result-card";
-import { InstructionCard } from "@/components/social-media/instruction-card";
-import { FeatureCard } from "@/components/social-media/feature-card";
-import { FAQCard } from "@/components/social-media/faq-card";
-import { TurnstileWidget } from "@/components/ui/turnstile-widget";
-import ToolLayout from "@/components/tool-layout";
-
-interface DownloadState {
-  result?: InstagramDownloadResult;
-  progress?: DownloadItem;
-}
+export const metadata: Metadata = {
+  title: "Instagram Downloader | Download Video, Reels, Stories",
+  description: "Download Instagram videos, Reels, Photos, Stories, and IGTV. High quality MP4/JPG downloads. No login required, free and fast.",
+  keywords: ["instagram downloader", "download instagram reels", "ig saver", "instagram story download", "save instagram photos", "online ig downloader"],
+  alternates: {
+    canonical: "/social-media/instagram-downloader",
+  },
+  openGraph: {
+    title: `Instagram Downloader | ${APP_NAME}`,
+    description: "Download Instagram content in HD quality. Reels, Stories, Photos & Videos.",
+    url: "/social-media/instagram-downloader",
+  },
+};
 
 export default function InstagramDownloaderPage() {
-  const [url, setUrl] = useState<string>("");
-  const [downloadState, setDownloadState] = useState<DownloadState>({});
-
-  // Initialize real Instagram downloader
-  const instagramDownloader = useInstagramDownloader();
-
-  // Handle progress updates
-  const handleProgress = (progress: DownloadItem) => {
-    setDownloadState(prev => ({ ...prev, progress }));
-  };
-
-  const [token, setToken] = useState<string>("");
-
-  // Handle download initiation
-  const handleDownload = async () => {
-    if (!url.trim()) {
-      setDownloadState(prev => ({
-        ...prev,
-        progress: {
-          id: 'error',
-          platform: 'instagram',
-          title: 'Download Failed',
-          url: url,
-          status: 'error',
-          progress: 0,
-          bytesDownloaded: 0,
-          totalBytes: 0,
-          speed: 0,
-          eta: 0,
-          startTime: Date.now(),
-          retries: 0,
-          error: "Please enter a valid Instagram URL"
-        }
-      }));
-      return;
-    }
-
-    // Get download options
-    const options = {
-      format: 'mp4',
-      quality: 'HD',
-      includeThumbnail: true
-    };
-
-    try {
-      setDownloadState(prev => ({
-        ...prev,
-        progress: {
-          id: 'processing',
-          platform: 'instagram',
-          title: 'Instagram Content',
-          url: url,
-          status: 'connecting',
-          progress: 0,
-          bytesDownloaded: 0,
-          totalBytes: 0,
-          speed: 0,
-          eta: 0,
-          startTime: Date.now(),
-          retries: 0
-        },
-        result: undefined // Clear previous result
-      }));
-
-      const result = await instagramDownloader.mutateAsync({
-        url: url.trim(),
-        options,
-        token,
-        onProgress: handleProgress
-      });
-
-      setDownloadState(prev => ({ ...prev, result }));
-
-    } catch (error) {
-      console.error('Download failed:', error);
-      // Error is already handled by the hook with progress updates
-    }
-  };
-
-  const { progress, result } = downloadState;
-
-  return (
-    <ToolLayout
-      title="Instagram Downloader"
-      description="Download Instagram videos, reels, photos, and stories in high quality. Fast, free, and secure."
-      icon={Instagram}
-      iconBgColor="bg-linear-to-br from-purple-600 to-pink-600"
-      backHref="/social-media"
-      backLabel="Back to Social Media Tools"
-    >
-      <div className="max-w-3xl mx-auto space-y-8 mb-16">
-        <Card className="border-2 shadow-xl">
-          <CardContent className="p-6 md:p-8">
-            <div className="space-y-4">
-              <label className="text-sm font-medium text-foreground ml-1">
-                Paste Instagram Link Here
-              </label>
-              <div className="flex flex-col md:flex-row gap-3">
-                <Input
-                  value={url}
-                  onChange={(e) => setUrl(e.target.value)}
-                  placeholder="https://www.instagram.com/p/..."
-                  className="flex-1 h-12 text-lg"
-                />
-                <Button
-                  onClick={handleDownload}
-                  disabled={instagramDownloader.isPending || !url}
-                  size="lg"
-                  className="h-12 px-8 text-lg font-semibold bg-linear-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 transition-all shadow-md hover:shadow-lg"
-                >
-                  {instagramDownloader.isPending ? "Processing..." : "Generate"}
-                </Button>
-              </div>
-              <p className="text-xs text-muted-foreground ml-1">
-                Supports: Posts, Reels, IGTV, Stories
-              </p>
-
-              <div className="flex justify-center mt-4">
-                <TurnstileWidget onVerify={setToken} />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Progress Display */}
-        {progress && !result && (
-          <ProgressCard
-            status={(progress.status === 'pending' || progress.status === 'paused') ? 'processing' : (progress.status as ProgressCardProps['status'])}
-            progress={progress.progress}
-            error={progress.error}
-            details={{
-              bytesDownloaded: progress.bytesDownloaded,
-              totalBytes: progress.totalBytes,
-              speed: progress.speed,
-              eta: progress.eta
-            }}
-          />
-        )}
-
-        {/* Result Display */}
-        {result && (
-          <ResultCard result={result} />
-        )}
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          <FeatureCard
-            features={[
-              "Download Photos & Videos",
-              "Save Reels & Stories",
-              "High Quality (HD/4K)",
-              "No Watermark",
-              "Fast & Secure",
-              "No Login Required"
-            ]}
-          />
-          <InstructionCard platform="Instagram" />
-        </div>
-
-        <FAQCard platform="Instagram" />
-      </div>
-    </ToolLayout>
-  );
+  return <InstagramDownloaderClient />;
 }

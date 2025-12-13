@@ -25,7 +25,7 @@ export const SECONDARY_NAVIGATION = [
 export const SOCIAL_LINKS = [
   {
     name: "Twitter",
-    href: "https://twitter.com/snapify_tools",
+    href: "https://x.com/snapify_tools",
     icon: "Twitter",
     color: "hover:text-blue-600"
   },
@@ -49,8 +49,8 @@ export const FOOTER_LINKS = {
 
 // Contact information
 export const CONTACT_EMAILS = {
-  general: "mailto:contact@snapify.com",
-  privacy: "mailto:privacy@snapify.com"
+  general: "mailto:help@snapify.cloud",
+  privacy: "mailto:help@snapify.cloud"
 } as const;
 
 // External links
