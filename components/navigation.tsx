@@ -8,14 +8,8 @@ import { Button } from "@/components/ui/button";
 import * as lucideIcons from "lucide-react";
 import Image from "next/image";
 import { ThemeToggle } from "./theme-toggle";
-
-// Primary navigation items
-const primaryNavigation = [
-  { name: "File Tools", href: "/file-tools", icon: "FileText" },
-  { name: "Text & SEO", href: "/text-seo", icon: "Hash" },
-  { name: "Developer", href: "/developer", icon: "Code" },
-  { name: "Social Media", href: "/social-media", icon: "Share2" },
-];
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "./language-switcher";
 
 // Mobile navigation item component
 interface NavItemProps {
@@ -69,9 +63,11 @@ function NavItem({ name, href, icon, className = "", onClick, disabled }: NavIte
 function MobileMenu({
   isOpen,
   onClose,
+  navItems
 }: {
   isOpen: boolean;
   onClose: () => void;
+  navItems: any[];
 }) {
   if (!isOpen) return null;
 
@@ -80,7 +76,7 @@ function MobileMenu({
       <nav className="flex flex-col space-y-1 p-4">
         {/* Primary navigation */}
         <div className="space-y-2 mb-4">
-          {primaryNavigation.map((item) => (
+          {navItems.map((item) => (
             <NavItem
               key={item.name}
               name={item.name}
@@ -99,11 +95,15 @@ function MobileMenu({
           </h3>
         </div>
 
-        {/* Theme Toggle in mobile menu */}
-        <div className="border-t border-border/40 pt-4">
+        {/* Theme Toggle & Language in mobile menu */}
+        <div className="border-t border-border/40 pt-4 space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium">Theme</span>
             <ThemeToggle />
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-medium">Language</span>
+            <LanguageSwitcher />
           </div>
         </div>
       </nav>
@@ -114,6 +114,14 @@ function MobileMenu({
 // Main header component
 export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { t } = useTranslation();
+
+  const primaryNavigation = [
+    { name: t("nav.file_tools"), href: "/file-tools", icon: "FileText" },
+    { name: t("nav.text_seo"), href: "/text-seo", icon: "Hash" },
+    { name: t("nav.developer"), href: "/developer", icon: "Code" },
+    { name: t("nav.social_media"), href: "/social-media", icon: "Share2" },
+  ];
 
   const toggleMobileMenu = () => {
     setMobileMenuOpen(!mobileMenuOpen);
@@ -128,9 +136,7 @@ export default function Navigation() {
       <div className="container mx-auto w-full px-10 py-4 flex items-center justify-between">
         {/* Logo - Left positioned */}
         <Link href="/" className="flex items-center space-x-2">
-
           <Image src="/images/snapify-logo.png" alt="Snapify" width={100} height={40} className="h-10 w-auto" />
-
         </Link>
 
         {/* Desktop Navigation - Centered */}
@@ -148,31 +154,19 @@ export default function Navigation() {
           {/* Separator */}
           <div className="h-6 w-px bg-border/40 mx-2"></div>
 
+          {/* Language Switcher */}
+          <LanguageSwitcher />
+
           {/* Theme Toggle */}
           <div className="ml-2">
             <ThemeToggle />
           </div>
         </nav>
 
-        {/* Tablet Navigation - Removed in favor of BottomNav for tablets */}
-        {/* <nav className="hidden md:flex lg:hidden items-center space-x-1 text-sm font-medium">
-          {primaryNavigation.map((item) => (
-            <NavItem
-              key={item.name}
-              name={item.name}
-              href={item.href}
-              icon={item.icon}
-            />
-          ))}
-
-          <div className="ml-2">
-            <ThemeToggle />
-          </div>
-        </nav> */}
-
         {/* Mobile PWA Install & Theme Toggle - visible when desktop nav is hidden */}
         <div className="lg:hidden ml-auto mr-2 flex items-center gap-2">
           <ThemeToggle />
+          <LanguageSwitcher />
         </div>
 
         {/* Mobile Menu Button - HIDDEN because we use BottomNav now */}
@@ -192,7 +186,7 @@ export default function Navigation() {
         </Button>
 
         {/* Mobile Menu - kept for logic but won't be triggered */}
-        <MobileMenu isOpen={mobileMenuOpen} onClose={closeMobileMenu} />
+        <MobileMenu isOpen={mobileMenuOpen} onClose={closeMobileMenu} navItems={primaryNavigation} />
 
         {/* BottomNav removed from here to avoid fixed position issues inside sticky header */}
       </div>

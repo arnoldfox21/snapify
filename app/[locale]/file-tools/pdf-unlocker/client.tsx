@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import { Lock, FileText, Upload, Shield, Download, Eye, EyeOff } from 'lucide-react';
+import { Unlock, FileText, Upload, Download, Eye, EyeOff, Loader2 } from 'lucide-react';
 import ToolLayout from '@/components/tool-layout';
 import { FeatureCard } from '@/components/social-media/feature-card';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,18 +10,18 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { TurnstileWidget } from '@/components/ui/turnstile-widget';
-import { generateFileName } from '@/lib/utils';
-import axios from 'axios';
-import { API_BASE_URL } from '@/lib/api';
+import { usePdfUnlock } from '@/hooks/file-tools/use-pdf-unlock';
+import { useFileDownloader } from '@/hooks/use-file-downloader';
 
-export default function PdfProtectorClient() {
+export default function PdfUnlockerClient() {
   const [file, setFile] = useState<File | null>(null);
   const [password, setPassword] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const [token, setToken] = useState<string>("");
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const unlockMutation = usePdfUnlock();
+  const { downloadFile, isDownloading } = useFileDownloader();
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
@@ -31,13 +31,13 @@ export default function PdfProtectorClient() {
         return;
       }
       setFile(selectedFile);
-      setDownloadUrl(null);
+      unlockMutation.reset();
     }
   };
 
-  const handleProtect = async () => {
-    if (!file || !password) {
-      toast.error('Please provide both a file and a password');
+  const handleUnlock = () => {
+    if (!file) {
+      toast.error('Please upload a file');
       return;
     }
 
@@ -46,62 +46,39 @@ export default function PdfProtectorClient() {
       return;
     }
 
-    setLoading(true);
-    setDownloadUrl(null);
+    if (!password) {
+      toast.info('Validating without password... (This might fail if the file is encrypted)');
+    }
+
+    unlockMutation.mutate({ file, password, token });
+  };
+
+  const handleDownload = async () => {
+    if (!unlockMutation.data) return;
 
     try {
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('password', password);
-
-      const response = await axios.post(`${API_BASE_URL}/api/pdf/protect`, formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-          'cf-turnstile-response': token
-        }
-      });
-
-      if (response.data.success) {
-        setDownloadUrl(response.data.data); // data:application/pdf;base64...
-        toast.success('PDF protected successfully!');
-        setToken(""); // Reset token to force re-verification
-      }
-    } catch (error: unknown) {
-      if (axios.isAxiosError(error) && error.response?.data?.error) {
-        toast.error(error.response.data.error);
-      } else {
-        toast.error('Failed to protect PDF');
-      }
-      setToken("");
-    } finally {
-      setLoading(false);
+      await downloadFile(unlockMutation.data.downloadUrl, unlockMutation.data.filename);
+    } catch (error) {
+      console.error("Download failed:", error);
     }
   };
 
-  const handleDownload = () => {
-    if (!downloadUrl || !file) return;
-    const link = document.createElement('a');
-    link.href = downloadUrl;
-    link.download = generateFileName('protected', '.pdf');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
+  const isLoading = unlockMutation.isPending;
 
   return (
     <ToolLayout
-      title="PDF Protector"
-      description="Secure your PDF documents with strong encryption and password protection."
-      icon={Lock}
-      iconBgColor="bg-linear-to-br from-emerald-500 to-green-500"
+      title="PDF Unlocker"
+      description="Remove passwords and restrictions from your PDF files instantly."
+      icon={Unlock}
+      iconBgColor="bg-linear-to-br from-amber-500 to-orange-500"
       backHref="/file-tools"
       backLabel="Back to File Tools"
     >
       <div className="space-y-8 max-w-4xl mx-auto">
         <Card className="border-2 shadow-sm">
           <CardHeader>
-            <CardTitle>Upload & Protect</CardTitle>
-            <CardDescription>Select a PDF file and set a password to encrypt it.</CardDescription>
+            <CardTitle>Upload & Unlock</CardTitle>
+            <CardDescription>Select a PDF file to remove its password protection.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div
@@ -130,13 +107,13 @@ export default function PdfProtectorClient() {
             </div>
 
             <div className="space-y-4">
-              <Label>Set Password</Label>
+              <Label>File Password (if known)</Label>
               <div className="relative">
                 <Input
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter a strong password"
+                  placeholder="Enter original password"
                   className="pr-10"
                 />
                 <Button
@@ -153,35 +130,53 @@ export default function PdfProtectorClient() {
                   )}
                 </Button>
               </div>
+              <p className="text-xs text-muted-foreground">
+                For encrypted files, you must provide the correct password to unlock and create a password-free version.
+              </p>
             </div>
 
-            <TurnstileWidget onVerify={setToken} />
+            <div className="flex justify-center">
+              <TurnstileWidget onVerify={setToken} />
+            </div>
 
             <div className="flex gap-4 pt-2">
               <Button
-                onClick={handleProtect}
-                disabled={!file || !password || loading || !token}
+                onClick={handleUnlock}
+                disabled={!file || isLoading || !token}
                 className="flex-1"
                 size="lg"
               >
-                {loading ? (
-                  <>Processing...</>
+                {isLoading ? (
+                  <>
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                    Processing...
+                  </>
                 ) : (
                   <>
-                    <Shield className="w-4 h-4 mr-2" />
-                    Protect PDF
+                    <Unlock className="w-4 h-4 mr-2" />
+                    Unlock PDF
                   </>
                 )}
               </Button>
-              {downloadUrl && (
+              {unlockMutation.isSuccess && unlockMutation.data && (
                 <Button
                   onClick={handleDownload}
                   variant="secondary"
                   size="lg"
                   className="flex-1"
+                  disabled={isDownloading}
                 >
-                  <Download className="w-4 h-4 mr-2" />
-                  Download
+                  {isDownloading ? (
+                    <>
+                      <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                      Downloading...
+                    </>
+                  ) : (
+                    <>
+                      <Download className="w-4 h-4 mr-2" />
+                      Download
+                    </>
+                  )}
                 </Button>
               )}
             </div>
@@ -190,14 +185,15 @@ export default function PdfProtectorClient() {
 
         <FeatureCard
           features={[
-            "Strong 128-bit Encryption",
-            "Password Protection",
-            "Prevent Printing & Copying",
-            "Secure Client-Server Processing",
-            "No File Retention"
+            "Remove User Passwords",
+            "Remove Owner Restrictions",
+            "Enable Printing & Copying",
+            "Secure Processing",
+            "Instant Download"
           ]}
         />
       </div>
     </ToolLayout>
   );
 }
+

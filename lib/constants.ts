@@ -123,6 +123,8 @@ export const API_ENDPOINTS = {
     toWord: "/api/pdf/to-word",
     compress: "/api/pdf/compress",
     merge: "/api/pdf/merge",
+    protect: "/api/pdf/protect",
+    unlock: "/api/pdf/unlock",
     status: "/api/pdf/status"
   },
   image: {
@@ -196,10 +198,13 @@ export const API_URLS = {
 import { FileText, Hash, Code, Share2 } from "lucide-react";
 
 // Tool categories for homepage
+// Tool categories for homepage
 export const TOOL_CATEGORIES = [
   {
     title: "File Tools",
+    titleKey: "tools.categories.file_tools.title",
     description: "Convert, compress, and manage your files with powerful online utilities",
+    descriptionKey: "tools.categories.file_tools.description",
     icon: FileText,
     color: "text-blue-600",
     bgColor: "bg-blue-100",
@@ -214,7 +219,9 @@ export const TOOL_CATEGORIES = [
   },
   {
     title: "Text & SEO",
+    titleKey: "tools.categories.text_seo.title",
     description: "Optimize content, analyze text, and boost your search engine rankings",
+    descriptionKey: "tools.categories.text_seo.description",
     icon: Hash,
     color: "text-green-600",
     bgColor: "bg-green-100",
@@ -229,7 +236,9 @@ export const TOOL_CATEGORIES = [
   },
   {
     title: "Developer Tools",
+    titleKey: "tools.categories.developer.title",
     description: "Essential utilities for coding, debugging, and web development",
+    descriptionKey: "tools.categories.developer.description",
     icon: Code,
     color: "text-purple-600",
     bgColor: "bg-purple-100",
@@ -245,7 +254,9 @@ export const TOOL_CATEGORIES = [
   },
   {
     title: "Social Media",
+    titleKey: "tools.categories.social_media.title",
     description: "Download, optimize, and analyze social media content efficiently",
+    descriptionKey: "tools.categories.social_media.description",
     icon: Share2,
     color: "text-pink-600",
     bgColor: "bg-pink-100",
@@ -265,28 +276,36 @@ import { Shield } from "lucide-react";
 export const FEATURED_TOOLS = [
   {
     title: "100% Free",
+    titleKey: "featured.free.title",
     description: "All our tools are completely free with no hidden costs",
+    descriptionKey: "featured.free.description",
     icon: Shield,
     color: "text-green-600",
     bgColor: "bg-green-100"
   },
   {
     title: "Fast & Secure",
+    titleKey: "featured.secure.title",
     description: "Lightning fast processing with complete data privacy",
+    descriptionKey: "featured.secure.description",
     icon: FileText,
     color: "text-blue-600",
     bgColor: "bg-blue-100"
   },
   {
     title: "Privacy First",
+    titleKey: "featured.privacy.title",
     description: "Your files are processed locally and never stored on our servers",
+    descriptionKey: "featured.privacy.description",
     icon: Code,
     color: "text-purple-600",
     bgColor: "bg-purple-100"
   },
   {
     title: "Professional Quality",
+    titleKey: "featured.quality.title",
     description: "Enterprise-grade tools with consistent results and reliable performance",
+    descriptionKey: "featured.quality.description",
     icon: Hash,
     color: "text-pink-600",
     bgColor: "bg-pink-100"

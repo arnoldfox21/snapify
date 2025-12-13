@@ -11,6 +11,7 @@ import { TOOL_CATEGORIES } from "@/lib/constants";
 import FeaturedSection from "@/components/home/featured-section";
 import FeaturedPostsSection from "@/components/home/featured-posts-section";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 const container = {
   hidden: { opacity: 0 },
@@ -27,6 +28,7 @@ const item = {
 
 export default function Home() {
   const { texts, isLoading } = useConfig();
+  const { t } = useTranslation();
 
   if (isLoading) {
     return <PageLoader />;
@@ -53,30 +55,30 @@ export default function Home() {
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
               <Sparkles className="w-4 h-4" />
-              <span>Next-Gen Digital Tools</span>
+              <span>{t('hero.title') || "Next-Gen Digital Tools"}</span>
             </div>
 
             <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-[1.1]">
-              Empower Your <br />
+              {t('hero.title').split(" ").slice(0, 2).join(" ")} <br />
               <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-purple-600 animate-gradient">
-                Digital Workflow
+                {t('hero.title').split(" ").slice(2).join(" ")}
               </span>
             </h1>
 
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              {texts['welcome_description'] || "Your comprehensive toolkit for file conversion, media optimization, and creative generation. All secure, all in your browser."}
+              {texts['welcome_description'] || t('hero.description')}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <Button size="lg" className="h-14 px-8 text-lg rounded-full shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all hover:scale-105" asChild>
                 <Link href="/file-tools">
-                  Explore Tools
+                  {t('hero.get_started')}
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
               <Button size="lg" variant="outline" className="h-14 px-8 text-lg rounded-full border-2 hover:bg-muted transition-all" asChild>
                 <Link href="/about">
-                  Learn More
+                  {t('nav.about')}
                 </Link>
               </Button>
             </div>
@@ -126,8 +128,8 @@ export default function Home() {
           className="mb-32"
         >
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">Powerful Tools for Everyone</h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Everything you need to manage files, optimize content, and boost your productivity.</p>
+            <h2 className="text-3xl md:text-5xl font-bold mb-4">{t('home.tools_title')}</h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">{t('home.tools_subtitle')}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -145,10 +147,10 @@ export default function Home() {
                         <div className={`p-4 rounded-2xl ${category.bgColor} group-hover:scale-110 transition-transform duration-300 ring-1 ring-inset ring-black/5 dark:ring-white/10`}>
                           <Icon className={`h-8 w-8 ${category.color}`} />
                         </div>
-                        <CardTitle className="text-2xl font-bold">{category.title}</CardTitle>
+                        <CardTitle className="text-2xl font-bold">{t(category.titleKey || category.title)}</CardTitle>
                       </div>
                       <CardDescription className="text-base">
-                        {category.description}
+                        {t(category.descriptionKey || category.description)}
                       </CardDescription>
                     </CardHeader>
                     <CardContent>

@@ -6,57 +6,48 @@ import { ArrowLeft, Hash, Type, TextCursor, CaseSensitive, Link as LinkIcon, Arr
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 const textSeoTools = [
   {
-    title: "Keyword Generator",
-    description: "Discover high-impact keywords for your content strategy",
+    id: "keyword_generator",
     icon: Hash,
     color: "text-emerald-500",
     bgColor: "bg-emerald-500/10",
     borderColor: "group-hover:border-emerald-500/50",
     href: "/text-seo/keyword-generator",
-    features: ["Long-tail suggestions", "Search volume", "Competition metrics"]
   },
   {
-    title: "Word Counter",
-    description: "Detailed text analysis and reading time estimation",
+    id: "word_counter",
     icon: Type,
     color: "text-teal-500",
     bgColor: "bg-teal-500/10",
     borderColor: "group-hover:border-teal-500/50",
     href: "/text-seo/word-counter",
-    features: ["Character count", "Paragraph count", "Reading time"]
   },
   {
-    title: "Remove Duplicates",
-    description: "Clean up lists by removing duplicate entries instantly",
+    id: "remove_duplicates",
     icon: TextCursor,
     color: "text-cyan-500",
     bgColor: "bg-cyan-500/10",
     borderColor: "group-hover:border-cyan-500/50",
     href: "/text-seo/remove-duplicates",
-    features: ["Case sensitivity", "Preserve order", "Bulk processing"]
   },
   {
-    title: "Case Converter",
-    description: "Transform text between various casing formats",
+    id: "case_converter",
     icon: CaseSensitive,
     color: "text-green-500",
     bgColor: "bg-green-500/10",
     borderColor: "group-hover:border-green-500/50",
     href: "/text-seo/case-converter",
-    features: ["PascalCase", "camelCase", "snake_case", "UPPERCASE"]
   },
   {
-    title: "URL Extractor",
-    description: "Extract and validate links from any text segment",
+    id: "url_extractor",
     icon: LinkIcon,
     color: "text-lime-500",
     bgColor: "bg-lime-500/10",
     borderColor: "group-hover:border-lime-500/50",
     href: "/text-seo/url-extractor",
-    features: ["HTTP/HTTPS check", "Domain filter", "Export list"]
   }
 ];
 
@@ -74,6 +65,8 @@ const item = {
 };
 
 export default function TextSeoPage() {
+  const { t } = useTranslation();
+
   return (
     <div className="min-h-screen bg-background relative overflow-hidden">
       {/* Abstract Background Elements */}
@@ -93,7 +86,7 @@ export default function TextSeoPage() {
           <Button variant="ghost" asChild className="hover:bg-primary/5 -ml-2 mb-6 text-muted-foreground hover:text-foreground">
             <Link href="/" className="flex items-center gap-2">
               <ArrowLeft className="h-4 w-4" />
-              Back to Home
+              {t('nav.home')}
             </Link>
           </Button>
 
@@ -102,18 +95,15 @@ export default function TextSeoPage() {
             <div className="flex-1 space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-sm font-medium">
                 <Search className="w-4 h-4" />
-                <span>Text Optimization Suite</span>
+                <span>{t('pages.text_seo.badge')}</span>
               </div>
 
               <h1 className="text-4xl lg:text-6xl font-bold tracking-tight">
-                Optimize Content <br />
-                <span className="text-transparent bg-clip-text bg-linear-to-r from-emerald-600 to-teal-600 animate-gradient">
-                  Maximize Reach
-                </span>
+                {t('pages.text_seo.hero_title')}
               </h1>
 
               <p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
-                A comprehensive toolkit to refine your text, boost SEO performance, and analyze content metrics. Elevate your writing to rank higher and read better.
+                {t('pages.text_seo.hero_desc')}
               </p>
             </div>
 
@@ -147,8 +137,10 @@ export default function TextSeoPage() {
         >
           {textSeoTools.map((tool) => {
             const Icon = tool.icon;
+            const features = t(`tool_details.${tool.id}.features`, { returnObjects: true }) as string[];
+
             return (
-              <motion.div key={tool.title} variants={item}>
+              <motion.div key={tool.id} variants={item}>
                 <Card className={`group h-full bg-card/50 backdrop-blur-sm border-muted/60 hover:border-transparent hover:shadow-2xl hover:shadow-emerald-500/10 transition-all duration-300 relative overflow-hidden border-2 ${tool.borderColor}`}>
                   <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-linear-to-br ${tool.bgColor.replace('/10', '/5')} to-transparent pointer-events-none`} />
 
@@ -157,17 +149,17 @@ export default function TextSeoPage() {
                       <div className={`p-3.5 rounded-xl ${tool.bgColor} group-hover:scale-110 transition-transform duration-300 ring-1 ring-inset ring-black/5 dark:ring-white/10`}>
                         <Icon className={`h-6 w-6 ${tool.color}`} />
                       </div>
-                      <CardTitle className="text-xl font-bold">{tool.title}</CardTitle>
+                      <CardTitle className="text-xl font-bold">{t(`tool_details.${tool.id}.title`)}</CardTitle>
                     </div>
                     <CardDescription className="text-base line-clamp-2">
-                      {tool.description}
+                      {t(`tool_details.${tool.id}.description`)}
                     </CardDescription>
                   </CardHeader>
 
                   <CardContent className="relative z-10">
                     <ul className="space-y-2 mb-6">
-                      {tool.features.map((feature) => (
-                        <li key={feature} className="flex items-center text-sm text-muted-foreground group-hover:text-foreground transition-colors">
+                      {Array.isArray(features) && features.map((feature, idx) => (
+                        <li key={idx} className="flex items-center text-sm text-muted-foreground group-hover:text-foreground transition-colors">
                           <div className={`w-1.5 h-1.5 rounded-full mr-2.5 ${tool.color.replace('text-', 'bg-')}/60`} />
                           {feature}
                         </li>
@@ -177,7 +169,7 @@ export default function TextSeoPage() {
                     <div className="pt-2 mt-auto">
                       <Button className="w-full transition-colors" variant="secondary" asChild>
                         <Link href={tool.href} className="flex items-center justify-center">
-                          Start Optimizing
+                          {t('pages.text_seo.start_optimizing')}
                           <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                         </Link>
                       </Button>
@@ -197,8 +189,8 @@ export default function TextSeoPage() {
           className="rounded-3xl bg-secondary/30 border border-border/50 p-8 md:p-12"
         >
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Why Use Our SEO Tools?</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">Data-driven insights to refine your content strategy and technical SEO.</p>
+            <h2 className="text-3xl font-bold mb-4">{t('pages.text_seo.why_title')}</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">{t('pages.text_seo.why_desc')}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -206,9 +198,9 @@ export default function TextSeoPage() {
               <div className="bg-emerald-100 dark:bg-emerald-900/30 w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                 <TrendingUp className="h-7 w-7 text-emerald-600 dark:text-emerald-400" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">Boost Rankings</h3>
+              <h3 className="text-lg font-semibold mb-2">{t('pages.text_seo.benefits.rankings.title')}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Improve your search engine visibility with targeted keyword analysis and optimization.
+                {t('pages.text_seo.benefits.rankings.desc')}
               </p>
             </div>
 
@@ -216,9 +208,9 @@ export default function TextSeoPage() {
               <div className="bg-teal-100 dark:bg-teal-900/30 w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                 <Search className="h-7 w-7 text-teal-600 dark:text-teal-400" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">Real-time Analysis</h3>
+              <h3 className="text-lg font-semibold mb-2">{t('pages.text_seo.benefits.analysis.title')}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Get instant feedback on your text structure, readability, and keyword density.
+                {t('pages.text_seo.benefits.analysis.desc')}
               </p>
             </div>
 
@@ -226,9 +218,9 @@ export default function TextSeoPage() {
               <div className="bg-green-100 dark:bg-green-900/30 w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                 <FileBarChart className="h-7 w-7 text-green-600 dark:text-green-400" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">Content Insights</h3>
+              <h3 className="text-lg font-semibold mb-2">{t('pages.text_seo.benefits.insights.title')}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Detailed statistics help you understand your content quality and improvement areas.
+                {t('pages.text_seo.benefits.insights.desc')}
               </p>
             </div>
           </div>

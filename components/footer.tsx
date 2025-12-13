@@ -3,17 +3,33 @@
 import Link from "next/link";
 import {
   FooterSection,
-  companyLinks,
-  legalLinks,
-  supportLinks,
 } from "./footer-sections";
 import { Github, Twitter, Linkedin, Mail } from "lucide-react";
 import { SOCIAL_LINKS, CONTACT_EMAILS } from "../lib/constants";
 import { useConfig } from "@/components/providers/config-provider";
+import { useTranslation } from "react-i18next";
 
 export default function Footer() {
   const { texts, config } = useConfig();
   const siteName = config.site_settings?.site_name || "Snapify";
+  const { t } = useTranslation();
+
+  const companyLinks = [
+    { label: t("nav.about"), href: "/about" },
+    { label: t("nav.contact"), href: "/contact" },
+    { label: t("nav.blog"), href: "/blog" },
+  ];
+
+  const supportLinks = [
+    { label: "Help Center", href: "/help" },
+    { label: "FAQ", href: "/faq" },
+  ];
+
+  const legalLinks = [
+    { label: t("footer.privacy"), href: "/privacy" },
+    { label: t("footer.terms"), href: "/terms" },
+    { label: "Sitemap", href: "/site-map" },
+  ];
 
   return (
     <footer className="border-t border-border/40 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
@@ -23,7 +39,7 @@ export default function Footer() {
           <div className="text-center lg:text-left max-w-sm">
             <h3 className="font-semibold text-lg mb-4">About {siteName}</h3>
             <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-              {texts['footer_about'] || "The most complete online platform for file management, text processing, development utilities, and social media optimization. Enjoy convenience and efficiency working with our professional tools."}
+              {texts['footer_about'] || t('hero.description')}
             </p>
 
             {/* Social Links */}
@@ -59,13 +75,13 @@ export default function Footer() {
             </div>
 
             <div className="text-sm text-muted-foreground">
-              <span>{texts['footer_copyright'] || `© ${new Date().getFullYear()} ${siteName}. All rights reserved.`}</span>
+              <span>{texts['footer_copyright'] || `© ${new Date().getFullYear()} ${siteName}. ${t('footer.rights')}`}</span>
             </div>
           </div>
 
           {/* Company & Support */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-center md:text-left">
-            <FooterSection title="Information" links={companyLinks} />
+            <FooterSection title={t("nav.more")} links={companyLinks} />
             <FooterSection title="Support" links={supportLinks} />
           </div>
         </div>

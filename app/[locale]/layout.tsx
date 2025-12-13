@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
-import "./globals.css";
+import "../globals.css";
 import Providers from "@/components/providers";
 import JsonLd from "@/components/json-ld";
 import SiteLayout from "@/components/layouts/site-layout";
 import { Toaster } from "sonner";
 import { APP_NAME, APP_DESCRIPTION, APP_URL } from "@/lib/constants";
+import TranslationsProvider from "@/components/TranslationsProvider";
+import initTranslations from "@/app/i18n";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -66,7 +68,7 @@ export const metadata: Metadata = {
     siteName: APP_NAME,
     images: [
       {
-        url: "/og-image.jpg", // We should ensure this image exists or create it
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: APP_NAME,
@@ -93,13 +95,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+const i18nNamespaces = ['common'];
+
+export default async function RootLayout({
   children,
-}: Readonly<{
+  params
+}: {
   children: React.ReactNode;
-}>) {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const { resources } = await initTranslations(locale, i18nNamespaces);
+
   return (
-    <html lang="en">
+    <html lang={locale} suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
       >
@@ -109,11 +118,13 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <Providers>
-          <JsonLd />
-          <SiteLayout>
-            {children}
-          </SiteLayout>
-          <Toaster />
+          <TranslationsProvider locale={locale} namespaces={i18nNamespaces} resources={resources}>
+            <JsonLd />
+            <SiteLayout>
+              {children}
+            </SiteLayout>
+            <Toaster />
+          </TranslationsProvider>
         </Providers>
       </body>
     </html>

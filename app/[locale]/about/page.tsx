@@ -6,46 +6,49 @@ import { ArrowLeft, Users, Target, Shield, Zap, Code, FileText, Share2, Award, H
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useTranslation } from "react-i18next";
 
 export default function AboutPage() {
+  const { t } = useTranslation();
+
   const features = [
     {
       icon: Zap,
-      title: "Lightning Fast",
-      description: "Process your files and data instantly with our optimized algorithms and cloud-based infrastructure."
+      title: t('about.features.lightning_fast.title'),
+      description: t('about.features.lightning_fast.desc')
     },
     {
       icon: Shield,
-      title: "Privacy First",
-      description: "All processing happens locally in your browser. We never store or have access to your data."
+      title: t('about.features.privacy_first.title'),
+      description: t('about.features.privacy_first.desc')
     },
     {
       icon: Users,
-      title: "User Friendly",
-      description: "Intuitive interface designed for everyone, from beginners to professionals."
+      title: t('about.features.user_friendly.title'),
+      description: t('about.features.user_friendly.desc')
     },
     {
       icon: Code,
-      title: "Developer Focused",
-      description: "Built with developers in mind, featuring tools that solve real-world coding challenges."
+      title: t('about.features.developer_focused.title'),
+      description: t('about.features.developer_focused.desc')
     },
     {
       icon: Award,
-      title: "Professional Quality",
-      description: "Enterprise-grade tools with consistent results and reliable performance."
+      title: t('about.features.professional_quality.title'),
+      description: t('about.features.professional_quality.desc')
     },
     {
       icon: Target,
-      title: "Multi-Purpose",
-      description: "Comprehensive suite covering file management, text processing, and social media needs."
+      title: t('about.features.multi_purpose.title'),
+      description: t('about.features.multi_purpose.desc')
     }
   ];
 
   const stats = [
-    { number: "15+", label: "Professional Tools" },
-    { number: "100K+", label: "Happy Users" },
-    { number: "1M+", label: "Files Processed" },
-    { number: "99.9%", label: "Uptime" }
+    { number: "15+", label: t('about.stats.tools') },
+    { number: "100K+", label: t('about.stats.users') },
+    { number: "1M+", label: t('about.stats.processed') },
+    { number: "99.9%", label: t('about.stats.uptime') }
   ];
 
   return (
@@ -57,7 +60,7 @@ export default function AboutPage() {
           <Button variant="ghost" asChild className="pl-0 hover:pl-2 transition-all">
             <Link href="/" className="flex items-center gap-2">
               <ArrowLeft className="h-4 w-4" />
-              Back to Home
+              {t('nav.home')}
             </Link>
           </Button>
         </div>
@@ -66,14 +69,14 @@ export default function AboutPage() {
         <section className="flex flex-col lg:flex-row items-center gap-16 mb-24">
           <div className="flex-1 space-y-6 text-center lg:text-left">
             <Badge variant="secondary" className="px-4 py-1.5 text-sm rounded-full bg-blue-100 text-blue-700 hover:bg-blue-200 dark:bg-blue-900/30 dark:text-blue-300">
-              Our Story
+              {t('about.hero.badge')}
             </Badge>
             <h1 className="text-5xl font-bold tracking-tight">
-              Simplicity meets <br />
-              <span className="text-blue-600">Power</span>
+              {t('about.hero.title_prefix')} <br />
+              <span className="text-blue-600">{t('about.hero.title_suffix')}</span>
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
-              Snapify was born from a simple idea: powerful digital tools shouldn't be complicated or expensive. We're building the toolkit for the modern creator.
+              {t('about.hero.description')}
             </p>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t">
@@ -102,8 +105,8 @@ export default function AboutPage() {
         {/* Values / Features Grid */}
         <section className="mb-24">
           <div className="text-center mb-16 max-w-2xl mx-auto">
-            <h2 className="text-3xl font-bold mb-4">Why Choose Snapify?</h2>
-            <p className="text-muted-foreground text-lg">We don't just build tools; we build trust. Here is what makes us different.</p>
+            <h2 className="text-3xl font-bold mb-4">{t('about.features.title')}</h2>
+            <p className="text-muted-foreground text-lg">{t('about.features.subtitle')}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -138,14 +141,13 @@ export default function AboutPage() {
             <div className="inline-block p-3 rounded-full bg-white/20 backdrop-blur-sm mb-4">
               <Heart className="w-8 h-8 text-white" />
             </div>
-            <h2 className="text-3xl md:text-5xl font-bold">Free Forever. Private Always.</h2>
+            <h2 className="text-3xl md:text-5xl font-bold">{t('about.mission.title')}</h2>
             <p className="text-blue-100 text-lg md:text-xl leading-relaxed">
-              We believe that privacy is a right, and productivity shouldn't be paywalled.
-              That's why Snapify is open, free to use, and processes everything on your device.
+              {t('about.mission.description')}
             </p>
             <div className="flex justify-center gap-4 pt-4">
               <Button size="lg" variant="secondary" className="rounded-full text-blue-700 hover:text-blue-800" asChild>
-                <Link href="/file-tools">Start Creating</Link>
+                <Link href="/file-tools">{t('about.mission.cta')}</Link>
               </Button>
             </div>
           </div>

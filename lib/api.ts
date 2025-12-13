@@ -433,6 +433,62 @@ export const pdfApi = {
       throw error;
     }
   },
+
+  protect: async (file: File, password: string, token: string): Promise<{
+    success: boolean;
+    filename: string;
+    size: number;
+    type: string;
+    data: Blob;
+  }> => {
+    try {
+      const { blob, filename: responseFilename } = await apiClient.uploadFileBlob(
+        API_ENDPOINTS.pdf.protect,
+        file,
+        { password, token }
+      );
+
+      const filename = responseFilename || `protected_${file.name}`;
+
+      return {
+        success: true,
+        filename,
+        size: blob.size,
+        type: blob.type,
+        data: blob
+      };
+    } catch (error) {
+      throw error;
+    }
+  },
+
+  unlock: async (file: File, password: string, token: string): Promise<{
+    success: boolean;
+    filename: string;
+    size: number;
+    type: string;
+    data: Blob;
+  }> => {
+    try {
+      const { blob, filename: responseFilename } = await apiClient.uploadFileBlob(
+        API_ENDPOINTS.pdf.unlock,
+        file,
+        { password, token }
+      );
+
+      const filename = responseFilename || `unlocked_${file.name}`;
+
+      return {
+        success: true,
+        filename,
+        size: blob.size,
+        type: blob.type,
+        data: blob
+      };
+    } catch (error) {
+      throw error;
+    }
+  },
 };
 
 

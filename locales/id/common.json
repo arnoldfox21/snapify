@@ -1,0 +1,517 @@
+{
+  "nav": {
+    "home": "Beranda",
+    "social_media": "Media Sosial",
+    "file_tools": "Alat File",
+    "text_seo": "Teks & SEO",
+    "developer": "Developer",
+    "more": "Lainnya",
+    "about": "Tentang",
+    "contact": "Kontak",
+    "blog": "Blog"
+  },
+  "hero": {
+    "title": "Platform Kreasi Konten & Produktivitas All-in-One",
+    "description": "Tingkatkan produktivitas Anda dengan rangkaian alat gratis kami yang lengkap.",
+    "get_started": "Mulai Sekarang"
+  },
+  "home": {
+    "tools_title": "Alat Canggih untuk Semua Orang",
+    "tools_subtitle": "Segala yang Anda butuhkan untuk mengelola file, mengoptimalkan konten, dan meningkatkan produktivitas Anda.",
+    "featured_section_title": "Mengapa Memilih Snapify?",
+    "latest_blog_title": "Terbaru dari Blog",
+    "latest_blog_description": "Tips, tutorial, dan pembaruan dari tim Snapify.",
+    "view_all_posts": "Lihat Semua Postingan"
+  },
+  "footer": {
+    "rights": "Hak cipta dilindungi.",
+    "privacy": "Privasi",
+    "terms": "Syarat"
+  },
+  "about": {
+    "hero": {
+      "badge": "Cerita Kami",
+      "title_prefix": "Kesederhanaan bertemu",
+      "title_suffix": "Kekuatan",
+      "description": "Snapify lahir dari ide sederhana: alat digital yang kuat tidak harus rumit atau mahal. Kami membangun toolkit untuk kreator modern."
+    },
+    "stats": {
+      "tools": "Alat Profesional",
+      "users": "Pengguna Bahagia",
+      "processed": "File Terproses",
+      "uptime": "Uptime"
+    },
+    "features": {
+      "title": "Mengapa Memilih Snapify?",
+      "subtitle": "Kami tidak hanya membangun alat; kami membangun kepercayaan. Inilah yang membuat kami berbeda.",
+      "lightning_fast": {
+        "title": "Sangat Cepat",
+        "desc": "Proses file dan data Anda secara instan dengan algoritma yang dioptimalkan dan infrastruktur berbasis cloud kami."
+      },
+      "privacy_first": {
+        "title": "Privasi Utama",
+        "desc": "Semua pemrosesan terjadi secara lokal di browser Anda. Kami tidak pernah menyimpan atau memiliki akses ke data Anda."
+      },
+      "user_friendly": {
+        "title": "Ramah Pengguna",
+        "desc": "Antarmuka intuitif yang dirancang untuk semua orang, dari pemula hingga profesional."
+      },
+      "developer_focused": {
+        "title": "Fokus Pengembang",
+        "desc": "Dibangun dengan mempertimbangkan pengembang, menampilkan alat yang memecahkan tantangan coding dunia nyata."
+      },
+      "professional_quality": {
+        "title": "Kualitas Profesional",
+        "desc": "Alat kelas perusahaan dengan hasil yang konsisten dan kinerja yang andal."
+      },
+      "multi_purpose": {
+        "title": "Serbaguna",
+        "desc": "Suite komprehensif yang mencakup manajemen file, pemrosesan teks, dan kebutuhan media sosial."
+      }
+    },
+    "mission": {
+      "title": "Gratis Selamanya. Selalu Pribadi.",
+      "description": "Kami percaya bahwa privasi adalah hak, dan produktivitas tidak boleh dibatasi biaya. Itulah mengapa Snapify terbuka, gratis untuk digunakan, dan memproses semuanya di perangkat Anda.",
+      "cta": "Mulai Membuat"
+    }
+  },
+  "contact": {
+    "title": "Hubungi",
+    "subtitle": "Snapify",
+    "description": "Punya pertanyaan, kritik, atau butuh bantuan? Kami ingin mendengar dari Anda. Tim kami ada di sini untuk membantu dan meningkatkan pengalaman Anda.",
+    "form": {
+      "title": "Kirim Pesan",
+      "subtitle": "Isi formulir di bawah ini dan kami akan segera membalasnya dalam waktu 24 jam.",
+      "name": "Nama Anda",
+      "email": "Alamat Email",
+      "subject": "Subjek",
+      "message": "Pesan",
+      "submit": "Kirim Pesan",
+      "sending": "Mengirim pesan...",
+      "success_title": "Pesan Terkirim Berhasil!",
+      "success_desc": "Terima kasih telah menghubungi kami. Kami akan segera membalas Anda dalam waktu 24 jam."
+    },
+    "info": {
+      "email": {
+        "description": "Hubungi kami untuk pertanyaan umum"
+      },
+      "chat": {
+        "title": "Live Chat",
+        "content": "Tersedia 24/7",
+        "description": "Ngobrol dengan tim dukungan kami"
+      },
+      "instagram": {
+        "title": "Instagram",
+        "description": "Ikuti untuk update dan tips"
+      }
+    },
+    "faq": {
+      "title": "Pertanyaan yang Sering Diajukan",
+      "1": {
+        "q": "Apakah alat Snapify benar-benar gratis?",
+        "a": "Ya! Semua alat kami benar-benar gratis tanpa biaya tersembunyi, langganan, atau tingkatan premium."
+      },
+      "2": {
+        "q": "Apakah data saya aman?",
+        "a": "Tentu saja. Semua pemrosesan terjadi secara lokal di browser Anda. Kami tidak pernah menyimpan atau memiliki akses ke file atau data Anda."
+      },
+      "3": {
+        "q": "Bolehkah saya menggunakan Snapify untuk tujuan komersial?",
+        "a": "Ya, alat kami tersedia untuk penggunaan pribadi dan komersial, tetapi harap hormati hukum hak cipta."
+      },
+      "4": {
+        "q": "Bagaimana cara menyarankan fitur baru?",
+        "a": "Kami menyukai umpan balik! Gunakan formulir kontak atau masalah GitHub untuk menyarankan alat atau perbaikan baru."
+      }
+    },
+    "community": {
+      "title": "Bergabung dengan Komunitas Kami",
+      "description": "Tetap update dengan fitur baru, tips, dan terhubung dengan pengguna Snapify lainnya.",
+      "github": "Ikuti di GitHub",
+      "twitter": "Ikuti di Twitter"
+    }
+  },
+  "tools": {
+    "categories": {
+      "file_tools": {
+        "title": "Alat File",
+        "description": "Konversi, kompres, dan kelola file Anda dengan utilitas online yang ampuh"
+      },
+      "text_seo": {
+        "title": "Teks & SEO",
+        "description": "Optimalkan konten, analisis teks, dan tingkatkan peringkat mesin pencari Anda"
+      },
+      "developer": {
+        "title": "Alat Pengembang",
+        "description": "Utilitas penting untuk coding, debugging, dan pengembangan web"
+      },
+      "social_media": {
+        "title": "Media Sosial",
+        "description": "Unduh, optimalkan, dan analisis konten media sosial secara efisien"
+      }
+    }
+  },
+  "featured": {
+    "free": {
+      "title": "100% Gratis",
+      "description": "Semua alat kami sepenuhnya gratis tanpa biaya tersembunyi"
+    },
+    "secure": {
+      "title": "Cepat & Aman",
+      "description": "Pemrosesan super cepat dengan privasi data lengkap"
+    },
+    "privacy": {
+      "title": "Privasi Utama",
+      "description": "File Anda diproses secara lokal dan tidak pernah disimpan di server kami"
+    },
+    "quality": {
+      "title": "Kualitas Profesional",
+      "description": "Alat kelas perusahaan dengan hasil konsisten dan kinerja andal"
+    }
+  },
+  "pages": {
+    "developer": {
+      "badge": "Perangkat Developer",
+      "hero_title": "Sederhanakan Alur Kerja Pengembangan Anda",
+      "hero_desc": "Serangkaian alat yang ampuh, aman, dan berbasis klien yang dirancang untuk meningkatkan produktivitas. Dari pemformatan JSON hingga pembuatan Regex, tangani tugas pengembangan harian Anda secara instan.",
+      "why_title": "Mengapa Memilih Alat Dev Kami?",
+      "why_desc": "Dibangun dengan mempertimbangkan kinerja dan privasi, memberikan Anda pengalaman pengembangan terbaik.",
+      "benefits": {
+        "modern": {
+          "title": "Modern & Bersih",
+          "desc": "Antarmuka bebas gangguan dengan sorotan sintaks dan umpan balik instan."
+        },
+        "client_side": {
+          "title": "100% Sisi-Klien",
+          "desc": "Data Anda tidak pernah meninggalkan browser Anda. Logika berjalan secara lokal untuk keamanan maksimum."
+        },
+        "developer_first": {
+          "title": "Fokus Pengembang",
+          "desc": "Dirancang untuk efisiensi dengan pintasan keyboard dan format yang ramah pengembang."
+        }
+      },
+      "open_tool": "Buka Alat"
+    },
+    "file_tools": {
+      "badge": "Manajemen File Cerdas",
+      "hero_title": "Kuasai Dokumen Digital Anda",
+      "hero_desc": "Konversi, kompres, dan gabungkan file secara aman di browser Anda. Rasakan alat file kelas perusahaan tanpa biaya langganan.",
+      "why_title": "Mengapa Mempercayai Alat File Kami?",
+      "why_desc": "Keamanan dan efisiensi adalah inti dari mesin pemrosesan file lokal kami.",
+      "benefits": {
+        "private": {
+          "title": "Pribadi & Aman",
+          "desc": "Kami menggunakan WebAssembly untuk memproses file secara lokal. Tidak ada data yang pernah meninggalkan perangkat Anda."
+        },
+        "fast": {
+          "title": "Sangat Cepat",
+          "desc": "Nol latensi unggah. Konversi terjadi secara instan di perangkat keras Anda."
+        },
+        "quality": {
+          "title": "Kualitas Tanpa Rugi",
+          "desc": "Algoritma canggih memastikan Anda menjaga kesetiaan tertinggi dalam setiap konversi."
+        }
+      },
+      "launch_tool": "Luncurkan Alat"
+    },
+    "text_seo": {
+      "badge": "Suite Optimasi Teks",
+      "hero_title": "Optimalkan Konten Maksimalkan Jangkauan",
+      "hero_desc": "Toolkit komprehensif untuk menyempurnakan teks Anda, meningkatkan kinerja SEO, dan menganalisis metrik konten. Tingkatkan tulisan Anda untuk peringkat lebih tinggi dan dibaca lebih baik.",
+      "why_title": "Mengapa Menggunakan Alat SEO Kami?",
+      "why_desc": "Wawasan berbasis data untuk menyempurnakan strategi konten dan SEO teknis Anda.",
+      "benefits": {
+        "rankings": {
+          "title": "Tingkatkan Peringkat",
+          "desc": "Tingkatkan visibilitas mesin pencari Anda dengan analisis dan optimasi kata kunci yang ditargetkan."
+        },
+        "analysis": {
+          "title": "Analisis Real-time",
+          "desc": "Dapatkan umpan balik instan tentang struktur teks, keterbacaan, dan kepadatan kata kunci Anda."
+        },
+        "insights": {
+          "title": "Wawasan Konten",
+          "desc": "Statistik terperinci membantu Anda memahami kualitas konten dan area perbaikan Anda."
+        }
+      },
+      "start_optimizing": "Mulai Mengoptimalkan"
+    },
+    "social_media": {
+      "badge": "Mesin Pertumbuhan Sosial",
+      "hero_title": "Buat Konten Yang Viral",
+      "hero_desc": "Segala yang Anda butuhkan untuk menumbuhkan audiens Anda. Unduh video, buat teks, dan temukan tag yang sedang tren—semua di satu tempat.",
+      "why_title": "Mengapa Kreator Menyukai Kami",
+      "why_desc": "Alat yang dirancang untuk membantu Anda membuat konten yang lebih baik, lebih cepat.",
+      "benefits": {
+        "audience": {
+          "title": "Fokus Audiens",
+          "desc": "Fitur yang dibangun khusus untuk meningkatkan keterlibatan dan pertumbuhan pengikut."
+        },
+        "ai": {
+          "title": "Bertenaga AI",
+          "desc": "Manfaatkan AI canggih untuk menghasilkan ide kreatif dan teks tanpa akhir."
+        },
+        "sharing": {
+          "title": "Berbagi Mudah",
+          "desc": "Unduh konten dalam format yang dioptimalkan siap untuk berbagi lintas platform instan."
+        }
+      },
+      "open_tool": "Buka Alat"
+    }
+  },
+  "tool_details": {
+    "json_formatter": {
+      "title": "JSON Formatter",
+      "description": "Format, validasi, dan minifikasi data JSON secara instan",
+      "features": [
+        "Validasi sintaks",
+        "Pencetakan cantik",
+        "Deteksi kesalahan"
+      ]
+    },
+    "regex_generator": {
+      "title": "Generator Regex",
+      "description": "Hasilkan dan uji Ekspresi Reguler dengan AI",
+      "features": [
+        "Bertenaga AI",
+        "Pengujian real-time",
+        "Pola umum"
+      ]
+    },
+    "base64_converter": {
+      "title": "Konverter Base64",
+      "description": "Enkode dan dekode teks atau file menggunakan Base64",
+      "features": [
+        "Dukungan teks",
+        "Dukungan file",
+        "Hasil instan"
+      ]
+    },
+    "uuid_generator": {
+      "title": "Generator UUID",
+      "description": "Hasilkan UUID yang aman secara kriptografi",
+      "features": [
+        "v4 (Acak)",
+        "v1 (Berbasis waktu)",
+        "Generasi massal"
+      ]
+    },
+    "hash_generator": {
+      "title": "Generator Hash",
+      "description": "Hashing aman untuk teks dan kata sandi",
+      "features": [
+        "MD5, SHA-256",
+        "SHA-512",
+        "Pembaruan real-time"
+      ]
+    },
+    "jwt_decoder": {
+      "title": "Dekoder JWT",
+      "description": "Debug dan lihat JSON Web Tokens",
+      "features": [
+        "Header & Payload",
+        "Cek tanda tangan",
+        "Status kadaluwarsa"
+      ]
+    },
+    "image_base64": {
+      "title": "Gambar ke Base64",
+      "description": "Konversi gambar ke string Base64",
+      "features": [
+        "Enkode Gambar",
+        "Dekode Base64",
+        "Pratinjau"
+      ]
+    },
+    "timestamp_converter": {
+      "title": "Konverter Timestamp",
+      "description": "Konversi timestamp Unix ke tanggal manusia",
+      "features": [
+        "Unix ke Tanggal",
+        "Tanggal ke Unix",
+        "Jam Langsung"
+      ]
+    },
+    "pdf_to_word": {
+      "title": "Konverter PDF ke Word",
+      "description": "Ubah dokumen PDF menjadi dokumen Microsoft Word yang dapat diedit",
+      "features": [
+        "Retensi format",
+        "OCR Otomatis",
+        "Mode batch"
+      ]
+    },
+    "pdf_compressor": {
+      "title": "Kompresor PDF",
+      "description": "Minimalkan ukuran file PDF untuk berbagi dan penyimpanan yang lebih mudah",
+      "features": [
+        "Mode tanpa rugi",
+        "Kompresi kustom",
+        "Perbandingan pratinjau"
+      ]
+    },
+    "image_converter": {
+      "title": "Konverter Gambar",
+      "description": "Konversi gambar antara JPG, PNG, WEBP dan lainnya",
+      "features": [
+        "Pemrosesan massal",
+        "Penyesuaian kualitas",
+        "Opsi ubah ukuran"
+      ]
+    },
+    "image_compressor": {
+      "title": "Kompresor Gambar",
+      "description": "Optimalkan gambar untuk web dan cetak tanpa kehilangan kualitas",
+      "features": [
+        "Mode pintar",
+        "Preservasi EXIF",
+        "Perbedaan visual"
+      ]
+    },
+    "pdf_merger": {
+      "title": "Penggabung PDF",
+      "description": "Gabungkan beberapa dokumen PDF menjadi satu file",
+      "features": [
+        "Sortir seret",
+        "Pilihan rentang halaman",
+        "Penggabungan aman"
+      ]
+    },
+    "pdf_text_extractor": {
+      "title": "Pengekstrak Teks PDF",
+      "description": "Ambil konten teks yang dapat dipilih dari dokumen PDF mana pun",
+      "features": [
+        "Analisis tata letak",
+        "Pembersihan format",
+        "Ekspor txt"
+      ]
+    },
+    "pdf_protector": {
+      "title": "Pelindung PDF",
+      "description": "Enkripsi dan lindungi dokumen PDF dengan kata sandi",
+      "features": [
+        "Enkripsi Kuat",
+        "Kunci Kata Sandi",
+        "Batasi Cetak"
+      ]
+    },
+    "pdf_unlocker": {
+      "title": "Pembuka PDF",
+      "description": "Hapus kata sandi dan pembatasan dari PDF",
+      "features": [
+        "Hapus Kata Sandi",
+        "Aktifkan Pencetakan",
+        "Aktifkan Penyalinan"
+      ]
+    },
+    "keyword_generator": {
+      "title": "Generator Kata Kunci",
+      "description": "Temukan kata kunci berdampak tinggi untuk strategi konten Anda",
+      "features": [
+        "Saran ekor panjang",
+        "Volume pencarian",
+        "Metrik kompetisi"
+      ]
+    },
+    "word_counter": {
+      "title": "Penghitung Kata",
+      "description": "Analisis teks terperinci dan estimasi waktu baca",
+      "features": [
+        "Jumlah karakter",
+        "Jumlah paragraf",
+        "Waktu baca"
+      ]
+    },
+    "remove_duplicates": {
+      "title": "Hapus Duplikat",
+      "description": "Bersihkan daftar dengan menghapus entri duplikat secara instan",
+      "features": [
+        "Sensitivitas huruf",
+        "Pertahankan urutan",
+        "Pemrosesan massal"
+      ]
+    },
+    "case_converter": {
+      "title": "Konverter Kasus Huruf",
+      "description": "Ubah teks antara berbagai format penulisan huruf",
+      "features": [
+        "PascalCase",
+        "camelCase",
+        "snake_case",
+        "HURUF BESAR"
+      ]
+    },
+    "url_extractor": {
+      "title": "Pengekstrak URL",
+      "description": "Ekstrak dan validasi tautan dari segmen teks mana pun",
+      "features": [
+        "Cek HTTP/HTTPS",
+        "Filter domain",
+        "Ekspor daftar"
+      ]
+    },
+    "instagram_downloader": {
+      "title": "Pengunduh Instagram",
+      "description": "Simpan Video publik, Reels, dan Cerita secara instan",
+      "features": [
+        "Tanpa login",
+        "Kualitas HD",
+        "Anonim"
+      ]
+    },
+    "tiktok_downloader": {
+      "title": "Pengunduh TikTok",
+      "description": "Unduh video TikTok",
+      "features": [
+        "Kualitas Tinggi",
+        "Audio Asli",
+        "Unduhan cepat"
+      ]
+    },
+    "caption_generator": {
+      "title": "Generator Keterangan",
+      "description": "Buat keterangan menarik dan siap viral dengan AI",
+      "features": [
+        "Pilihan nada",
+        "Saran emoji",
+        "Multi-bahasa"
+      ]
+    },
+    "viral_script_writer": {
+      "title": "Penulis Skrip Viral",
+      "description": "Hasilkan skrip dengan hook yang menarik perhatian",
+      "features": [
+        "Perpustakaan hook",
+        "Ajakan bertindak",
+        "Target durasi"
+      ]
+    },
+    "hashtag_optimizer": {
+      "title": "Pengoptimal Hashtag",
+      "description": "Temukan hashtag yang sedang tren untuk memaksimalkan jangkauan Anda",
+      "features": [
+        "Pencari niche",
+        "Skor kesulitan",
+        "Salin & Tempel"
+      ]
+    },
+    "story_ideator": {
+      "title": "Ideator Cerita",
+      "description": "Jangan pernah kehabisan ide Cerita kreatif lagi",
+      "features": [
+        "Peningkat keterlibatan",
+        "Ide jajak pendapat",
+        "Format kuis"
+      ]
+    },
+    "qr_code_generator": {
+      "title": "Generator Kode QR",
+      "description": "Buat kode QR kustom dengan logo dan warna",
+      "features": [
+        "Warna Kustom",
+        "Dukungan Logo",
+        "Vektor SVG"
+      ]
+    }
+  }
+}

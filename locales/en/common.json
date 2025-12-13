@@ -1,0 +1,517 @@
+{
+  "nav": {
+    "home": "Home",
+    "social_media": "Social Media",
+    "file_tools": "File Tools",
+    "text_seo": "Text & SEO",
+    "developer": "Developer",
+    "more": "More",
+    "about": "About",
+    "contact": "Contact",
+    "blog": "Blog"
+  },
+  "hero": {
+    "title": "All-in-One Content Creation & Productivity Platform",
+    "description": "Boost your productivity with our comprehensive suite of free tools.",
+    "get_started": "Get Started"
+  },
+  "home": {
+    "tools_title": "Powerful Tools for Everyone",
+    "tools_subtitle": "Everything you need to manage files, optimize content, and boost your productivity.",
+    "featured_section_title": "Why Choose Snapify?",
+    "latest_blog_title": "Latest from the Blog",
+    "latest_blog_description": "Tips, tutorials, and updates from the Snapify team.",
+    "view_all_posts": "View All Posts"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "about": {
+    "hero": {
+      "badge": "Our Story",
+      "title_prefix": "Simplicity meets",
+      "title_suffix": "Power",
+      "description": "Snapify was born from a simple idea: powerful digital tools shouldn't be complicated or expensive. We're building the toolkit for the modern creator."
+    },
+    "stats": {
+      "tools": "Professional Tools",
+      "users": "Happy Users",
+      "processed": "Files Processed",
+      "uptime": "Uptime"
+    },
+    "features": {
+      "title": "Why Choose Snapify?",
+      "subtitle": "We don't just build tools; we build trust. Here is what makes us different.",
+      "lightning_fast": {
+        "title": "Lightning Fast",
+        "desc": "Process your files and data instantly with our optimized algorithms and cloud-based infrastructure."
+      },
+      "privacy_first": {
+        "title": "Privacy First",
+        "desc": "All processing happens locally in your browser. We never store or have access to your data."
+      },
+      "user_friendly": {
+        "title": "User Friendly",
+        "desc": "Intuitive interface designed for everyone, from beginners to professionals."
+      },
+      "developer_focused": {
+        "title": "Developer Focused",
+        "desc": "Built with developers in mind, featuring tools that solve real-world coding challenges."
+      },
+      "professional_quality": {
+        "title": "Professional Quality",
+        "desc": "Enterprise-grade tools with consistent results and reliable performance."
+      },
+      "multi_purpose": {
+        "title": "Multi-Purpose",
+        "desc": "Comprehensive suite covering file management, text processing, and social media needs."
+      }
+    },
+    "mission": {
+      "title": "Free Forever. Private Always.",
+      "description": "We believe that privacy is a right, and productivity shouldn't be paywalled. That's why Snapify is open, free to use, and processes everything on your device.",
+      "cta": "Start Creating"
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Snapify",
+    "description": "Have questions, feedback, or need support? We'd love to hear from you. Our team is here to help and improve your experience.",
+    "form": {
+      "title": "Send us a Message",
+      "subtitle": "Fill out the form below and we'll get back to you within 24 hours.",
+      "name": "Your Name",
+      "email": "Email Address",
+      "subject": "Subject",
+      "message": "Message",
+      "submit": "Send Message",
+      "sending": "Sending message...",
+      "success_title": "Message Sent Successfully!",
+      "success_desc": "Thank you for contacting us. We'll get back to you within 24 hours."
+    },
+    "info": {
+      "email": {
+        "description": "Get in touch for general inquiries"
+      },
+      "chat": {
+        "title": "Live Chat",
+        "content": "Available 24/7",
+        "description": "Chat with our support team"
+      },
+      "instagram": {
+        "title": "Instagram",
+        "description": "Follow for updates and tips"
+      }
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "1": {
+        "q": "Are Snapify tools really free?",
+        "a": "Yes! All our tools are completely free with no hidden costs, subscriptions, or premium tiers."
+      },
+      "2": {
+        "q": "Is my data secure?",
+        "a": "Absolutely. All processing happens locally in your browser. We never store or have access to your files or data."
+      },
+      "3": {
+        "q": "Can I use Snapify for commercial purposes?",
+        "a": "Yes, our tools are available for both personal and commercial use, but please respect copyright laws."
+      },
+      "4": {
+        "q": "How can I suggest new features?",
+        "a": "We love feedback! Use the contact form or GitHub issues to suggest new tools or improvements."
+      }
+    },
+    "community": {
+      "title": "Join Our Community",
+      "description": "Stay updated with new features, tips, and connect with other Snapify users.",
+      "github": "Follow on GitHub",
+      "twitter": "Follow on Twitter"
+    }
+  },
+  "tools": {
+    "categories": {
+      "file_tools": {
+        "title": "File Tools",
+        "description": "Convert, compress, and manage your files with powerful online utilities"
+      },
+      "text_seo": {
+        "title": "Text & SEO",
+        "description": "Optimize content, analyze text, and boost your search engine rankings"
+      },
+      "developer": {
+        "title": "Developer Tools",
+        "description": "Essential utilities for coding, debugging, and web development"
+      },
+      "social_media": {
+        "title": "Social Media",
+        "description": "Download, optimize, and analyze social media content efficiently"
+      }
+    }
+  },
+  "featured": {
+    "free": {
+      "title": "100% Free",
+      "description": "All our tools are completely free with no hidden costs"
+    },
+    "secure": {
+      "title": "Fast & Secure",
+      "description": "Lightning fast processing with complete data privacy"
+    },
+    "privacy": {
+      "title": "Privacy First",
+      "description": "Your files are processed locally and never stored on our servers"
+    },
+    "quality": {
+      "title": "Professional Quality",
+      "description": "Enterprise-grade tools with consistent results and reliable performance"
+    }
+  },
+  "pages": {
+    "developer": {
+      "badge": "Developer Toolkit",
+      "hero_title": "Streamline Your Development Workflow",
+      "hero_desc": "A suite of powerful, secure, and client-side tools designed to boost productivity. From JSON formatting to Regex generation, handle your daily dev tasks instantly.",
+      "why_title": "Why Choose Our Dev Tools?",
+      "why_desc": "Built with performance and privacy in mind, giving you the best development experience.",
+      "benefits": {
+        "modern": {
+          "title": "Modern & Clean",
+          "desc": "Distraction-free interfaces with syntax highlighting and instant feedback."
+        },
+        "client_side": {
+          "title": "100% Client-Side",
+          "desc": "Your data never leaves your browser. Logic runs locally for maximum security."
+        },
+        "developer_first": {
+          "title": "Developer First",
+          "desc": "Designed for efficiency with keyboard shortcuts and developer-friendly formats."
+        }
+      },
+      "open_tool": "Open Tool"
+    },
+    "file_tools": {
+      "badge": "Smart File Management",
+      "hero_title": "Master Your Digital Documents",
+      "hero_desc": "Convert, compress, and merge files securely in your browser. Experience enterprise-grade file tools without the subscription.",
+      "why_title": "Why Trust Our File Tools?",
+      "why_desc": "Security and efficiency are at the core of our local file processing engine.",
+      "benefits": {
+        "private": {
+          "title": "Private & Secure",
+          "desc": "We use WebAssembly to process files locally. No data ever leaves your device."
+        },
+        "fast": {
+          "title": "Blazing Fast",
+          "desc": "Zero upload latency. Conversion happens instantly on your hardware."
+        },
+        "quality": {
+          "title": "Lossless Quality",
+          "desc": "Advanced algorithms ensure you keep the highest possible fidelity in every conversion."
+        }
+      },
+      "launch_tool": "Launch Tool"
+    },
+    "text_seo": {
+      "badge": "Text Optimization Suite",
+      "hero_title": "Optimize Content Maximize Reach",
+      "hero_desc": "A comprehensive toolkit to refine your text, boost SEO performance, and analyze content metrics. Elevate your writing to rank higher and read better.",
+      "why_title": "Why Use Our SEO Tools?",
+      "why_desc": "Data-driven insights to refine your content strategy and technical SEO.",
+      "benefits": {
+        "rankings": {
+          "title": "Boost Rankings",
+          "desc": "Improve your search engine visibility with targeted keyword analysis and optimization."
+        },
+        "analysis": {
+          "title": "Real-time Analysis",
+          "desc": "Get instant feedback on your text structure, readability, and keyword density."
+        },
+        "insights": {
+          "title": "Content Insights",
+          "desc": "Detailed statistics help you understand your content quality and improvement areas."
+        }
+      },
+      "start_optimizing": "Start Optimizing"
+    },
+    "social_media": {
+      "badge": "Social Growth Engine",
+      "hero_title": "Create Content That Goes Viral",
+      "hero_desc": "Everything you need to grow your audience. Download videos, generate captions, and find trending tags—all in one place.",
+      "why_title": "Why Creators Love Us",
+      "why_desc": "Tools designed to help you create better content, faster.",
+      "benefits": {
+        "audience": {
+          "title": "Audience Focused",
+          "desc": "Features built specifically to increase engagement and follower growth."
+        },
+        "ai": {
+          "title": "AI Powered",
+          "desc": "Leverage advanced AI to generate endless creative ideas and captions."
+        },
+        "sharing": {
+          "title": "Easy Sharing",
+          "desc": "Download content in optimized formats ready for instant cross-platform sharing."
+        }
+      },
+      "open_tool": "Open Tool"
+    }
+  },
+  "tool_details": {
+    "json_formatter": {
+      "title": "JSON Formatter",
+      "description": "Format, validate, and minify JSON data instantly",
+      "features": [
+        "Syntax validation",
+        "Pretty printing",
+        "Error detection"
+      ]
+    },
+    "regex_generator": {
+      "title": "Regex Generator",
+      "description": "Generate and test Regular Expressions with AI",
+      "features": [
+        "AI Powered",
+        "Real-time testing",
+        "Common patterns"
+      ]
+    },
+    "base64_converter": {
+      "title": "Base64 Converter",
+      "description": "Encode and decode text or files using Base64",
+      "features": [
+        "Text support",
+        "File support",
+        "Instant results"
+      ]
+    },
+    "uuid_generator": {
+      "title": "UUID Generator",
+      "description": "Generate cryptographically secure UUIDs",
+      "features": [
+        "v4 (Random)",
+        "v1 (Time-based)",
+        "Bulk generation"
+      ]
+    },
+    "hash_generator": {
+      "title": "Hash Generator",
+      "description": "Secure hashing for texts and passwords",
+      "features": [
+        "MD5, SHA-256",
+        "SHA-512",
+        "Real-time update"
+      ]
+    },
+    "jwt_decoder": {
+      "title": "JWT Decoder",
+      "description": "Debug and view JSON Web Tokens",
+      "features": [
+        "Header & Payload",
+        "Signature check",
+        "Expiry status"
+      ]
+    },
+    "image_base64": {
+      "title": "Image Base64",
+      "description": "Convert images to Base64 strings",
+      "features": [
+        "Image Encoding",
+        "Base64 Decoding",
+        "Preview"
+      ]
+    },
+    "timestamp_converter": {
+      "title": "Timestamp Converter",
+      "description": "Convert Unix timestamps to human dates",
+      "features": [
+        "Unix to Date",
+        "Date to Unix",
+        "Live Clock"
+      ]
+    },
+    "pdf_to_word": {
+      "title": "PDF to Word Converter",
+      "description": "Transform PDF documents to editable Microsoft Word documents",
+      "features": [
+        "Format retention",
+        "Auto-OCR",
+        "Batch mode"
+      ]
+    },
+    "pdf_compressor": {
+      "title": "PDF Compressor",
+      "description": "Minimize PDF file size for easier sharing and storage",
+      "features": [
+        "Lossless mode",
+        "Custom compression",
+        "Preview comparison"
+      ]
+    },
+    "image_converter": {
+      "title": "Image Converter",
+      "description": "Convert images between JPG, PNG, WEBP and more",
+      "features": [
+        "Bulk processing",
+        "Quality adjustment",
+        "Resize options"
+      ]
+    },
+    "image_compressor": {
+      "title": "Image Compressor",
+      "description": "Optimize images for web and print without quality loss",
+      "features": [
+        "Smart mode",
+        "EXIF preservation",
+        "Visual diff"
+      ]
+    },
+    "pdf_merger": {
+      "title": "PDF Merger",
+      "description": "Combine multiple PDF documents into a single file",
+      "features": [
+        "Drag sort",
+        "Page range selection",
+        "Secure merge"
+      ]
+    },
+    "pdf_text_extractor": {
+      "title": "PDF Text Extractor",
+      "description": "Pull selectable text content from any PDF document",
+      "features": [
+        "Layout analysis",
+        "Format cleaning",
+        "Txt export"
+      ]
+    },
+    "pdf_protector": {
+      "title": "PDF Protector",
+      "description": "Encrypt and password protect PDF documents",
+      "features": [
+        "Strong Encryption",
+        "Password Lock",
+        "Restrict Print"
+      ]
+    },
+    "pdf_unlocker": {
+      "title": "PDF Unlocker",
+      "description": "Remove passwords and restrictions from PDFs",
+      "features": [
+        "Remove Password",
+        "Enable Printing",
+        "Enable Copying"
+      ]
+    },
+    "keyword_generator": {
+      "title": "Keyword Generator",
+      "description": "Discover high-impact keywords for your content strategy",
+      "features": [
+        "Long-tail suggestions",
+        "Search volume",
+        "Competition metrics"
+      ]
+    },
+    "word_counter": {
+      "title": "Word Counter",
+      "description": "Detailed text analysis and reading time estimation",
+      "features": [
+        "Character count",
+        "Paragraph count",
+        "Reading time"
+      ]
+    },
+    "remove_duplicates": {
+      "title": "Remove Duplicates",
+      "description": "Clean up lists by removing duplicate entries instantly",
+      "features": [
+        "Case sensitivity",
+        "Preserve order",
+        "Bulk processing"
+      ]
+    },
+    "case_converter": {
+      "title": "Case Converter",
+      "description": "Transform text between various casing formats",
+      "features": [
+        "PascalCase",
+        "camelCase",
+        "snake_case",
+        "UPPERCASE"
+      ]
+    },
+    "url_extractor": {
+      "title": "URL Extractor",
+      "description": "Extract and validate links from any text segment",
+      "features": [
+        "HTTP/HTTPS check",
+        "Domain filter",
+        "Export list"
+      ]
+    },
+    "instagram_downloader": {
+      "title": "Instagram Downloader",
+      "description": "Save public Videos, Reels, and Stories instantly",
+      "features": [
+        "No login needed",
+        "HD Quality",
+        "Anonymous"
+      ]
+    },
+    "tiktok_downloader": {
+      "title": "TikTok Downloader",
+      "description": "Download TikTok videos",
+      "features": [
+        "High Quality",
+        "Original Audio",
+        "Fast download"
+      ]
+    },
+    "caption_generator": {
+      "title": "Caption Generator",
+      "description": "Create engaging, viral-ready captions with AI",
+      "features": [
+        "Tone selection",
+        "Emoji suggestion",
+        "Multi-language"
+      ]
+    },
+    "viral_script_writer": {
+      "title": "Viral Script Writer",
+      "description": "Generate scripts with hooks that grab attention",
+      "features": [
+        "Hook library",
+        "Call-to-actions",
+        "Duration target"
+      ]
+    },
+    "hashtag_optimizer": {
+      "title": "Hashtag Optimizer",
+      "description": "Find trending hashtags to maximize your reach",
+      "features": [
+        "Niche finder",
+        "Difficulty score",
+        "Copy & Paste"
+      ]
+    },
+    "story_ideator": {
+      "title": "Story Ideator",
+      "description": "Never run out of creative Story ideas again",
+      "features": [
+        "Engagement boosters",
+        "Poll ideas",
+        "Quiz formats"
+      ]
+    },
+    "qr_code_generator": {
+      "title": "QR Code Generator",
+      "description": "Create custom QR codes with logos and colors",
+      "features": [
+        "Custom Colors",
+        "Logo Support",
+        "Vector SVG"
+      ]
+    }
+  }
+}
