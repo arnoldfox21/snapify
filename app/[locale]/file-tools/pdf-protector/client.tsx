@@ -1,3 +1,4 @@
+'use client'
 import { useState, useRef } from 'react';
 import { Lock, FileText, Upload, Shield, Eye, EyeOff, Loader2, Download, CheckCircle, FileClock, ShieldCheck, HardDrive } from 'lucide-react';
 import ToolLayout from '@/components/tool-layout';
