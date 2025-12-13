@@ -19,7 +19,7 @@ export interface ParsedUrl {
   platform: string;
   contentType: 'video' | 'image' | 'audio' | 'story' | 'reel' | 'post' | 'unknown';
   contentId?: string;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
 }
 
 export interface DownloadOptions {
@@ -128,21 +128,26 @@ export const URL_PATTERNS: Record<string, RegExp[]> = {
   ]
 };
 
-/**
- * Detect platform from URL
- */
-export function detectPlatform(url: string): string | null {
-  for (const [platform, patterns] of Object.entries(URL_PATTERNS)) {
-    if (Array.isArray(patterns)) {
-      for (const pattern of patterns) {
-        if (pattern.test(url)) {
-          return platform;
+export const detectPlatform = (url: string): string | null => {
+  // Try to clean the link first just in case
+  const cleanLine = url.trim();
+
+  try {
+    // Check direct pattern matches first
+    for (const [key, config] of Object.entries(PLATFORMS)) { // Changed PLATFORM_CONFIGS to PLATFORMS
+      const patterns = URL_PATTERNS[key]; // Get patterns from URL_PATTERNS
+      if (Array.isArray(patterns)) {
+        if (patterns.some(pattern => pattern.test(cleanLine))) {
+          return config.platform; // Return platform ID string
         }
       }
     }
+  } catch (e: unknown) {
+    console.error("Error detecting platform", e);
   }
+
   return null;
-}
+};
 
 /**
  * Parse and validate URL
@@ -236,9 +241,9 @@ function extractContentId(url: string, platform: string): string | undefined {
 /**
  * Extract additional metadata from URL
  */
-function extractMetadata(url: string, platform: string): Record<string, any> {
+function extractMetadata(url: string, platform: string): Record<string, unknown> {
   const urlObj = new URL(url);
-  const metadata: Record<string, any> = {
+  const metadata: Record<string, unknown> = {
     hostname: urlObj.hostname,
     pathname: urlObj.pathname,
     search: urlObj.search
@@ -295,7 +300,7 @@ export function validateUrl(url: string): { isValid: boolean; error?: string } {
     }
 
     return { isValid: true };
-  } catch (error) {
+  } catch {
     return { isValid: false, error: 'Invalid URL format' };
   }
 }

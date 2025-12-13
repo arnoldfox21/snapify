@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Instagram, Music2, MessageSquareText, ScrollText, Hash, Lightbulb, ArrowRight, Share2, Sparkles, Heart } from "lucide-react";
+import { ArrowLeft, Instagram, Music2, MessageSquareText, ScrollText, Hash, Lightbulb, ArrowRight, Share2, Sparkles, Heart, QrCode } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
@@ -67,6 +67,16 @@ const socialMediaTools = [
     borderColor: "group-hover:border-yellow-500/50",
     href: "/social-media/story-idea-generator",
     features: ["Engagement boosters", "Poll ideas", "Quiz formats"]
+  },
+  {
+    title: "QR Code Generator",
+    description: "Create custom QR codes with logos and colors",
+    icon: QrCode,
+    color: "text-indigo-500",
+    bgColor: "bg-indigo-500/10",
+    borderColor: "group-hover:border-indigo-500/50",
+    href: "/social-media/qr-code-generator",
+    features: ["Custom Colors", "Logo Support", "Vector SVG"]
   }
 ];
 

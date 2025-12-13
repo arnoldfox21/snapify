@@ -1,279 +1,232 @@
-"use client";
+'use client';
 
-import { useState, useCallback, useRef } from "react";
+import { useState } from "react";
 import ToolLayout from "@/components/tool-layout";
-import { FileCode, Upload, Copy, Download, Image as ImageIcon, X, ArrowRightLeft } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { FeatureCard } from "@/components/social-media/feature-card";
+import { FileCode, FileImage, Upload, Download, Copy, RefreshCw, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import Image from "next/image";
-import { cn, generateFileName } from "@/lib/utils";
+import { generateFileName } from "@/lib/utils";
 
-export default function ImageBase64Page() {
-  const [activeTab, setActiveTab] = useState("image-to-base64");
+export default function ImageBase64Client() {
+  const [base64, setBase64] = useState("");
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<"image-to-base64" | "base64-to-image">("image-to-base64");
 
-  // Image to Base64 State
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [base64Output, setBase64Output] = useState("");
-  const [fileName, setFileName] = useState("");
-  const [isDragOver, setIsDragOver] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  // Base64 to Image State
-  const [base64Input, setBase64Input] = useState("");
-  const [generatedImage, setGeneratedImage] = useState<string | null>(null);
-
-  // --- Image to Base64 Logic ---
-
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) processFile(file);
-  };
+    if (!file) return;
 
-  const processFile = (file: File) => {
-    if (!file.type.startsWith("image/")) {
-      toast.error("Invalid file type", {
-        description: "Please upload an image file.",
-      });
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("File seems too large. 5MB limit recommended.");
       return;
     }
 
-    setFileName(file.name);
     const reader = new FileReader();
-    reader.onload = (e) => {
-      const result = e.target?.result as string;
-      setSelectedImage(result);
-      setBase64Output(result);
+    reader.onload = (event) => {
+      const result = event.target?.result as string;
+      setBase64(result);
+      setImagePreview(result);
+      toast.success("Image converted to Base64!");
+    };
+    reader.onerror = () => {
+      toast.error("Failed to read file");
     };
     reader.readAsDataURL(file);
   };
 
-  const handleDrop = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    setIsDragOver(false);
-    const file = e.dataTransfer.files[0];
-    if (file) processFile(file);
-  }, []);
+  const handleBase64Input = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const value = e.target.value;
+    setBase64(value);
 
-  const copyToClipboard = async (text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      toast.success("Copied!", {
-        description: "Base64 string copied to clipboard.",
-      });
-    } catch (err) {
-      toast.error("Failed to copy", {
-        description: "Could not copy text to clipboard.",
-      });
+    if (value.startsWith('data:image')) {
+      setImagePreview(value);
+    } else {
+      setImagePreview(null);
     }
   };
 
+  const copyToClipboard = () => {
+    if (!base64) return;
+    navigator.clipboard.writeText(base64);
+    toast.success("Base64 copied to clipboard");
+  };
 
   const downloadBase64 = () => {
-    const blob = new Blob([base64Output], { type: "text/plain" });
+    if (!base64) return;
+    const blob = new Blob([base64], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = generateFileName(fileName || "image", ".txt");
+    a.download = generateFileName("base64-image", "txt");
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
+    toast.success("Downloaded as .txt");
   };
 
-
-
-  const clearImage = () => {
-    setSelectedImage(null);
-    setBase64Output("");
-    setFileName("");
-    if (fileInputRef.current) fileInputRef.current.value = "";
-  };
-
-  // --- Base64 to Image Logic ---
-
-  const handleConvert = () => {
-    if (!base64Input.trim()) return;
-
-    // Simple validation/cleanup
-    let cleanBase64 = base64Input.trim();
-    // If it doesn't start with data:image, try to append it (assuming jpg/png common case, or just trust the raw base64 if it works in img src)
-    // Actually, img src works with just base64 sometimes if the mime type is clear? No, usually needs data URI scheme.
-    // Let's try to detect if it lacks the scheme.
-    if (!cleanBase64.startsWith("data:image")) {
-      // Heuristic: users might paste just the raw b64. We can try to guess or just prepend generic png?
-      // Let's just try using it as is first. If it fails, the image won't load.
-      cleanBase64 = `data:image/png;base64,${cleanBase64}`;
-    }
-
-    setGeneratedImage(cleanBase64);
-  };
-
-  const downloadImage = () => {
-    if (!generatedImage) return;
-    const a = document.createElement("a");
-    a.href = generatedImage;
-    a.download = "converted-image.png";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+  const clearAll = () => {
+    setBase64("");
+    setImagePreview(null);
+    toast.info("Cleared");
   };
 
   return (
     <ToolLayout
-      title="Image Base64 Converter"
-      description="Convert images to Base64 strings and vice-versa instantly on your device."
+      title="Image to Base64"
+      description="Convert images to Base64 strings and vice versa. Support for PNG, JPG, GIF, WEBP."
       icon={FileCode}
-      iconColor="text-pink-500"
-      iconBgColor="bg-pink-500/10"
+      iconBgColor="bg-blue-100 dark:bg-blue-900/20"
+      iconColor="text-blue-600 dark:text-blue-400"
       backHref="/file-tools"
       backLabel="Back to File Tools"
     >
-      <div className="max-w-4xl mx-auto">
-        <Tabs defaultValue="image-to-base64" value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-2 mb-8 bg-muted/50 p-1 rounded-xl">
-            <TabsTrigger value="image-to-base64" className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all duration-300">
-              Image to Base64
-            </TabsTrigger>
-            <TabsTrigger value="base64-to-image" className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all duration-300">
-              Base64 to Image
-            </TabsTrigger>
-          </TabsList>
+      <div className="space-y-8">
 
-          {/* IMAGE TO BASE64 TAB */}
-          <TabsContent value="image-to-base64" className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <Card className="border-2 border-dashed border-muted-foreground/25 bg-muted/5 hover:bg-muted/10 transition-colors">
-              <CardContent className="p-0">
-                {!selectedImage ? (
-                  <div
-                    className={cn(
-                      "flex flex-col items-center justify-center p-12 text-center cursor-pointer transition-all duration-300",
-                      isDragOver ? "bg-primary/5 scale-[0.99]" : ""
-                    )}
-                    onDragOver={(e) => { e.preventDefault(); setIsDragOver(true); }}
-                    onDragLeave={() => setIsDragOver(false)}
-                    onDrop={handleDrop}
-                    onClick={() => fileInputRef.current?.click()}
-                  >
-                    <input
-                      type="file"
-                      ref={fileInputRef}
-                      className="hidden"
-                      accept="image/*"
-                      onChange={handleFileSelect}
-                    />
-                    <div className="p-4 rounded-full bg-primary/10 mb-4 group-hover:scale-110 transition-transform">
-                      <Upload className="w-8 h-8 text-primary" />
-                    </div>
-                    <h3 className="text-xl font-semibold mb-2">Drop your image here</h3>
-                    <p className="text-muted-foreground mb-6">or click to browse from your computer</p>
-                    <div className="flex gap-2 text-xs text-muted-foreground">
-                      <span className="bg-background px-2 py-1 rounded-md border">PNG</span>
-                      <span className="bg-background px-2 py-1 rounded-md border">JPG</span>
-                      <span className="bg-background px-2 py-1 rounded-md border">WEBP</span>
-                      <span className="bg-background px-2 py-1 rounded-md border">GIF</span>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="p-6">
-                    <div className="flex items-start justify-between mb-6">
-                      <div className="flex items-center gap-4">
-                        <div className="relative w-20 h-20 rounded-lg overflow-hidden border bg-checkerboard">
-                          <Image src={selectedImage} alt="Preview" fill className="object-contain" />
-                        </div>
-                        <div>
-                          <h3 className="font-semibold truncate max-w-[200px]">{fileName}</h3>
-                          <p className="text-sm text-muted-foreground">Ready to convert</p>
-                        </div>
-                      </div>
-                      <Button variant="ghost" size="icon" onClick={clearImage} className="text-muted-foreground hover:text-destructive">
-                        <X className="w-5 h-5" />
-                      </Button>
-                    </div>
+        {/* Tabs */}
+        <div className="flex p-1 bg-muted/50 rounded-xl w-fit mx-auto">
+          <button
+            onClick={() => setActiveTab("image-to-base64")}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === "image-to-base64"
+                ? "bg-background shadow-2xs text-primary"
+                : "text-muted-foreground hover:text-foreground"
+              }`}
+          >
+            Image to Base64
+          </button>
+          <button
+            onClick={() => setActiveTab("base64-to-image")}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${activeTab === "base64-to-image"
+                ? "bg-background shadow-2xs text-primary"
+                : "text-muted-foreground hover:text-foreground"
+              }`}
+          >
+            Base64 to Image
+          </button>
+        </div>
 
-                    <div className="space-y-4">
-                      <div className="relative">
-                        <Textarea
-                          value={base64Output}
-                          readOnly
-                          className="h-[200px] font-mono text-xs resize-none bg-muted/30 focus-visible:ring-0"
-                        />
-                      </div>
-
-                      <div className="flex flex-col sm:flex-row gap-3 justify-end">
-                        <Button className="w-full sm:w-auto" variant="outline" onClick={() => copyToClipboard(base64Output)}>
-                          <Copy className="w-4 h-4 mr-2" />
-                          Copy to Clipboard
-                        </Button>
-                        <Button className="w-full sm:w-auto" onClick={downloadBase64}>
-                          <Download className="w-4 h-4 mr-2" />
-                          Download .txt
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-
-                )}
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          {/* BASE64 TO IMAGE TAB */}
-          <TabsContent value="base64-to-image" className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="grid lg:grid-cols-2 gap-6">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-semibold flex items-center gap-2">
-                    <FileCode className="w-4 h-4 text-primary" />
-                    Paste Base64 String
-                  </h3>
-                  <Button variant="ghost" size="sm" onClick={() => { setBase64Input(""); setGeneratedImage(null); }}>
+        <div className="grid lg:grid-cols-2 gap-8">
+          {/* Left Column: Input */}
+          <Card className="h-full">
+            <CardContent className="p-6 space-y-6">
+              <div className="flex items-center justify-between">
+                <Label className="text-lg font-semibold">
+                  {activeTab === "image-to-base64" ? "Upload Image" : "Paste Base64"}
+                </Label>
+                {base64 && (
+                  <Button variant="ghost" size="sm" onClick={clearAll} className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20">
+                    <Trash2 className="w-4 h-4 mr-2" />
                     Clear
                   </Button>
-                </div>
-                <Textarea
-                  placeholder="Paste your Base64 string here (with or without 'data:image/...')..."
-                  className="h-[200px] font-mono text-xs resize-none bg-muted/30"
-                  value={base64Input}
-                  onChange={(e) => setBase64Input(e.target.value)}
-                />
-                <Button className="w-full" onClick={handleConvert} disabled={!base64Input}>
-                  <ArrowRightLeft className="w-4 h-4 mr-2" />
-                  Convert to Image
-                </Button>
+                )}
               </div>
 
-              <div className="space-y-4">
-                <h3 className="font-semibold flex items-center gap-2">
-                  <ImageIcon className="w-4 h-4 text-primary" />
-                  Image Preview
-                </h3>
-                <div className="h-[300px] rounded-xl border-2 border-dashed border-muted-foreground/25 bg-muted/5 flex items-center justify-center relative overflow-hidden group">
-                  {generatedImage ? (
-                    <>
-                      <div className="absolute inset-0 bg-checkerboard opacity-50 pointer-events-none" />
-                      <Image src={generatedImage} alt="Converted" fill className="object-contain relative z-10 p-4" unoptimized />
-                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity z-20 flex items-center justify-center">
-                        <Button onClick={downloadImage} variant="secondary" className="scale-90 group-hover:scale-100 transition-transform">
-                          <Download className="w-4 h-4 mr-2" />
-                          Download Image
-                        </Button>
-                      </div>
-                    </>
-                  ) : (
-                    <div className="text-center text-muted-foreground">
-                      <ImageIcon className="w-12 h-12 mx-auto mb-3 opacity-20" />
-                      <p>Image preview will appear here</p>
+              {activeTab === "image-to-base64" ? (
+                <div className="border-2 border-dashed border-muted-foreground/25 hover:border-primary/50 transition-colors rounded-xl p-8 text-center bg-muted/50 hover:bg-muted group cursor-pointer relative">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageUpload}
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                  />
+                  <div className="flex flex-col items-center gap-4">
+                    <div className="p-4 rounded-full bg-background shadow-xs group-hover:scale-110 transition-transform duration-300">
+                      <Upload className="w-8 h-8 text-primary" />
                     </div>
-                  )}
+                    <div>
+                      <h3 className="font-semibold mb-1">Click or drag image here</h3>
+                      <p className="text-sm text-muted-foreground">Supports JPG, PNG, WEBP, GIF (Max 5MB)</p>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </TabsContent>
-        </Tabs>
+              ) : (
+                <Textarea
+                  placeholder="Paste your Base64 string here (data:image/...)"
+                  value={base64}
+                  onChange={handleBase64Input}
+                  className="min-h-[300px] font-mono text-xs resize-none p-4"
+                />
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Right Column: Result */}
+          <Card className="h-full">
+            <CardContent className="p-6 space-y-6">
+              <Label className="text-lg font-semibold">Result Preview</Label>
+
+              {imagePreview ? (
+                <div className="space-y-6 animate-in fade-in duration-500">
+                  <div className="relative aspect-video rounded-xl border bg-muted/20 overflow-hidden flex items-center justify-center">
+                    <Image
+                      src={imagePreview}
+                      alt="Preview"
+                      fill
+                      className="object-contain"
+                      unoptimized
+                    />
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <Label className="text-xs font-mono text-muted-foreground ml-1">
+                        Base64 String ({base64.length.toLocaleString()} chars)
+                      </Label>
+                      <div className="relative">
+                        <Textarea
+                          readOnly
+                          value={base64}
+                          className="font-mono text-xs h-[100px] pr-24 resize-none bg-muted/30"
+                        />
+                        <div className="absolute top-2 right-2 flex flex-col gap-2">
+                          <Button size="sm" variant="secondary" onClick={copyToClipboard}>
+                            <Copy className="w-3 h-3 mr-2" /> Copy
+                          </Button>
+                          <Button size="sm" variant="outline" onClick={downloadBase64}>
+                            <Download className="w-3 h-3 mr-2" /> TXT
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="h-[300px] flex flex-col items-center justify-center text-muted-foreground border rounded-xl bg-muted/20 border-dashed">
+                  <FileImage className="w-12 h-12 mb-4 opacity-20" />
+                  <p>No image to preview</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <FeatureCard
+            features={[
+              "Instant Conversion",
+              "Client-side Processing",
+              "Privacy Focused",
+              "Support All Image Formats",
+              "Mobile Friendly",
+              "Formatted Output"
+            ]}
+          />
+          <Card>
+            <CardContent className="p-6">
+              <h3 className="font-semibold mb-2">About Base64 Images</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Base64 encoding schemes are commonly used when there is a need to encode binary data that needs to be stored and transferred over media that are designed to deal with textual data. This is to ensure that the data remains intact without modification during transport.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+
       </div>
-    </ToolLayout >
+    </ToolLayout>
   );
 }

@@ -11,7 +11,7 @@ const Turnstile = dynamic(() => import("react-turnstile"), {
 
 interface TurnstileWidgetProps {
   onVerify: (token: string) => void;
-  onError?: (error: any) => void;
+  onError?: (error: unknown) => void;
 }
 
 export function TurnstileWidget({ onVerify, onError }: TurnstileWidgetProps) {

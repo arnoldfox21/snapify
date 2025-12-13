@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, Code, Key, Hash, Shield, Users, ScanSearch, ArrowRight, Sparkles, Terminal } from "lucide-react";
+import { ArrowLeft, Code, Key, Hash, Shield, Users, ScanSearch, ArrowRight, Sparkles, Terminal, FileImage, Clock } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
@@ -67,6 +67,26 @@ const developerTools = [
     borderColor: "group-hover:border-pink-500/50",
     href: "/developer/jwt-decoder",
     features: ["Header & Payload", "Signature check", "Expiry status"]
+  },
+  {
+    title: "Image Base64",
+    description: "Convert images to Base64 strings",
+    icon: FileImage,
+    color: "text-rose-500",
+    bgColor: "bg-rose-500/10",
+    borderColor: "group-hover:border-rose-500/50",
+    href: "/developer/image-base64",
+    features: ["Image Encoding", "Base64 Decoding", "Preview"]
+  },
+  {
+    title: "Timestamp Converter",
+    description: "Convert Unix timestamps to human dates",
+    icon: Clock,
+    color: "text-cyan-500",
+    bgColor: "bg-cyan-500/10",
+    borderColor: "group-hover:border-cyan-500/50",
+    href: "/developer/timestamp-converter",
+    features: ["Unix to Date", "Date to Unix", "Live Clock"]
   }
 ];
 

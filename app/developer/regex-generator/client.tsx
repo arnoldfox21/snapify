@@ -18,6 +18,13 @@ import { aiService } from "@/services/aiService";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import { TURNSFILE_API_KEY } from "@/lib/constants";
 
+interface RegexResult {
+  pattern: string;
+  flags?: string;
+  explanation?: string;
+  examples?: { text: string; match: boolean }[];
+}
+
 export default function RegexGeneratorPage() {
   const [description, setDescription] = useState("");
   const [language, setLanguage] = useState("JavaScript");
@@ -29,7 +36,7 @@ export default function RegexGeneratorPage() {
   const [testString, setTestString] = useState("");
   const [testMatch, setTestMatch] = useState<boolean | null>(null);
 
-  const { mutate, isPending, data: result, error, isError } = useMutation({
+  const { mutate, isPending, data: result } = useMutation({
     mutationFn: (data: { description: string; language: string; explanationLanguage: string; token: string }) =>
       aiService.generateRegex(data),
     onSuccess: () => {
@@ -37,8 +44,12 @@ export default function RegexGeneratorPage() {
       setTurnstileKey(prev => prev + 1);
       setTestMatch(null); // Reset test match on new result
     },
-    onError: (error: any) => {
-      toast.error(error.message || "Failed to generate regex");
+    onError: (err: unknown) => {
+      if (err instanceof Error) {
+        toast.error(err.message);
+      } else {
+        toast.error("Failed to generate regex");
+      }
       setToken("");
       setTurnstileKey(prev => prev + 1);
     }
@@ -51,22 +62,25 @@ export default function RegexGeneratorPage() {
   };
 
   const handleCopy = () => {
-    if (result?.pattern) {
-      navigator.clipboard.writeText(result.pattern);
+    const safeResult = result as RegexResult;
+    if (safeResult?.pattern) {
+      navigator.clipboard.writeText(safeResult.pattern);
       toast.success("Regex copied to clipboard");
     }
   };
 
   const handleTest = () => {
-    if (!result?.pattern || !testString) return;
+    const safeResult = result as RegexResult;
+    if (!safeResult?.pattern || !testString) return;
 
     try {
       // Only JS matching works client-side reliably for "JavaScript" language
       // For others, valid regex syntax might differ (e.g. named groups in Python vs JS)
       // We'll try to use JS RegExp for basic matching
-      const regex = new RegExp(result.pattern, result.flags || '');
+      const regex = new RegExp(safeResult.pattern, safeResult.flags || '');
       setTestMatch(regex.test(testString));
-    } catch (e) {
+    } catch (e: unknown) {
+      console.error("Test error:", e);
       toast.error("Invalid regex for browser testing");
       setTestMatch(null);
     }
@@ -78,6 +92,8 @@ export default function RegexGeneratorPage() {
 
     return false;
   };
+
+  const safeResult = result as RegexResult;
 
   return (
     <ToolLayout
@@ -166,7 +182,7 @@ export default function RegexGeneratorPage() {
         </Card>
 
         {/* Output Section */}
-        {result && (
+        {safeResult && (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <Card className="border-primary/20 shadow-lg">
               <CardHeader>
@@ -185,27 +201,27 @@ export default function RegexGeneratorPage() {
                     </Button>
                   </div>
                   <pre className="bg-muted p-4 pr-12 rounded-lg font-mono text-lg overflow-x-auto border-2 border-primary/10">
-                    <code>{result.pattern}</code>
-                    {result.flags && <span className="text-muted-foreground opacity-50 ml-1">{result.flags}</span>}
+                    <code>{safeResult.pattern}</code>
+                    {safeResult.flags && <span className="text-muted-foreground opacity-50 ml-1">{safeResult.flags}</span>}
                   </pre>
                 </div>
 
                 {/* Explanation */}
-                {result.explanation && (
+                {safeResult.explanation && (
                   <div className="bg-blue-50 dark:bg-blue-900/10 p-4 rounded-lg text-sm text-blue-900 dark:text-blue-200">
                     <p className="font-semibold mb-2">Explanation:</p>
                     <div className="whitespace-pre-wrap leading-relaxed">
-                      {result.explanation}
+                      {safeResult.explanation}
                     </div>
                   </div>
                 )}
 
                 {/* Examples */}
-                {result.examples && result.examples.length > 0 && (
+                {safeResult.examples && safeResult.examples.length > 0 && (
                   <div className="space-y-2">
                     <Label>Generated Examples</Label>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                      {result.examples.map((ex: any, i: number) => (
+                      {safeResult.examples.map((ex: any, i: number) => (
                         <div key={i} className={`flex items-center gap-2 px-3 py-2 rounded border text-sm ${ex.match ? 'border-green-200 bg-green-50 dark:bg-green-900/10' : 'border-red-200 bg-red-50 dark:bg-red-900/10'}`}>
                           {ex.match ? <Check className="w-4 h-4 text-green-600" /> : <AlertCircle className="w-4 h-4 text-red-600" />}
                           <span className="truncate">{ex.text}</span>
@@ -230,7 +246,6 @@ export default function RegexGeneratorPage() {
                   value={testString}
                   onChange={(e) => {
                     setTestString(e.target.value);
-                    // Live update if you want, or require button click. Button is better for 'Run' feel.
                     setTestMatch(null);
                   }}
                 />

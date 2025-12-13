@@ -40,11 +40,11 @@ const companyLinks = [
     label: "About Us",
     description: "Get to know the Snapify team and vision better"
   },
-  {
-    href: "/news",
-    label: "News & Updates",
-    description: "Get the latest information about features and development"
-  },
+  // {
+  //   href: "/news",
+  //   label: "News & Updates",
+  //   description: "Get the latest information about features and development"
+  // },
   {
     href: "/contact",
     label: "Contact Us",

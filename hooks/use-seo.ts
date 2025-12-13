@@ -5,7 +5,7 @@ import { API_ENDPOINTS } from "@/lib/constants";
 
 interface GenerateKeywordsResponse {
   keywords: string[];
-  details: any;
+  details: unknown;
 }
 
 export const useGenerateKeywords = () => {
