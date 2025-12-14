@@ -140,7 +140,7 @@ export default function Home() {
               return (
                 <motion.div key={category.title} variants={item}>
                   <Card className="group h-full bg-background/50 backdrop-blur-sm border-muted/60 transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 overflow-hidden relative">
-                    <div className={`absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity duration-500 bg-linear-to-br ${category.color.replace('text-', 'from-').replace('600', '500')} to-transparent`} />
+                    <div className={`absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity duration-500 bg-linear-to-br ${category.color.replace('text-', 'from-').replace('600', '500')} to-transparent pointer-events-none`} />
 
                     <CardHeader>
                       <div className="flex items-center gap-4 mb-2">
