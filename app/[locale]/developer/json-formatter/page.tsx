@@ -16,6 +16,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function JsonFormatterPage() {
-  return <JsonFormatterClient />;
+import initTranslations from '@/app/i18n';
+import TranslationsProvider from '@/components/TranslationsProvider';
+
+export default async function JsonFormatterPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const { resources } = await initTranslations(locale, ['json-formatter', 'common']);
+
+  return (
+    <TranslationsProvider locale={locale} namespaces={['json-formatter', 'common']} resources={resources}>
+      <JsonFormatterClient />
+    </TranslationsProvider>
+  );
 }

@@ -16,6 +16,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function UuidGeneratorPage() {
-  return <UuidGeneratorClient />;
+import initTranslations from '@/app/i18n';
+import TranslationsProvider from '@/components/TranslationsProvider';
+
+export default async function UuidGeneratorPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const { resources } = await initTranslations(locale, ['common']);
+
+  return (
+    <TranslationsProvider locale={locale} namespaces={['common']} resources={resources}>
+      <UuidGeneratorClient />
+    </TranslationsProvider>
+  );
 }

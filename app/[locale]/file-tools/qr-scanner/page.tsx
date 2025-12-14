@@ -14,6 +14,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export default function QrScannerPage() {
-  return <QrScannerClient />;
+import TranslationsProvider from '@/components/TranslationsProvider';
+
+export default async function QrScannerPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const { resources } = await initTranslations(locale, ['common', 'qr-scanner']);
+
+  return (
+    <TranslationsProvider locale={locale} namespaces={['common', 'qr-scanner']} resources={resources}>
+      <QrScannerClient />
+    </TranslationsProvider>
+  );
 }

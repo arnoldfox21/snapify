@@ -16,6 +16,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function StoryIdeaGeneratorPage() {
-  return <StoryIdeaGeneratorClient />;
+import initTranslations from '@/app/i18n';
+import TranslationsProvider from '@/components/TranslationsProvider';
+
+export default async function StoryIdeaGeneratorPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const { resources } = await initTranslations(locale, ['common']);
+
+  return (
+    <TranslationsProvider locale={locale} namespaces={['common']} resources={resources}>
+      <StoryIdeaGeneratorClient />
+    </TranslationsProvider>
+  );
 }

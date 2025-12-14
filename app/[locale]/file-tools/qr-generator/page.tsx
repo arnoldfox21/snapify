@@ -21,6 +21,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export default function QrCodeGeneratorPage() {
-  return <QrCodeGeneratorClient />;
+import TranslationsProvider from '@/components/TranslationsProvider';
+
+export default async function QrCodeGeneratorPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const { resources } = await initTranslations(locale, ['common', 'qr-generator']);
+
+  return (
+    <TranslationsProvider locale={locale} namespaces={['common', 'qr-generator']} resources={resources}>
+      <QrCodeGeneratorClient />
+    </TranslationsProvider>
+  );
 }

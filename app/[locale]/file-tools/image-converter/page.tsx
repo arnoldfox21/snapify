@@ -21,6 +21,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export default function ImageConverterPage() {
-  return <ImageConverterClient />;
+import TranslationsProvider from '@/components/TranslationsProvider';
+
+export default async function ImageConverterPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const { resources } = await initTranslations(locale, ['image-converter', 'common']);
+
+  return (
+    <TranslationsProvider locale={locale} namespaces={['image-converter', 'common']} resources={resources}>
+      <ImageConverterClient />
+    </TranslationsProvider>
+  );
 }

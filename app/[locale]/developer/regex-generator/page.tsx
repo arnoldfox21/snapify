@@ -16,6 +16,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RegexGeneratorPage() {
-  return <RegexGeneratorClient />;
+import initTranslations from '@/app/i18n';
+import TranslationsProvider from '@/components/TranslationsProvider';
+
+export default async function RegexGeneratorPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const { resources } = await initTranslations(locale, ['regex-generator', 'common']);
+
+  return (
+    <TranslationsProvider locale={locale} namespaces={['regex-generator', 'common']} resources={resources}>
+      <RegexGeneratorClient />
+    </TranslationsProvider>
+  );
 }

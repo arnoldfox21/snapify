@@ -21,6 +21,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export default function PdfProtectorPage() {
-  return <PdfProtectorClient />;
+import TranslationsProvider from '@/components/TranslationsProvider';
+
+export default async function PdfProtectorPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const { resources } = await initTranslations(locale, ['pdf-protector', 'common']);
+
+  return (
+    <TranslationsProvider locale={locale} namespaces={['pdf-protector', 'common']} resources={resources}>
+      <PdfProtectorClient />
+    </TranslationsProvider>
+  );
 }

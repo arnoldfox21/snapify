@@ -21,6 +21,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export default function CompressPdfPage() {
-  return <CompressPdfClient />;
+import TranslationsProvider from '@/components/TranslationsProvider';
+
+export default async function CompressPdfPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const { resources } = await initTranslations(locale, ['compress-pdf', 'common']);
+
+  return (
+    <TranslationsProvider locale={locale} namespaces={['compress-pdf', 'common']} resources={resources}>
+      <CompressPdfClient />
+    </TranslationsProvider>
+  );
 }

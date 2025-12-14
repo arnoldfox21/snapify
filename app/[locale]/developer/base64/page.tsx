@@ -16,6 +16,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Base64EncoderPage() {
-  return <Base64EncoderClient />;
+import initTranslations from '@/app/i18n';
+import TranslationsProvider from '@/components/TranslationsProvider';
+
+export default async function Base64EncoderPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const { resources } = await initTranslations(locale, ['common']);
+
+  return (
+    <TranslationsProvider locale={locale} namespaces={['common']} resources={resources}>
+      <Base64EncoderClient />
+    </TranslationsProvider>
+  );
 }

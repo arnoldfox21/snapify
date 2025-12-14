@@ -22,6 +22,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export default function PdfToWordPage() {
-  return <PdfToWordClient />;
+import TranslationsProvider from '@/components/TranslationsProvider';
+
+export default async function PdfToWordPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const { resources } = await initTranslations(locale, ['pdf-to-word', 'common']);
+
+  return (
+    <TranslationsProvider locale={locale} namespaces={['pdf-to-word', 'common']} resources={resources}>
+      <PdfToWordClient />
+    </TranslationsProvider>
+  );
 }

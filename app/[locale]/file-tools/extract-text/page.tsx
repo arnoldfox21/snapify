@@ -21,6 +21,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export default function ExtractTextPage() {
-  return <ExtractTextClient />;
+import TranslationsProvider from '@/components/TranslationsProvider';
+
+export default async function ExtractTextPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const { resources } = await initTranslations(locale, ['extract-text', 'common']);
+
+  return (
+    <TranslationsProvider locale={locale} namespaces={['extract-text', 'common']} resources={resources}>
+      <ExtractTextClient />
+    </TranslationsProvider>
+  );
 }

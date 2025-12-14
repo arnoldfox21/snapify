@@ -1,12 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
-import * as pdfjsLib from 'pdfjs-dist';
 import JSZip from 'jszip';
-
-// Configure worker
-// Using a fixed version or trying to use the one from the package if possible, 
-// but CDN is safer for Next.js client-side dynamic loading issues.
-pdfjsLib.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
+import { useTranslation } from "react-i18next";
 
 interface PdfToWordResult {
   success: boolean;
@@ -21,14 +16,20 @@ interface PdfToWordVariables {
   file: File;
 }
 
-import { useTranslation } from "react-i18next";
-
 export function usePdfToWord() {
   const { t } = useTranslation('pdf-to-word');
 
   return useMutation<PdfToWordResult, Error, PdfToWordVariables>({
     mutationFn: async ({ file }: PdfToWordVariables) => {
-      // ... keep existing logic ...
+      // Dynamic import to avoid SSR/Build issues with DOMMatrix
+      const pdfjsLib = await import('pdfjs-dist');
+
+      // Configure worker
+      if (!pdfjsLib.GlobalWorkerOptions.workerSrc) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
+      }
+
+      // Read file
       const arrayBuffer = await file.arrayBuffer();
 
       // Load PDF

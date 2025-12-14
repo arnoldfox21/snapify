@@ -21,6 +21,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export default function MergePdfPage() {
-  return <MergePdfClient />;
+import TranslationsProvider from '@/components/TranslationsProvider';
+
+export default async function MergePdfPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const { resources } = await initTranslations(locale, ['merge-pdf', 'common']);
+
+  return (
+    <TranslationsProvider locale={locale} namespaces={['merge-pdf', 'common']} resources={resources}>
+      <MergePdfClient />
+    </TranslationsProvider>
+  );
 }

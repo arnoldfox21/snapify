@@ -21,6 +21,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export default function ImageBase64Page() {
-  return <ImageBase64Client />;
+import TranslationsProvider from '@/components/TranslationsProvider';
+
+export default async function ImageBase64Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const { resources } = await initTranslations(locale, ['image-base64', 'common']);
+
+  return (
+    <TranslationsProvider locale={locale} namespaces={['image-base64', 'common']} resources={resources}>
+      <ImageBase64Client />
+    </TranslationsProvider>
+  );
 }
