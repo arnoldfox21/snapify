@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "PDF Protector | Encrypt and Password Protect PDF",
+    "description": "Secure your PDF documents with strong encryption and password protection. Prevent unauthorized access, copying, and printing.",
+    "keywords": "pdf protector, encrypt pdf, password protect pdf, secure pdf, pdf security, lock pdf",
+    "og_title": "Free Online PDF Protector",
+    "og_description": "Encrypt and password protect your PDF files instantly. 100% free and secure."
+  },
+  "title": "PDF Protector",
+  "description": "Secure your PDF documents with strong encryption and password protection.",
+  "toasts": {
+    "invalid_file": "Please upload a valid PDF file",
+    "missing_input": "Please provide both a file and a password",
+    "success": "PDF protected successfully!",
+    "error": "Failed to protect PDF",
+    "download_started": "Download started"
+  },
+  "success": {
+    "title": "Protected Successfully!",
+    "description": "Your file has been encrypted and is ready for download.",
+    "secured_msg": "Secured with 128-bit AES Encryption",
+    "file_size": "File Size",
+    "timestamp": "Timestamp",
+    "download_button": "Download File",
+    "reset_button": "Protect Another File"
+  },
+  "input": {
+    "title": "Upload & Protect",
+    "description": "Select a PDF file and set a password to encrypt it.",
+    "click_upload": "Click to upload PDF",
+    "file_limit": "PDF files up to 50MB",
+    "set_password": "Set Password",
+    "password_placeholder": "Enter a strong password",
+    "submit_button": "Protect PDF",
+    "processing": "Processing..."
+  },
+  "features": [
+    "Strong 128-bit Encryption",
+    "Password Protection",
+    "Prevent Printing & Copying",
+    "Secure Client-Server Processing",
+    "No File Retention"
+  ]
+}

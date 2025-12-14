@@ -1,20 +1,25 @@
-import type { Metadata } from "next";
+import initTranslations from '@/app/i18n';
 import CompressPdfClient from "./client";
-import { APP_NAME } from "@/lib/constants";
+import { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: "Compress PDF | Reduce PDF File Size Online",
-  description: "Free online PDF compressor. Reduce PDF file size significantly while maintaining quality. No upload limits, secure local processing.",
-  keywords: ["compress pdf", "reduce pdf size", "shrink pdf", "optimize pdf", "online pdf compressor", "pdf size reducer"],
-  alternates: {
-    canonical: "/file-tools/compress-pdf",
-  },
-  openGraph: {
-    title: `Compress PDF | ${APP_NAME}`,
-    description: "Minimize PDF file size for easier sharing and storage. Fast, free, and secure.",
-    url: "/file-tools/compress-pdf",
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const { t } = await initTranslations(locale, ['compress-pdf']);
+
+  return {
+    title: t('meta.title'),
+    description: t('meta.description'),
+    keywords: t('meta.keywords'),
+    alternates: {
+      canonical: "/file-tools/compress-pdf",
+    },
+    openGraph: {
+      title: t('meta.og_title'),
+      description: t('meta.og_description'),
+      url: "/file-tools/compress-pdf",
+    },
+  };
+}
 
 export default function CompressPdfPage() {
   return <CompressPdfClient />;

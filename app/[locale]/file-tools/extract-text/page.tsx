@@ -1,20 +1,25 @@
-import type { Metadata } from "next";
+import initTranslations from '@/app/i18n';
 import ExtractTextClient from "./client";
-import { APP_NAME } from "@/lib/constants";
+import { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: "Extract Text from PDF | Copy/Paste PDF Content",
-  description: "Free online PDF text extractor. Pull text from PDF documents easily. No installation required. Perfect for grabbing content from unselectable PDFs.",
-  keywords: ["extract text pdf", "pdf to text", "copy pdf text", "read pdf text", "ocr pdf online", "pdf scraper"],
-  alternates: {
-    canonical: "/file-tools/extract-text",
-  },
-  openGraph: {
-    title: `PDF Text Extractor | ${APP_NAME}`,
-    description: "Pull selectable text content from any PDF document. Fast and secure processing.",
-    url: "/file-tools/extract-text",
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const { t } = await initTranslations(locale, ['extract-text']);
+
+  return {
+    title: t('meta.title'),
+    description: t('meta.description'),
+    keywords: t('meta.keywords'),
+    alternates: {
+      canonical: "/file-tools/extract-text",
+    },
+    openGraph: {
+      title: t('meta.og_title'),
+      description: t('meta.og_description'),
+      url: "/file-tools/extract-text",
+    },
+  };
+}
 
 export default function ExtractTextPage() {
   return <ExtractTextClient />;

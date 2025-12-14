@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "title": "Compress Image | Reduce JPG, PNG, WebP Size Online",
+    "description": "Free online image compressor. Optimize your images for web without losing quality. Supports JPG, PNG, and WebP formats. Secure local processing.",
+    "keywords": "image compressor, compress jpeg, compress png, reduce image size, optimize images, online photo compressor",
+    "og_title": "Compress Image | Snapify",
+    "og_description": "Compress your images efficiently while maintaining quality. Fast, free, and secure."
+  },
+  "title": "Image Compressor",
+  "description": "Compress your images efficiently while maintaining quality. Support for JPG, PNG, and WebP.",
+  "dropzone": {
+    "upload_title": "Upload Image",
+    "drop_title": "Drop image here",
+    "drag_drop": "Drag & drop or click to select",
+    "supports": "Supports PNG, JPG, WebP up to 20MB"
+  },
+  "preview": {
+    "remove": "Remove File"
+  },
+  "controls": {
+    "settings_title": "Compression Settings",
+    "quality": "Quality",
+    "quality_high": "High",
+    "quality_medium": "Medium",
+    "quality_low": "Low",
+    "output_format": "Output Format",
+    "select_format": "Select format",
+    "formats": {
+      "auto": "Auto (Keep Original)"
+    }
+  },
+  "actions": {
+    "compress": "Compress Image",
+    "compressing": "Compressing...",
+    "download": "Download Compressed",
+    "downloading": "Downloading..."
+  },
+  "result": {
+    "title": "Ready to Download!",
+    "original": "Original",
+    "compressed": "Compressed",
+    "saved": "Saved",
+    "empty_state": "Configure settings and click compress to see the result here"
+  },
+  "features_list": [
+    "Fast Processing",
+    "Secure Local Processing",
+    "High Quality Output",
+    "Supports JPG, PNG, WebP",
+    "Real-time Preview",
+    "Custom Quality Settings"
+  ]
+}

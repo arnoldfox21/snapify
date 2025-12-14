@@ -11,6 +11,7 @@ import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import ToolLayout from "@/components/tool-layout";
 import { FeatureCard } from "@/components/social-media/feature-card";
 import { generateFileName } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 const container = {
   hidden: { opacity: 0 },
@@ -28,6 +29,8 @@ const item = {
 };
 
 export default function MergePdfPage() {
+  const { t } = useTranslation('merge-pdf');
+  const { t: tCommon } = useTranslation('common');
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [token, setToken] = useState<string>("");
 
@@ -86,12 +89,12 @@ export default function MergePdfPage() {
 
   return (
     <ToolLayout
-      title="PDF Merger"
-      description="Combine multiple PDF files into a single document. Drag and drop to reorder pages and merge instantly."
+      title={t('title')}
+      description={t('description')}
       icon={Merge}
       iconBgColor="bg-linear-to-r from-red-600 to-orange-600"
       backHref="/file-tools"
-      backLabel="Back to File Tools"
+      backLabel={tCommon('nav.file_tools')}
 
     >
       <div className="space-y-8">
@@ -108,10 +111,10 @@ export default function MergePdfPage() {
                   <div className="p-2 bg-red-100 dark:bg-red-900 rounded-lg">
                     <Merge className="h-6 w-6 text-red-600 dark:text-red-400" />
                   </div>
-                  Merge Files
+                  {t('upload_card.title')}
                 </CardTitle>
                 <CardDescription className="text-base">
-                  Add multiple PDF files and arrange them in your desired order
+                  {t('upload_card.description')}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -129,10 +132,10 @@ export default function MergePdfPage() {
                     <Plus className="h-8 w-8 text-red-600 dark:text-red-400" />
                   </div>
                   <p className="text-lg font-semibold text-foreground mb-1">
-                    Add PDF Files
+                    {t('upload_card.add_files')}
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    Drop files here or click to browse
+                    {t('upload_card.drop_text')}
                   </p>
                 </div>
 
@@ -145,7 +148,7 @@ export default function MergePdfPage() {
                       className="space-y-4"
                     >
                       <div className="flex items-center justify-between text-sm text-muted-foreground px-1">
-                        <span>{selectedFiles.length} files selected</span>
+                        <span>{t('upload_card.files_selected', { count: selectedFiles.length })}</span>
                         <span>{(totalSize / 1024 / 1024).toFixed(2)} MB</span>
                       </div>
 
@@ -204,7 +207,7 @@ export default function MergePdfPage() {
 
                       <div className="flex flex-col sm:flex-row gap-4 pt-4 border-t">
                         <Button variant="outline" onClick={handleReset} className="sm:w-auto w-full">
-                          Clear All
+                          {t('actions.clear_all')}
                         </Button>
                         <div className="flex-1 flex flex-col gap-4">
                           <div className="flex justify-center">
@@ -220,12 +223,12 @@ export default function MergePdfPage() {
                               {mergeMutation.isPending ? (
                                 <>
                                   <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                                  Merging...
+                                  {t('actions.merging')}
                                 </>
                               ) : (
                                 <>
                                   <Merge className="mr-2 h-5 w-5" />
-                                  Merge {selectedFiles.length} PDFs
+                                  {t('actions.merge', { count: selectedFiles.length })}
                                 </>
                               )}
                             </Button>
@@ -236,7 +239,7 @@ export default function MergePdfPage() {
                               className="flex-1 bg-green-600 hover:bg-green-700 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                             >
                               <Download className="mr-2 h-5 w-5" />
-                              Download Merged PDF
+                              {t('actions.download')}
                             </Button>
                           )}
                         </div>
@@ -253,10 +256,10 @@ export default function MergePdfPage() {
                           </div>
                           <div>
                             <p className="font-medium text-green-800 dark:text-green-300">
-                              Merge Successful!
+                              {t('success.title')}
                             </p>
                             <p className="text-sm text-green-700 dark:text-green-400">
-                              Your document is ready for download.
+                              {t('success.description')}
                             </p>
                           </div>
                         </motion.div>
@@ -273,87 +276,64 @@ export default function MergePdfPage() {
               <div className="bg-red-100 dark:bg-red-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Zap className="h-6 w-6 text-red-600 dark:text-red-400" />
               </div>
-              <h3 className="font-semibold mb-2">Instant Merge</h3>
-              <p className="text-sm text-muted-foreground">Combine files in seconds with optimized processing</p>
+              <h3 className="font-semibold mb-2">{t('features_cards.instant.title')}</h3>
+              <p className="text-sm text-muted-foreground">{t('features_cards.instant.desc')}</p>
             </div>
             <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
               <div className="bg-orange-100 dark:bg-orange-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Shield className="h-6 w-6 text-orange-600 dark:text-orange-400" />
               </div>
-              <h3 className="font-semibold mb-2">Secure</h3>
-              <p className="text-sm text-muted-foreground">Files are processed locally and never stored</p>
+              <h3 className="font-semibold mb-2">{t('features_cards.secure.title')}</h3>
+              <p className="text-sm text-muted-foreground">{t('features_cards.secure.desc')}</p>
             </div>
             <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
               <div className="bg-yellow-100 dark:bg-yellow-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 bg-linear-to-r">
                 <FileText className="h-6 w-6 text-yellow-600 dark:text-yellow-400" />
               </div>
-              <h3 className="font-semibold mb-2">Preserve Quality</h3>
-              <p className="text-sm text-muted-foreground">Maintains original formatting and resolution</p>
+              <h3 className="font-semibold mb-2">{t('features_cards.quality.title')}</h3>
+              <p className="text-sm text-muted-foreground">{t('features_cards.quality.desc')}</p>
             </div>
           </motion.div>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-6">
           <FeatureCard
-            features={[
-              "Instant File Merging",
-              "Secure Loal Processing",
-              "Drag & Drop Reordering",
-              "Preserves Original Quality",
-              "Supports Mixed Page Sizes",
-              "No File Size Limits"
-            ]}
+            features={t('features_list', { returnObjects: true }) as string[]}
           />
 
           <Card className="border shadow-md">
             <CardHeader>
-              <CardTitle className="text-lg">How to Use</CardTitle>
+              <CardTitle className="text-lg">{t('how_to.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                <div className="flex gap-4">
-                  <div className="w-8 h-8 bg-red-100 dark:bg-red-900/50 rounded-full flex items-center justify-center shrink-0 text-sm font-bold text-red-600 dark:text-red-400">1</div>
-                  <div>
-                    <div className="font-medium mb-1">Upload Files</div>
-                    <div className="text-sm text-muted-foreground">Select 2 or more PDF files you want to combine</div>
+                {(t('how_to.steps', { returnObjects: true }) as Array<{ title: string; desc: string }>).map((step, index) => (
+                  <div key={index} className="flex gap-4">
+                    <div className="w-8 h-8 bg-red-100 dark:bg-red-900/50 rounded-full flex items-center justify-center shrink-0 text-sm font-bold text-red-600 dark:text-red-400">
+                      {index + 1}
+                    </div>
+                    <div>
+                      <div className="font-medium mb-1">{step.title}</div>
+                      <div className="text-sm text-muted-foreground">{step.desc}</div>
+                    </div>
                   </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="w-8 h-8 bg-red-100 dark:bg-red-900/50 rounded-full flex items-center justify-center shrink-0 text-sm font-bold text-red-600 dark:text-red-400">2</div>
-                  <div>
-                    <div className="font-medium mb-1">Arrange Order</div>
-                    <div className="text-sm text-muted-foreground">Use drag handles or arrows to reorder pages</div>
-                  </div>
-                </div>
-                <div className="flex gap-4">
-                  <div className="w-8 h-8 bg-red-100 dark:bg-red-900/50 rounded-full flex items-center justify-center shrink-0 text-sm font-bold text-red-600 dark:text-red-400">3</div>
-                  <div>
-                    <div className="font-medium mb-1">Merge & Download</div>
-                    <div className="text-sm text-muted-foreground">Click merge to create your single PDF document</div>
-                  </div>
-                </div>
+                ))}
               </div>
             </CardContent>
           </Card>
 
           <Card className="border shadow-md bg-linear-to-br from-red-50 to-orange-50 dark:from-red-950/30 dark:to-orange-950/30">
             <CardHeader>
-              <CardTitle className="text-lg">Pro Tips</CardTitle>
+              <CardTitle className="text-lg">{t('pro_tips.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="space-y-3">
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>You can merge PDFs of different page sizes</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>File order determines page order in the final PDF</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>Maximum file size per PDF is 50MB</span>
-                </li>
+                {(t('pro_tips.tips', { returnObjects: true }) as string[]).map((tip, index) => (
+                  <li key={index} className="flex items-start gap-2 text-sm text-muted-foreground">
+                    <div className="w-1.5 h-1.5 bg-red-500 rounded-full mt-1.5 shrink-0"></div>
+                    <span>{tip}</span>
+                  </li>
+                ))}
               </ul>
             </CardContent>
           </Card>

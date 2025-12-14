@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "title": "Image Converter | Convert JPG, PNG, WEBP, GIF",
+    "description": "Free online image converter. Transform images between common formats like JPEG, PNG, WEBP, and More. Batch processing support available.",
+    "keywords": "image converter, jpg to png, png to jpg, webp converter, change image format, photo converter online",
+    "og_title": "Image Converter | Snapify",
+    "og_description": "Convert images between JPG, PNG, WEBP and more. High quality simple conversion."
+  },
+  "title": "Image Converter",
+  "description": "Transform your images instantly. Convert between JPG, PNG, WebP, and more with high-quality processing.",
+  "upload_card": {
+    "title": "Upload Image",
+    "description": "Select an image file to convert (Max 20MB)",
+    "drop_title": "Drop your image here",
+    "drop_desc": "or click to browse files"
+  },
+  "file_card": {
+    "remove": "Remove File",
+    "output_format": "Output Format"
+  },
+  "actions": {
+    "convert": "Convert Now",
+    "converting": "Converting...",
+    "download": "Download Converted",
+    "downloading": "Downloading..."
+  },
+  "success": {
+    "title": "Conversion Successful!",
+    "original_size": "Original Size",
+    "new_size": "New Size",
+    "reduction": "Reduction"
+  },
+  "features_cards": {
+    "fast": {
+      "title": "Lightning Fast",
+      "desc": "Optimized processing for instant conversions"
+    },
+    "secure": {
+      "title": "Secure & Private",
+      "desc": "Files are processed securely and deleted automatically"
+    },
+    "quality": {
+      "title": "High Quality",
+      "desc": "Preserves original image quality during conversion"
+    }
+  },
+  "features_list": [
+    "Convert to PNG, JPG, WebP, GIF",
+    "Maintain Image Quality",
+    "Bulk Conversion Support",
+    "Custom Quality Settings",
+    "No File Size Limit",
+    "Secure Processing"
+  ],
+  "format_guide": {
+    "title": "Format Guide",
+    "tips": [
+      "<strong>WebP</strong> for better compression on the web",
+      "<strong>PNG</strong> is best for images with transparency",
+      "<strong>JPG</strong> is ideal for photographs and complex images"
+    ]
+  }
+}

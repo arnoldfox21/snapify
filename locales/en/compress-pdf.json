@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "title": "Compress PDF | Reduce PDF File Size Online",
+    "description": "Free online PDF compressor. Reduce PDF file size significantly while maintaining quality. No upload limits, secure local processing.",
+    "keywords": "compress pdf, reduce pdf size, shrink pdf, optimize pdf, online pdf compressor, pdf size reducer",
+    "og_title": "Compress PDF | Snapify",
+    "og_description": "Minimize PDF file size for easier sharing and storage. Fast, free, and secure."
+  },
+  "title": "Compress PDF",
+  "description": "Reduce PDF file size while maintaining quality. Fast, free, and secure compression.",
+  "upload_card": {
+    "title": "Upload PDF",
+    "description": "Select a PDF file to compress (Max 50MB)",
+    "drop_title": "Drop PDF file here",
+    "drop_desc": "or click to browse files"
+  },
+  "file_card": {
+    "remove": "Remove File"
+  },
+  "configuration": {
+    "level_label": "Compression Level",
+    "levels": {
+      "low": {
+        "label": "Low Compression",
+        "size": "~80% size",
+        "desc": "Best quality"
+      },
+      "medium": {
+        "label": "Medium Compression",
+        "size": "~50% size",
+        "desc": "Balanced"
+      },
+      "high": {
+        "label": "High Compression",
+        "size": "~30% size",
+        "desc": "Smallest size"
+      }
+    }
+  },
+  "actions": {
+    "compress": "Compress PDF",
+    "compressing": "Compressing...",
+    "download": "Download Compressed"
+  },
+  "success": {
+    "title": "Compression Successful!",
+    "original": "Original",
+    "compressed": "Compressed",
+    "saved": "Saved"
+  },
+  "features_cards": {
+    "fast": {
+      "title": "Fast Processing",
+      "desc": "Advanced algorithms compress files in seconds"
+    },
+    "secure": {
+      "title": "Secure",
+      "desc": "Files are processed locally and never stored"
+    },
+    "quality": {
+      "title": "High Quality",
+      "desc": "Smart compression maintains document clarity"
+    }
+  },
+  "features_list": [
+    "Significant Size Reduction",
+    "Maintain Quality",
+    "Batch Processing",
+    "Secure & Private",
+    "No File Size Limit",
+    "Fast Compression"
+  ],
+  "info_cards": {
+    "levels_title": "Compression Levels",
+    "tips_title": "Pro Tips",
+    "tips": [
+      "Use <strong>High Compression</strong> for web sharing",
+      "<strong>Low Compression</strong> is best for printing",
+      "Text-heavy PDFs compress better than scanned images"
+    ]
+  }
+}

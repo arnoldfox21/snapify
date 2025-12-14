@@ -11,6 +11,7 @@ import { toast } from 'sonner';
 import { encryptPDF } from '@pdfsmaller/pdf-encrypt-lite';
 import { saveAs } from 'file-saver';
 import { format } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 interface ProtectedResult {
   blob: Blob;
@@ -21,6 +22,8 @@ interface ProtectedResult {
 }
 
 export default function PdfProtectorClient() {
+  const { t } = useTranslation('pdf-protector');
+  const { t: tCommon } = useTranslation('common');
   const [file, setFile] = useState<File | null>(null);
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -33,7 +36,7 @@ export default function PdfProtectorClient() {
     const selectedFile = e.target.files?.[0];
     if (selectedFile) {
       if (selectedFile.type !== 'application/pdf') {
-        toast.error('Please upload a valid PDF file');
+        toast.error(t('toasts.invalid_file'));
         return;
       }
       setFile(selectedFile);
@@ -43,7 +46,7 @@ export default function PdfProtectorClient() {
 
   const handleProtect = async () => {
     if (!file || !password) {
-      toast.error('Please provide both a file and a password');
+      toast.error(t('toasts.missing_input'));
       return;
     }
 
@@ -73,11 +76,11 @@ export default function PdfProtectorClient() {
         timestamp: new Date()
       });
 
-      toast.success('PDF protected successfully!');
+      toast.success(t('toasts.success'));
 
     } catch (error) {
       console.error('Protection failed:', error);
-      toast.error('Failed to protect PDF');
+      toast.error(t('toasts.error'));
     } finally {
       setIsProtecting(false);
     }
@@ -86,7 +89,7 @@ export default function PdfProtectorClient() {
   const handleDownload = () => {
     if (result) {
       saveAs(result.blob, result.filename);
-      toast.success('Download started');
+      toast.success(t('toasts.download_started'));
     }
   };
 
@@ -111,12 +114,12 @@ export default function PdfProtectorClient() {
 
   return (
     <ToolLayout
-      title="PDF Protector"
-      description="Secure your PDF documents with strong encryption and password protection."
+      title={t('title')}
+      description={t('description')}
       icon={Lock}
       iconBgColor="bg-linear-to-br from-emerald-500 to-green-500"
       backHref="/file-tools"
-      backLabel="Back to File Tools"
+      backLabel={tCommon('nav.file_tools')}
     >
       <div className="space-y-8 max-w-4xl mx-auto">
         <Card className="border-2 shadow-sm relative overflow-hidden">
@@ -128,9 +131,9 @@ export default function PdfProtectorClient() {
                 <div className="mx-auto bg-emerald-100 p-4 rounded-full mb-4 w-fit">
                   <ShieldCheck className="w-12 h-12 text-emerald-600" />
                 </div>
-                <CardTitle className="text-2xl text-emerald-700">Protected Successfully!</CardTitle>
+                <CardTitle className="text-2xl text-emerald-700">{t('success.title')}</CardTitle>
                 <CardDescription>
-                  Your file has been encrypted and is ready for download.
+                  {t('success.description')}
                 </CardDescription>
               </CardHeader>
 
@@ -144,7 +147,7 @@ export default function PdfProtectorClient() {
                       <p className="font-semibold truncate text-lg" title={result.filename}>{result.filename}</p>
                       <p className="text-sm text-muted-foreground flex items-center gap-2">
                         <CheckCircle className="w-3 h-3 text-emerald-500" />
-                        Secured with 128-bit AES Encryption
+                        {t('success.secured_msg')}
                       </p>
                     </div>
                   </div>
@@ -152,13 +155,13 @@ export default function PdfProtectorClient() {
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div className="space-y-1">
                       <p className="text-muted-foreground flex items-center gap-2">
-                        <HardDrive className="w-3 h-3" /> File Size
+                        <HardDrive className="w-3 h-3" /> {t('success.file_size')}
                       </p>
                       <p className="font-medium">{formatFileSize(result.protectedSize)}</p>
                     </div>
                     <div className="space-y-1">
                       <p className="text-muted-foreground flex items-center gap-2">
-                        <FileClock className="w-3 h-3" /> Timestamp
+                        <FileClock className="w-3 h-3" /> {t('success.timestamp')}
                       </p>
                       <p className="font-medium">{format(result.timestamp, 'PPpp')}</p>
                     </div>
@@ -172,7 +175,7 @@ export default function PdfProtectorClient() {
                     size="lg"
                   >
                     <Download className="w-4 h-4 mr-2" />
-                    Download File
+                    {t('success.download_button')}
                   </Button>
                   <Button
                     onClick={handleReset}
@@ -180,7 +183,7 @@ export default function PdfProtectorClient() {
                     className="flex-1"
                     size="lg"
                   >
-                    Protect Another File
+                    {t('success.reset_button')}
                   </Button>
                 </div>
               </CardContent>
@@ -189,8 +192,8 @@ export default function PdfProtectorClient() {
             // Input View
             <>
               <CardHeader>
-                <CardTitle>Upload & Protect</CardTitle>
-                <CardDescription>Select a PDF file and set a password to encrypt it.</CardDescription>
+                <CardTitle>{t('input.title')}</CardTitle>
+                <CardDescription>{t('input.description')}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div
@@ -210,22 +213,22 @@ export default function PdfProtectorClient() {
                       {file ? <FileText className="w-8 h-8 text-primary" /> : <Upload className="w-8 h-8 text-muted-foreground" />}
                     </div>
                     <div>
-                      <h3 className="font-semibold text-lg">{file ? file.name : "Click to upload PDF"}</h3>
+                      <h3 className="font-semibold text-lg">{file ? file.name : t('input.click_upload')}</h3>
                       <p className="text-sm text-muted-foreground mt-1">
-                        {file ? `${formatFileSize(file.size)}` : "PDF files up to 50MB"}
+                        {file ? `${formatFileSize(file.size)}` : t('input.file_limit')}
                       </p>
                     </div>
                   </div>
                 </div>
 
                 <div className="space-y-4">
-                  <Label>Set Password</Label>
+                  <Label>{t('input.set_password')}</Label>
                   <div className="relative">
                     <Input
                       type={showPassword ? "text" : "password"}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Enter a strong password"
+                      placeholder={t('input.password_placeholder')}
                       className="pr-10"
                     />
                     <Button
@@ -254,12 +257,12 @@ export default function PdfProtectorClient() {
                     {isLoading ? (
                       <>
                         <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                        Processing...
+                        {t('input.processing')}
                       </>
                     ) : (
                       <>
                         <Shield className="w-4 h-4 mr-2" />
-                        Protect PDF
+                        {t('input.submit_button')}
                       </>
                     )}
                   </Button>
@@ -271,13 +274,7 @@ export default function PdfProtectorClient() {
 
         {!result && (
           <FeatureCard
-            features={[
-              "Strong 128-bit Encryption",
-              "Password Protection",
-              "Prevent Printing & Copying",
-              "Secure Client-Server Processing",
-              "No File Retention"
-            ]}
+            features={t('features', { returnObjects: true }) as string[]}
           />
         )}
       </div>

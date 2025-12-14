@@ -5,12 +5,12 @@ import { Metadata } from "next";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   // Using minimal namespace for now or 'common' if they have it.
-  const { t } = await initTranslations(locale, ['common']);
+  const { t } = await initTranslations(locale, ['common', 'qr-scanner']);
 
   return {
-    title: t('qr.scanner.meta_title'),
-    description: t('qr.scanner.meta_desc'),
-    keywords: t('qr.scanner.meta_keywords')
+    title: t('meta_title', { ns: 'qr-scanner' }),
+    description: t('meta_desc', { ns: 'qr-scanner' }),
+    keywords: t('meta_keywords', { ns: 'qr-scanner' })
   };
 }
 

@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "Pelindung PDF | Enkripsi dan Lindungi PDF dengan Kata Sandi",
+    "description": "Amankan dokumen PDF Anda dengan enkripsi kuat dan perlindungan kata sandi. Cegah akses, penyalinan, dan pencetakan tanpa izin.",
+    "keywords": "pelindung pdf, enkripsi pdf, lindungi pdf dengan kata sandi, pdf aman, keamanan pdf, kunci pdf",
+    "og_title": "Pelindung PDF Online Gratis",
+    "og_description": "Enkripsi dan lindungi file PDF Anda dengan kata sandi secara instan. 100% gratis dan aman."
+  },
+  "title": "Pelindung PDF",
+  "description": "Amankan dokumen PDF Anda dengan enkripsi kuat dan perlindungan kata sandi.",
+  "toasts": {
+    "invalid_file": "Harap unggah file PDF yang valid",
+    "missing_input": "Harap berikan file dan kata sandi",
+    "success": "PDF berhasil dilindungi!",
+    "error": "Gagal melindungi PDF",
+    "download_started": "Unduhan dimulai"
+  },
+  "success": {
+    "title": "Berhasil Dilindungi!",
+    "description": "File Anda telah dienkripsi dan siap untuk diunduh.",
+    "secured_msg": "Diamankan dengan Enkripsi AES 128-bit",
+    "file_size": "Ukuran File",
+    "timestamp": "Waktu",
+    "download_button": "Unduh File",
+    "reset_button": "Lindungi File Lain"
+  },
+  "input": {
+    "title": "Unggah & Lindungi",
+    "description": "Pilih file PDF dan atur kata sandi untuk mengenkripsinya.",
+    "click_upload": "Klik untuk mengunggah PDF",
+    "file_limit": "File PDF hingga 50MB",
+    "set_password": "Atur Kata Sandi",
+    "password_placeholder": "Masukkan kata sandi yang kuat",
+    "submit_button": "Lindungi PDF",
+    "processing": "Memproses..."
+  },
+  "features": [
+    "Enkripsi 128-bit Kuat",
+    "Perlindungan Kata Sandi",
+    "Cegah Pencetakan & Penyalinan",
+    "Pemrosesan Klien-Server Aman",
+    "Tidak Ada Penyimpanan File"
+  ]
+}

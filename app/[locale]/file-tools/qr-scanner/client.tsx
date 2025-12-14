@@ -10,37 +10,40 @@ import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 
 export default function QrScannerClient() {
-  const { t } = useTranslation();
+  const { t } = useTranslation('qr-scanner');
   const [scanResult, setScanResult] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState('camera');
   const [isScanning, setIsScanning] = useState(false);
 
-  const scannerRef = useRef<Html5Qrcode | null>(null);
+  const html5QrCodeRef = useRef<Html5Qrcode | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Initialize/Cleanup scanner on tab change or unmount
   useEffect(() => {
-    return () => {
-      if (scannerRef.current) {
-        if (isScanning) {
-          scannerRef.current.stop().catch(console.error);
+    // Initialize Html5Qrcode instance
+    const qrCodeId = "reader";
+    // We need to ensure the element exists before initializing
+    if (document.getElementById(qrCodeId)) {
+      const scanner = new Html5Qrcode(qrCodeId);
+      html5QrCodeRef.current = scanner;
+
+      return () => {
+        if (scanner.isScanning) {
+          scanner.stop().catch(console.error);
         }
-        scannerRef.current.clear();
-      }
-    };
-  }, [activeTab, isScanning]);
+        try {
+          scanner.clear();
+        } catch (e) {
+          console.error("Failed to clear scanner", e);
+        }
+      };
+    }
+  }, [activeTab]);
 
   const startCamera = async () => {
-    if (scannerRef.current?.isScanning) return;
-
-    // reset result
-    setScanResult(null);
-
-    const html5QrCode = new Html5Qrcode("reader");
-    scannerRef.current = html5QrCode;
+    if (!html5QrCodeRef.current) return;
 
     try {
-      await html5QrCode.start(
+      await html5QrCodeRef.current.start(
         { facingMode: "environment" },
         {
           fps: 10,
@@ -48,8 +51,8 @@ export default function QrScannerClient() {
         },
         (decodedText) => {
           setScanResult(decodedText);
-          toast.success(t('qr.scanner.result.detected'));
-          html5QrCode.stop().then(() => setIsScanning(false));
+          toast.success(t('result.detected'));
+          html5QrCodeRef.current?.stop().then(() => setIsScanning(false)).catch(console.error);
         },
         () => {
           // parse error, ignore or log
@@ -57,39 +60,38 @@ export default function QrScannerClient() {
       );
       setIsScanning(true);
     } catch (err) {
-      toast.error(t('qr.scanner.camera.permission_error'));
+      toast.error(t('camera.permission_error'));
       console.error(err);
     }
   };
 
   const stopCamera = async () => {
-    if (scannerRef.current) {
+    if (html5QrCodeRef.current && isScanning) {
       try {
-        await scannerRef.current.stop();
+        await html5QrCodeRef.current.stop();
         setIsScanning(false);
       } catch (err) {
-        console.error('Failed to stop scanner', err);
+        console.error("Failed to stop camera", err);
       }
     }
   };
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!e.target.files || e.target.files.length === 0) return;
-
-    const file = e.target.files[0];
-    const html5QrCode = new Html5Qrcode("file-reader-dummy"); // Temporary instance for file
+    const file = e.target.files?.[0];
+    if (!file || !html5QrCodeRef.current) return;
 
     try {
-      const result = await html5QrCode.scanFile(file, true);
+      const result = await html5QrCodeRef.current.scanFile(file, true);
       setScanResult(result);
-      toast.success(t('qr.scanner.upload.read_success'));
+      toast.success(t('upload.read_success'));
     } catch (err) {
-      toast.error(t('qr.scanner.upload.read_error'));
+      toast.error(t('upload.read_error'));
       console.error(err);
     }
   };
 
   const handlePaste = async () => {
+    if (!html5QrCodeRef.current) return;
     try {
       const items = await navigator.clipboard.read();
       for (const item of items) {
@@ -97,35 +99,35 @@ export default function QrScannerClient() {
           const blob = await item.getType(item.types.find(type => type.startsWith('image/'))!);
           const file = new File([blob], "pasted-image.png", { type: blob.type });
 
-          const html5QrCode = new Html5Qrcode("paste-reader-dummy");
-          const result = await html5QrCode.scanFile(file, true);
+          const result = await html5QrCodeRef.current.scanFile(file, true);
           setScanResult(result);
-          toast.success(t('qr.scanner.paste.success'));
+          toast.success(t('paste.success'));
           return;
         }
       }
-      toast.info(t('qr.scanner.paste.no_image'));
+      toast.info(t('paste.no_image'));
     } catch (err) {
       // Fallback for older browsers or permission implementation differences
-      toast.info(t('qr.scanner.paste.error'));
+      toast.info(t('paste.error'));
+      console.error(err);
     }
   };
 
   const copyToClipboard = () => {
     if (scanResult) {
       navigator.clipboard.writeText(scanResult);
-      toast.success(t('qr.scanner.result.copied'));
+      toast.success(t('result.copied'));
     }
   };
 
   return (
     <ToolLayout
-      title={t('qr.scanner.title')}
-      description={t('qr.scanner.description')}
+      title={t('title')}
+      description={t('description')}
       icon={ScanLine}
       iconBgColor="bg-blue-500/10"
       backHref="/file-tools"
-      backLabel={t('nav.file_tools')} // Assuming back label can just be "File Tools" or similar generic back
+      backLabel={t('nav.file_tools', { ns: 'common' })} // Explicit common ns for shared keys if needed, or if i18next merges them
     >
       <div className="grid lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
@@ -134,13 +136,13 @@ export default function QrScannerClient() {
               <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                 <TabsList className="grid w-full grid-cols-3 mb-8">
                   <TabsTrigger value="camera" onClick={() => setIsScanning(false)}>
-                    <Camera className="w-4 h-4 mr-2" /> {t('qr.scanner.tabs.camera')}
+                    <Camera className="w-4 h-4 mr-2" /> {t('tabs.camera')}
                   </TabsTrigger>
                   <TabsTrigger value="upload" onClick={() => stopCamera()}>
-                    <Upload className="w-4 h-4 mr-2" /> {t('qr.scanner.tabs.upload')}
+                    <Upload className="w-4 h-4 mr-2" /> {t('tabs.upload')}
                   </TabsTrigger>
                   <TabsTrigger value="paste" onClick={() => stopCamera()}>
-                    <Clipboard className="w-4 h-4 mr-2" /> {t('qr.scanner.tabs.paste')}
+                    <Clipboard className="w-4 h-4 mr-2" /> {t('tabs.paste')}
                   </TabsTrigger>
                 </TabsList>
 
@@ -150,11 +152,11 @@ export default function QrScannerClient() {
                     {!isScanning && (
                       <div className="text-center space-y-4">
                         <ScanLine className="w-16 h-16 text-muted-foreground mx-auto opacity-50" />
-                        <Button size="lg" onClick={startCamera}>{t('qr.scanner.camera.start')}</Button>
+                        <Button size="lg" onClick={startCamera}>{t('camera.start')}</Button>
                       </div>
                     )}
                     {isScanning && (
-                      <Button variant="destructive" className="mt-4 z-10" onClick={stopCamera}>{t('qr.scanner.camera.stop')}</Button>
+                      <Button variant="destructive" className="mt-4 z-10" onClick={stopCamera}>{t('camera.stop')}</Button>
                     )}
                   </div>
                 </TabsContent>
@@ -172,8 +174,8 @@ export default function QrScannerClient() {
                       onChange={handleFileUpload}
                     />
                     <ImageIcon className="w-16 h-16 text-muted-foreground mb-4 opacity-50" />
-                    <h3 className="text-lg font-semibold">{t('qr.scanner.upload.click')}</h3>
-                    <p className="text-muted-foreground text-sm">{t('qr.scanner.upload.supports')}</p>
+                    <h3 className="text-lg font-semibold">{t('upload.click')}</h3>
+                    <p className="text-muted-foreground text-sm">{t('upload.supports')}</p>
 
                     {/* Hidden div for library logic reuse if needed, though we use scanFile API */}
                     <div id="file-reader-dummy" className="hidden"></div>
@@ -184,11 +186,11 @@ export default function QrScannerClient() {
                   <div className="min-h-[300px] border-2 border-dashed rounded-xl flex flex-col items-center justify-center p-8 bg-muted/20">
                     <div id="paste-reader-dummy" className="hidden"></div>
                     <Clipboard className="w-16 h-16 text-muted-foreground mb-4 opacity-50" />
-                    <h3 className="text-lg font-semibold mb-2">{t('qr.scanner.paste.title')}</h3>
+                    <h3 className="text-lg font-semibold mb-2">{t('paste.title')}</h3>
                     <p className="text-muted-foreground text-sm mb-6 max-w-xs text-center">
-                      {t('qr.scanner.paste.instruction')}
+                      {t('paste.instruction')}
                     </p>
-                    <Button size="lg" onClick={handlePaste}>{t('qr.scanner.paste.button')}</Button>
+                    <Button size="lg" onClick={handlePaste}>{t('paste.button')}</Button>
                   </div>
                 </TabsContent>
               </Tabs>
@@ -199,7 +201,7 @@ export default function QrScannerClient() {
         <div className="space-y-6">
           <Card className="border shadow-md">
             <CardHeader className="bg-muted/30">
-              <CardTitle>{t('qr.scanner.result.title')}</CardTitle>
+              <CardTitle>{t('result.title')}</CardTitle>
             </CardHeader>
             <CardContent className="p-6">
               {scanResult ? (
@@ -209,11 +211,11 @@ export default function QrScannerClient() {
                   </div>
                   <div className="flex gap-2">
                     <Button className="flex-1" onClick={copyToClipboard}>
-                      <Copy className="w-4 h-4 mr-2" /> {t('qr.scanner.result.copy')}
+                      <Copy className="w-4 h-4 mr-2" /> {t('result.copy')}
                     </Button>
                     {scanResult.startsWith('http') && (
                       <Button variant="outline" className="flex-1" onClick={() => window.open(scanResult, '_blank')}>
-                        {t('qr.scanner.result.open_link')}
+                        {t('result.open_link')}
                       </Button>
                     )}
                   </div>
@@ -221,7 +223,7 @@ export default function QrScannerClient() {
               ) : (
                 <div className="text-center text-muted-foreground py-8">
                   <ScanLine className="w-12 h-12 mx-auto mb-3 opacity-20" />
-                  <p>{t('qr.scanner.result.placeholder')}</p>
+                  <p>{t('result.placeholder')}</p>
                 </div>
               )}
             </CardContent>
@@ -229,7 +231,7 @@ export default function QrScannerClient() {
 
           <Card className="border shadow-md bg-linear-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/30 dark:to-purple-950/30">
             <CardHeader>
-              <CardTitle className="text-lg">{t('qr.scanner.supported_formats')}</CardTitle>
+              <CardTitle className="text-lg">{t('supported_formats')}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex flex-wrap gap-2">

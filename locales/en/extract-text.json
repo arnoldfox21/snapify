@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "title": "Extract Text from PDF | Copy/Paste PDF Content",
+    "description": "Free online PDF text extractor. Pull text from PDF documents easily. No installation required. Perfect for grabbing content from unselectable PDFs.",
+    "keywords": "extract text pdf, pdf to text, copy pdf text, read pdf text, ocr pdf online, pdf scraper",
+    "og_title": "PDF Text Extractor | Snapify",
+    "og_description": "Pull selectable text content from any PDF document. Fast and secure processing."
+  },
+  "title": "Text Extractor",
+  "description": "Extract text from images and PDFs instantly using advanced OCR technology. Convert scanned documents to editable text.",
+  "upload_card": {
+    "title": "Upload Document",
+    "description": "Select a PDF or image file to extract text from (Max 20MB)",
+    "drop_text": "Drop PDF or Image here",
+    "browse_text": "or click to browse files",
+    "types": {
+      "pdf": "PDF",
+      "jpg": "JPG",
+      "png": "PNG"
+    },
+    "remove_file": "Remove File"
+  },
+  "actions": {
+    "extract": "Extract Text Now",
+    "extracting": "Extracting Text...",
+    "download": "Download",
+    "downloading": "Downloading...",
+    "copy": "Copy to Clipboard",
+    "copied": "Text copied to clipboard!"
+  },
+  "success": {
+    "title": "Text Extracted Successfully!",
+    "download_started": "Download started!",
+    "failed_download": "Failed to download file"
+  },
+  "preview": {
+    "title": "Extracted Text Preview",
+    "placeholder": "Extracted text will appear here...",
+    "character_count": "{{count}} characters"
+  },
+  "controls": {
+    "output_format": "Output Format",
+    "formats": {
+      "text": "Plain Text (.txt)",
+      "doc": "Word Document (.doc)",
+      "json": "JSON Format (.json)"
+    }
+  },
+  "features_list": [
+    "Smart OCR Technology",
+    "Private & Secure",
+    "Multi-Format Export",
+    "Extract from Images & PDF",
+    "Copy to Clipboard",
+    "Instant Preview"
+  ],
+  "supported_files": {
+    "title": "Supported Files",
+    "pdf": {
+      "title": "PDF Documents",
+      "desc": "Scanned or digital"
+    },
+    "image": {
+      "title": "Images",
+      "desc": "JPG, PNG, TIFF, BMP"
+    }
+  },
+  "pro_tips": {
+    "title": "Pro Tips",
+    "tips": [
+      "Ensure images are clear and well-lit for best results",
+      "For handwritten text, accuracy may vary",
+      "Use JSON format for programmatic access to data"
+    ]
+  }
+}

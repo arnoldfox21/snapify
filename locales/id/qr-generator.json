@@ -1,0 +1,70 @@
+{
+  "title": "Generator Kode QR",
+  "description": "Buat kode QR kustom secara instan. Tambahkan logo, sesuaikan warna, dan unduh dalam resolusi tinggi.",
+  "meta_title": "Generator Kode QR | Buat Kode QR Kustom Gratis",
+  "meta_desc": "Hasilkan kode QR yang dapat disesuaikan untuk URL, teks, Wi-Fi, dan lainnya. Tambahkan logo, ubah warna, dan unduh dalam format PNG atau SVG berkualitas tinggi.",
+  "meta_keywords": "generator kode qr, kode qr gratis, kode qr kustom, kode qr dengan logo, pembuat kode qr",
+  "meta_og_title": "Generator Kode QR Gratis dengan Dukungan Logo",
+  "meta_og_desc": "Buat kode QR profesional secara instan. Sesuaikan warna, tambahkan logo, dan unduh dalam resolusi tinggi.",
+  "config": {
+    "title": "Konfigurasi",
+    "desc": "Sesuaikan konten dan tampilan kode QR Anda",
+    "content_type": "Tipe Konten",
+    "url": "URL",
+    "text": "Teks",
+    "data_label": "Data",
+    "placeholder": "Masukkan URL atau teks...",
+    "colors": "Warna",
+    "foreground": "Depan",
+    "background": "Latar Belakang",
+    "logo": "Logo",
+    "upload_logo": "Unggah Logo",
+    "change_logo": "Ubah Logo",
+    "logo_size": "Ukuran Logo",
+    "size": "Ukuran",
+    "error_correction": "Koreksi Kesalahan",
+    "download_svg": "SVG",
+    "download_png": "PNG",
+    "download_success": "Diunduh sebagai {{format}}"
+  },
+  "preview": {
+    "title": "Pratinjau",
+    "desc": "Pratinjau langsung kode QR Anda",
+    "dimensions": "Dimensi",
+    "correction": "Koreksi",
+    "levels": {
+      "L": "Rendah",
+      "M": "Sedang",
+      "Q": "Kuartil",
+      "H": "Tinggi"
+    }
+  },
+  "features": {
+    "instant": {
+      "title": "Instan",
+      "desc": "Dibuat di sisi klien secara real-time"
+    },
+    "secure": {
+      "title": "Aman",
+      "desc": "Data Anda tidak pernah meninggalkan browser Anda"
+    },
+    "quality": {
+      "title": "Kualitas Tinggi",
+      "desc": "Vektor SVG dan tipe PNG resolusi tinggi"
+    }
+  },
+  "pro_tips": {
+    "title": "Tips Pro",
+    "tip1": "Gunakan koreksi kesalahan <strong>Tinggi</strong> saat menambahkan logo",
+    "tip2": "Pastikan kontras yang baik antara warna depan dan latar belakang",
+    "tip3": "Uji kode QR Anda dengan ponsel sebelum mencetak"
+  },
+  "card_features": {
+    "real_time": "Pembuatan Real-time",
+    "custom": "Warna & Logo Kustom",
+    "high_res": "Unduhan Resolusi Tinggi",
+    "vector": "Dukungan Vektor SVG",
+    "no_limits": "Tidak Ada Batas Lalu Lintas",
+    "privacy": "Privasi 100% Sisi Klien"
+  }
+}

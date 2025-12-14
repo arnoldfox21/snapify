@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "title": "Konverter Gambar | Konversi JPG, PNG, WEBP, GIF",
+    "description": "Konverter gambar online gratis. Ubah gambar antara format umum seperti JPEG, PNG, WEBP, dan lainnya. Tersedia dukungan pemrosesan batch.",
+    "keywords": "konverter gambar, jpg ke png, png ke jpg, konverter webp, ubah format gambar, konverter foto online",
+    "og_title": "Konverter Gambar | Snapify",
+    "og_description": "Konversi gambar antara JPG, PNG, WEBP dan lainnya. Konversi sederhana berkualitas tinggi."
+  },
+  "title": "Konverter Gambar",
+  "description": "Ubah gambar Anda secara instan. Konversi antara JPG, PNG, WebP, dan lainnya dengan pemrosesan berkualitas tinggi.",
+  "upload_card": {
+    "title": "Unggah Gambar",
+    "description": "Pilih file gambar untuk dikonversi (Maks 20MB)",
+    "drop_title": "Tarik gambar Anda ke sini",
+    "drop_desc": "atau klik untuk menelusuri file"
+  },
+  "file_card": {
+    "remove": "Hapus File",
+    "output_format": "Format Keluaran"
+  },
+  "actions": {
+    "convert": "Konversi Sekarang",
+    "converting": "Mengonversi...",
+    "download": "Unduh Hasil",
+    "downloading": "Mengunduh..."
+  },
+  "success": {
+    "title": "Konversi Berhasil!",
+    "original_size": "Ukuran Asli",
+    "new_size": "Ukuran Baru",
+    "reduction": "Pengurangan"
+  },
+  "features_cards": {
+    "fast": {
+      "title": "Sangat Cepat",
+      "desc": "Pemrosesan yang dioptimalkan untuk konversi instan"
+    },
+    "secure": {
+      "title": "Aman & Pribadi",
+      "desc": "File diproses dengan aman dan dihapus secara otomatis"
+    },
+    "quality": {
+      "title": "Kualitas Tinggi",
+      "desc": "Mempertahankan kualitas gambar asli selama konversi"
+    }
+  },
+  "features_list": [
+    "Konversi ke PNG, JPG, WebP, GIF",
+    "Pertahankan Kualitas Gambar",
+    "Dukungan Konversi Massal",
+    "Pengaturan Kualitas Kustom",
+    "Tanpa Batas Ukuran File",
+    "Pemrosesan Aman"
+  ],
+  "format_guide": {
+    "title": "Panduan Format",
+    "tips": [
+      "<strong>WebP</strong> untuk kompresi yang lebih baik di web",
+      "<strong>PNG</strong> terbaik untuk gambar dengan transparansi",
+      "<strong>JPG</strong> ideal untuk foto dan gambar kompleks"
+    ]
+  }
+}

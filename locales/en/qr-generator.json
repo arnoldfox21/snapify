@@ -1,0 +1,70 @@
+{
+  "title": "QR Code Generator",
+  "description": "Create custom QR codes instantly. Add logos, customize colors, and download in high resolution.",
+  "meta_title": "QR Code Generator | Create Custom QR Codes Free",
+  "meta_desc": "Generate customizable QR codes for URLs, text, Wi-Fi, and more. Add logos, change colors, and download in high quality PNG or SVG format.",
+  "meta_keywords": "qr code generator, free qr code, custom qr code, qr code with logo, qr code maker",
+  "meta_og_title": "Free QR Code Generator with Logo Support",
+  "meta_og_desc": "Create professional QR codes instantly. Customize colors, add logos, and download in high resolution.",
+  "config": {
+    "title": "Configuration",
+    "desc": "Customize your QR code content and appearance",
+    "content_type": "Content Type",
+    "url": "URL",
+    "text": "Text",
+    "data_label": "Data",
+    "placeholder": "Enter URL or text...",
+    "colors": "Colors",
+    "foreground": "Foreground",
+    "background": "Background",
+    "logo": "Logo",
+    "upload_logo": "Upload Logo",
+    "change_logo": "Change Logo",
+    "logo_size": "Logo Size",
+    "size": "Size",
+    "error_correction": "Error Correction",
+    "download_svg": "SVG",
+    "download_png": "PNG",
+    "download_success": "Downloaded as {{format}}"
+  },
+  "preview": {
+    "title": "Preview",
+    "desc": "Live preview of your QR code",
+    "dimensions": "Dimensions",
+    "correction": "Correction",
+    "levels": {
+      "L": "Low",
+      "M": "Medium",
+      "Q": "Quartile",
+      "H": "High"
+    }
+  },
+  "features": {
+    "instant": {
+      "title": "Instant",
+      "desc": "Generated client-side in real-time"
+    },
+    "secure": {
+      "title": "Secure",
+      "desc": "Your data never leaves your browser"
+    },
+    "quality": {
+      "title": "High Quality",
+      "desc": "Vector SVG and high-res PNG types"
+    }
+  },
+  "pro_tips": {
+    "title": "Pro Tips",
+    "tip1": "Use <strong>High</strong> error correction when adding a logo",
+    "tip2": "Ensure good contrast between foreground and background",
+    "tip3": "Test your QR code with a phone before printing"
+  },
+  "card_features": {
+    "real_time": "Real-time Generation",
+    "custom": "Custom Colors & Logos",
+    "high_res": "High-Resolution Downloads",
+    "vector": "Vector SVG Support",
+    "no_limits": "No Traffic Limits",
+    "privacy": "100% Client-Side Privacy"
+  }
+}

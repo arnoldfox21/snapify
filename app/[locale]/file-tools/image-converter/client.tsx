@@ -14,6 +14,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { generateFileName } from "@/lib/utils";
 
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
+import { useTranslation } from "react-i18next";
 
 const supportedFormats = [
   { value: "jpg", label: "JPEG", extension: ".jpg" },
@@ -40,6 +41,8 @@ const item = {
 };
 
 export default function ImageConverterPage() {
+  const { t } = useTranslation('image-converter');
+  const { t: tCommon } = useTranslation('common');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [outputFormat, setOutputFormat] = useState("jpg");
   const [token, setToken] = useState<string>("");
@@ -84,12 +87,12 @@ export default function ImageConverterPage() {
 
   return (
     <ToolLayout
-      title="Image Converter"
-      description="Transform your images instantly. Convert between JPG, PNG, WebP, and more with high-quality processing."
+      title={t('title')}
+      description={t('description')}
       icon={ImageIcon}
       iconBgColor="bg-gradient-to-br from-blue-600 to-purple-600"
       backHref="/file-tools"
-      backLabel="Back to File Tools"
+      backLabel={tCommon('nav.file_tools')}
     >
       <motion.div
         variants={container}
@@ -104,10 +107,10 @@ export default function ImageConverterPage() {
                 <div className="p-2 bg-blue-100 dark:bg-blue-900 rounded-lg">
                   <ImageIcon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
                 </div>
-                Upload Image
+                {t('upload_card.title')}
               </CardTitle>
               <CardDescription className="text-base">
-                Select an image file to convert (Max 20MB)
+                {t('upload_card.description')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -132,10 +135,10 @@ export default function ImageConverterPage() {
                       <Upload className="h-10 w-10 text-primary" />
                     </div>
                     <p className="text-xl font-semibold text-foreground mb-2">
-                      Drop your image here
+                      {t('upload_card.drop_title')}
                     </p>
                     <p className="text-muted-foreground mb-4">
-                      or click to browse files
+                      {t('upload_card.drop_desc')}
                     </p>
                     <div className="flex flex-wrap justify-center gap-2">
                       {supportedFormats.map(f => (
@@ -168,7 +171,7 @@ export default function ImageConverterPage() {
                         </div>
                       </div>
                       <Button variant="ghost" onClick={handleReset} className="text-destructive hover:text-destructive hover:bg-destructive/10">
-                        Remove File
+                        {t('file_card.remove')}
                       </Button>
                     </div>
 
@@ -176,7 +179,7 @@ export default function ImageConverterPage() {
                       <div className="space-y-2">
                         <label className="text-sm font-medium text-foreground flex items-center gap-2">
                           <Settings className="h-4 w-4" />
-                          Output Format
+                          {t('file_card.output_format')}
                         </label>
                         <Select value={outputFormat} onValueChange={setOutputFormat}>
                           <SelectTrigger className="h-12 text-lg">
@@ -211,12 +214,12 @@ export default function ImageConverterPage() {
                             {convertMutation.isPending ? (
                               <>
                                 <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                                Converting...
+                                {t('actions.converting')}
                               </>
                             ) : (
                               <>
                                 <RefreshCw className="mr-2 h-5 w-5" />
-                                Convert Now
+                                {t('actions.convert')}
                               </>
                             )}
                           </Button>
@@ -230,12 +233,12 @@ export default function ImageConverterPage() {
                             {isDownloading ? (
                               <>
                                 <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                                Downloading...
+                                {t('actions.downloading')}
                               </>
                             ) : (
                               <>
                                 <Download className="mr-2 h-5 w-5" />
-                                Download Converted
+                                {t('actions.download')}
                               </>
                             )}
                           </Button>
@@ -255,19 +258,19 @@ export default function ImageConverterPage() {
                           </div>
                           <div className="flex-1">
                             <h3 className="font-semibold text-green-800 dark:text-green-300 text-lg mb-2">
-                              Conversion Successful!
+                              {t('success.title')}
                             </h3>
                             <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-sm">
                               <div className="bg-background/50 p-3 rounded-lg">
-                                <p className="text-muted-foreground text-xs uppercase tracking-wider">Original Size</p>
+                                <p className="text-muted-foreground text-xs uppercase tracking-wider">{t('success.original_size')}</p>
                                 <p className="font-mono font-medium">{(convertMutation.data.originalSize / 1024).toFixed(2)} KB</p>
                               </div>
                               <div className="bg-background/50 p-3 rounded-lg">
-                                <p className="text-muted-foreground text-xs uppercase tracking-wider">New Size</p>
+                                <p className="text-muted-foreground text-xs uppercase tracking-wider">{t('success.new_size')}</p>
                                 <p className="font-mono font-medium">{(convertMutation.data.convertedSize / 1024).toFixed(2)} KB</p>
                               </div>
                               <div className="bg-background/50 p-3 rounded-lg">
-                                <p className="text-muted-foreground text-xs uppercase tracking-wider">Reduction</p>
+                                <p className="text-muted-foreground text-xs uppercase tracking-wider">{t('success.reduction')}</p>
                                 <p className="font-mono font-medium text-green-600">{convertMutation.data.compressionRatio}%</p>
                               </div>
                             </div>
@@ -287,56 +290,43 @@ export default function ImageConverterPage() {
             <div className="bg-blue-100 dark:bg-blue-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
               <Zap className="h-6 w-6 text-blue-600 dark:text-blue-400" />
             </div>
-            <h3 className="font-semibold mb-2">Lightning Fast</h3>
-            <p className="text-sm text-muted-foreground">Optimized processing for instant conversions</p>
+            <h3 className="font-semibold mb-2">{t('features_cards.fast.title')}</h3>
+            <p className="text-sm text-muted-foreground">{t('features_cards.fast.desc')}</p>
           </div>
           <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
             <div className="bg-purple-100 dark:bg-purple-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
               <Shield className="h-6 w-6 text-purple-600 dark:text-purple-400" />
             </div>
-            <h3 className="font-semibold mb-2">Secure & Private</h3>
-            <p className="text-sm text-muted-foreground">Files are processed securely and deleted automatically</p>
+            <h3 className="font-semibold mb-2">{t('features_cards.secure.title')}</h3>
+            <p className="text-sm text-muted-foreground">{t('features_cards.secure.desc')}</p>
           </div>
           <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
             <div className="bg-green-100 dark:bg-green-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
               <CheckCircle2 className="h-6 w-6 text-green-600 dark:text-green-400" />
             </div>
-            <h3 className="font-semibold mb-2">High Quality</h3>
-            <p className="text-sm text-muted-foreground">Preserves original image quality during conversion</p>
+            <h3 className="font-semibold mb-2">{t('features_cards.quality.title')}</h3>
+            <p className="text-sm text-muted-foreground">{t('features_cards.quality.desc')}</p>
           </div>
         </motion.div>
       </motion.div>
 
       <div className="grid md:grid-cols-2 gap-6">
         <FeatureCard
-          features={[
-            "Convert to PNG, JPG, WebP, GIF",
-            "Maintain Image Quality",
-            "Bulk Conversion Support",
-            "Custom Quality Settings",
-            "No File Size Limit",
-            "Secure Processing"
-          ]}
+          features={t('features_list', { returnObjects: true }) as string[]}
         />
 
         <Card>
           <CardHeader>
-            <CardTitle>Format Guide</CardTitle>
+            <CardTitle>{t('format_guide.title')}</CardTitle>
           </CardHeader>
           <CardContent>
             <ul className="space-y-2">
-              <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
-                <span><strong>WebP</strong> for better compression on the web</span>
-              </li>
-              <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
-                <span><strong>PNG</strong> is best for images with transparency</span>
-              </li>
-              <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
-                <span><strong>JPG</strong> is ideal for photographs and complex images</span>
-              </li>
+              {(t('format_guide.tips', { returnObjects: true }) as string[]).map((tip, index) => (
+                <li key={index} className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
+                  <span dangerouslySetInnerHTML={{ __html: tip }} />
+                </li>
+              ))}
             </ul>
           </CardContent>
         </Card>

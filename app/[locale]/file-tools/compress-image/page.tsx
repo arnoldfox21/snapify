@@ -1,20 +1,25 @@
-import type { Metadata } from "next";
+import initTranslations from '@/app/i18n';
 import CompressImageClient from "./client";
-import { APP_NAME } from "@/lib/constants";
+import { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: "Compress Image | Reduce JPG, PNG, WebP Size Online",
-  description: "Free online image compressor. Optimize your images for web without losing quality. Supports JPG, PNG, and WebP formats. Secure local processing.",
-  keywords: ["image compressor", "compress jpeg", "compress png", "reduce image size", "optimize images", "online photo compressor"],
-  alternates: {
-    canonical: "/file-tools/compress-image",
-  },
-  openGraph: {
-    title: `Compress Image | ${APP_NAME}`,
-    description: "Compress your images efficiently while maintaining quality. Fast, free, and secure.",
-    url: "/file-tools/compress-image",
-  },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const { t } = await initTranslations(locale, ['compress-image']);
+
+  return {
+    title: t('meta.title'),
+    description: t('meta.description'),
+    keywords: t('meta.keywords'),
+    alternates: {
+      canonical: "/file-tools/compress-image",
+    },
+    openGraph: {
+      title: t('meta.og_title'),
+      description: t('meta.og_description'),
+      url: "/file-tools/compress-image",
+    },
+  };
+}
 
 export default function CompressImagePage() {
   return <CompressImageClient />;

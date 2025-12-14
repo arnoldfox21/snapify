@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "title": "Ekstrak Teks dari PDF | Salin/Tempel Konten PDF",
+    "description": "Pengekstrak teks PDF online gratis. Ambil teks dari dokumen PDF dengan mudah. Tidak perlu instalasi. Sempurna untuk mengambil konten dari PDF yang tidak dapat dipilih.",
+    "keywords": "ekstrak teks pdf, pdf ke teks, salin teks pdf, baca teks pdf, ocr pdf online, pengikis pdf",
+    "og_title": "Pengekstrak Teks PDF | Snapify",
+    "og_description": "Ambil konten teks yang dapat dipilih dari dokumen PDF apa pun. Pemrosesan cepat dan aman."
+  },
+  "title": "Pengekstrak Teks",
+  "description": "Ekstrak teks dari gambar dan PDF secara instan menggunakan teknologi OCR canggih. Ubah dokumen yang dipindai menjadi teks yang dapat diedit.",
+  "upload_card": {
+    "title": "Unggah Dokumen",
+    "description": "Pilih file PDF atau gambar untuk mengekstrak teks (Maks 20MB)",
+    "drop_text": "Letakkan PDF atau Gambar di sini",
+    "browse_text": "atau klik untuk menelusuri file",
+    "types": {
+      "pdf": "PDF",
+      "jpg": "JPG",
+      "png": "PNG"
+    },
+    "remove_file": "Hapus File"
+  },
+  "actions": {
+    "extract": "Ekstrak Teks Sekarang",
+    "extracting": "Mengekstrak Teks...",
+    "download": "Unduh",
+    "downloading": "Mengunduh...",
+    "copy": "Salin ke Papan Klip",
+    "copied": "Teks disalin ke papan klip!"
+  },
+  "success": {
+    "title": "Teks Berhasil Diekstrak!",
+    "download_started": "Pengunduhan dimulai!",
+    "failed_download": "Gagal mengunduh file"
+  },
+  "preview": {
+    "title": "Pratinjau Teks yang Diekstrak",
+    "placeholder": "Teks yang diekstrak akan muncul di sini...",
+    "character_count": "{{count}} karakter"
+  },
+  "controls": {
+    "output_format": "Format Keluaran",
+    "formats": {
+      "text": "Teks Biasa (.txt)",
+      "doc": "Dokumen Word (.doc)",
+      "json": "Format JSON (.json)"
+    }
+  },
+  "features_list": [
+    "Teknologi OCR Cerdas",
+    "Pribadi & Aman",
+    "Ekspor Multi-Format",
+    "Ekstrak dari Gambar & PDF",
+    "Salin ke Papan Klip",
+    "Pratinjau Instan"
+  ],
+  "supported_files": {
+    "title": "File yang Didukung",
+    "pdf": {
+      "title": "Dokumen PDF",
+      "desc": "Pindai atau digital"
+    },
+    "image": {
+      "title": "Gambar",
+      "desc": "JPG, PNG, TIFF, BMP"
+    }
+  },
+  "pro_tips": {
+    "title": "Tips Pro",
+    "tips": [
+      "Pastikan gambar jelas dan terang untuk hasil terbaik",
+      "Untuk tulisan tangan, akurasi mungkin bervariasi",
+      "Gunakan format JSON untuk akses data terprogram"
+    ]
+  }
+}

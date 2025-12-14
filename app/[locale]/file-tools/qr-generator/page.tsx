@@ -4,18 +4,18 @@ import { Metadata } from 'next';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const { t } = await initTranslations(locale, ['common']);
+  const { t } = await initTranslations(locale, ['common', 'qr-generator']);
 
   return {
-    title: t('qr.generator.meta_title'),
-    description: t('qr.generator.meta_desc'),
-    keywords: t('qr.generator.meta_keywords'),
+    title: t('meta_title', { ns: 'qr-generator' }),
+    description: t('meta_desc', { ns: 'qr-generator' }),
+    keywords: t('meta_keywords', { ns: 'qr-generator' }),
     alternates: {
       canonical: '/file-tools/qr-generator'
     },
     openGraph: {
-      title: t('qr.generator.meta_og_title'),
-      description: t('qr.generator.meta_og_desc'),
+      title: t('meta_og_title', { ns: 'qr-generator' }),
+      description: t('meta_og_desc', { ns: 'qr-generator' }),
       type: 'website',
     }
   };

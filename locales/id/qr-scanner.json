@@ -1,0 +1,40 @@
+{
+  "title": "Pemindai Kode QR",
+  "description": "Pindai dan dekode kode QR secara instan menggunakan kamera, file gambar, atau papan klip Anda.",
+  "meta_title": "Pemindai Kode QR | Snapify",
+  "meta_desc": "Pindai kode QR dari kamera Anda, unggah gambar, atau verifikasi konten secara instan dengan pemindai online aman kami.",
+  "meta_keywords": "pemindai qr, baca kode qr, pindai kode qr online, pembaca qr, pemindai barcode",
+  "tabs": {
+    "camera": "Kamera",
+    "upload": "Unggah",
+    "paste": "Tempel"
+  },
+  "camera": {
+    "start": "Mulai Memindai",
+    "stop": "Hentikan Kamera",
+    "permission_error": "Gagal mengakses kamera. Silakan periksa izin."
+  },
+  "upload": {
+    "click": "Klik untuk Mengunggah Gambar",
+    "supports": "Mendukung PNG, JPG, GIF",
+    "read_success": "Kode QR Berhasil Dibaca!",
+    "read_error": "Tidak dapat menemukan kode QR yang valid dalam gambar ini."
+  },
+  "paste": {
+    "title": "Tempel dari Papan Klip",
+    "instruction": "Salin gambar yang berisi kode QR, lalu klik tombol di bawah ini.",
+    "button": "Baca dari Papan Klip",
+    "success": "Kode QR dari Papan Klip Dibaca!",
+    "no_image": "Tidak ada gambar ditemukan di papan klip.",
+    "error": "Harap verifikasi Anda telah menyalin gambar dan izin browser diberikan."
+  },
+  "result": {
+    "title": "Hasil Pindai",
+    "placeholder": "Pindai kode QR untuk melihat hasil di sini",
+    "detected": "Kode QR Terdeteksi!",
+    "copy": "Salin",
+    "copied": "Disalin ke papan klip",
+    "open_link": "Buka Tautan"
+  },
+  "supported_formats": "Format yang Didukung"
+}

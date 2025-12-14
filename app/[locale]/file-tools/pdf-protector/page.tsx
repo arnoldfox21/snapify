@@ -1,19 +1,25 @@
-import { Metadata } from 'next';
+import initTranslations from '@/app/i18n';
 import PdfProtectorClient from './client';
+import { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: 'PDF Protector | Encrypt and Password Protect PDF',
-  description: 'Secure your PDF documents with strong encryption and password protection. Prevent unauthorized access, copying, and printing.',
-  keywords: 'pdf protector, encrypt pdf, password protect pdf, secure pdf, pdf security, lock pdf',
-  alternates: {
-    canonical: '/file-tools/pdf-protector'
-  },
-  openGraph: {
-    title: 'Free Online PDF Protector',
-    description: 'Encrypt and password protect your PDF files instantly. 100% free and secure.',
-    type: 'website',
-  }
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const { t } = await initTranslations(locale, ['pdf-protector']);
+
+  return {
+    title: t('meta.title'),
+    description: t('meta.description'),
+    keywords: t('meta.keywords'),
+    alternates: {
+      canonical: '/file-tools/pdf-protector'
+    },
+    openGraph: {
+      title: t('meta.og_title'),
+      description: t('meta.og_description'),
+      type: 'website',
+    }
+  };
+}
 
 export default function PdfProtectorPage() {
   return <PdfProtectorClient />;

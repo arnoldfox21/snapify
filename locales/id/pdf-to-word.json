@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "title": "Konverter PDF ke Word | Edit PDF di Docx",
+    "description": "Konversi dokumen PDF menjadi file Microsoft Word (DOCX) yang dapat diedit. Pertahankan format dan tata letak asli. Alat online gratis dan aman.",
+    "keywords": "pdf ke word, konversi pdf ke docx, edit pdf di word, konverter pdf ke doc, alat pdf online",
+    "og_title": "Konverter PDF ke Word",
+    "og_description": "Ubah dokumen PDF menjadi dokumen Microsoft Word yang dapat diedit secara instan."
+  },
+  "title": "Konverter PDF ke Word",
+  "description": "Konversi dokumen PDF Anda ke format Word yang dapat diedit sambil mempertahankan format dan tata letak.",
+  "upload_card": {
+    "title": "Unggah PDF",
+    "description": "Pilih file PDF untuk dikonversi ke format Word (Maks 20MB)",
+    "drop_title": "Letakkan file PDF di sini",
+    "drop_desc": "atau klik untuk menelusuri file"
+  },
+  "file_card": {
+    "remove": "Hapus File",
+    "preview_alt": "Pratinjau PDF"
+  },
+  "convert": {
+    "button": "Konversi ke Word",
+    "processing": "Mengonversi...",
+    "success_title": "Konversi Berhasil!",
+    "success_desc": "Dokumen Word Anda sudah siap.",
+    "download": "Unduh Dokumen Word",
+    "error_title": "Kesalahan"
+  },
+  "toasts": {
+    "conversion_failed": "Konversi gagal",
+    "unexpected_error": "Terjadi kesalahan tak terduga selama konversi"
+  },
+  "features": [
+    "Konversi Cepat",
+    "Pemrosesan Lokal Aman",
+    "Output Sepenuhnya Dapat Diedit",
+    "Mempertahankan Format",
+    "Mempertahankan Tata Letak",
+    "Ekstrak Gambar & Tabel",
+    "Dukungan untuk PDF Terpindai"
+  ],
+  "supported_formats": {
+    "title": "Format yang Didukung",
+    "input": "Input",
+    "output": "Output"
+  }
+}

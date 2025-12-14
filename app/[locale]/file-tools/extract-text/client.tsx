@@ -14,6 +14,7 @@ import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import ToolLayout from "@/components/tool-layout";
 import { generateFileName } from "@/lib/utils";
 import { FeatureCard } from "@/components/social-media/feature-card";
+import { useTranslation } from "react-i18next";
 
 const container = {
   hidden: { opacity: 0 },
@@ -31,6 +32,8 @@ const item = {
 };
 
 export default function ExtractTextPage() {
+  const { t } = useTranslation('extract-text');
+  const { t: tCommon } = useTranslation('common');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [outputFormat, setOutputFormat] = useState("text");
   const [token, setToken] = useState<string>("");
@@ -96,18 +99,18 @@ export default function ExtractTextPage() {
         const url = URL.createObjectURL(blob);
         await downloadFile(url, filename);
         URL.revokeObjectURL(url);
-        toast.success("Download started!");
+        toast.success(t('success.download_started'));
       }
     } catch (error) {
       console.error("Download failed:", error);
-      toast.error("Failed to download file");
+      toast.error(t('success.failed_download'));
     }
   };
 
   const handleCopy = () => {
     if (extractMutation.data?.text) {
       navigator.clipboard.writeText(extractMutation.data.text);
-      toast.success("Text copied to clipboard!");
+      toast.success(t('actions.copied'));
     }
   };
 
@@ -118,12 +121,12 @@ export default function ExtractTextPage() {
 
   return (
     <ToolLayout
-      title="Text Extractor"
-      description="Extract text from images and PDFs instantly using advanced OCR technology. Convert scanned documents to editable text."
+      title={t('title')}
+      description={t('description')}
       icon={ScanText}
       iconBgColor="bg-linear-to-r from-green-600 to-teal-600"
       backHref="/file-tools"
-      backLabel="Back to File Tools"
+      backLabel={tCommon('nav.file_tools')}
 
     >
       <div className="space-y-8">
@@ -140,10 +143,10 @@ export default function ExtractTextPage() {
                   <div className="p-2 bg-green-100 dark:bg-green-900 rounded-lg">
                     <ScanText className="h-6 w-6 text-green-600 dark:text-green-400" />
                   </div>
-                  Upload Document
+                  {t('upload_card.title')}
                 </CardTitle>
                 <CardDescription className="text-base">
-                  Select a PDF or image file to extract text from (Max 20MB)
+                  {t('upload_card.description')}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -168,10 +171,10 @@ export default function ExtractTextPage() {
                         <Upload className="h-10 w-10 text-green-600 dark:text-green-400" />
                       </div>
                       <p className="text-xl font-semibold text-foreground mb-2">
-                        Drop PDF or Image here
+                        {t('upload_card.drop_text')}
                       </p>
                       <p className="text-muted-foreground mb-4">
-                        or click to browse files
+                        {t('upload_card.browse_text')}
                       </p>
                       <div className="flex flex-wrap justify-center gap-2">
                         <span className="px-2 py-1 bg-muted rounded text-xs font-medium text-muted-foreground">PDF</span>
@@ -202,7 +205,7 @@ export default function ExtractTextPage() {
                           </div>
                         </div>
                         <Button variant="ghost" onClick={handleReset} className="text-destructive hover:text-destructive hover:bg-destructive/10">
-                          Remove File
+                          {t('upload_card.remove_file')}
                         </Button>
                       </div>
 
@@ -218,12 +221,12 @@ export default function ExtractTextPage() {
                             {extractMutation.isPending ? (
                               <>
                                 <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                                Extracting Text...
+                                {t('actions.extracting')}
                               </>
                             ) : (
                               <>
                                 <ScanText className="mr-2 h-5 w-5" />
-                                Extract Text Now
+                                {t('actions.extract')}
                               </>
                             )}
                           </Button>
@@ -239,7 +242,7 @@ export default function ExtractTextPage() {
                               <CheckCircle2 className="h-5 w-5 text-green-600 dark:text-green-400" />
                             </div>
                             <p className="font-medium text-green-800 dark:text-green-300">
-                              Text Extracted Successfully!
+                              {t('success.title')}
                             </p>
                           </div>
 
@@ -247,16 +250,16 @@ export default function ExtractTextPage() {
                             <div className="space-y-2">
                               <label className="text-sm font-medium text-foreground flex items-center gap-2">
                                 <FileType className="h-4 w-4" />
-                                Output Format
+                                {t('controls.output_format')}
                               </label>
                               <Select value={outputFormat} onValueChange={setOutputFormat}>
                                 <SelectTrigger className="h-12">
                                   <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
-                                  <SelectItem value="text">Plain Text (.txt)</SelectItem>
-                                  <SelectItem value="doc">Word Document (.doc)</SelectItem>
-                                  <SelectItem value="json">JSON Format (.json)</SelectItem>
+                                  <SelectItem value="text">{t('controls.formats.text')}</SelectItem>
+                                  <SelectItem value="doc">{t('controls.formats.doc')}</SelectItem>
+                                  <SelectItem value="json">{t('controls.formats.json')}</SelectItem>
                                 </SelectContent>
                               </Select>
                             </div>
@@ -271,12 +274,12 @@ export default function ExtractTextPage() {
                                 {isDownloading ? (
                                   <>
                                     <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                                    Downloading...
+                                    {t('actions.downloading')}
                                   </>
                                 ) : (
                                   <>
                                     <Download className="mr-2 h-5 w-5" />
-                                    Download
+                                    {t('actions.download')}
                                   </>
                                 )}
                               </Button>
@@ -285,7 +288,7 @@ export default function ExtractTextPage() {
                                 variant="outline"
                                 onClick={handleCopy}
                                 className="h-12 px-4"
-                                title="Copy to Clipboard"
+                                title={t('actions.copy')}
                               >
                                 <Copy className="h-5 w-5" />
                               </Button>
@@ -306,7 +309,7 @@ export default function ExtractTextPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Eye className="h-5 w-5" />
-                    Extracted Text Preview
+                    {t('preview.title')}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -315,10 +318,10 @@ export default function ExtractTextPage() {
                       value={extractMutation.data.text}
                       readOnly
                       className="min-h-[300px] resize-none font-mono text-sm bg-muted/30 p-4 rounded-xl border-muted-foreground/20 focus:ring-0"
-                      placeholder="Extracted text will appear here..."
+                      placeholder={t('preview.placeholder')}
                     />
                     <div className="absolute bottom-4 right-4 text-xs bg-background/80 backdrop-blur px-2 py-1 rounded border shadow-sm text-muted-foreground">
-                      {extractMutation.data.text.length} characters
+                      {t('preview.character_count', { count: extractMutation.data.text.length })}
                     </div>
                   </div>
                 </CardContent>
@@ -329,19 +332,12 @@ export default function ExtractTextPage() {
 
         <div className="grid md:grid-cols-2 gap-6">
           <FeatureCard
-            features={[
-              "Smart OCR Technology",
-              "Private & Secure",
-              "Multi-Format Export",
-              "Extract from Images & PDF",
-              "Copy to Clipboard",
-              "Instant Preview"
-            ]}
+            features={t('features_list', { returnObjects: true }) as string[]}
           />
 
           <Card className="border shadow-md">
             <CardHeader>
-              <CardTitle className="text-lg">Supported Files</CardTitle>
+              <CardTitle className="text-lg">{t('supported_files.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
@@ -350,8 +346,8 @@ export default function ExtractTextPage() {
                     <FileText className="h-4 w-4 text-red-600" />
                   </div>
                   <div>
-                    <div className="font-medium text-sm">PDF Documents</div>
-                    <div className="text-xs text-muted-foreground">Scanned or digital</div>
+                    <div className="font-medium text-sm">{t('supported_files.pdf.title')}</div>
+                    <div className="text-xs text-muted-foreground">{t('supported_files.pdf.desc')}</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
@@ -359,8 +355,8 @@ export default function ExtractTextPage() {
                     <FileType className="h-4 w-4 text-blue-600" />
                   </div>
                   <div>
-                    <div className="font-medium text-sm">Images</div>
-                    <div className="text-xs text-muted-foreground">JPG, PNG, TIFF, BMP</div>
+                    <div className="font-medium text-sm">{t('supported_files.image.title')}</div>
+                    <div className="text-xs text-muted-foreground">{t('supported_files.image.desc')}</div>
                   </div>
                 </div>
               </div>
@@ -369,22 +365,16 @@ export default function ExtractTextPage() {
 
           <Card className="border shadow-md bg-linear-to-br from-green-50 to-teal-50 dark:from-green-950/30 dark:to-teal-950/30">
             <CardHeader>
-              <CardTitle className="text-lg">Pro Tips</CardTitle>
+              <CardTitle className="text-lg">{t('pro_tips.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="space-y-3">
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-green-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>Ensure images are clear and well-lit for best results</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-green-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>For handwritten text, accuracy may vary</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-green-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>Use JSON format for programmatic access to data</span>
-                </li>
+                {(t('pro_tips.tips', { returnObjects: true }) as string[]).map((tip, index) => (
+                  <li key={index} className="flex items-start gap-2 text-sm text-muted-foreground">
+                    <div className="w-1.5 h-1.5 bg-green-500 rounded-full mt-1.5 shrink-0"></div>
+                    <span>{tip}</span>
+                  </li>
+                ))}
               </ul>
             </CardContent>
           </Card>

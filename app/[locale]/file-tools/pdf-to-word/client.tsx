@@ -11,6 +11,7 @@ import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import ToolLayout from "@/components/tool-layout";
 import { FeatureCard } from "@/components/social-media/feature-card";
 import { generateFileName } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 const container = {
   hidden: { opacity: 0 },
@@ -28,6 +29,8 @@ const item = {
 };
 
 export default function PdfToWordPage() {
+  const { t } = useTranslation('pdf-to-word');
+  const { t: tCommon } = useTranslation('common');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [operationId, setOperationId] = useState<string | null>(null);
@@ -56,14 +59,14 @@ export default function PdfToWordPage() {
         });
         setOperationId('completed');
       } else {
-        throw new Error('Conversion failed');
+        throw new Error(t('toasts.conversion_failed'));
       }
     } catch (err) {
       setOperationId(null);
       if (err instanceof Error) {
         setError(err.message);
       } else {
-        setError('An unexpected error occurred during conversion');
+        setError(t('toasts.unexpected_error'));
       }
     }
   };
@@ -106,12 +109,12 @@ export default function PdfToWordPage() {
 
   return (
     <ToolLayout
-      title="PDF to Word Converter"
-      description="Convert your PDF documents to editable Word format while preserving formatting and layout."
+      title={t('title')}
+      description={t('description')}
       icon={FileType}
       iconBgColor="bg-linear-to-r from-blue-600 to-indigo-600"
       backHref="/file-tools"
-      backLabel="Back to File Tools"
+      backLabel={tCommon('nav.file_tools')}
     >
       <div className="space-y-8">
         <motion.div
@@ -127,10 +130,10 @@ export default function PdfToWordPage() {
                   <div className="p-2 bg-blue-100 dark:bg-blue-900 rounded-lg">
                     <FileText className="h-6 w-6 text-blue-600 dark:text-blue-400" />
                   </div>
-                  Upload PDF
+                  {t('upload_card.title')}
                 </CardTitle>
                 <CardDescription className="text-base">
-                  Select a PDF file to convert to Word format (Max 20MB)
+                  {t('upload_card.description')}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -155,10 +158,10 @@ export default function PdfToWordPage() {
                         <Upload className="h-10 w-10 text-blue-600 dark:text-blue-400" />
                       </div>
                       <p className="text-xl font-semibold text-foreground mb-2">
-                        Drop PDF file here
+                        {t('upload_card.drop_title')}
                       </p>
                       <p className="text-muted-foreground mb-4">
-                        or click to browse files
+                        {t('upload_card.drop_desc')}
                       </p>
                     </motion.div>
                   ) : (
@@ -184,7 +187,7 @@ export default function PdfToWordPage() {
                           </div>
                         </div>
                         <Button variant="ghost" onClick={handleReset} className="text-destructive hover:text-destructive hover:bg-destructive/10">
-                          Remove File
+                          {t('file_card.remove')}
                         </Button>
                       </div>
 
@@ -195,7 +198,7 @@ export default function PdfToWordPage() {
                             <iframe
                               src={pdfPreview}
                               className="w-full h-full"
-                              title="PDF Preview"
+                              title={t('file_card.preview_alt')}
                             />
                           </div>
                         </div>
@@ -215,12 +218,12 @@ export default function PdfToWordPage() {
                             {operationId === 'loading' ? (
                               <>
                                 <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                                Converting...
+                                {t('convert.processing')}
                               </>
                             ) : (
                               <>
                                 <FileType className="mr-2 h-5 w-5" />
-                                Convert to Word
+                                {t('convert.button')}
                               </>
                             )}
                           </Button>
@@ -236,10 +239,10 @@ export default function PdfToWordPage() {
                               </div>
                               <div>
                                 <p className="font-medium text-green-800 dark:text-green-300">
-                                  Conversion Successful!
+                                  {t('convert.success_title')}
                                 </p>
                                 <p className="text-sm text-green-700 dark:text-green-400">
-                                  Your Word document is ready.
+                                  {t('convert.success_desc')}
                                 </p>
                               </div>
                             </div>
@@ -249,7 +252,7 @@ export default function PdfToWordPage() {
                               className="w-full h-12 text-lg font-medium bg-green-600 hover:bg-green-700 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                             >
                               <FileText className="mr-2 h-5 w-5" />
-                              Download Word Document
+                              {t('convert.download')}
                             </Button>
                           </motion.div>
                         )}
@@ -263,7 +266,7 @@ export default function PdfToWordPage() {
                           className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-4 text-red-800 dark:text-red-300"
                         >
                           <p className="font-medium flex items-center gap-2">
-                            <span className="text-xl">⚠️</span> Error
+                            <span className="text-xl">⚠️</span> {t('convert.error_title')}
                           </p>
                           <p className="text-sm mt-1">{error}</p>
                         </motion.div>
@@ -277,32 +280,24 @@ export default function PdfToWordPage() {
         </motion.div>
         <div className="grid md:grid-cols-2 gap-6">
           <FeatureCard
-            features={[
-              "Fast Conversion",
-              "Secure Local Processing",
-              "Fully Editable Output",
-              "Preserves Formatting",
-              "Maintains Layout",
-              "Extracts Images & Tables",
-              "Support for Scanned PDFs"
-            ]}
+            features={t('features', { returnObjects: true }) as string[]}
           />
 
           <Card className="border shadow-md bg-linear-to-br from-blue-50 to-indigo-50 dark:from-blue-950/30 dark:to-indigo-950/30">
             <CardHeader>
-              <CardTitle className="text-lg">Supported Formats</CardTitle>
+              <CardTitle className="text-lg">{t('supported_formats.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 <div className="flex justify-between items-center p-3 bg-background/50 rounded-lg border">
-                  <span className="font-medium text-sm">Input</span>
+                  <span className="font-medium text-sm">{t('supported_formats.input')}</span>
                   <span className="text-xs font-mono bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 px-2 py-1 rounded">.PDF</span>
                 </div>
                 <div className="flex justify-center">
                   <ArrowRight className="h-4 w-4 rotate-90 md:rotate-0 text-muted-foreground" />
                 </div>
                 <div className="flex justify-between items-center p-3 bg-background/50 rounded-lg border">
-                  <span className="font-medium text-sm">Output</span>
+                  <span className="font-medium text-sm">{t('supported_formats.output')}</span>
                   <span className="text-xs font-mono bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-300 px-2 py-1 rounded">.DOCX</span>
                 </div>
               </div>

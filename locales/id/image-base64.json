@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "title": "Konverter Gambar ke Base64 | Snapify",
+    "description": "Ubah gambar menjadi string Base64 dan sebaliknya secara instan. Alat online gratis untuk pengembang dan desainer.",
+    "keywords": "gambar ke base64, base64 ke gambar, konverter gambar, encoder base64, decoder base64"
+  },
+  "title": "Gambar ke Base64",
+  "description": "Ubah gambar menjadi string Base64 dan sebaliknya. Dukungan untuk PNG, JPG, GIF, WEBP.",
+  "tabs": {
+    "image_to_base64": "Gambar ke Base64",
+    "base64_to_image": "Base64 ke Gambar"
+  },
+  "input": {
+    "upload_title": "Unggah Gambar",
+    "paste_title": "Tempel Base64",
+    "drop_text": "Klik atau seret gambar di sini",
+    "supports": "Mendukung JPG, PNG, WEBP, GIF (Maks 5MB)",
+    "placeholder": "Tempel string Base64 Anda di sini (data:image/...)",
+    "clear": "Hapus"
+  },
+  "result": {
+    "title": "Pratinjau Hasil",
+    "no_preview": "Tidak ada gambar untuk dipratinjau",
+    "string_label": "String Base64",
+    "chars": "karakter"
+  },
+  "actions": {
+    "copy": "Salin",
+    "download_txt": "TXT",
+    "copied": "Base64 disalin ke papan klip",
+    "downloaded": "Diunduh sebagai .txt",
+    "converted": "Gambar diubah menjadi Base64!",
+    "read_error": "Gagal membaca file",
+    "file_too_large": "File terlalu besar. Disarankan batas 5MB.",
+    "cleared": "Dihapus"
+  },
+  "features_list": [
+    "Konversi Instan",
+    "Pemrosesan Sisi Klien",
+    "Fokus Privasi",
+    "Dukungan Semua Format Gambar",
+    "Ramah Seluler",
+    "Output Terformat"
+  ],
+  "about": {
+    "title": "Tentang Gambar Base64",
+    "description": "Skema pengkodean Base64 umumnya digunakan ketika ada kebutuhan untuk menyandikan data biner yang perlu disimpan dan ditransfer melalui media yang dirancang untuk menangani data tekstual. Ini untuk memastikan bahwa data tetap utuh tanpa modifikasi selama transportasi."
+  }
+}

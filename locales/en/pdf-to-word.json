@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "title": "PDF to Word Converter | Edit PDF in Docx",
+    "description": "Convert PDF documents to editable Microsoft Word (DOCX) files. Maintain original formatting and layout. Free and secure online tool.",
+    "keywords": "pdf to word, convert pdf to docx, edit pdf in word, pdf to doc converter, online pdf tool",
+    "og_title": "PDF to Word Converter",
+    "og_description": "Transform PDF documents to editable Microsoft Word documents instantly."
+  },
+  "title": "PDF to Word Converter",
+  "description": "Convert your PDF documents to editable Word format while preserving formatting and layout.",
+  "upload_card": {
+    "title": "Upload PDF",
+    "description": "Select a PDF file to convert to Word format (Max 20MB)",
+    "drop_title": "Drop PDF file here",
+    "drop_desc": "or click to browse files"
+  },
+  "file_card": {
+    "remove": "Remove File",
+    "preview_alt": "PDF Preview"
+  },
+  "convert": {
+    "button": "Convert to Word",
+    "processing": "Converting...",
+    "success_title": "Conversion Successful!",
+    "success_desc": "Your Word document is ready.",
+    "download": "Download Word Document",
+    "error_title": "Error"
+  },
+  "toasts": {
+    "conversion_failed": "Conversion failed",
+    "unexpected_error": "An unexpected error occurred during conversion"
+  },
+  "features": [
+    "Fast Conversion",
+    "Secure Local Processing",
+    "Fully Editable Output",
+    "Preserves Formatting",
+    "Maintains Layout",
+    "Extracts Images & Tables",
+    "Support for Scanned PDFs"
+  ],
+  "supported_formats": {
+    "title": "Supported Formats",
+    "input": "Input",
+    "output": "Output"
+  }
+}

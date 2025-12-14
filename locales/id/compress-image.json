@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "title": "Kompres Gambar | Perkecil Ukuran JPG, PNG, WebP Online",
+    "description": "Kompresor gambar online gratis. Optimalkan gambar Anda untuk web tanpa kehilangan kualitas. Mendukung format JPG, PNG, dan WebP. Pemrosesan lokal yang aman.",
+    "keywords": "kompresor gambar, kompres jpeg, kompres png, perkecil ukuran gambar, optimalkan gambar, kompresor foto online",
+    "og_title": "Kompres Gambar | Snapify",
+    "og_description": "Kompres gambar Anda secara efisien sambil menjaga kualitas. Cepat, gratis, dan aman."
+  },
+  "title": "Kompresor Gambar",
+  "description": "Kompres gambar Anda secara efisien sambil menjaga kualitas. Dukungan untuk JPG, PNG, dan WebP.",
+  "dropzone": {
+    "upload_title": "Unggah Gambar",
+    "drop_title": "Letakkan gambar di sini",
+    "drag_drop": "Seret & lepas atau klik untuk memilih",
+    "supports": "Mendukung PNG, JPG, WebP hingga 20MB"
+  },
+  "preview": {
+    "remove": "Hapus File"
+  },
+  "controls": {
+    "settings_title": "Pengaturan Kompresi",
+    "quality": "Kualitas",
+    "quality_high": "Tinggi",
+    "quality_medium": "Sedang",
+    "quality_low": "Rendah",
+    "output_format": "Format Keluaran",
+    "select_format": "Pilih format",
+    "formats": {
+      "auto": "Otomatis (Pertahankan Asli)"
+    }
+  },
+  "actions": {
+    "compress": "Kompres Gambar",
+    "compressing": "Mengompres...",
+    "download": "Unduh Terkompresi",
+    "downloading": "Mengunduh..."
+  },
+  "result": {
+    "title": "Siap Diunduh!",
+    "original": "Asli",
+    "compressed": "Terkompresi",
+    "saved": "Hemat",
+    "empty_state": "Konfigurasi pengaturan dan klik kompres untuk melihat hasilnya di sini"
+  },
+  "features_list": [
+    "Pemrosesan Cepat",
+    "Pemrosesan Lokal Aman",
+    "Output Kualitas Tinggi",
+    "Mendukung JPG, PNG, WebP",
+    "Pratinjau Real-time",
+    "Pengaturan Kualitas Kustom"
+  ]
+}

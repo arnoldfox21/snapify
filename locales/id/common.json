@@ -91,7 +91,7 @@
       "message": "Pesan",
       "submit": "Kirim Pesan",
       "sending": "Mengirim pesan...",
-      "success_title": "Pesan Terkirim Berhasil!",
+      "success_title": "Pesan Terkirim!",
       "success_desc": "Terima kasih telah menghubungi kami. Kami akan segera membalas Anda dalam waktu 24 jam."
     },
     "info": {
@@ -344,60 +344,6 @@
         "Mode batch"
       ]
     },
-    "pdf_compressor": {
-      "title": "Kompresor PDF",
-      "description": "Minimalkan ukuran file PDF untuk berbagi dan penyimpanan yang lebih mudah",
-      "features": [
-        "Mode tanpa rugi",
-        "Kompresi kustom",
-        "Perbandingan pratinjau"
-      ]
-    },
-    "image_converter": {
-      "title": "Konverter Gambar",
-      "description": "Konversi gambar antara JPG, PNG, WEBP dan lainnya",
-      "features": [
-        "Pemrosesan massal",
-        "Penyesuaian kualitas",
-        "Opsi ubah ukuran"
-      ]
-    },
-    "image_compressor": {
-      "title": "Kompresor Gambar",
-      "description": "Optimalkan gambar untuk web dan cetak tanpa kehilangan kualitas",
-      "features": [
-        "Mode pintar",
-        "Preservasi EXIF",
-        "Perbedaan visual"
-      ]
-    },
-    "pdf_merger": {
-      "title": "Penggabung PDF",
-      "description": "Gabungkan beberapa dokumen PDF menjadi satu file",
-      "features": [
-        "Sortir seret",
-        "Pilihan rentang halaman",
-        "Penggabungan aman"
-      ]
-    },
-    "pdf_text_extractor": {
-      "title": "Pengekstrak Teks PDF",
-      "description": "Ambil konten teks yang dapat dipilih dari dokumen PDF mana pun",
-      "features": [
-        "Analisis tata letak",
-        "Pembersihan format",
-        "Ekspor txt"
-      ]
-    },
-    "pdf_protector": {
-      "title": "Pelindung PDF",
-      "description": "Enkripsi dan lindungi dokumen PDF dengan kata sandi",
-      "features": [
-        "Enkripsi Kuat",
-        "Kunci Kata Sandi",
-        "Batasi Cetak"
-      ]
-    },
     "pdf_unlocker": {
       "title": "Pembuka PDF",
       "description": "Hapus kata sandi dan pembatasan dari PDF",
@@ -505,15 +451,6 @@
         "Peningkat keterlibatan",
         "Ide jajak pendapat",
         "Format kuis"
-      ]
-    },
-    "qr_code_generator": {
-      "title": "Generator Kode QR",
-      "description": "Buat kode QR kustom dengan logo dan warna",
-      "features": [
-        "Warna Kustom",
-        "Dukungan Logo",
-        "Vektor SVG"
       ]
     }
   }

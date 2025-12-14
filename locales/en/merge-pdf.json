@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "title": "Merge PDF | Combine Multiple PDFs Online",
+    "description": "Free online PDF merger. Combine multiple PDF documents into a single file. Drag and drop to reorder pages. Secure and fast.",
+    "keywords": "merge pdf, combine pdf, join pdf files, pdf binder, merge pdf online free, pdf joiner",
+    "og_title": "Merge PDF | Snapify",
+    "og_description": "Combine multiple PDF documents into a single file with our easy-to-use Merger tool."
+  },
+  "title": "PDF Merger",
+  "description": "Combine multiple PDF files into a single document. Drag and drop to reorder pages and merge instantly.",
+  "upload_card": {
+    "title": "Merge Files",
+    "description": "Add multiple PDF files and arrange them in your desired order",
+    "add_files": "Add PDF Files",
+    "drop_text": "Drop files here or click to browse",
+    "files_selected": "{{count}} files selected"
+  },
+  "actions": {
+    "clear_all": "Clear All",
+    "merge": "Merge {{count}} PDFs",
+    "merging": "Merging...",
+    "download": "Download Merged PDF"
+  },
+  "success": {
+    "title": "Merge Successful!",
+    "description": "Your document is ready for download."
+  },
+  "features_cards": {
+    "instant": {
+      "title": "Instant Merge",
+      "desc": "Combine files in seconds with optimized processing"
+    },
+    "secure": {
+      "title": "Secure",
+      "desc": "Files are processed locally and never stored"
+    },
+    "quality": {
+      "title": "Preserve Quality",
+      "desc": "Maintains original formatting and resolution"
+    }
+  },
+  "features_list": [
+    "Instant File Merging",
+    "Secure Local Processing",
+    "Drag & Drop Reordering",
+    "Preserves Original Quality",
+    "Supports Mixed Page Sizes",
+    "No File Size Limits"
+  ],
+  "how_to": {
+    "title": "How to Use",
+    "steps": [
+      {
+        "title": "Upload Files",
+        "desc": "Select 2 or more PDF files you want to combine"
+      },
+      {
+        "title": "Arrange Order",
+        "desc": "Use drag handles or arrows to reorder pages"
+      },
+      {
+        "title": "Merge & Download",
+        "desc": "Click merge to create your single PDF document"
+      }
+    ]
+  },
+  "pro_tips": {
+    "title": "Pro Tips",
+    "tips": [
+      "You can merge PDFs of different page sizes",
+      "File order determines page order in the final PDF",
+      "Maximum file size per PDF is 50MB"
+    ]
+  }
+}

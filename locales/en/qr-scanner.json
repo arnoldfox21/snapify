@@ -1,0 +1,40 @@
+{
+  "title": "QR Code Scanner",
+  "description": "Scan and decode QR codes instantly using your camera, image file, or clipboard.",
+  "meta_title": "QR Code Scanner | Snapify",
+  "meta_desc": "Scan QR codes from your camera, upload an image, or verify content instantly with our secure online scanner.",
+  "meta_keywords": "qr scanner, read qr code, scan qr code online, qr reader, barcode scanner",
+  "tabs": {
+    "camera": "Camera",
+    "upload": "Upload",
+    "paste": "Paste"
+  },
+  "camera": {
+    "start": "Start Scanning",
+    "stop": "Stop Camera",
+    "permission_error": "Failed to access camera. Please check permissions."
+  },
+  "upload": {
+    "click": "Click to Upload Image",
+    "supports": "Supports PNG, JPG, GIF",
+    "read_success": "QR Code Read Successfully!",
+    "read_error": "Could not find a valid QR code in this image."
+  },
+  "paste": {
+    "title": "Paste from Clipboard",
+    "instruction": "Copy an image containing a QR code, then click the button below.",
+    "button": "Read from Clipboard",
+    "success": "QR Code from Clipboard Read!",
+    "no_image": "No image found in clipboard.",
+    "error": "Please verify you have an image copied and browser permissions are granted."
+  },
+  "result": {
+    "title": "Scan Result",
+    "placeholder": "Scan a QR code to see results here",
+    "detected": "QR Code Detected!",
+    "copy": "Copy",
+    "copied": "Copied to clipboard",
+    "open_link": "Open Link"
+  },
+  "supported_formats": "Supported Formats"
+}

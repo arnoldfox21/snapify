@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "title": "Kompres PDF | Perkecil Ukuran File PDF Online",
+    "description": "Kompresor PDF online gratis. Perkecil ukuran file PDF secara signifikan sambil menjaga kualitas. Tanpa batas unggahan, pemrosesan lokal yang aman.",
+    "keywords": "kompres pdf, perkecil ukuran pdf, kecilkan pdf, optimalkan pdf, kompresor pdf online, pengecil ukuran pdf",
+    "og_title": "Kompres PDF | Snapify",
+    "og_description": "Minimalkan ukuran file PDF untuk berbagi dan penyimpanan yang lebih mudah. Cepat, gratis, dan aman."
+  },
+  "title": "Kompres PDF",
+  "description": "Perkecil ukuran file PDF sambil menjaga kualitas. Kompresi cepat, gratis, dan aman.",
+  "upload_card": {
+    "title": "Unggah PDF",
+    "description": "Pilih file PDF untuk dikompres (Maks 50MB)",
+    "drop_title": "Letakkan file PDF di sini",
+    "drop_desc": "atau klik untuk menelusuri file"
+  },
+  "file_card": {
+    "remove": "Hapus File"
+  },
+  "configuration": {
+    "level_label": "Tingkat Kompresi",
+    "levels": {
+      "low": {
+        "label": "Kompresi Rendah",
+        "size": "~80% ukuran",
+        "desc": "Kualitas terbaik"
+      },
+      "medium": {
+        "label": "Kompresi Sedang",
+        "size": "~50% ukuran",
+        "desc": "Seimbang"
+      },
+      "high": {
+        "label": "Kompresi Tinggi",
+        "size": "~30% ukuran",
+        "desc": "Ukuran terkecil"
+      }
+    }
+  },
+  "actions": {
+    "compress": "Kompres PDF",
+    "compressing": "Mengompres...",
+    "download": "Unduh Terkompresi"
+  },
+  "success": {
+    "title": "Kompresi Berhasil!",
+    "original": "Asli",
+    "compressed": "Terkompresi",
+    "saved": "Hemat"
+  },
+  "features_cards": {
+    "fast": {
+      "title": "Pemrosesan Cepat",
+      "desc": "Algoritma canggih mengompres file dalam hitungan detik"
+    },
+    "secure": {
+      "title": "Aman",
+      "desc": "File diproses secara lokal dan tidak pernah disimpan"
+    },
+    "quality": {
+      "title": "Kualitas Tinggi",
+      "desc": "Kompresi cerdas menjaga kejelasan dokumen"
+    }
+  },
+  "features_list": [
+    "Pengurangan Ukuran Signifikan",
+    "Pertahankan Kualitas",
+    "Pemrosesan Batch",
+    "Aman & Pribadi",
+    "Tanpa Batas Ukuran File",
+    "Kompresi Cepat"
+  ],
+  "info_cards": {
+    "levels_title": "Tingkat Kompresi",
+    "tips_title": "Tips Pro",
+    "tips": [
+      "Gunakan <strong>Kompresi Tinggi</strong> untuk berbagi di web",
+      "<strong>Kompresi Rendah</strong> terbaik untuk mencetak",
+      "PDF berat teks dikompres lebih baik daripada gambar hasil scan"
+    ]
+  }
+}

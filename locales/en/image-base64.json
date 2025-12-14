@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "title": "Image to Base64 Converter | Snapify",
+    "description": "Convert images to Base64 strings and vice versa instantly. Free online tool for developers and designers.",
+    "keywords": "image to base64, base64 to image, image converter, base64 encoder, base64 decoder"
+  },
+  "title": "Image to Base64",
+  "description": "Convert images to Base64 strings and vice versa. Support for PNG, JPG, GIF, WEBP.",
+  "tabs": {
+    "image_to_base64": "Image to Base64",
+    "base64_to_image": "Base64 to Image"
+  },
+  "input": {
+    "upload_title": "Upload Image",
+    "paste_title": "Paste Base64",
+    "drop_text": "Click or drag image here",
+    "supports": "Supports JPG, PNG, WEBP, GIF (Max 5MB)",
+    "placeholder": "Paste your Base64 string here (data:image/...)",
+    "clear": "Clear"
+  },
+  "result": {
+    "title": "Result Preview",
+    "no_preview": "No image to preview",
+    "string_label": "Base64 String",
+    "chars": "chars"
+  },
+  "actions": {
+    "copy": "Copy",
+    "download_txt": "TXT",
+    "copied": "Base64 copied to clipboard",
+    "downloaded": "Downloaded as .txt",
+    "converted": "Image converted to Base64!",
+    "read_error": "Failed to read file",
+    "file_too_large": "File seems too large. 5MB limit recommended.",
+    "cleared": "Cleared"
+  },
+  "features_list": [
+    "Instant Conversion",
+    "Client-side Processing",
+    "Privacy Focused",
+    "Support All Image Formats",
+    "Mobile Friendly",
+    "Formatted Output"
+  ],
+  "about": {
+    "title": "About Base64 Images",
+    "description": "Base64 encoding schemes are commonly used when there is a need to encode binary data that needs to be stored and transferred over media that are designed to deal with textual data. This is to ensure that the data remains intact without modification during transport."
+  }
+}

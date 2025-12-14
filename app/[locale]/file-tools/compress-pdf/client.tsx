@@ -15,6 +15,7 @@ import { usePdfCompression } from "@/hooks/file-tools/use-pdf-compression";
 import { useFileSaver } from "@/hooks/file-tools/use-file-saver";
 import { motion, AnimatePresence } from "framer-motion";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
+import { useTranslation } from "react-i18next";
 
 const container = {
   hidden: { opacity: 0 },
@@ -32,6 +33,8 @@ const item = {
 };
 
 export default function CompressPdfPage() {
+  const { t } = useTranslation('compress-pdf');
+  const { t: tCommon } = useTranslation('common');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [compressionLevel, setCompressionLevel] = useState("medium");
   const [token, setToken] = useState<string>("");
@@ -71,19 +74,19 @@ export default function CompressPdfPage() {
   };
 
   const compressionLevels = [
-    { value: "low", label: "Low Compression", size: "~80% size", desc: "Best quality", color: "text-green-600" },
-    { value: "medium", label: "Medium Compression", size: "~50% size", desc: "Balanced", color: "text-yellow-600" },
-    { value: "high", label: "High Compression", size: "~30% size", desc: "Smallest size", color: "text-red-600" }
+    { value: "low", label: t('configuration.levels.low.label'), size: t('configuration.levels.low.size'), desc: t('configuration.levels.low.desc'), color: "text-green-600" },
+    { value: "medium", label: t('configuration.levels.medium.label'), size: t('configuration.levels.medium.size'), desc: t('configuration.levels.medium.desc'), color: "text-yellow-600" },
+    { value: "high", label: t('configuration.levels.high.label'), size: t('configuration.levels.high.size'), desc: t('configuration.levels.high.desc'), color: "text-red-600" }
   ];
 
   return (
     <ToolLayout
-      title="Compress PDF"
-      description="Reduce PDF file size while maintaining quality. Fast, free, and secure compression."
+      title={t('title')}
+      description={t('description')}
       icon={FileText}
       iconBgColor="bg-linear-to-br from-red-500 to-orange-500"
       backHref="/file-tools"
-      backLabel="Back to File Tools"
+      backLabel={tCommon('nav.file_tools')}
 
     >
       <div className="space-y-8">
@@ -100,10 +103,10 @@ export default function CompressPdfPage() {
                   <div className="p-2 bg-blue-100 dark:bg-blue-900 rounded-lg">
                     <File className="h-6 w-6 text-blue-600 dark:text-blue-400" />
                   </div>
-                  Upload PDF
+                  {t('upload_card.title')}
                 </CardTitle>
                 <CardDescription className="text-base">
-                  Select a PDF file to compress (Max 50MB)
+                  {t('upload_card.description')}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -128,10 +131,10 @@ export default function CompressPdfPage() {
                         <Upload className="h-10 w-10 text-blue-600 dark:text-blue-400" />
                       </div>
                       <p className="text-xl font-semibold text-foreground mb-2">
-                        Drop PDF file here
+                        {t('upload_card.drop_title')}
                       </p>
                       <p className="text-muted-foreground mb-4">
-                        or click to browse files
+                        {t('upload_card.drop_desc')}
                       </p>
                     </motion.div>
                   ) : (
@@ -157,7 +160,7 @@ export default function CompressPdfPage() {
                           </div>
                         </div>
                         <Button variant="ghost" onClick={handleReset} className="text-destructive hover:text-destructive hover:bg-destructive/10">
-                          Remove File
+                          {t('file_card.remove')}
                         </Button>
                       </div>
 
@@ -165,7 +168,7 @@ export default function CompressPdfPage() {
                         <div className="space-y-2">
                           <label className="text-sm font-medium text-foreground flex items-center gap-2">
                             <Settings className="h-4 w-4" />
-                            Compression Level
+                            {t('configuration.level_label')}
                           </label>
                           <Select value={compressionLevel} onValueChange={setCompressionLevel}>
                             <SelectTrigger className="h-12">
@@ -200,12 +203,12 @@ export default function CompressPdfPage() {
                             {compressMutation.isPending ? (
                               <>
                                 <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                                Compressing...
+                                {t('actions.compressing')}
                               </>
                             ) : (
                               <>
                                 <Gauge className="mr-2 h-5 w-5" />
-                                Compress PDF
+                                {t('actions.compress')}
                               </>
                             )}
                           </Button>
@@ -216,7 +219,7 @@ export default function CompressPdfPage() {
                             className="w-full h-12 text-lg font-medium bg-green-600 hover:bg-green-700 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                           >
                             <Download className="mr-2 h-5 w-5" />
-                            Download Compressed
+                            {t('actions.download')}
                           </Button>
                         )}
                       </div>
@@ -233,19 +236,19 @@ export default function CompressPdfPage() {
                             </div>
                             <div className="flex-1">
                               <h3 className="font-semibold text-green-800 dark:text-green-300 text-lg mb-2">
-                                Compression Successful!
+                                {t('success.title')}
                               </h3>
                               <div className="grid grid-cols-2 sm:grid-cols-2 gap-4 text-sm">
                                 <div className="bg-background/50 p-3 rounded-lg">
-                                  <p className="text-muted-foreground text-xs uppercase tracking-wider">Original</p>
+                                  <p className="text-muted-foreground text-xs uppercase tracking-wider">{t('success.original')}</p>
                                   <p className="font-mono font-medium">{(compressMutation.data.originalSize / 1024 / 1024).toFixed(2)} MB</p>
                                 </div>
                                 <div className="bg-background/50 p-3 rounded-lg">
-                                  <p className="text-muted-foreground text-xs uppercase tracking-wider">Compressed</p>
+                                  <p className="text-muted-foreground text-xs uppercase tracking-wider">{t('success.compressed')}</p>
                                   <p className="font-mono font-medium">{(compressMutation.data.compressedSize / 1024 / 1024).toFixed(2)} MB</p>
                                 </div>
                                 <div className="bg-background/50 p-3 rounded-lg">
-                                  <p className="text-muted-foreground text-xs uppercase tracking-wider">Saved</p>
+                                  <p className="text-muted-foreground text-xs uppercase tracking-wider">{t('success.saved')}</p>
                                   <p className="font-mono font-medium text-green-600">{compressMutation.data.compressionRatio}%</p>
                                 </div>
                               </div>
@@ -269,40 +272,33 @@ export default function CompressPdfPage() {
               <div className="bg-blue-100 dark:bg-blue-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Zap className="h-6 w-6 text-blue-600 dark:text-blue-400" />
               </div>
-              <h3 className="font-semibold mb-2">Fast Processing</h3>
-              <p className="text-sm text-muted-foreground">Advanced algorithms compress files in seconds</p>
+              <h3 className="font-semibold mb-2">{t('features_cards.fast.title')}</h3>
+              <p className="text-sm text-muted-foreground">{t('features_cards.fast.desc')}</p>
             </div>
             <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
               <div className="bg-cyan-100 dark:bg-cyan-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Shield className="h-6 w-6 text-cyan-600 dark:text-cyan-400" />
               </div>
-              <h3 className="font-semibold mb-2">Secure</h3>
-              <p className="text-sm text-muted-foreground">Files are processed locally and never stored</p>
+              <h3 className="font-semibold mb-2">{t('features_cards.secure.title')}</h3>
+              <p className="text-sm text-muted-foreground">{t('features_cards.secure.desc')}</p>
             </div>
             <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
               <div className="bg-indigo-100 dark:bg-indigo-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
               </div>
-              <h3 className="font-semibold mb-2">High Quality</h3>
-              <p className="text-sm text-muted-foreground">Smart compression maintains document clarity</p>
+              <h3 className="font-semibold mb-2">{t('features_cards.quality.title')}</h3>
+              <p className="text-sm text-muted-foreground">{t('features_cards.quality.desc')}</p>
             </div>
           </motion.div>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-6">
           <FeatureCard
-            features={[
-              "Significant Size Reduction",
-              "Maintain Quality",
-              "Batch Processing",
-              "Secure & Private",
-              "No File Size Limit",
-              "Fast Compression"
-            ]}
+            features={t('features_list', { returnObjects: true }) as string[]}
           />
           <Card className="border shadow-md">
             <CardHeader>
-              <CardTitle className="text-lg">Compression Levels</CardTitle>
+              <CardTitle className="text-lg">{t('info_cards.levels_title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
@@ -321,22 +317,16 @@ export default function CompressPdfPage() {
 
           <Card className="border shadow-md bg-linear-to-br from-blue-50 to-cyan-50 dark:from-blue-950/30 dark:to-cyan-950/30">
             <CardHeader>
-              <CardTitle className="text-lg">Pro Tips</CardTitle>
+              <CardTitle className="text-lg">{t('info_cards.tips_title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="space-y-3">
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>Use <strong>High Compression</strong> for web sharing</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span><strong>Low Compression</strong> is best for printing</span>
-                </li>
-                <li className="flex items-start gap-2 text-sm text-muted-foreground">
-                  <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>Text-heavy PDFs compress better than scanned images</span>
-                </li>
+                {(t('info_cards.tips', { returnObjects: true }) as string[]).map((tip, index) => (
+                  <li key={index} className="flex items-start gap-2 text-sm text-muted-foreground">
+                    <div className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-1.5 shrink-0"></div>
+                    <span dangerouslySetInnerHTML={{ __html: tip }} />
+                  </li>
+                ))}
               </ul>
             </CardContent>
           </Card>

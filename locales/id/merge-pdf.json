@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "title": "Gabung PDF | Satukan Banyak PDF Online",
+    "description": "Penggabung PDF online gratis. Satukan beberapa dokumen PDF menjadi satu file. Seret dan lepas untuk mengurutkan halaman. Aman dan cepat.",
+    "keywords": "gabung pdf, satukan pdf, join file pdf, pengikat pdf, gabung pdf online gratis, penyatu pdf",
+    "og_title": "Gabung PDF | Snapify",
+    "og_description": "Satukan beberapa dokumen PDF menjadi satu file dengan alat Penggabung kami yang mudah digunakan."
+  },
+  "title": "Penggabung PDF",
+  "description": "Gabungkan beberapa file PDF menjadi satu dokumen. Seret dan lepas untuk mengurutkan halaman dan gabungkan secara instan.",
+  "upload_card": {
+    "title": "Gabung File",
+    "description": "Tambahkan beberapa file PDF dan atur sesuai urutan yang Anda inginkan",
+    "add_files": "Tambah File PDF",
+    "drop_text": "Letakkan file di sini atau klik untuk menelusuri",
+    "files_selected": "{{count}} file dipilih"
+  },
+  "actions": {
+    "clear_all": "Hapus Semua",
+    "merge": "Gabung {{count}} PDF",
+    "merging": "Menggabungkan...",
+    "download": "Unduh PDF Tergabung"
+  },
+  "success": {
+    "title": "Penggabungan Berhasil!",
+    "description": "Dokumen Anda siap untuk diunduh."
+  },
+  "features_cards": {
+    "instant": {
+      "title": "Gabung Instan",
+      "desc": "Gabungkan file dalam hitungan detik dengan pemrosesan optimal"
+    },
+    "secure": {
+      "title": "Aman",
+      "desc": "File diproses secara lokal dan tidak pernah disimpan"
+    },
+    "quality": {
+      "title": "Pertahankan Kualitas",
+      "desc": "Mempertahankan format dan resolusi asli"
+    }
+  },
+  "features_list": [
+    "Penggabungan File Instan",
+    "Pemrosesan Lokal Aman",
+    "Pengurutan Seret & Lepas",
+    "Mempertahankan Kualitas Asli",
+    "Mendukung Ukuran Halaman Campuran",
+    "Tanpa Batas Ukuran File"
+  ],
+  "how_to": {
+    "title": "Cara Menggunakan",
+    "steps": [
+      {
+        "title": "Unggah File",
+        "desc": "Pilih 2 atau lebih file PDF yang ingin Anda gabungkan"
+      },
+      {
+        "title": "Atur Urutan",
+        "desc": "Gunakan pegangan seret atau panah untuk mengurutkan halaman"
+      },
+      {
+        "title": "Gabung & Unduh",
+        "desc": "Klik gabung untuk membuat dokumen PDF tunggal Anda"
+      }
+    ]
+  },
+  "pro_tips": {
+    "title": "Tips Pro",
+    "tips": [
+      "Anda dapat menggabungkan PDF dengan ukuran halaman berbeda",
+      "Urutan file menentukan urutan halaman dalam PDF akhir",
+      "Ukuran file maksimum per PDF adalah 50MB"
+    ]
+  }
+}

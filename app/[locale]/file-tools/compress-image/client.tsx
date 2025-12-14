@@ -14,15 +14,18 @@ import { useFileDownloader } from "@/hooks/use-file-downloader";
 import { cn, generateFileName } from "@/lib/utils";
 import ToolLayout from "@/components/tool-layout";
 import { FeatureCard } from "@/components/social-media/feature-card";
+import { useTranslation } from "react-i18next";
 
 const supportedFormats = [
-  { value: "auto", label: "Auto (Keep Original)" },
+  { value: "auto", label: "Auto" },
   { value: "jpeg", label: "JPEG" },
   { value: "png", label: "PNG" },
   { value: "webp", label: "WebP" },
 ];
 
 export default function CompressImagePage() {
+  const { t } = useTranslation('compress-image');
+  const { t: tCommon } = useTranslation('common');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [quality, setQuality] = useState([70]);
   const [outputFormat, setOutputFormat] = useState<"auto" | "jpeg" | "png" | "webp">("auto");
@@ -87,12 +90,12 @@ export default function CompressImagePage() {
 
   return (
     <ToolLayout
-      title="Image Compressor"
-      description="Compress your images efficiently while maintaining quality. Support for JPG, PNG, and WebP."
+      title={t('title')}
+      description={t('description')}
       icon={ImageIcon}
       iconBgColor="bg-linear-to-r from-blue-600 to-cyan-600 dark:from-blue-400 dark:to-cyan-400"
       backHref="/file-tools"
-      backLabel="Back to File Tools"
+      backLabel={tCommon('nav.file_tools')}
 
     >
       <div className="space-y-8">
@@ -119,13 +122,13 @@ export default function CompressImagePage() {
                     <Upload className="w-10 h-10 text-blue-600 dark:text-blue-400" />
                   </div>
                   <h3 className="text-2xl font-semibold mb-3">
-                    {isDragActive ? "Drop image here" : "Upload Image"}
+                    {isDragActive ? t('dropzone.drop_title') : t('dropzone.upload_title')}
                   </h3>
                   <p className="text-muted-foreground text-lg">
-                    Drag & drop or click to select
+                    {t('dropzone.drag_drop')}
                   </p>
                   <p className="text-sm text-muted-foreground mt-4">
-                    Supports PNG, JPG, WebP up to 20MB
+                    {t('dropzone.supports')}
                   </p>
                 </div>
               </motion.div>
@@ -170,15 +173,15 @@ export default function CompressImagePage() {
                   <div className="space-y-6 p-6 bg-muted/30 rounded-2xl border border-border/50">
                     <div className="flex items-center gap-2 mb-4">
                       <Settings2 className="w-5 h-5 text-blue-500" />
-                      <h3 className="font-semibold text-lg">Compression Settings</h3>
+                      <h3 className="font-semibold text-lg">{t('controls.settings_title')}</h3>
                     </div>
 
                     <div className="space-y-4">
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <Label>Quality: {quality[0]}%</Label>
+                          <Label>{t('controls.quality')}: {quality[0]}%</Label>
                           <span className="text-sm text-muted-foreground">
-                            {quality[0] > 80 ? 'High' : quality[0] > 50 ? 'Medium' : 'Low'}
+                            {quality[0] > 80 ? t('controls.quality_high') : quality[0] > 50 ? t('controls.quality_medium') : t('controls.quality_low')}
                           </span>
                         </div>
                         <Slider
@@ -192,18 +195,18 @@ export default function CompressImagePage() {
                       </div>
 
                       <div className="space-y-2">
-                        <Label>Output Format</Label>
+                        <Label>{t('controls.output_format')}</Label>
                         <Select
                           value={outputFormat}
                           onValueChange={(value) => setOutputFormat(value as "auto" | "jpeg" | "png" | "webp")}
                         >
                           <SelectTrigger>
-                            <SelectValue placeholder="Select format" />
+                            <SelectValue placeholder={t('controls.select_format')} />
                           </SelectTrigger>
                           <SelectContent>
                             {supportedFormats.map((format) => (
                               <SelectItem key={format.value} value={format.value}>
-                                {format.label}
+                                {format.value === 'auto' ? t('controls.formats.auto') : format.label}
                               </SelectItem>
                             ))}
                           </SelectContent>
@@ -224,12 +227,12 @@ export default function CompressImagePage() {
                       {compressMutation.isPending ? (
                         <>
                           <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                          Compressing...
+                          {t('actions.compressing')}
                         </>
                       ) : (
                         <>
                           <ImageIcon className="mr-2 h-5 w-5" />
-                          Compress Image
+                          {t('actions.compress')}
                         </>
                       )}
                     </Button>
@@ -247,23 +250,23 @@ export default function CompressImagePage() {
                           <Download className="w-10 h-10 text-green-600 dark:text-green-400" />
                         </div>
                         <h3 className="text-2xl font-bold text-green-700 dark:text-green-400 mb-2">
-                          Ready to Download!
+                          {t('result.title')}
                         </h3>
                         <div className="flex items-center gap-4 text-sm text-muted-foreground mb-8">
                           <div className="text-center">
-                            <p className="font-medium text-foreground">Original</p>
+                            <p className="font-medium text-foreground">{t('result.original')}</p>
                             <p>{formatFileSize(compressMutation.data.originalSize)}</p>
                           </div>
                           <ArrowRight className="w-4 h-4" />
                           <div className="text-center">
-                            <p className="font-medium text-foreground">Compressed</p>
+                            <p className="font-medium text-foreground">{t('result.compressed')}</p>
                             <p className="text-green-600 font-bold">
                               {formatFileSize(compressMutation.data.compressedSize)}
                             </p>
                           </div>
                         </div>
                         <div className="bg-green-100 dark:bg-green-900/30 px-4 py-2 rounded-full text-green-700 dark:text-green-300 font-medium text-sm mb-8">
-                          Saved {compressMutation.data.compressionRatio}% space
+                          {t('result.saved')} {compressMutation.data.compressionRatio}%
                         </div>
 
                         <Button
@@ -275,12 +278,12 @@ export default function CompressImagePage() {
                           {isDownloading ? (
                             <>
                               <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                              Downloading...
+                              {t('actions.downloading')}
                             </>
                           ) : (
                             <>
                               <Download className="mr-2 h-5 w-5" />
-                              Download Compressed
+                              {t('actions.download')}
                             </>
                           )}
                         </Button>
@@ -291,7 +294,7 @@ export default function CompressImagePage() {
                           <ArrowRight className="w-8 h-8 text-muted-foreground" />
                         </div>
                         <p className="text-muted-foreground text-center max-w-[200px]">
-                          Configure settings and click compress to see the result here
+                          {t('result.empty_state')}
                         </p>
                       </div>
                     )}
@@ -304,14 +307,7 @@ export default function CompressImagePage() {
 
         <div className="grid md:grid-cols-2 gap-6">
           <FeatureCard
-            features={[
-              "Fast Processing",
-              "Secure Local Processing",
-              "High Quality Output",
-              "Supports JPG, PNG, WebP",
-              "Real-time Preview",
-              "Custom Quality Settings"
-            ]}
+            features={t('features_list', { returnObjects: true }) as string[]}
           />
         </div>
       </div>
