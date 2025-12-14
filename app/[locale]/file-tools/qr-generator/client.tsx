@@ -127,9 +127,9 @@ export default function QrCodeGeneratorClient() {
         className="space-y-8"
       >
         <div className="grid lg:grid-cols-3 gap-8">
-          {/* Controls Section */}
-          <motion.div variants={item} className="lg:col-span-2 space-y-6">
-            <Card className="border-2 shadow-sm">
+          {/* Configuration Section */}
+          <motion.div variants={item} className="lg:col-span-2">
+            <Card className="border-2 shadow-sm h-full">
               <CardHeader>
                 <CardTitle className="text-xl">{t('config.title')}</CardTitle>
                 <CardDescription>{t('config.desc')}</CardDescription>
@@ -290,30 +290,6 @@ export default function QrCodeGeneratorClient() {
                 </div>
               </CardContent>
             </Card>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
-                <div className="bg-indigo-100 dark:bg-indigo-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Zap className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
-                </div>
-                <h3 className="font-semibold mb-2">{t('features.instant.title')}</h3>
-                <p className="text-sm text-muted-foreground">{t('features.instant.desc')}</p>
-              </div>
-              <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
-                <div className="bg-purple-100 dark:bg-purple-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Shield className="h-6 w-6 text-purple-600 dark:text-purple-400" />
-                </div>
-                <h3 className="font-semibold mb-2">{t('features.secure.title')}</h3>
-                <p className="text-sm text-muted-foreground">{t('features.secure.desc')}</p>
-              </div>
-              <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
-                <div className="bg-blue-100 dark:bg-blue-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle2 className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-                </div>
-                <h3 className="font-semibold mb-2">{t('features.quality.title')}</h3>
-                <p className="text-sm text-muted-foreground">{t('features.quality.desc')}</p>
-              </div>
-            </div>
           </motion.div>
 
           {/* Preview Section */}
@@ -371,6 +347,33 @@ export default function QrCodeGeneratorClient() {
                 </div>
               </CardContent>
             </Card>
+          </motion.div>
+
+          {/* Features Grid */}
+          <motion.div variants={item} className="lg:col-span-2">
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
+                <div className="bg-indigo-100 dark:bg-indigo-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Zap className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
+                </div>
+                <h3 className="font-semibold mb-2">{t('features.instant.title')}</h3>
+                <p className="text-sm text-muted-foreground">{t('features.instant.desc')}</p>
+              </div>
+              <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
+                <div className="bg-purple-100 dark:bg-purple-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Shield className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+                </div>
+                <h3 className="font-semibold mb-2">{t('features.secure.title')}</h3>
+                <p className="text-sm text-muted-foreground">{t('features.secure.desc')}</p>
+              </div>
+              <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
+                <div className="bg-blue-100 dark:bg-blue-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle2 className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+                </div>
+                <h3 className="font-semibold mb-2">{t('features.quality.title')}</h3>
+                <p className="text-sm text-muted-foreground">{t('features.quality.desc')}</p>
+              </div>
+            </div>
           </motion.div>
         </div>
 
