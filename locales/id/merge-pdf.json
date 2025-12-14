@@ -19,7 +19,11 @@
     "clear_all": "Hapus Semua",
     "merge": "Gabung {{count}} PDF",
     "merging": "Menggabungkan...",
-    "download": "Unduh PDF Tergabung"
+    "download": "Unduh PDF Gabungan"
+  },
+  "toasts": {
+    "success": "PDF berhasil digabungkan!",
+    "error": "Gagal menggabungkan PDF"
   },
   "success": {
     "title": "Penggabungan Berhasil!",

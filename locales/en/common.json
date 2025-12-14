@@ -344,6 +344,78 @@
         "Batch mode"
       ]
     },
+    "pdf_compressor": {
+      "title": "Compress PDF",
+      "description": "Reduce PDF file size while maintaining quality. Fast, free, and secure compression.",
+      "features": [
+        "Significant Size Reduction",
+        "Maintain Quality",
+        "Batch Processing"
+      ]
+    },
+    "image_converter": {
+      "title": "Image Converter",
+      "description": "Transform your images instantly. Convert between JPG, PNG, WebP, and more.",
+      "features": [
+        "Convert to PNG, JPG, WebP, GIF",
+        "Maintain Image Quality",
+        "Bulk Conversion Support"
+      ]
+    },
+    "image_compressor": {
+      "title": "Image Compressor",
+      "description": "Compress your images efficiently while maintaining quality.",
+      "features": [
+        "Fast Processing",
+        "Secure Local Processing",
+        "High Quality Output"
+      ]
+    },
+    "pdf_merger": {
+      "title": "PDF Merger",
+      "description": "Combine multiple PDF files into a single document.",
+      "features": [
+        "Instant File Merging",
+        "Secure Local Processing",
+        "Drag & Drop Reordering"
+      ]
+    },
+    "pdf_text_extractor": {
+      "title": "Text Extractor",
+      "description": "Extract text from images and PDFs instantly using advanced OCR technology.",
+      "features": [
+        "Smart OCR Technology",
+        "Private & Secure",
+        "Multi-Format Export"
+      ]
+    },
+    "pdf_protector": {
+      "title": "PDF Protector",
+      "description": "Secure your PDF documents with strong encryption and password protection.",
+      "features": [
+        "Strong 128-bit Encryption",
+        "Password Protection",
+        "Prevent Printing & Copying"
+      ]
+    },
+    "qr_code_generator": {
+      "title": "QR Code Generator",
+      "description": "Create custom QR codes instantly. Add logos, customize colors, and download.",
+      "features": [
+        "Instant Generation",
+        "Secure Processing",
+        "High Quality"
+      ]
+    },
+    "qr_scanner": {
+      "title": "QR Code Scanner",
+      "description": "Scan and decode QR codes instantly using your camera, image file, or clipboard.",
+      "features": [
+        "Camera Scan",
+        "File Upload",
+        "Clipboard Support"
+      ]
+    },
     "pdf_unlocker": {
       "title": "PDF Unlocker",
       "description": "Remove passwords and restrictions from PDFs",
@@ -453,5 +525,6 @@
         "Quiz formats"
       ]
     }
-  }
+  },
+  "advertisement": "Advertisement"
 }

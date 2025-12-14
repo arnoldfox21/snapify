@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "title": "AI Regex Generator | Create Regular Expressions with AI",
+    "description": "Generate complex regular expressions using plain English descriptions. Test and validate your regex patterns instantly.",
+    "keywords": "regex generator, ai regex, regular expression generator, regex tester, regex pattern maker"
+  },
+  "title": "AI Regex Generator",
+  "description": "Generate complex regular expressions using plain English descriptions.",
+  "form": {
+    "title": "Describe Pattern",
+    "placeholder": "e.g. Match email addresses ending in .edu",
+    "target_language": "Target Language",
+    "explanation_language": "Explanation Language",
+    "generate_button": "Generate Regex",
+    "generating": "Generating..."
+  },
+  "result": {
+    "title": "Result",
+    "explanation": "Explanation",
+    "copy_explanation": "Copy Explanation",
+    "generated_examples": "Generated Examples"
+  },
+  "test": {
+    "title": "Live Test",
+    "placeholder": "Enter text to test the generated regex...",
+    "match": "Match Found",
+    "no_match": "No Match",
+    "check_button": "Check"
+  },
+  "cheatsheet": {
+    "title": "Regex Quick Guide",
+    "anchors": "Anchors",
+    "quantifiers": "Quantifiers",
+    "groups": "Groups & Ranges",
+    "classes": "Character Classes"
+  },
+  "error": {
+    "generation_failed": "Failed to generate regex",
+    "test_error": "Invalid regex pattern"
+  }
+}

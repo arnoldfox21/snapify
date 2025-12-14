@@ -7,8 +7,12 @@ import { ArrowLeft, Code, Copy, Download, Check, AlertCircle } from "lucide-reac
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 
 export default function JsonFormatterPage() {
+  const { t } = useTranslation('json-formatter');
+  const { t: tCommon } = useTranslation('common');
   const [inputJson, setInputJson] = useState("");
   const [outputJson, setOutputJson] = useState("");
   const [isValid, setIsValid] = useState<boolean | null>(null);
@@ -42,6 +46,7 @@ export default function JsonFormatterPage() {
 
   const handleCopy = () => {
     navigator.clipboard.writeText(outputJson);
+    toast.success(t('toasts.copied'));
   };
 
   const handleDownload = () => {
@@ -77,46 +82,45 @@ export default function JsonFormatterPage() {
 
   return (
     <ToolLayout
-      title="JSON Formatter"
-      description="Format, validate, and minify JSON data with syntax highlighting and error detection."
+      title={t('title')}
+      description={t('description')}
       icon={Code}
       iconBgColor="bg-blue-100 dark:bg-blue-900/20"
       iconColor="text-blue-600 dark:text-blue-400"
       backHref="/developer"
-      backLabel="Back to Developer Tools"
-
+      backLabel={tCommon('nav.developer')}
     >
       <div className="space-y-8">
         <Card className="h-full">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Code className="h-5 w-5" />
-              Input JSON
+              {t('input.title')}
             </CardTitle>
             <CardDescription>
-              Paste your JSON data here to format or validate
+              {t('input.description')}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <Textarea
               value={inputJson}
               onChange={(e) => setInputJson(e.target.value)}
-              placeholder='{"key": "value"}'
+              placeholder={t('input.placeholder')}
               className="min-h-[300px] resize-none font-mono text-sm"
             />
             <div className="flex flex-wrap gap-4">
               <Button variant="outline" onClick={loadSample}>
-                Load Sample
+                {t('input.buttons.load_sample')}
               </Button>
               <Button variant="outline" onClick={handleClear}>
-                Clear
+                {t('input.buttons.clear')}
               </Button>
               <div className="flex-1" />
               <Button variant="outline" onClick={minifyJson} disabled={!inputJson}>
-                Minify JSON
+                {t('input.buttons.minify')}
               </Button>
               <Button onClick={formatJson} disabled={!inputJson}>
-                Format JSON
+                {t('input.buttons.format')}
               </Button>
             </div>
 
@@ -126,12 +130,12 @@ export default function JsonFormatterPage() {
                 {isValid ? (
                   <>
                     <Check className="h-4 w-4" />
-                    <span className="text-sm font-medium">Valid JSON</span>
+                    <span className="text-sm font-medium">{t('status.valid')}</span>
                   </>
                 ) : (
                   <>
                     <AlertCircle className="h-4 w-4" />
-                    <span className="text-sm font-medium">Invalid JSON</span>
+                    <span className="text-sm font-medium">{t('status.invalid')}</span>
                   </>
                 )}
               </div>
@@ -147,7 +151,7 @@ export default function JsonFormatterPage() {
 
         <Card className="h-full">
           <CardHeader>
-            <CardTitle>Formatted Output</CardTitle>
+            <CardTitle>{t('output.title')}</CardTitle>
           </CardHeader>
           <CardContent>
             {outputJson ? (
@@ -160,17 +164,17 @@ export default function JsonFormatterPage() {
                 <div className="flex gap-4">
                   <Button variant="outline" onClick={handleCopy}>
                     <Copy className="mr-2 h-4 w-4" />
-                    Copy
+                    {t('output.buttons.copy')}
                   </Button>
                   <Button onClick={handleDownload}>
                     <Download className="mr-2 h-4 w-4" />
-                    Download
+                    {t('output.buttons.download')}
                   </Button>
                 </div>
               </div>
             ) : (
               <div className="min-h-[300px] flex items-center justify-center text-muted-foreground border-2 border-dashed rounded-lg">
-                <p>Formatted JSON will appear here</p>
+                <p>{t('output.placeholder')}</p>
               </div>
             )}
           </CardContent>
@@ -178,32 +182,25 @@ export default function JsonFormatterPage() {
 
         <div className="grid md:grid-cols-2 gap-6">
           <FeatureCard
-            features={[
-              "Syntax Validation",
-              "Pretty Printing",
-              "Minification",
-              "Error Detection",
-              "File Size Stats",
-              "Copy & Download"
-            ]}
+            features={tCommon('tool_details.json_formatter.features', { returnObjects: true }) as string[]}
           />
 
           <Card>
             <CardHeader>
-              <CardTitle>Statistics</CardTitle>
+              <CardTitle>{t('stats.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
                 <div className="flex justify-between">
-                  <span className="text-sm font-medium">Characters</span>
+                  <span className="text-sm font-medium">{t('stats.characters')}</span>
                   <span className="text-sm text-muted-foreground">{outputJson.length || 0}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-sm font-medium">Lines</span>
+                  <span className="text-sm font-medium">{t('stats.lines')}</span>
                   <span className="text-sm text-muted-foreground">{outputJson.split('\n').length || 0}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-sm font-medium">File Size</span>
+                  <span className="text-sm font-medium">{t('stats.file_size')}</span>
                   <span className="text-sm text-muted-foreground">
                     {(new Blob([outputJson]).size / 1024).toFixed(2)} KB
                   </span>
@@ -214,20 +211,20 @@ export default function JsonFormatterPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Keyboard Shortcuts</CardTitle>
+              <CardTitle>{t('shortcuts.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span>Format</span>
+                  <span>{t('shortcuts.format')}</span>
                   <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs">Ctrl+Enter</kbd>
                 </div>
                 <div className="flex justify-between">
-                  <span>Clear</span>
+                  <span>{t('shortcuts.clear')}</span>
                   <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs">Ctrl+K</kbd>
                 </div>
                 <div className="flex justify-between">
-                  <span>Copy</span>
+                  <span>{t('shortcuts.copy')}</span>
                   <kbd className="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded text-xs">Ctrl+C</kbd>
                 </div>
               </div>

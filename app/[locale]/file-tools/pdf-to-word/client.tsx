@@ -1,17 +1,19 @@
 'use client'
 
 import { useState } from "react";
-import { Upload, FileText, Loader2, CheckCircle2, FileType, ArrowRight } from "lucide-react";
+import { Upload, FileText, Loader2, CheckCircle2, FileType, ArrowRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { pdfApi, formatFileSize } from "@/lib/api";
+import { formatFileSize } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import ToolLayout from "@/components/tool-layout";
 import { FeatureCard } from "@/components/social-media/feature-card";
 import { generateFileName } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
+import { usePdfToWord } from "@/hooks/file-tools/use-pdf-to-word";
+import { useFileSaver } from "@/hooks/file-tools/use-file-saver";
 
 const container = {
   hidden: { opacity: 0 },
@@ -32,53 +34,23 @@ export default function PdfToWordPage() {
   const { t } = useTranslation('pdf-to-word');
   const { t: tCommon } = useTranslation('common');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [operationId, setOperationId] = useState<string | null>(null);
   const [pdfPreview, setPdfPreview] = useState<string | null>(null);
-  const [convertedFile, setConvertedFile] = useState<{
-    filename: string;
-    downloadUrl: string;
-    size: number;
-  } | null>(null);
   const [token, setToken] = useState<string>("");
 
-  const handleConvert = async (file: File) => {
-    setError(null);
-    setOperationId(null);
+  const convertMutation = usePdfToWord();
+  const { saveFile } = useFileSaver();
 
-    try {
-      setOperationId('loading');
-      const result = await pdfApi.convertToWord(file, token);
-
-      if (result.success && result.blob) {
-        const downloadUrl = URL.createObjectURL(result.blob);
-        setConvertedFile({
-          filename: result.filename,
-          downloadUrl: downloadUrl,
-          size: result.size
-        });
-        setOperationId('completed');
-      } else {
-        throw new Error(t('toasts.conversion_failed'));
-      }
-    } catch (err) {
-      setOperationId(null);
-      if (err instanceof Error) {
-        setError(err.message);
-      } else {
-        setError(t('toasts.unexpected_error'));
-      }
-    }
+  const handleConvert = (file: File) => {
+    if (!token) return;
+    convertMutation.mutate({ file });
   };
 
   const handleDownload = () => {
-    if (convertedFile && convertedFile.downloadUrl) {
-      const link = document.createElement('a');
-      link.href = convertedFile.downloadUrl;
-      link.download = generateFileName(convertedFile.filename);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+    if (convertMutation.data) {
+      saveFile(convertMutation.data.data, {
+        filename: generateFileName(convertMutation.data.filename),
+        contentType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      });
     }
   };
 
@@ -86,10 +58,8 @@ export default function PdfToWordPage() {
     const file = event.target.files?.[0];
     if (file && file.type === "application/pdf") {
       setSelectedFile(file);
-      setError(null);
-      setOperationId(null);
+      convertMutation.reset();
       setPdfPreview(null);
-      setConvertedFile(null);
 
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -101,10 +71,8 @@ export default function PdfToWordPage() {
 
   const handleReset = () => {
     setSelectedFile(null);
-    setError(null);
-    setOperationId(null);
+    convertMutation.reset();
     setPdfPreview(null);
-    setConvertedFile(null);
   };
 
   return (
@@ -208,14 +176,14 @@ export default function PdfToWordPage() {
                         <div className="mb-4">
                           <TurnstileWidget onVerify={setToken} />
                         </div>
-                        {!convertedFile ? (
+                        {!convertMutation.isSuccess ? (
                           <Button
                             size="lg"
                             onClick={() => handleConvert(selectedFile)}
-                            disabled={!!operationId || !token}
+                            disabled={convertMutation.isPending || !token}
                             className="w-full sm:w-auto min-w-[200px] h-12 text-lg font-medium bg-linear-to-r from-blue-600 to-indigo-600 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                           >
-                            {operationId === 'loading' ? (
+                            {convertMutation.isPending ? (
                               <>
                                 <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                                 {t('convert.processing')}
@@ -251,7 +219,7 @@ export default function PdfToWordPage() {
                               onClick={handleDownload}
                               className="w-full h-12 text-lg font-medium bg-green-600 hover:bg-green-700 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                             >
-                              <FileText className="mr-2 h-5 w-5" />
+                              <Download className="mr-2 h-5 w-5" />
                               {t('convert.download')}
                             </Button>
                           </motion.div>
@@ -259,7 +227,7 @@ export default function PdfToWordPage() {
                       </div>
 
                       {/* Error Message */}
-                      {error && (
+                      {convertMutation.isError && (
                         <motion.div
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
@@ -268,7 +236,7 @@ export default function PdfToWordPage() {
                           <p className="font-medium flex items-center gap-2">
                             <span className="text-xl">⚠️</span> {t('convert.error_title')}
                           </p>
-                          <p className="text-sm mt-1">{error}</p>
+                          <p className="text-sm mt-1">{convertMutation.error?.message}</p>
                         </motion.div>
                       )}
                     </motion.div>

@@ -344,6 +344,78 @@
         "Mode batch"
       ]
     },
+    "pdf_compressor": {
+      "title": "Kompres PDF",
+      "description": "Kurangi ukuran file PDF sambil menjaga kualitas. Kompresi cepat, gratis, dan aman.",
+      "features": [
+        "Pengurangan Ukuran Signifikan",
+        "Pertahankan Kualitas",
+        "Pemrosesan Batch"
+      ]
+    },
+    "image_converter": {
+      "title": "Konverter Gambar",
+      "description": "Ubah gambar Anda secara instan. Konversi antara JPG, PNG, WebP, dan lainnya.",
+      "features": [
+        "Konversi ke PNG, JPG, WebP, GIF",
+        "Pertahankan Kualitas Gambar",
+        "Dukungan Konversi Massal"
+      ]
+    },
+    "image_compressor": {
+      "title": "Kompresor Gambar",
+      "description": "Kompres gambar Anda secara efisien sambil menjaga kualitas.",
+      "features": [
+        "Pemrosesan Cepat",
+        "Pemrosesan Lokal Aman",
+        "Output Kualitas Tinggi"
+      ]
+    },
+    "pdf_merger": {
+      "title": "Penggabung PDF",
+      "description": "Gabungkan beberapa file PDF menjadi satu dokumen.",
+      "features": [
+        "Penggabungan File Instan",
+        "Pemrosesan Lokal Aman",
+        "Pengurutan Seret & Lepas"
+      ]
+    },
+    "pdf_text_extractor": {
+      "title": "Pengekstrak Teks",
+      "description": "Ekstrak teks dari gambar dan PDF secara instan menggunakan teknologi OCR canggih.",
+      "features": [
+        "Teknologi OCR Cerdas",
+        "Pribadi & Aman",
+        "Ekspor Multi-Format"
+      ]
+    },
+    "pdf_protector": {
+      "title": "Pelindung PDF",
+      "description": "Amankan dokumen PDF Anda dengan enkripsi kuat dan perlindungan kata sandi.",
+      "features": [
+        "Enkripsi 128-bit Kuat",
+        "Perlindungan Kata Sandi",
+        "Cegah Pencetakan & Penyalinan"
+      ]
+    },
+    "qr_code_generator": {
+      "title": "Generator Kode QR",
+      "description": "Buat kode QR kustom secara instan. Tambahkan logo, sesuaikan warna, dan unduh.",
+      "features": [
+        "Pembuatan Instan",
+        "Pemrosesan Aman",
+        "Kualitas Tinggi"
+      ]
+    },
+    "qr_scanner": {
+      "title": "Pemindai Kode QR",
+      "description": "Pindai dan dekode kode QR secara instan menggunakan kamera, file gambar, atau papan klip.",
+      "features": [
+        "Pindai Kamera",
+        "Unggah File",
+        "Dukungan Papan Klip"
+      ]
+    },
     "pdf_unlocker": {
       "title": "Pembuka PDF",
       "description": "Hapus kata sandi dan pembatasan dari PDF",
@@ -453,5 +525,6 @@
         "Format kuis"
       ]
     }
-  }
+  },
+  "advertisement": "Iklan"
 }

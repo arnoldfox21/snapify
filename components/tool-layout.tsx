@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { useTranslation } from "react-i18next";
 
 interface ToolLayoutProps {
   title: string;
@@ -28,6 +29,8 @@ export default function ToolLayout({
   backHref = "/social-media",
   backLabel = "Back to Social Media Tools",
 }: ToolLayoutProps) {
+  const { t } = useTranslation('common');
+
   return (
     <div className="container mx-auto px-4 py-8 max-w-7xl">
       <div className="mb-10 text-start">
@@ -58,7 +61,7 @@ export default function ToolLayout({
         <div className="lg:col-span-1 space-y-8">
           <div className="sticky top-24 space-y-6">
             <div className="bg-card/50 p-4 flex flex-col items-center text-center">
-              <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Advertisement</span>
+              <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{t('advertisement')}</span>
               <AdSlot placementKey="vertical" type="vertical" className="mx-auto shadow-md rounded-lg overflow-hidden mt-2" />
             </div>
 

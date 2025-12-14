@@ -28,7 +28,8 @@
   },
   "toasts": {
     "conversion_failed": "Konversi gagal",
-    "unexpected_error": "Terjadi kesalahan tak terduga selama konversi"
+    "unexpected_error": "Terjadi kesalahan tak terduga selama konversi",
+    "success": "PDF berhasil dikonversi!"
   },
   "features": [
     "Konversi Cepat",

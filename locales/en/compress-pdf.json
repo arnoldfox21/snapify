@@ -42,6 +42,10 @@
     "compressing": "Compressing...",
     "download": "Download Compressed"
   },
+  "toasts": {
+    "success": "PDF compressed successfully! ({{ratio}}% size reduction)",
+    "error": "Failed to compress PDF"
+  },
   "success": {
     "title": "Compression Successful!",
     "original": "Original",

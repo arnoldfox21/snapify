@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "title": "JSON Formatter | Validator & Minifier",
+    "description": "Format, validate, and minify JSON data with syntax highlighting and error detection. Free online developer tool.",
+    "keywords": "json formatter, json validator, json minifier, pretty print json, online json tool"
+  },
+  "title": "JSON Formatter",
+  "description": "Format, validate, and minify JSON data with syntax highlighting and error detection.",
+  "input": {
+    "title": "Input JSON",
+    "description": "Paste your JSON data here to format or validate",
+    "placeholder": "{\"key\": \"value\"}",
+    "buttons": {
+      "load_sample": "Load Sample",
+      "clear": "Clear",
+      "minify": "Minify JSON",
+      "format": "Format JSON"
+    }
+  },
+  "output": {
+    "title": "Formatted Output",
+    "placeholder": "Formatted JSON will appear here",
+    "buttons": {
+      "copy": "Copy",
+      "download": "Download"
+    }
+  },
+  "status": {
+    "valid": "Valid JSON",
+    "invalid": "Invalid JSON"
+  },
+  "stats": {
+    "title": "Statistics",
+    "characters": "Characters",
+    "lines": "Lines",
+    "file_size": "File Size"
+  },
+  "shortcuts": {
+    "title": "Keyboard Shortcuts",
+    "format": "Format",
+    "clear": "Clear",
+    "copy": "Copy"
+  },
+  "toasts": {
+    "copied": "Copied to clipboard"
+  }
+}

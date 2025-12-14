@@ -28,7 +28,8 @@
   },
   "toasts": {
     "conversion_failed": "Conversion failed",
-    "unexpected_error": "An unexpected error occurred during conversion"
+    "unexpected_error": "An unexpected error occurred during conversion",
+    "success": "PDF converted successfully!"
   },
   "features": [
     "Fast Conversion",

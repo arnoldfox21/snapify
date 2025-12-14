@@ -42,6 +42,10 @@
     "compressing": "Mengompres...",
     "download": "Unduh Terkompresi"
   },
+  "toasts": {
+    "success": "PDF berhasil dikompres! (Pengurangan ukuran {{ratio}}%)",
+    "error": "Gagal mengompres PDF"
+  },
   "success": {
     "title": "Kompresi Berhasil!",
     "original": "Asli",

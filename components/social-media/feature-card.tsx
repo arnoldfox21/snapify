@@ -39,7 +39,7 @@ export function FeatureCard({ features }: FeatureCardProps) {
       </CardHeader>
       <CardContent>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {displayFeatures.map((feature, index) => (
+          {Array.isArray(displayFeatures) && displayFeatures.map((feature, index) => (
             <li key={index} className="flex items-center gap-3 p-2 rounded-lg hover:bg-muted/50 transition-colors">
               <div className="shrink-0">
                 {getIcon(index)}

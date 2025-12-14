@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { pdfApi } from "@/lib/api";
+import { PDFDocument } from "pdf-lib";
 
 interface MergeResult {
   success: boolean;
@@ -16,25 +16,42 @@ interface MergeVariables {
   token: string;
 }
 
+import { useTranslation } from "react-i18next";
+
 export function usePdfMerge() {
+  const { t } = useTranslation('merge-pdf');
+
   return useMutation<MergeResult, Error, MergeVariables>({
-    mutationFn: async ({ files, token }: MergeVariables) => {
-      const result = await pdfApi.merge(files, token);
+    mutationFn: async ({ files }: MergeVariables) => {
+      // Client-side merging using pdf-lib
+
+      const mergedPdf = await PDFDocument.create();
+
+      for (const file of files) {
+        const fileBuffer = await file.arrayBuffer();
+        const srcDoc = await PDFDocument.load(fileBuffer);
+        const copiedPages = await mergedPdf.copyPages(srcDoc, srcDoc.getPageIndices());
+        copiedPages.forEach((page) => mergedPdf.addPage(page));
+      }
+
+      const mergedPdfBytes = await mergedPdf.save();
+      const blob = new Blob([mergedPdfBytes as unknown as BlobPart], { type: 'application/pdf' });
+      const filename = `${new Date().getTime()}_merged.pdf`;
 
       return {
         success: true,
         message: 'PDFs merged successfully',
-        filename: result.filename,
-        filesMerged: result.filesMerged,
-        size: result.size,
-        data: result.data
+        filename: filename,
+        filesMerged: files.length,
+        size: mergedPdfBytes.length,
+        data: blob
       };
     },
     onSuccess: () => {
-      toast.success('PDFs merged successfully!');
+      toast.success(t('toasts.success') || 'PDFs merged successfully!');
     },
     onError: (error) => {
-      toast.error(error.message || 'Failed to merge PDFs');
+      toast.error(error.message || t('toasts.error') || 'Failed to merge PDFs');
     },
   });
 }

@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "title": "JSON Formatter | Validasi & Minifikasi",
+    "description": "Format, validasi, dan minifikasi data JSON dengan penyorotan sintaks dan deteksi kesalahan. Alat pengembang online gratis.",
+    "keywords": "json formatter, validator json, json minifier, cetak cantik json, alat json online"
+  },
+  "title": "JSON Formatter",
+  "description": "Format, validasi, dan minifikasi data JSON dengan penyorotan sintaks dan deteksi kesalahan.",
+  "input": {
+    "title": "Input JSON",
+    "description": "Tempel data JSON Anda di sini untuk memformat atau memvalidasi",
+    "placeholder": "{\"kunci\": \"nilai\"}",
+    "buttons": {
+      "load_sample": "Muat Sampel",
+      "clear": "Bersihkan",
+      "minify": "Minifikasi JSON",
+      "format": "Format JSON"
+    }
+  },
+  "output": {
+    "title": "Output Terformat",
+    "placeholder": "JSON terformat akan muncul di sini",
+    "buttons": {
+      "copy": "Salin",
+      "download": "Unduh"
+    }
+  },
+  "status": {
+    "valid": "JSON Valid",
+    "invalid": "JSON Tidak Valid"
+  },
+  "stats": {
+    "title": "Statistik",
+    "characters": "Karakter",
+    "lines": "Baris",
+    "file_size": "Ukuran File"
+  },
+  "shortcuts": {
+    "title": "Pintasan Keyboard",
+    "format": "Format",
+    "clear": "Bersihkan",
+    "copy": "Salin"
+  },
+  "toasts": {
+    "copied": "Disalin ke papan klip"
+  }
+}

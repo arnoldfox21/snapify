@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "title": "Generator Regex AI | Buat Ekspresi Reguler dengan AI",
+    "description": "Buat ekspresi reguler yang kompleks menggunakan deskripsi bahasa sehari-hari. Uji dan validasi pola regex Anda secara instan.",
+    "keywords": "generator regex, regex ai, generator ekspresi reguler, penguji regex, pembuat pola regex"
+  },
+  "title": "Generator Regex AI",
+  "description": "Buat ekspresi reguler yang kompleks menggunakan deskripsi bahasa sehari-hari.",
+  "form": {
+    "title": "Deskripsikan Pola",
+    "placeholder": "contoh: Cocokkan alamat email yang berakhiran .edu",
+    "target_language": "Bahasa Target",
+    "explanation_language": "Bahasa Penjelasan",
+    "generate_button": "Buat Regex",
+    "generating": "Membuat..."
+  },
+  "result": {
+    "title": "Hasil",
+    "explanation": "Penjelasan",
+    "copy_explanation": "Salin Penjelasan",
+    "generated_examples": "Contoh yang Dihasilkan"
+  },
+  "test": {
+    "title": "Uji Langsung",
+    "placeholder": "Masukkan teks untuk menguji regex yang dihasilkan...",
+    "match": "Cocok",
+    "no_match": "Tidak Cocok",
+    "check_button": "Periksa"
+  },
+  "cheatsheet": {
+    "title": "Panduan Cepat Regex",
+    "anchors": "Jangkar",
+    "quantifiers": "Kuantifier",
+    "groups": "Grup & Rentang",
+    "classes": "Kelas Karakter"
+  },
+  "error": {
+    "generation_failed": "Gagal membuat regex",
+    "test_error": "Pola regex tidak valid"
+  }
+}

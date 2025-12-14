@@ -21,6 +21,10 @@
     "merging": "Merging...",
     "download": "Download Merged PDF"
   },
+  "toasts": {
+    "success": "PDFs merged successfully!",
+    "error": "Failed to merge PDFs"
+  },
   "success": {
     "title": "Merge Successful!",
     "description": "Your document is ready for download."
