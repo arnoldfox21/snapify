@@ -211,7 +211,7 @@ export default function Navigation() {
         </Button>
 
         {/* Mobile Menu - kept for logic but won't be triggered */}
-        <MobileMenu isOpen={mobileMenuOpen} onClose={closeMobileMenu} navItems={primaryNavigation} />
+        <MobileMenu isOpen={mobileMenuOpen} onClose={closeMobileMenu} navItems={primaryNavigation} pathname={pathname} />
 
         {/* BottomNav removed from here to avoid fixed position issues inside sticky header */}
       </div>
