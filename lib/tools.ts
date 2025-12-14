@@ -2,7 +2,7 @@ import {
   Code, Key, Hash, Shield, Users, ScanSearch, FileImage, Clock,
   FileText, File, Image as ImageIcon, Zap, Merge, Download, Lock, Unlock,
   Type, TextCursor, CaseSensitive, Link as LinkIcon,
-  Instagram, Music2, MessageSquareText, ScrollText, Lightbulb, QrCode
+  Instagram, Music2, MessageSquareText, ScrollText, Lightbulb, QrCode, ScanLine
 } from "lucide-react";
 
 export type Tool = {
@@ -139,13 +139,22 @@ export const FILE_TOOLS: Tool[] = [
     href: "/file-tools/pdf-protector",
   },
   {
-    id: "pdf_unlocker",
-    icon: Unlock,
-    color: "text-amber-500",
-    bgColor: "bg-amber-500/10",
-    borderColor: "group-hover:border-amber-500/50",
-    href: "/file-tools/pdf-unlocker",
+    id: "qr_code_generator",
+    icon: QrCode,
+    color: "text-indigo-500",
+    bgColor: "bg-indigo-500/10",
+    borderColor: "group-hover:border-indigo-500/50",
+    href: "/file-tools/qr-generator",
+  },
+  {
+    id: "qr_scanner",
+    icon: ScanLine,
+    color: "text-blue-500",
+    bgColor: "bg-blue-500/10",
+    borderColor: "group-hover:border-blue-500/50",
+    href: "/file-tools/qr-scanner",
   }
+
 ];
 
 export const TEXT_SEO_TOOLS: Tool[] = [
@@ -240,14 +249,7 @@ export const SOCIAL_MEDIA_TOOLS: Tool[] = [
     borderColor: "group-hover:border-yellow-500/50",
     href: "/social-media/story-idea-generator",
   },
-  {
-    id: "qr_code_generator",
-    icon: QrCode,
-    color: "text-indigo-500",
-    bgColor: "bg-indigo-500/10",
-    borderColor: "group-hover:border-indigo-500/50",
-    href: "/social-media/qr-code-generator",
-  }
+
 ];
 
 export const ALL_TOOLS = [

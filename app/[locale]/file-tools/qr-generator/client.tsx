@@ -15,6 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { motion } from 'framer-motion';
 import { generateFileName } from '@/lib/utils';
 import { toast } from 'sonner';
+import { useTranslation, Trans } from 'react-i18next';
 
 const container = {
   hidden: { opacity: 0 },
@@ -32,6 +33,7 @@ const item = {
 };
 
 export default function QrCodeGeneratorClient() {
+  const { t } = useTranslation();
   const [content, setContent] = useState('https://snapify.cloud');
   const [size, setSize] = useState([256]);
   const [fgColor, setFgColor] = useState('#000000');
@@ -71,7 +73,14 @@ export default function QrCodeGeneratorClient() {
         canvas.width = size[0];
         canvas.height = size[0];
         if (ctx) {
-          ctx.drawImage(img, 0, 0);
+          // Fill background with white first (optional but good for transparent SVGs if needed, though usually QR has background)
+          // The QRCodeSVG component has bgColor prop, so the SVG should have a background rect.
+          // Yet, to be safe against transparent gaps:
+          ctx.fillStyle = bgColor; // Use the user-selected background color
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          // Draw image scaled to fit canvas
+          ctx.drawImage(img, 0, 0, size[0], size[0]);
           const pngFile = canvas.toDataURL('image/png');
           const link = document.createElement('a');
           link.href = pngFile;
@@ -84,7 +93,7 @@ export default function QrCodeGeneratorClient() {
 
       img.src = 'data:image/svg+xml;base64,' + btoa(svgData);
     }
-    toast.success(`Downloaded as ${format.toUpperCase()}`);
+    toast.success(t('qr.generator.config.download_success', { format: format.toUpperCase() }));
   };
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -103,12 +112,12 @@ export default function QrCodeGeneratorClient() {
 
   return (
     <ToolLayout
-      title="QR Code Generator"
-      description="Create custom QR codes instantly. Add logos, customize colors, and download in high resolution."
+      title={t('qr.generator.title')}
+      description={t('qr.generator.description')}
       icon={QrCode}
       iconBgColor="bg-linear-to-br from-indigo-500 to-purple-500"
-      backHref="/social-media"
-      backLabel="Back to Social Media Tools"
+      backHref="/file-tools"
+      backLabel={t('nav.file_tools')}
     >
       <motion.div
         variants={container}
@@ -121,28 +130,28 @@ export default function QrCodeGeneratorClient() {
           <motion.div variants={item} className="lg:col-span-2 space-y-6">
             <Card className="border-2 shadow-sm">
               <CardHeader>
-                <CardTitle className="text-xl">Configuration</CardTitle>
-                <CardDescription>Customize your QR code content and appearance</CardDescription>
+                <CardTitle className="text-xl">{t('qr.generator.config.title')}</CardTitle>
+                <CardDescription>{t('qr.generator.config.desc')}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="space-y-2">
-                  <Label>Content Type</Label>
+                  <Label>{t('qr.generator.config.content_type')}</Label>
                   <Tabs defaultValue="url" className="w-full">
                     <TabsList className="grid w-full grid-cols-2 mb-4">
                       <TabsTrigger value="url" className="flex items-center gap-2">
-                        <LinkIcon className="w-4 h-4" /> URL
+                        <LinkIcon className="w-4 h-4" /> {t('qr.generator.config.url')}
                       </TabsTrigger>
                       <TabsTrigger value="text" className="flex items-center gap-2">
-                        <Type className="w-4 h-4" /> Text
+                        <Type className="w-4 h-4" /> {t('qr.generator.config.text')}
                       </TabsTrigger>
                     </TabsList>
                     <div className="space-y-2">
-                      <Label htmlFor="content">Data</Label>
+                      <Label htmlFor="content">{t('qr.generator.config.data_label')}</Label>
                       <Input
                         id="content"
                         value={content}
                         onChange={(e) => setContent(e.target.value)}
-                        placeholder="Enter URL or text..."
+                        placeholder={t('qr.generator.config.placeholder')}
                         className="h-12 text-lg"
                       />
                     </div>
@@ -153,11 +162,11 @@ export default function QrCodeGeneratorClient() {
                   <div className="space-y-4">
                     <div className="flex items-center gap-2 mb-2">
                       <Palette className="w-4 h-4 text-primary" />
-                      <Label className="font-semibold">Colors</Label>
+                      <Label className="font-semibold">{t('qr.generator.config.colors')}</Label>
                     </div>
                     <div className="flex items-center gap-4">
                       <div className="space-y-1.5 flex-1">
-                        <Label className="text-xs text-muted-foreground">Foreground</Label>
+                        <Label className="text-xs text-muted-foreground">{t('qr.generator.config.foreground')}</Label>
                         <div className="flex gap-2">
                           <Input
                             type="color"
@@ -173,7 +182,7 @@ export default function QrCodeGeneratorClient() {
                         </div>
                       </div>
                       <div className="space-y-1.5 flex-1">
-                        <Label className="text-xs text-muted-foreground">Background</Label>
+                        <Label className="text-xs text-muted-foreground">{t('qr.generator.config.background')}</Label>
                         <div className="flex gap-2">
                           <Input
                             type="color"
@@ -194,7 +203,7 @@ export default function QrCodeGeneratorClient() {
                   <div className="space-y-4">
                     <div className="flex items-center gap-2 mb-2">
                       <ImageIcon className="w-4 h-4 text-primary" />
-                      <Label className="font-semibold">Logo</Label>
+                      <Label className="font-semibold">{t('qr.generator.config.logo')}</Label>
                     </div>
 
                     <div className="space-y-3">
@@ -205,7 +214,7 @@ export default function QrCodeGeneratorClient() {
                           className="w-full"
                         >
                           <Upload className="w-4 h-4 mr-2" />
-                          {includeImage ? "Change Logo" : "Upload Logo"}
+                          {includeImage ? t('qr.generator.config.change_logo') : t('qr.generator.config.upload_logo')}
                         </Button>
                         <Input
                           ref={fileInputRef}
@@ -232,7 +241,7 @@ export default function QrCodeGeneratorClient() {
                       {includeImage && (
                         <div className="space-y-2">
                           <div className="flex justify-between text-xs">
-                            <Label>Logo Size</Label>
+                            <Label>{t('qr.generator.config.logo_size')}</Label>
                             <span className="text-muted-foreground">{Math.round((imageSize[0] / size[0]) * 100)}%</span>
                           </div>
                           <Slider
@@ -252,7 +261,7 @@ export default function QrCodeGeneratorClient() {
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div className="space-y-3">
                       <div className="flex justify-between">
-                        <Label>Size ({size[0]}px)</Label>
+                        <Label>{t('qr.generator.config.size')} ({size[0]}px)</Label>
                       </div>
                       <Slider
                         value={size}
@@ -263,16 +272,16 @@ export default function QrCodeGeneratorClient() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Error Correction</Label>
+                      <Label>{t('qr.generator.config.error_correction')}</Label>
                       <Select value={level} onValueChange={(v: any) => setLevel(v)}>
                         <SelectTrigger>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="L">Low (7%)</SelectItem>
-                          <SelectItem value="M">Medium (15%)</SelectItem>
-                          <SelectItem value="Q">Quartile (25%)</SelectItem>
-                          <SelectItem value="H">High (30%)</SelectItem>
+                          <SelectItem value="L">{t('qr.generator.preview.levels.L')} (7%)</SelectItem>
+                          <SelectItem value="M">{t('qr.generator.preview.levels.M')} (15%)</SelectItem>
+                          <SelectItem value="Q">{t('qr.generator.preview.levels.Q')} (25%)</SelectItem>
+                          <SelectItem value="H">{t('qr.generator.preview.levels.H')} (30%)</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -286,22 +295,22 @@ export default function QrCodeGeneratorClient() {
                 <div className="bg-indigo-100 dark:bg-indigo-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Zap className="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
                 </div>
-                <h3 className="font-semibold mb-2">Instant</h3>
-                <p className="text-sm text-muted-foreground">Generated client-side in real-time</p>
+                <h3 className="font-semibold mb-2">{t('qr.generator.features.instant.title')}</h3>
+                <p className="text-sm text-muted-foreground">{t('qr.generator.features.instant.desc')}</p>
               </div>
               <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
                 <div className="bg-purple-100 dark:bg-purple-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Shield className="h-6 w-6 text-purple-600 dark:text-purple-400" />
                 </div>
-                <h3 className="font-semibold mb-2">Secure</h3>
-                <p className="text-sm text-muted-foreground">Your data never leaves your browser</p>
+                <h3 className="font-semibold mb-2">{t('qr.generator.features.secure.title')}</h3>
+                <p className="text-sm text-muted-foreground">{t('qr.generator.features.secure.desc')}</p>
               </div>
               <div className="bg-card p-6 rounded-xl border shadow-sm text-center hover:shadow-md transition-shadow">
                 <div className="bg-blue-100 dark:bg-blue-900/50 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                   <CheckCircle2 className="h-6 w-6 text-blue-600 dark:text-blue-400" />
                 </div>
-                <h3 className="font-semibold mb-2">High Quality</h3>
-                <p className="text-sm text-muted-foreground">Vector SVG and high-res PNG types</p>
+                <h3 className="font-semibold mb-2">{t('qr.generator.features.quality.title')}</h3>
+                <p className="text-sm text-muted-foreground">{t('qr.generator.features.quality.desc')}</p>
               </div>
             </div>
           </motion.div>
@@ -310,8 +319,8 @@ export default function QrCodeGeneratorClient() {
           <motion.div variants={item} className="space-y-6">
             <Card className="border-2 shadow-lg sticky top-24">
               <CardHeader>
-                <CardTitle>Preview</CardTitle>
-                <CardDescription>Live preview of your QR code</CardDescription>
+                <CardTitle>{t('qr.generator.preview.title')}</CardTitle>
+                <CardDescription>{t('qr.generator.preview.desc')}</CardDescription>
               </CardHeader>
               <CardContent className="flex flex-col items-center gap-8">
                 <div className="p-8 bg-white rounded-xl shadow-inner border border-stone-200">
@@ -339,20 +348,25 @@ export default function QrCodeGeneratorClient() {
                     className="w-full"
                   >
                     <Download className="w-4 h-4 mr-2" />
-                    SVG
+                    {t('qr.generator.config.download_svg')}
                   </Button>
                   <Button
                     onClick={() => handleDownload('png')}
                     className="w-full"
                   >
                     <Download className="w-4 h-4 mr-2" />
-                    PNG
+                    {t('qr.generator.config.download_png')}
                   </Button>
                 </div>
 
                 <div className="text-xs text-muted-foreground text-center">
-                  <p>Dimensions: {size[0]}x{size[0]}px</p>
-                  <p>Correction: {level === 'L' ? 'Low' : level === 'M' ? 'Medium' : level === 'Q' ? 'Quartile' : 'High'}</p>
+                  <p>{t('qr.generator.preview.dimensions')}: {size[0]}x{size[0]}px</p>
+                  <p>{t('qr.generator.preview.correction')}: {
+                    level === 'L' ? t('qr.generator.preview.levels.L') :
+                      level === 'M' ? t('qr.generator.preview.levels.M') :
+                        level === 'Q' ? t('qr.generator.preview.levels.Q') :
+                          t('qr.generator.preview.levels.H')
+                  }</p>
                 </div>
               </CardContent>
             </Card>
@@ -362,32 +376,32 @@ export default function QrCodeGeneratorClient() {
         <div className="grid md:grid-cols-2 gap-6">
           <FeatureCard
             features={[
-              "Real-time Generation",
-              "Custom Colors & Logos",
-              "High-Resolution Downloads",
-              "Vector SVG Support",
-              "No Traffic Limits",
-              "100% Client-Side Privacy"
+              t('qr.generator.card_features.real_time'),
+              t('qr.generator.card_features.custom'),
+              t('qr.generator.card_features.high_res'),
+              t('qr.generator.card_features.vector'),
+              t('qr.generator.card_features.no_limits'),
+              t('qr.generator.card_features.privacy')
             ]}
           />
 
           <Card className="border shadow-md bg-linear-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/30 dark:to-purple-950/30">
             <CardHeader>
-              <CardTitle className="text-lg">Pro Tips</CardTitle>
+              <CardTitle className="text-lg">{t('qr.generator.pro_tips.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="space-y-3">
                 <li className="flex items-start gap-2 text-sm text-muted-foreground">
                   <div className="w-1.5 h-1.5 bg-indigo-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>Use <strong>High</strong> error correction when adding a logo</span>
+                  <span><Trans i18nKey="qr.generator.pro_tips.tip1" components={{ strong: <strong /> }} /></span>
                 </li>
                 <li className="flex items-start gap-2 text-sm text-muted-foreground">
                   <div className="w-1.5 h-1.5 bg-indigo-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>Ensure good contrast between foreground and background</span>
+                  <span>{t('qr.generator.pro_tips.tip2')}</span>
                 </li>
                 <li className="flex items-start gap-2 text-sm text-muted-foreground">
                   <div className="w-1.5 h-1.5 bg-indigo-500 rounded-full mt-1.5 shrink-0"></div>
-                  <span>Test your QR code with a phone before printing</span>
+                  <span>{t('qr.generator.pro_tips.tip3')}</span>
                 </li>
               </ul>
             </CardContent>
