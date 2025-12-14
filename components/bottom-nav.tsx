@@ -16,10 +16,16 @@ const navItems = [
 
 export function BottomNav() {
   const pathname = usePathname();
-  
+
   // Calculate activeTab directly from pathname
+  // Normalize pathname to remove locale if present (e.g. /en/file-tools -> /file-tools)
+  const normalizedPath = pathname.replace(/^\/[a-z]{2}(\/|$)/, '/');
+
   // If not found (e.g. root page "/"), default to 0 to keep UI consistent
-  const foundIndex = navItems.findIndex((item) => pathname.startsWith(item.href));
+  const foundIndex = navItems.findIndex((item) => {
+    if (item.href === '/' && normalizedPath !== '/') return false;
+    return normalizedPath.startsWith(item.href);
+  });
   const activeTab = foundIndex === -1 ? 0 : foundIndex;
 
   return (
@@ -28,7 +34,7 @@ export function BottomNav() {
       <div className="relative h-16 w-full bg-transparent filter drop-shadow-[0_-5px_10px_rgba(0,0,0,0.05)]">
         {/* Animated Background SVG */}
         <div className="absolute inset-0 w-full h-full">
-           <BackgroundCurve activeTab={activeTab} totalTabs={navItems.length} />
+          <BackgroundCurve activeTab={activeTab} totalTabs={navItems.length} />
         </div>
 
         {/* Navigation Items */}
@@ -44,35 +50,35 @@ export function BottomNav() {
                 className="flex flex-1 flex-col items-center justify-end h-full z-20 group outline-none"
               >
                 <div className="relative flex flex-col items-center justify-center w-full pb-3">
-                  
+
                   {/* Floating Circle for Active Icon */}
                   {isActive && (
                     <motion.div
-                        layoutId="floating-circle"
-                        className="absolute -top-6 w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center shadow-md ring-4 ring-transparent"
-                        initial={false}
-                        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                      layoutId="floating-circle"
+                      className="absolute -top-6 w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center shadow-md ring-4 ring-transparent"
+                      initial={false}
+                      transition={{ type: "spring", stiffness: 300, damping: 30 }}
                     >
-                         <Icon size={20} className="text-white" />
+                      <Icon size={20} className="text-white" />
                     </motion.div>
                   )}
 
                   {/* Icon for Inactive State */}
                   <div className={cn(
                     "flex flex-col items-center transition-all duration-300",
-                     isActive ? "opacity-0 translate-y-10" : "opacity-100"
+                    isActive ? "opacity-0 translate-y-10" : "opacity-100"
                   )}>
                     <Icon size={20} className="text-foreground group-hover:text-purple-600 transition-colors" />
                   </div>
 
                   {/* Label */}
                   <span className={cn(
-                      "text-[10px] font-medium mt-1 transition-all duration-300",
-                      isActive ? "text-purple-600 translate-y-1 opacity-100" : "text-foreground opacity-100"
+                    "text-[10px] font-medium mt-1 transition-all duration-300",
+                    isActive ? "text-purple-600 translate-y-1 opacity-100" : "text-foreground opacity-100"
                   )}>
                     {item.name}
                   </span>
-                  
+
                 </div>
               </Link>
             );
@@ -87,10 +93,10 @@ function BackgroundCurve({ activeTab, totalTabs }: { activeTab: number; totalTab
   const width = 400; // Normalized width
   const height = 64;
   const tabWidth = width / totalTabs;
-  
+
   // Center X of the active tab
-  const cX = (activeTab * tabWidth) + (tabWidth / 2); 
-  
+  const cX = (activeTab * tabWidth) + (tabWidth / 2);
+
   // Cubic bezier approximation for organic yet precise notch
   const d = `
       M 0 0
@@ -105,19 +111,19 @@ function BackgroundCurve({ activeTab, totalTabs }: { activeTab: number; totalTab
   `;
 
   return (
-    <svg 
-      viewBox={`0 0 ${width} ${height}`} 
-      preserveAspectRatio="none" 
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      preserveAspectRatio="none"
       className="w-full h-full drop-shadow-sm"
     >
-        <motion.path 
-            d={d}
-            className="fill-white dark:fill-gray-800 stroke-border"
-            strokeWidth="1"
-            initial={false}
-            animate={{ d }}
-            transition={{ type: "spring", stiffness: 350, damping: 30 }}
-        />
+      <motion.path
+        d={d}
+        className="fill-white dark:fill-gray-800 stroke-border"
+        strokeWidth="1"
+        initial={false}
+        animate={{ d }}
+        transition={{ type: "spring", stiffness: 350, damping: 30 }}
+      />
     </svg>
   );
 }

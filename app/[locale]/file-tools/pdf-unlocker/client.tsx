@@ -9,8 +9,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
-// import { TurnstileWidget } from '@/components/ui/turnstile-widget';
-import { PDFDocument } from 'pdf-lib';
 import { saveAs } from 'file-saver';
 import { format } from 'date-fns';
 
@@ -55,27 +53,26 @@ export default function PdfUnlockerClient() {
 
     setIsUnlocking(true);
     try {
+      toast.loading('Unlocking PDF...');
+      const pdfjsLib = await import('pdfjs-dist');
+
+      if (!pdfjsLib.GlobalWorkerOptions.workerSrc) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
+      }
+
       const arrayBuffer = await file.arrayBuffer();
 
-      // Load the PDF with the provided password
-      // If the file is encrypted, pdf-lib needs the password to load it.
-      // Once loaded, it is effectively "unlocked" in memory.
-      type LoadOpts = Parameters<typeof PDFDocument.load>[1];
-      const loadOptions: LoadOpts & { password?: string } = {
-        password: password,
-        ignoreEncryption: false
-      };
+      const loadingTask = pdfjsLib.getDocument({
+        data: arrayBuffer,
+        password: password
+      });
 
-      const pdfDoc = await PDFDocument.load(arrayBuffer, loadOptions);
+      const pdfProxy = await loadingTask.promise;
 
-      // Saving the document creates a new, unencrypted PDF by default 
-      // unless we explicitly call encrypt() on it (which we won't).
-      const decryptedBytes = await pdfDoc.save();
+      const data = await (pdfProxy as any).saveDocument();
 
-      const blob = new Blob([decryptedBytes as unknown as BlobPart], { type: 'application/pdf' });
+      const blob = new Blob([data], { type: 'application/pdf' });
       const filename = file.name.replace(/\.pdf$/i, '') + '_unlocked.pdf';
-
-      saveAs(blob, filename);
 
       setResult({
         blob,
@@ -85,15 +82,20 @@ export default function PdfUnlockerClient() {
         timestamp: new Date()
       });
 
+      toast.dismiss();
       toast.success('PDF unlocked and downloaded successfully!');
 
     } catch (err: unknown) {
+      console.error('Unlock failed:', err);
+      toast.dismiss();
+
       const error = err as Error;
-      console.error('Unlock failed:', error);
       if (error.message && error.message.includes('Password')) {
-        toast.error('Incorrect password or failed to decrypt.');
+        toast.error('Incorrect password. Please try again.');
+      } else if (error.name === 'PasswordException') {
+        toast.error('Password required or incorrect.');
       } else {
-        toast.error('Failed to unlock PDF. The file might be corrupted or using an unsupported encryption.');
+        toast.error('Failed to unlock PDF. The file might be corrupted.');
       }
     } finally {
       setIsUnlocking(false);

@@ -8,9 +8,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
-// import { TurnstileWidget } from '@/components/ui/turnstile-widget';
-// import { usePdfProtect } from '@/hooks/file-tools/use-pdf-protect';
-// import { useFileDownloader } from '@/hooks/use-file-downloader';
 import { encryptPDF } from '@pdfsmaller/pdf-encrypt-lite';
 import { saveAs } from 'file-saver';
 import { format } from 'date-fns';
@@ -67,8 +64,6 @@ export default function PdfProtectorClient() {
 
       const blob = new Blob([encryptedBytes as unknown as BlobPart], { type: 'application/pdf' });
       const filename = file.name.replace(/\.pdf$/i, '') + '_protected.pdf';
-
-      saveAs(blob, filename);
 
       setResult({
         blob,

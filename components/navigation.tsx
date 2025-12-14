@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -19,9 +20,10 @@ interface NavItemProps {
   className?: string;
   onClick?: () => void;
   disabled?: boolean;
+  isActive?: boolean;
 }
 
-function NavItem({ name, href, icon, className = "", onClick, disabled }: NavItemProps) {
+function NavItem({ name, href, icon, className = "", onClick, disabled, isActive }: NavItemProps) {
   const IconComponent = lucideIcons[
     icon as keyof typeof lucideIcons
   ] as React.ElementType;
@@ -40,7 +42,9 @@ function NavItem({ name, href, icon, className = "", onClick, disabled }: NavIte
         rounded-md
         ${disabled
           ? "text-muted-foreground/50 cursor-not-allowed hover:bg-transparent"
-          : "hover:text-foreground/80 text-foreground/60 hover:bg-accent/50"
+          : isActive
+            ? "text-foreground bg-accent"
+            : "hover:text-foreground/80 text-foreground/60 hover:bg-accent/50"
         }
         ${className}
       `.trim()}
@@ -63,13 +67,22 @@ function NavItem({ name, href, icon, className = "", onClick, disabled }: NavIte
 function MobileMenu({
   isOpen,
   onClose,
-  navItems
+  navItems,
+  pathname
 }: {
   isOpen: boolean;
   onClose: () => void;
   navItems: any[];
+  pathname: string;
 }) {
   if (!isOpen) return null;
+
+  const isItemActive = (href: string) => {
+    // Normalisasi pathname: hapus prefix locale (misal /en, /id)
+    // Regex: ^/[a-z]{2} diikuti oleh / atau end of string
+    const normalizedPath = pathname.replace(/^\/[a-z]{2}(\/|$)/, '/');
+    return normalizedPath === href || pathname.startsWith(href) || normalizedPath.startsWith(href);
+  };
 
   return (
     <div className="absolute top-14 left-0 w-full border-b border-border/40 bg-background/95 dark:bg-zinc-900 backdrop-blur supports-backdrop-filter:bg-background/60 md:hidden">
@@ -84,6 +97,7 @@ function MobileMenu({
               icon={item.icon}
               onClick={onClose}
               className="w-full justify-start py-3"
+              isActive={isItemActive(item.href)}
             />
           ))}
         </div>
@@ -115,6 +129,7 @@ function MobileMenu({
 export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { t } = useTranslation();
+  const pathname = usePathname();
 
   const primaryNavigation = [
     { name: t("nav.file_tools"), href: "/file-tools", icon: "FileText" },
@@ -129,6 +144,15 @@ export default function Navigation() {
 
   const closeMobileMenu = () => {
     setMobileMenuOpen(false);
+  };
+
+  const isItemActive = (href: string) => {
+    // Normalisasi pathname untuk cek active state
+    // Jika path adalah /en/tool, normalized jadi /tool
+    // Jika path adalah /tool, tetep /tool
+    const normalizedPath = pathname.replace(/^\/[a-z]{2}(\/|$)/, '/');
+    if (href === '/' && normalizedPath !== '/') return false;
+    return normalizedPath.startsWith(href);
   };
 
   return (
@@ -148,6 +172,7 @@ export default function Navigation() {
               name={item.name}
               href={item.href}
               icon={item.icon}
+              isActive={isItemActive(item.href)}
             />
           ))}
 
