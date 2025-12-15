@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { formatFileSize } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
-import { TurnstileWidget } from "@/components/ui/turnstile-widget";
+
 import ToolLayout from "@/components/tool-layout";
 import { FeatureCard } from "@/components/social-media/feature-card";
 import { generateFileName } from "@/lib/utils";
@@ -35,13 +35,12 @@ export default function PdfToWordPage() {
   const { t: tCommon } = useTranslation('common');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [pdfPreview, setPdfPreview] = useState<string | null>(null);
-  const [token, setToken] = useState<string>("");
+
 
   const convertMutation = usePdfToWord();
   const { saveFile } = useFileSaver();
 
   const handleConvert = (file: File) => {
-    if (!token) return;
     convertMutation.mutate({ file });
   };
 
@@ -173,14 +172,12 @@ export default function PdfToWordPage() {
                       )}
 
                       <div className="flex justify-center pt-4 flex-col items-center">
-                        <div className="mb-4">
-                          <TurnstileWidget onVerify={setToken} />
-                        </div>
+
                         {!convertMutation.isSuccess ? (
                           <Button
                             size="lg"
                             onClick={() => handleConvert(selectedFile)}
-                            disabled={convertMutation.isPending || !token}
+                            disabled={convertMutation.isPending}
                             className="w-full sm:w-auto min-w-[200px] h-12 text-lg font-medium bg-linear-to-r from-blue-600 to-indigo-600 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                           >
                             {convertMutation.isPending ? (

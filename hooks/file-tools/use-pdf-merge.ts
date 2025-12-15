@@ -13,7 +13,7 @@ interface MergeResult {
 
 interface MergeVariables {
   files: File[];
-  token: string;
+
 }
 
 import { useTranslation } from "react-i18next";

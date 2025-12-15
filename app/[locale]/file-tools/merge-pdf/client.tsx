@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { usePdfMerge } from "@/hooks/file-tools/use-pdf-merge";
 import { useFileSaver } from "@/hooks/file-tools/use-file-saver";
 import { motion, AnimatePresence } from "framer-motion";
-import { TurnstileWidget } from "@/components/ui/turnstile-widget";
+
 import ToolLayout from "@/components/tool-layout";
 import { FeatureCard } from "@/components/social-media/feature-card";
 import { generateFileName } from "@/lib/utils";
@@ -32,7 +32,7 @@ export default function MergePdfPage() {
   const { t } = useTranslation('merge-pdf');
   const { t: tCommon } = useTranslation('common');
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
-  const [token, setToken] = useState<string>("");
+
 
   const mergeMutation = usePdfMerge();
   const { saveFile } = useFileSaver();
@@ -68,7 +68,7 @@ export default function MergePdfPage() {
 
   const handleMerge = () => {
     if (selectedFiles.length < 2) return;
-    mergeMutation.mutate({ files: selectedFiles, token });
+    mergeMutation.mutate({ files: selectedFiles });
   };
 
   const handleDownload = () => {
@@ -210,14 +210,12 @@ export default function MergePdfPage() {
                           {t('actions.clear_all')}
                         </Button>
                         <div className="flex-1 flex flex-col gap-4">
-                          <div className="flex justify-center">
-                            <TurnstileWidget onVerify={setToken} />
-                          </div>
+
                           {!mergeMutation.isSuccess ? (
                             <Button
                               size="lg"
                               onClick={handleMerge}
-                              disabled={selectedFiles.length < 2 || mergeMutation.isPending || !token}
+                              disabled={selectedFiles.length < 2 || mergeMutation.isPending}
                               className="flex-1 bg-linear-to-r from-red-600 to-orange-600 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                             >
                               {mergeMutation.isPending ? (

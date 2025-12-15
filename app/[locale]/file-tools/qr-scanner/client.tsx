@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import { Html5Qrcode } from 'html5-qrcode';
-import { ScanLine, Upload, Clipboard, Camera, Image as ImageIcon, Copy } from 'lucide-react';
+import { ScanLine, Upload, Clipboard, Camera, Image as ImageIcon, Copy, X } from 'lucide-react';
 import ToolLayout from '@/components/tool-layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
@@ -14,13 +14,18 @@ export default function QrScannerClient() {
   const [scanResult, setScanResult] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState('camera');
   const [isScanning, setIsScanning] = useState(false);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
 
   const html5QrCodeRef = useRef<Html5Qrcode | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     // Initialize Html5Qrcode instance
-    const qrCodeId = "reader";
+    const qrCodeId = activeTab === "camera"
+      ? "reader"
+      : activeTab === "upload"
+        ? "file-reader-dummy"
+        : "paste-reader-dummy";
     // We need to ensure the element exists before initializing
     if (document.getElementById(qrCodeId)) {
       const scanner = new Html5Qrcode(qrCodeId);
@@ -81,7 +86,14 @@ export default function QrScannerClient() {
     if (!file || !html5QrCodeRef.current) return;
 
     try {
-      const result = await html5QrCodeRef.current.scanFile(file, true);
+      // Create preview
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setImagePreview(e.target?.result as string);
+      };
+      reader.readAsDataURL(file);
+
+      const result = await html5QrCodeRef.current.scanFile(file, false);
       setScanResult(result);
       toast.success(t('upload.read_success'));
     } catch (err) {
@@ -99,7 +111,11 @@ export default function QrScannerClient() {
           const blob = await item.getType(item.types.find(type => type.startsWith('image/'))!);
           const file = new File([blob], "pasted-image.png", { type: blob.type });
 
-          const result = await html5QrCodeRef.current.scanFile(file, true);
+          // Create preview
+          const previewUrl = URL.createObjectURL(blob);
+          setImagePreview(previewUrl);
+
+          const result = await html5QrCodeRef.current.scanFile(file, false);
           setScanResult(result);
           toast.success(t('paste.success'));
           return;
@@ -112,6 +128,19 @@ export default function QrScannerClient() {
       console.error(err);
     }
   };
+
+  const clearPreview = () => {
+    setImagePreview(null);
+    setScanResult(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
+
+  // Reset when tab changes
+  useEffect(() => {
+    clearPreview();
+  }, [activeTab]);
 
   const copyToClipboard = () => {
     if (scanResult) {
@@ -163,8 +192,8 @@ export default function QrScannerClient() {
 
                 <TabsContent value="upload" className="space-y-4">
                   <div
-                    className="min-h-[300px] border-2 border-dashed rounded-xl flex flex-col items-center justify-center p-8 bg-muted/20 hover:bg-muted/30 transition-colors cursor-pointer"
-                    onClick={() => fileInputRef.current?.click()}
+                    className="min-h-[300px] border-2 border-dashed rounded-xl flex flex-col items-center justify-center p-8 bg-muted/20 hover:bg-muted/30 transition-colors cursor-pointer relative"
+                    onClick={() => !imagePreview && fileInputRef.current?.click()}
                   >
                     <input
                       type="file"
@@ -172,10 +201,36 @@ export default function QrScannerClient() {
                       className="hidden"
                       accept="image/*"
                       onChange={handleFileUpload}
+                      onClick={(e) => e.stopPropagation()}
                     />
-                    <ImageIcon className="w-16 h-16 text-muted-foreground mb-4 opacity-50" />
-                    <h3 className="text-lg font-semibold">{t('upload.click')}</h3>
-                    <p className="text-muted-foreground text-sm">{t('upload.supports')}</p>
+
+                    {imagePreview ? (
+                      <div className="relative w-full max-w-sm">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={imagePreview}
+                          alt="Uploaded QR Code"
+                          className="w-full h-auto rounded-lg shadow-md"
+                        />
+                        <Button
+                          size="icon"
+                          variant="destructive"
+                          className="absolute -top-3 -right-3 shadow-lg rounded-full"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            clearPreview();
+                          }}
+                        >
+                          <X className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    ) : (
+                      <>
+                        <ImageIcon className="w-16 h-16 text-muted-foreground mb-4 opacity-50" />
+                        <h3 className="text-lg font-semibold">{t('upload.click')}</h3>
+                        <p className="text-muted-foreground text-sm">{t('upload.supports')}</p>
+                      </>
+                    )}
 
                     {/* Hidden div for library logic reuse if needed, though we use scanFile API */}
                     <div id="file-reader-dummy" className="hidden"></div>
@@ -183,14 +238,36 @@ export default function QrScannerClient() {
                 </TabsContent>
 
                 <TabsContent value="paste" className="space-y-4">
-                  <div className="min-h-[300px] border-2 border-dashed rounded-xl flex flex-col items-center justify-center p-8 bg-muted/20">
+                  <div className="min-h-[300px] border-2 border-dashed rounded-xl flex flex-col items-center justify-center p-8 bg-muted/20 relative">
                     <div id="paste-reader-dummy" className="hidden"></div>
-                    <Clipboard className="w-16 h-16 text-muted-foreground mb-4 opacity-50" />
-                    <h3 className="text-lg font-semibold mb-2">{t('paste.title')}</h3>
-                    <p className="text-muted-foreground text-sm mb-6 max-w-xs text-center">
-                      {t('paste.instruction')}
-                    </p>
-                    <Button size="lg" onClick={handlePaste}>{t('paste.button')}</Button>
+
+                    {imagePreview ? (
+                      <div className="relative w-full max-w-sm">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={imagePreview}
+                          alt="Pasted QR Code"
+                          className="w-full h-auto rounded-lg shadow-md"
+                        />
+                        <Button
+                          size="icon"
+                          variant="destructive"
+                          className="absolute -top-3 -right-3 shadow-lg rounded-full"
+                          onClick={clearPreview}
+                        >
+                          <X className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    ) : (
+                      <>
+                        <Clipboard className="w-16 h-16 text-muted-foreground mb-4 opacity-50" />
+                        <h3 className="text-lg font-semibold mb-2">{t('paste.title')}</h3>
+                        <p className="text-muted-foreground text-sm mb-6 max-w-xs text-center">
+                          {t('paste.instruction')}
+                        </p>
+                        <Button size="lg" onClick={handlePaste}>{t('paste.button')}</Button>
+                      </>
+                    )}
                   </div>
                 </TabsContent>
               </Tabs>

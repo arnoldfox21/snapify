@@ -14,7 +14,7 @@ import { generateFileName } from "@/lib/utils";
 import { usePdfCompression } from "@/hooks/file-tools/use-pdf-compression";
 import { useFileSaver } from "@/hooks/file-tools/use-file-saver";
 import { motion, AnimatePresence } from "framer-motion";
-import { TurnstileWidget } from "@/components/ui/turnstile-widget";
+
 import { useTranslation } from "react-i18next";
 
 const container = {
@@ -37,7 +37,7 @@ export default function CompressPdfPage() {
   const { t: tCommon } = useTranslation('common');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [compressionLevel, setCompressionLevel] = useState("medium");
-  const [token, setToken] = useState<string>("");
+
 
   const compressMutation = usePdfCompression();
   const { saveFile } = useFileSaver();
@@ -52,7 +52,7 @@ export default function CompressPdfPage() {
 
   const handleCompress = () => {
     if (!selectedFile) return;
-    compressMutation.mutate({ file: selectedFile, quality: compressionLevel, token });
+    compressMutation.mutate({ file: selectedFile, quality: compressionLevel });
   };
 
   const handleDownload = () => {
@@ -188,16 +188,14 @@ export default function CompressPdfPage() {
                         </div>
                       </div>
 
-                      <div className="flex justify-center my-4">
-                        <TurnstileWidget onVerify={setToken} />
-                      </div>
+
 
                       <div className="flex items-end">
                         {!compressMutation.data ? (
                           <Button
                             size="lg"
                             onClick={handleCompress}
-                            disabled={compressMutation.isPending || !token}
+                            disabled={compressMutation.isPending}
                             className="w-full h-12 text-lg font-medium bg-linear-to-r from-blue-600 to-cyan-600 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                           >
                             {compressMutation.isPending ? (

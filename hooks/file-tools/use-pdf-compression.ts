@@ -15,7 +15,7 @@ interface CompressionResult {
 interface CompressionVariables {
   file: File;
   quality: string;
-  token: string;
+
 }
 
 import { useTranslation } from "react-i18next";
