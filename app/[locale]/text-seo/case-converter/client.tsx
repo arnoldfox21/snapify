@@ -133,7 +133,7 @@ export default function CaseConverterPage() {
                 <SelectContent>
                   {caseTypes.map((caseType) => (
                     <SelectItem key={caseType.value} value={caseType.value}>
-                      <div>
+                      <div className="py-2">
                         <div className="font-medium">{caseType.label}</div>
                         <div className="text-xs text-gray-500">{caseType.description}</div>
                       </div>

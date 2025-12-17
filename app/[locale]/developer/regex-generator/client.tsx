@@ -3,17 +3,18 @@
 import { useState } from "react";
 import ToolLayout from "@/components/tool-layout";
 import { FeatureCard } from "@/components/social-media/feature-card";
-import { ArrowLeft, Wand2, Copy, Check, X, Play, Terminal, BookOpen, AlertCircle, Loader2 } from "lucide-react";
+import { Wand2, Copy, Check, X, Play, Loader2, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { TURNSFILE_API_KEY } from "@/lib/constants";
+import { useRegexGenerator } from "@/hooks/developer/use-regex-generator";
 
 export default function RegexGeneratorPage() {
   const { t } = useTranslation('regex-generator');
@@ -23,42 +24,38 @@ export default function RegexGeneratorPage() {
   const [explanation, setExplanation] = useState("");
   const [testString, setTestString] = useState("");
   const [isMatch, setIsMatch] = useState<boolean | null>(null);
-  const [loading, setLoading] = useState(false);
   const [token, setToken] = useState<string>("");
+  const [targetLanguage, setTargetLanguage] = useState("javascript");
+  const [explanationLanguage, setExplanationLanguage] = useState("english");
 
-  const handleGenerate = async () => {
-    if (!description.trim() || !token) return;
+  const getDisabledState = () => {
+    if (!description.trim()) return true;
+    if (isPending) return true;
+    if (TURNSFILE_API_KEY && !token) return true;
+    return false;
+  };
 
-    setLoading(true);
+  const { mutate, isPending } = useRegexGenerator();
+
+  const handleGenerate = () => {
+    if (!description.trim()) return;
+
     setRegex("");
     setExplanation("");
 
-    try {
-      const response = await fetch('/api/developer/generate-regex', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          description,
-          token
-        }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || t('error.generation_failed'));
+    mutate({
+      description,
+      targetLanguage,
+      explanationLanguage,
+      token
+    }, {
+      onSuccess: (data) => {
+        if (data) {
+          setRegex(data.regex);
+          setExplanation(data.explanation);
+        }
       }
-
-      setRegex(data.regex);
-      setExplanation(data.explanation);
-    } catch (error) {
-      console.error('Generation error:', error);
-      toast.error(error instanceof Error ? error.message : t('error.generation_failed'));
-    } finally {
-      setLoading(false);
-    }
+    });
   };
 
   const handleTest = () => {
@@ -69,7 +66,7 @@ export default function RegexGeneratorPage() {
 
       const re = new RegExp(cleanRegex, flags);
       setIsMatch(re.test(testString));
-    } catch (e) {
+    } catch {
       setIsMatch(false);
       toast.error(t('error.test_error'));
     }
@@ -116,20 +113,30 @@ export default function RegexGeneratorPage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label>{t('form.target_language')}</Label>
-                    <select className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
-                      <option value="javascript">JavaScript</option>
-                      <option value="python">Python</option>
-                      <option value="php">PHP</option>
-                      <option value="java">Java</option>
-                      <option value="golang">Go</option>
-                    </select>
+                    <Select value={targetLanguage} onValueChange={setTargetLanguage}>
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="javascript">JavaScript</SelectItem>
+                        <SelectItem value="python">Python</SelectItem>
+                        <SelectItem value="php">PHP</SelectItem>
+                        <SelectItem value="java">Java</SelectItem>
+                        <SelectItem value="golang">Go</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                   <div className="space-y-2">
                     <Label>{t('form.explanation_language')}</Label>
-                    <select className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
-                      <option value="english">English</option>
-                      <option value="indonesia">Bahasa Indonesia</option>
-                    </select>
+                    <Select value={explanationLanguage} onValueChange={setExplanationLanguage}>
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="english">English</SelectItem>
+                        <SelectItem value="indonesia">Bahasa Indonesia</SelectItem>
+                      </SelectContent>
+                    </Select>
                   </div>
                 </div>
 
@@ -139,10 +146,10 @@ export default function RegexGeneratorPage() {
 
                 <Button
                   onClick={handleGenerate}
-                  disabled={!description || loading || !token}
+                  disabled={getDisabledState()}
                   className="w-full bg-linear-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
                 >
-                  {loading ? (
+                  {isPending ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                       {t('form.generating')}
@@ -215,7 +222,7 @@ export default function RegexGeneratorPage() {
                     </div>
                     {isMatch !== null && (
                       <div className={`flex items-center gap-2 p-3 rounded-lg ${isMatch ? 'bg-green-50 text-green-800 dark:bg-green-900/20 dark:text-green-300'
-                          : 'bg-red-50 text-red-800 dark:bg-red-900/20 dark:text-red-300'
+                        : 'bg-red-50 text-red-800 dark:bg-red-900/20 dark:text-red-300'
                         }`}>
                         {isMatch ? (
                           <>

@@ -30,7 +30,7 @@ export function FeatureCard({ features }: FeatureCardProps) {
   };
 
   return (
-    <Card className="h-full">
+    <Card className="h-fit">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Zap className="h-5 w-5 text-yellow-500" />
