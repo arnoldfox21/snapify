@@ -23,16 +23,17 @@ interface ConvertResult {
 interface ConvertVariables {
   file: File;
   format: string;
+  quality?: number;
   token: string;
 }
 
 export function useImageConvert() {
   return useMutation<ConvertResult, Error, ConvertVariables>({
-    mutationFn: async ({ file, format, token }: ConvertVariables) => {
+    mutationFn: async ({ file, format, quality, token }: ConvertVariables) => {
       const { blob, filename } = await apiClient.uploadFileBlob(
         API_ENDPOINTS.image.convert,
         file,
-        { format, token }
+        { format, quality: quality?.toString(), token }
       );
 
       // Create object URL

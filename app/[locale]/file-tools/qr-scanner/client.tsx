@@ -16,6 +16,9 @@ export default function QrScannerClient() {
   const [isScanning, setIsScanning] = useState(false);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
 
+  // Permanent ID for file scanning operations
+  const FILE_SCANNER_ID = "html5-qrcode-dummy-reader";
+
   const html5QrCodeRef = useRef<Html5Qrcode | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -23,9 +26,7 @@ export default function QrScannerClient() {
     // Initialize Html5Qrcode instance
     const qrCodeId = activeTab === "camera"
       ? "reader"
-      : activeTab === "upload"
-        ? "file-reader-dummy"
-        : "paste-reader-dummy";
+      : FILE_SCANNER_ID;
     // We need to ensure the element exists before initializing
     if (document.getElementById(qrCodeId)) {
       const scanner = new Html5Qrcode(qrCodeId);
@@ -138,9 +139,7 @@ export default function QrScannerClient() {
   };
 
   // Reset when tab changes
-  useEffect(() => {
-    clearPreview();
-  }, [activeTab]);
+  // Logic moved to Tabs onValueChange to avoid setState in useEffect linter error
 
   const copyToClipboard = () => {
     if (scanResult) {
@@ -162,7 +161,14 @@ export default function QrScannerClient() {
         <div className="lg:col-span-2 space-y-6">
           <Card className="border-2 shadow-sm">
             <CardContent className="p-6">
-              <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <Tabs
+                value={activeTab}
+                onValueChange={(val) => {
+                  setActiveTab(val);
+                  clearPreview();
+                }}
+                className="w-full"
+              >
                 <TabsList className="grid w-full grid-cols-3 mb-8">
                   <TabsTrigger value="camera" onClick={() => setIsScanning(false)}>
                     <Camera className="w-4 h-4 mr-2" /> {t('tabs.camera')}
@@ -232,14 +238,11 @@ export default function QrScannerClient() {
                       </>
                     )}
 
-                    {/* Hidden div for library logic reuse if needed, though we use scanFile API */}
-                    <div id="file-reader-dummy" className="hidden"></div>
                   </div>
                 </TabsContent>
 
                 <TabsContent value="paste" className="space-y-4">
                   <div className="min-h-[300px] border-2 border-dashed rounded-xl flex flex-col items-center justify-center p-8 bg-muted/20 relative">
-                    <div id="paste-reader-dummy" className="hidden"></div>
 
                     {imagePreview ? (
                       <div className="relative w-full max-w-sm">
@@ -322,6 +325,16 @@ export default function QrScannerClient() {
           </Card>
         </div>
       </div>
+
+      {/* 
+        Permanent invisible element for file scanning operations.
+        Must be always rendered (not hidden) with dimensions for Html5Qrcode to initialize. 
+        We position it off-screen.
+      */}
+      <div
+        id={FILE_SCANNER_ID}
+        style={{ position: 'absolute', top: '-10000px', left: '-10000px', width: '300px', height: '300px' }}
+      ></div>
     </ToolLayout>
   );
 }

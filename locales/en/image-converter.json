@@ -18,6 +18,12 @@
     "remove": "Remove File",
     "output_format": "Output Format"
   },
+  "controls": {
+    "quality": "Quality",
+    "quality_high": "High Quality",
+    "quality_medium": "Medium Quality",
+    "quality_low": "Low Quality"
+  },
   "actions": {
     "convert": "Convert Now",
     "converting": "Converting...",

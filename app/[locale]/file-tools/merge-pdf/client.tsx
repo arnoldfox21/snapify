@@ -234,7 +234,7 @@ export default function MergePdfPage() {
                             <Button
                               size="lg"
                               onClick={handleDownload}
-                              className="flex-1 bg-green-600 hover:bg-green-700 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
+                              className="flex-1 bg-green-600 py-2 hover:bg-green-700 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                             >
                               <Download className="mr-2 h-5 w-5" />
                               {t('actions.download')}

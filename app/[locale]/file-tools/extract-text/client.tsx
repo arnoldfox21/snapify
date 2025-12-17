@@ -13,6 +13,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import ToolLayout from "@/components/tool-layout";
 import { generateFileName } from "@/lib/utils";
+import { TURNSFILE_API_KEY } from "@/lib/constants";
 import { FeatureCard } from "@/components/social-media/feature-card";
 import { useTranslation } from "react-i18next";
 
@@ -65,6 +66,13 @@ export default function ExtractTextPage() {
         }
       }
     );
+  };
+
+  const getDisabledState = () => {
+    if (extractMutation.isPending) return true;
+    if (!token && TURNSFILE_API_KEY) return true;
+
+    return false;
   };
 
   const handleDownload = async () => {
@@ -215,7 +223,7 @@ export default function ExtractTextPage() {
                           <Button
                             size="lg"
                             onClick={handleExtract}
-                            disabled={extractMutation.isPending || !token}
+                            disabled={getDisabledState()}
                             className="w-full sm:w-auto min-w-[200px] h-12 text-lg font-medium bg-linear-to-r from-green-600 to-teal-600 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                           >
                             {extractMutation.isPending ? (

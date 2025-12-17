@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { encryptPDF } from '@pdfsmaller/pdf-encrypt-lite';
+import { PDFDocument } from 'pdf-lib';
 import { saveAs } from 'file-saver';
 import { format } from 'date-fns';
 import { useTranslation } from 'react-i18next';
@@ -53,14 +54,38 @@ export default function PdfProtectorClient() {
     setIsProtecting(true);
     try {
       const arrayBuffer = await file.arrayBuffer();
-      const existingPdfBytes = new Uint8Array(arrayBuffer);
+
+      // 1. Load with pdf-lib to set/fix metadata
+      const pdfDoc = await PDFDocument.load(arrayBuffer);
+
+      // Preserve existing metadata or set defaults
+      // This ensures the Title is correctly encoded and readable in browsers
+      const existingTitle = pdfDoc.getTitle();
+      const existingAuthor = pdfDoc.getAuthor();
+
+      if (existingTitle) {
+        pdfDoc.setTitle(existingTitle);
+      } else {
+        pdfDoc.setTitle(file.name.replace(/\.pdf$/i, ''));
+      }
+
+      if (existingAuthor) pdfDoc.setAuthor(existingAuthor);
+
+      // Set our branding
+      pdfDoc.setProducer('Snapify PDF Tools');
+      pdfDoc.setCreator('Snapify');
+      pdfDoc.setModificationDate(new Date());
+
+      // 2. Save the metadata-fixed PDF
+      const pdfBytesWithMetadata = await pdfDoc.save();
 
       // Distinct owner password logic
       const userPassword = password.trim();
       const ownerPassword = userPassword + '_owner_' + Date.now();
 
+      // 3. Encrypt the fixed PDF
       const encryptedBytes = await encryptPDF(
-        existingPdfBytes,
+        pdfBytesWithMetadata,
         userPassword,
         ownerPassword
       );

@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useImageCompress } from "@/hooks/file-tools/use-image-compress";
 import { useFileDownloader } from "@/hooks/use-file-downloader";
 import { cn, generateFileName } from "@/lib/utils";
+import { TURNSFILE_API_KEY } from "@/lib/constants";
 import ToolLayout from "@/components/tool-layout";
 import { FeatureCard } from "@/components/social-media/feature-card";
 import { useTranslation } from "react-i18next";
@@ -58,6 +59,13 @@ export default function CompressImagePage() {
       format: outputFormat,
       token
     });
+  };
+
+  const getDisabledState = () => {
+    if (compressMutation.isPending) return true;
+    if (!token && TURNSFILE_API_KEY) return true;
+
+    return false;
   };
 
   const handleDownload = async () => {
@@ -222,7 +230,7 @@ export default function CompressImagePage() {
                       size="lg"
                       className="w-full mt-4 bg-blue-600 hover:bg-blue-700"
                       onClick={handleCompress}
-                      disabled={compressMutation.isPending || !token}
+                      disabled={getDisabledState()}
                     >
                       {compressMutation.isPending ? (
                         <>

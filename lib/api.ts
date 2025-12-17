@@ -71,13 +71,19 @@ export class ApiClient {
   ): Promise<ApiResponse<T>> {
     const url = `${this.baseUrl}${endpoint}`;
 
+    const isFormData = options.body instanceof FormData;
+    const headers: Record<string, string> = {
+      ...options.headers as Record<string, string>,
+    };
+
+    if (!isFormData && !headers['Content-Type']) {
+      headers['Content-Type'] = 'application/json';
+    }
+
     try {
       const response = await fetch(url, {
         ...options,
-        headers: {
-          'Content-Type': 'application/json',
-          ...options.headers,
-        },
+        headers,
       });
 
       const data = await response.json();
@@ -195,9 +201,8 @@ export class ApiClient {
     additionalData?: Record<string, unknown>
   ): Promise<{ blob: Blob; filename?: string; headers: Headers }> {
     const formData = new FormData();
-    formData.append('file', file);
 
-    // Add additional form data
+    // Add additional form data first
     if (additionalData) {
       Object.entries(additionalData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
@@ -205,6 +210,8 @@ export class ApiClient {
         }
       });
     }
+
+    formData.append('file', file);
 
     return this.requestBlobWithHeaders(endpoint, {
       method: 'POST',
@@ -220,11 +227,8 @@ export class ApiClient {
     additionalData?: Record<string, unknown>
   ): Promise<{ blob: Blob; filename?: string; headers: Headers }> {
     const formData = new FormData();
-    files.forEach((file) => {
-      formData.append('files', file);
-    });
 
-    // Add additional form data
+    // Add additional form data first
     if (additionalData) {
       Object.entries(additionalData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
@@ -232,6 +236,10 @@ export class ApiClient {
         }
       });
     }
+
+    files.forEach((file) => {
+      formData.append('files', file);
+    });
 
     return this.requestBlobWithHeaders(endpoint, {
       method: 'POST',
@@ -273,11 +281,7 @@ export class ApiClient {
   ): Promise<ApiResponse<FileUploadResponse>> {
     const formData = new FormData();
 
-    files.forEach((file) => {
-      formData.append(`files`, file);
-    });
-
-    // Add additional form data
+    // Add additional form data first
     if (additionalData) {
       Object.entries(additionalData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
@@ -285,6 +289,10 @@ export class ApiClient {
         }
       });
     }
+
+    files.forEach((file) => {
+      formData.append(`files`, file);
+    });
 
     return this.request(endpoint, {
       method: 'POST',

@@ -7,11 +7,14 @@ import { Upload, Image as ImageIcon, Download, Loader2, RefreshCw, CheckCircle2,
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useImageConvert } from "@/hooks/file-tools/use-image-convert";
 import { useFileDownloader } from "@/hooks/use-file-downloader";
 import { motion, AnimatePresence } from "framer-motion";
 import { generateFileName } from "@/lib/utils";
+import { TURNSFILE_API_KEY } from "@/lib/constants";
 
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import { useTranslation } from "react-i18next";
@@ -45,6 +48,7 @@ export default function ImageConverterPage() {
   const { t: tCommon } = useTranslation('common');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [outputFormat, setOutputFormat] = useState("jpg");
+  const [quality, setQuality] = useState([90]);
   const [token, setToken] = useState<string>("");
 
   const convertMutation = useImageConvert();
@@ -59,7 +63,14 @@ export default function ImageConverterPage() {
 
   const handleConvert = () => {
     if (!selectedFile) return;
-    convertMutation.mutate({ file: selectedFile, format: outputFormat, token });
+    convertMutation.mutate({ file: selectedFile, format: outputFormat, quality: quality[0], token });
+  };
+
+  const getDisabledState = () => {
+    if (convertMutation.isPending) return true;
+    if (!token && TURNSFILE_API_KEY) return true;
+
+    return false;
   };
 
   const { downloadFile, isDownloading } = useFileDownloader();
@@ -198,6 +209,23 @@ export default function ImageConverterPage() {
                         </Select>
                       </div>
 
+                      <div className="space-y-3">
+                        <div className="flex justify-between">
+                          <Label>{t('controls.quality')}: {quality[0]}%</Label>
+                          <span className="text-xs text-muted-foreground">
+                            {quality[0] > 80 ? t('controls.quality_high') : quality[0] > 50 ? t('controls.quality_medium') : t('controls.quality_low')}
+                          </span>
+                        </div>
+                        <Slider
+                          value={quality}
+                          onValueChange={setQuality}
+                          min={1}
+                          max={100}
+                          step={1}
+                          className="py-2"
+                        />
+                      </div>
+
 
                       <div className="flex justify-center my-4">
                         <TurnstileWidget onVerify={setToken} />
@@ -208,7 +236,7 @@ export default function ImageConverterPage() {
                           <Button
                             size="lg"
                             onClick={handleConvert}
-                            disabled={convertMutation.isPending || !token}
+                            disabled={getDisabledState()}
                             className="w-full h-12 text-lg font-medium bg-linear-to-r from-blue-600 to-purple-600 hover:shadow-lg hover:scale-[1.02] transition-all duration-300"
                           >
                             {convertMutation.isPending ? (
