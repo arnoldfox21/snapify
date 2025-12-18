@@ -27,10 +27,8 @@ interface TikTokDownloadVariables {
 export function useTikTokDownloader(): UseMutationResult<TikTokDownloadResult, Error, TikTokDownloadVariables> {
   return useMutation({
     mutationFn: async ({ url, onProgress, token }: TikTokDownloadVariables) => {
-      // Validate URL
       const validation = validateUrl(url);
       if (!validation.isValid && !url.includes('tiktok')) {
-        // Basic fallback check if platform detection doesn't support tiktok explicitly yet
         if (!url.includes('tiktok.com')) {
           throw new Error('Invalid TikTok URL');
         }

@@ -12,7 +12,6 @@ interface FileData {
 export function useFileDownload() {
   const downloadFile = (fileData: FileData) => {
     try {
-      // Handle different data types
       let blob: Blob;
 
       if (fileData.data instanceof Blob) {
@@ -20,11 +19,9 @@ export function useFileDownload() {
       } else if (fileData.data instanceof ArrayBuffer) {
         blob = new Blob([fileData.data], { type: fileData.contentType || 'application/octet-stream' });
       } else {
-        // Handle string data (base64 or regular strings)
         blob = new Blob([fileData.data], { type: fileData.contentType || 'application/octet-stream' });
       }
 
-      // Use file-saver to download the blob
       saveAs(blob, fileData.filename);
 
       if (fileData.onSuccess) {

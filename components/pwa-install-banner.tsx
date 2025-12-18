@@ -10,7 +10,7 @@ export function PwaInstallBanner() {
   const { isInstallable, installPwa } = usePwaInstall();
   const [isVisible, setIsVisible] = useState(true);
 
-  // If not installable or user closed it, don't show
+
   if (!isInstallable || !isVisible) return null;
 
   return (

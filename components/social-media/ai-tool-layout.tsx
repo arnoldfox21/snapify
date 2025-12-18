@@ -48,8 +48,9 @@ export default function AiToolLayout({
 
   const handleGenerate = () => {
     onGenerate(token);
-    setToken(""); // Clear token
-    setTurnstileKey(prev => prev + 1); // Force reset widget
+    setToken("");
+    setTurnstileKey(prev => prev + 1);
+
   };
 
   useEffect(() => {
@@ -64,14 +65,14 @@ export default function AiToolLayout({
     toast.success("Copied to clipboard!");
   };
 
-  // Configure marked options once
-  // Use async: false to ensure synchronous return
+
   const parseMarkdown = (text: string) => {
     try {
       return marked.parse(text, { async: false, breaks: true, gfm: true }) as string;
     } catch (e) {
       console.error("Markdown parsing error:", e);
-      return text; // Fallback to raw text
+      return text;
+
     }
   };
 
@@ -181,16 +182,7 @@ export default function AiToolLayout({
         </Card>
       )}
 
-      {/* Mobile/Tablet Ad (Shown below content primarily or if needed) 
-          UnifiedToolLayout has a sidebar AdSlot, but maybe we want mobile AdSlot too? 
-          UnifiedToolLayout logic handles Sidebar. What about Mobile?
-          UnifiedToolLayout doesn't explicitly put a mobile AdSlot below content?
-          Wait, I implemented UnifiedToolLayout to ONLY have sidebar adslot.
-          Checking UnifiedToolLayout implementation... it has one AdSlot in sidebar.
-          If I want mobile ad, I might need to add it here or in UnifiedToolLayout.
-          For now, I'll add the mobile one here below main content if needed, OR just trust UnifiedToolLayout.
-          Let's stick to UnifiedToolLayout's structure for now.
-      */}
+
     </ToolLayout>
   );
 }

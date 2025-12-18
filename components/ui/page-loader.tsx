@@ -13,7 +13,7 @@ export default function PageLoader() {
         className="relative flex flex-col items-center"
       >
         <motion.div
-           animate={{
+          animate={{
             scale: [1, 1.1, 1],
             opacity: [1, 0.8, 1],
           }}
@@ -24,33 +24,33 @@ export default function PageLoader() {
           }}
           className="relative z-10"
         >
-           {/* Using the logo if available, or a fallback icon */}
-            <Image 
-              src="/images/snapify-logo.png" 
-              alt="Snapify" 
-              width={150} 
-              height={60} 
-              className="h-16 w-auto"
-              priority
-            />
+
+          <Image
+            src="/images/snapify-logo.png"
+            alt="Snapify"
+            width={150}
+            height={60}
+            className="h-16 w-auto"
+            priority
+          />
         </motion.div>
-        
+
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: "100%" }}
           transition={{ duration: 1.5, delay: 0.2 }}
           className="mt-6 h-1 w-32 rounded-full bg-linear-to-r from-blue-600 to-purple-600 opacity-20"
         >
-          <motion.div 
-             className="h-full rounded-full bg-linear-to-r from-blue-600 to-purple-600"
-             animate={{
-                x: ["-100%", "100%"]
-             }}
-             transition={{
-                repeat: Infinity,
-                duration: 1.5,
-                ease: "linear"
-             }}
+          <motion.div
+            className="h-full rounded-full bg-linear-to-r from-blue-600 to-purple-600"
+            animate={{
+              x: ["-100%", "100%"]
+            }}
+            transition={{
+              repeat: Infinity,
+              duration: 1.5,
+              ease: "linear"
+            }}
           />
         </motion.div>
 

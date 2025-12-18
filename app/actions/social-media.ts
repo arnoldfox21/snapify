@@ -25,7 +25,6 @@ export async function downloadMedia(url: string, token: string): Promise<MediaDo
       return { success: false, error: "URL is required" };
     }
 
-    // Call the backend API
     const response = await fetch(`${API_URLS.default}/api/social-media/download`, {
       method: 'POST',
       headers: {
@@ -43,26 +42,22 @@ export async function downloadMedia(url: string, token: string): Promise<MediaDo
 
     return {
       success: true,
-      url: data.url, // This is now the direct URL from the provider
+      url: data.url,
       title: data.title,
       thumbnail: data.thumbnail,
       source: "Direct",
       medias: [
         {
           url: data.url,
-          quality: "HD", // Assuming HD for now
-          extension: "mp4", // This might need better detection if possible, but backend stripped validation
-          size: data.size || 0 // Use size from backend or 0 if missing
+          quality: "HD",
+          extension: "mp4",
+          size: data.size || 0
         }
       ]
     };
 
   } catch (error: any) {
-    console.error("Download error:", error);
-
-    // Check if it's a JSON parse error, indicating HTML response
     if (error instanceof SyntaxError && error.message.includes('JSON')) {
-      console.error("Received HTML instead of JSON. Likely 404 (wrong API URL) or Cloudflare block.");
       return {
         success: false,
         error: "Server connection failed. Please check API configuration."

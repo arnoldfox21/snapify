@@ -15,7 +15,7 @@ export default function AdminHeader() {
     router.push("/admin/login");
   };
 
-  // Hide header on login page
+
   if (pathname === "/admin/login") return null;
 
   return (

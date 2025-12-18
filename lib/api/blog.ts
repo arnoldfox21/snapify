@@ -43,7 +43,6 @@ export interface BlogListResponse {
   page: number;
 }
 
-// Re-validate every 60 seconds
 const REVALIDATE_TIME = 60;
 
 export async function getBlogPost(slug: string): Promise<BlogPost | null> {
@@ -64,7 +63,6 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
     const data = await res.json();
     return data;
   } catch (error) {
-    console.error(`Error fetching blog post ${slug} from ${API_URLS.default}/api/blog/posts/${slug}:`, error);
     return null;
   }
 }
@@ -85,7 +83,6 @@ export async function getAllBlogPosts(page = 1, limit = 100, type = 'blog'): Pro
 
     return await res.json();
   } catch (error) {
-    console.error("Error fetching blog posts:", error);
     return { data: [], count: 0, totalPages: 0, page: 1 };
   }
 }
@@ -106,7 +103,6 @@ export async function getAllCategories(): Promise<Category[]> {
 
     return await res.json();
   } catch (error) {
-    console.error("Error fetching categories:", error);
     return [];
   }
 }
@@ -127,7 +123,6 @@ export async function getAllTags(): Promise<Tag[]> {
 
     return await res.json();
   } catch (error) {
-    console.error("Error fetching tags:", error);
     return [];
   }
 }

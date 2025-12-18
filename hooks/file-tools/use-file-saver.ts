@@ -11,7 +11,6 @@ interface SaveOptions {
 export function useFileSaver() {
   const saveFile = (data: string | Blob | ArrayBuffer, options: SaveOptions) => {
     try {
-      // Handle different data types
       let blob: Blob;
 
       if (data instanceof Blob) {
@@ -19,9 +18,7 @@ export function useFileSaver() {
       } else if (data instanceof ArrayBuffer) {
         blob = new Blob([data], { type: options.contentType || 'application/octet-stream' });
       } else {
-        // Handle string data (base64 or regular strings)
         if (typeof data === 'string' && data.startsWith('data:')) {
-          // Convert base64 to binary
           const byteString = atob(data.split(',')[1]);
           const mimeString = data.split(',')[0].split(':')[1].split(';')[0];
           const ab = new ArrayBuffer(byteString.length);
@@ -35,7 +32,6 @@ export function useFileSaver() {
         }
       }
 
-      // Use file-saver to download the blob
       saveAs(blob, options.filename);
 
       if (options.onSuccess) {

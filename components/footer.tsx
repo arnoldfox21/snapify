@@ -18,7 +18,8 @@ export default function Footer() {
     { label: t("nav.about"), href: "/about" },
     { label: t("nav.contact"), href: "/contact" },
     { label: t("nav.blog"), href: "/blog" },
-    { label: "News", href: "/news" }, // Added News link
+    { label: "News", href: "/news" },
+
   ];
 
   const supportLinks = [
@@ -37,7 +38,7 @@ export default function Footer() {
       <div className="container mx-auto py-12 px-6 lg:px-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
 
-          {/* Column 1: Brand & Social */}
+
           <div className="lg:col-span-1 space-y-6">
             <Link href="/" className="inline-block">
               <span className="font-bold text-2xl bg-clip-text text-transparent bg-linear-to-r from-blue-600 to-purple-600">
@@ -79,7 +80,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Products/Tools */}
+
           <div className="lg:col-span-1">
             <h3 className="font-semibold text-foreground mb-4">{t('home.tools_title')}</h3>
             <ul className="space-y-3 text-sm">
@@ -90,12 +91,12 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Company */}
+
           <div className="lg:col-span-1">
             <FooterSection title={t("nav.more")} links={companyLinks} />
           </div>
 
-          {/* Column 4: Legal & Support */}
+
           <div className="lg:col-span-1 space-y-8">
             <FooterSection title="Support" links={supportLinks} />
             <div className="space-y-3">
@@ -113,14 +114,14 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
+
         <div className="border-t border-border/40 pt-8 mt-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
             <p>
               {texts['footer_copyright'] || `© ${new Date().getFullYear()} ${siteName}. ${t('footer.rights')}`}
             </p>
             <div className="flex items-center gap-6">
-              {/* Optional: Add extra bottom links or language selector here in future */}
+
             </div>
           </div>
         </div>

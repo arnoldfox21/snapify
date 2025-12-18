@@ -1,6 +1,6 @@
 import FooterLink from "./footer-links";
 
-// Footer section component for better organization
+
 interface FooterSectionProps {
   title: string;
   links: Array<{
@@ -33,7 +33,7 @@ function FooterSection({ title, links, className = "" }: FooterSectionProps) {
   );
 }
 
-// Enhanced company links with descriptions
+
 const companyLinks = [
   {
     href: "/about",
@@ -57,7 +57,7 @@ const companyLinks = [
   },
 ];
 
-// Enhanced legal links
+
 const legalLinks = [
   {
     href: "/privacy",
@@ -81,7 +81,7 @@ const legalLinks = [
   },
 ];
 
-// Tool categories for footer
+
 const toolCategories = [
   {
     title: "File Tools",
@@ -125,7 +125,7 @@ const toolCategories = [
   }
 ];
 
-// Support links
+
 const supportLinks = [
   {
     href: "/help",

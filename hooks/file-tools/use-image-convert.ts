@@ -50,14 +50,14 @@ export function useImageConvert() {
         success: true,
         message: 'Image converted successfully',
         filename: responseFilename,
-        downloadUrl, // This is now a blob URL
+        downloadUrl,
         originalName: file.name,
         originalFormat: file.type.split('/')[1] || '',
         targetFormat: format,
         size: convertedSize,
         originalSize: originalSize,
-        convertedSize: convertedSize, // Required by interface
-        compressedSize: convertedSize, // Kept for consistency if generic interface uses it
+        convertedSize: convertedSize,
+        compressedSize: convertedSize,
         compressionRatio: compressionRatio > 0 ? compressionRatio : 0,
         dimensions: {
           original: { width: 0, height: 0 },

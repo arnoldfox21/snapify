@@ -64,7 +64,6 @@ export const aiService = {
         const cleanJson = responseData.replace(/^```(?:json)?\s*/, '').replace(/\s*```$/, '');
         return JSON.parse(cleanJson);
       } catch (e) {
-        console.error("Failed to parse JSON", e);
         return {
           pattern: "Error parsing output",
           explanation: responseData

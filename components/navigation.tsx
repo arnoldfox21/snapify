@@ -5,14 +5,14 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-// Use ES import for icons
+
 import * as lucideIcons from "lucide-react";
 import Image from "next/image";
 import { ThemeToggle } from "./theme-toggle";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./language-switcher";
 
-// Mobile navigation item component
+
 interface NavItemProps {
   name: string;
   href: string;
@@ -63,7 +63,7 @@ function NavItem({ name, href, icon, className = "", onClick, disabled, isActive
   );
 }
 
-// Mobile menu component
+
 function MobileMenu({
   isOpen,
   onClose,
@@ -78,16 +78,15 @@ function MobileMenu({
   if (!isOpen) return null;
 
   const isItemActive = (href: string) => {
-    // Normalisasi pathname: hapus prefix locale (misal /en, /id)
-    // Regex: ^/[a-z]{2} diikuti oleh / atau end of string
     const normalizedPath = pathname.replace(/^\/[a-z]{2}(\/|$)/, '/');
+
     return normalizedPath === href || pathname.startsWith(href) || normalizedPath.startsWith(href);
   };
 
   return (
     <div className="absolute top-14 left-0 w-full border-b border-border/40 bg-background/95 dark:bg-zinc-900 backdrop-blur supports-backdrop-filter:bg-background/60 md:hidden">
       <nav className="flex flex-col space-y-1 p-4">
-        {/* Primary navigation */}
+
         <div className="space-y-2 mb-4">
           {navItems.map((item) => (
             <NavItem
@@ -102,14 +101,14 @@ function MobileMenu({
           ))}
         </div>
 
-        {/* Separator */}
+
         <div className="border-t border-border/40 pt-4 mb-4">
           <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
             Company
           </h3>
         </div>
 
-        {/* Theme Toggle & Language in mobile menu */}
+
         <div className="border-t border-border/40 pt-4 space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium">Theme</span>
@@ -125,7 +124,7 @@ function MobileMenu({
   );
 }
 
-// Main header component
+
 export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { t } = useTranslation();
@@ -147,10 +146,8 @@ export default function Navigation() {
   };
 
   const isItemActive = (href: string) => {
-    // Normalisasi pathname untuk cek active state
-    // Jika path adalah /en/tool, normalized jadi /tool
-    // Jika path adalah /tool, tetep /tool
     const normalizedPath = pathname.replace(/^\/[a-z]{2}(\/|$)/, '/');
+
     if (href === '/' && normalizedPath !== '/') return false;
     return normalizedPath.startsWith(href);
   };
@@ -158,14 +155,14 @@ export default function Navigation() {
   return (
     <header className="relative lg:sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 dark:bg-gray-700 backdrop-blur supports-backdrop-filter:bg-background/60">
       <div className="container mx-auto w-full px-10 py-4 flex items-center justify-between">
-        {/* Logo - Left positioned */}
+
         <Link href="/" className="flex items-center space-x-2">
           <Image src="/images/snapify-logo.png" alt="Snapify" width={100} height={40} className="h-10 w-auto" />
         </Link>
 
-        {/* Desktop Navigation - Centered */}
+
         <nav className="hidden lg:flex items-center space-x-1 text-sm font-medium">
-          {/* Primary Navigation */}
+
           {primaryNavigation.map((item) => (
             <NavItem
               key={item.name}
@@ -176,29 +173,30 @@ export default function Navigation() {
             />
           ))}
 
-          {/* Separator */}
+
           <div className="h-6 w-px bg-border/40 mx-2"></div>
 
-          {/* Language Switcher */}
+
           <LanguageSwitcher />
 
-          {/* Theme Toggle */}
+
           <div className="ml-2">
             <ThemeToggle />
           </div>
         </nav>
 
-        {/* Mobile PWA Install & Theme Toggle - visible when desktop nav is hidden */}
+
         <div className="lg:hidden ml-auto mr-2 flex items-center gap-2">
           <ThemeToggle />
           <LanguageSwitcher />
         </div>
 
-        {/* Mobile Menu Button - HIDDEN because we use BottomNav now */}
+
         <Button
           variant="ghost"
           size="icon"
-          className="absolute right-4 hidden" // Permanently hidden for now as we use BottomNav
+          className="absolute right-4 hidden"
+
           onClick={toggleMobileMenu}
           aria-label="Toggle mobile menu"
         >
@@ -210,10 +208,8 @@ export default function Navigation() {
           )}
         </Button>
 
-        {/* Mobile Menu - kept for logic but won't be triggered */}
         <MobileMenu isOpen={mobileMenuOpen} onClose={closeMobileMenu} navItems={primaryNavigation} pathname={pathname} />
 
-        {/* BottomNav removed from here to avoid fixed position issues inside sticky header */}
       </div>
     </header>
   );

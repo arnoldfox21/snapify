@@ -21,24 +21,19 @@ export function usePdfToWord() {
 
   return useMutation<PdfToWordResult, Error, PdfToWordVariables>({
     mutationFn: async ({ file }: PdfToWordVariables) => {
-      // Dynamic import to avoid SSR/Build issues with DOMMatrix
       const pdfjsLib = await import('pdfjs-dist');
 
-      // Configure worker
       if (!pdfjsLib.GlobalWorkerOptions.workerSrc) {
         pdfjsLib.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
       }
 
-      // Read file
       const arrayBuffer = await file.arrayBuffer();
 
-      // Load PDF
       const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
       const pdf = await loadingTask.promise;
       const numPages = pdf.numPages;
       let fullText = '';
 
-      // Extract text from all pages
       for (let i = 1; i <= numPages; i++) {
         const page = await pdf.getPage(i);
         const textContent = await page.getTextContent();
@@ -50,7 +45,6 @@ export function usePdfToWord() {
 
       const wordCount = fullText.split(/\s+/).length;
 
-      // Create Word document using JSZip
       const zip = new JSZip();
 
       zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -64,7 +58,6 @@ export function usePdfToWord() {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&apos;');
-      // removed substring 10000 limit, let's keep all text if possible, or limit if performance issues. backend had limit. I'll keep it unbounded for now or match backend if memory is concern. Backend limit might have been arbitrary.
 
       zip.file('word/document.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t xml:space="preserve">${sanitizedText}</w:t></w:r></w:p></w:body></w:document>`);

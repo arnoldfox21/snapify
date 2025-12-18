@@ -23,7 +23,6 @@ export default async function initTranslations(
       )
     );
   } else {
-    // Client-side only
     i18nInstance.use(LanguageDetector);
   }
 
@@ -41,7 +40,7 @@ export default async function initTranslations(
       caches: ['cookie', 'localStorage'],
       lookupCookie: 'NEXT_LOCALE',
       lookupLocalStorage: 'i18nextLng',
-      cookieMinutes: 10080, // 7 days
+      cookieMinutes: 10080,
     }
   });
 

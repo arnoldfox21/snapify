@@ -23,7 +23,6 @@ export function usePdfMerge() {
 
   return useMutation<MergeResult, Error, MergeVariables>({
     mutationFn: async ({ files }: MergeVariables) => {
-      // Client-side merging using pdf-lib
 
       const mergedPdf = await PDFDocument.create();
 

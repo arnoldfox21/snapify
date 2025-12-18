@@ -53,8 +53,6 @@ export default function WordCounterPage() {
       const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
       const paragraphs = text.split(/\n\n+/).filter(p => p.trim().length > 0).length;
 
-      // Average reading speed: 200 words per minute
-      // Average speaking speed: 150 words per minute
       const readingTime = Math.ceil(words / 200);
       const speakingTime = Math.ceil(words / 150);
 

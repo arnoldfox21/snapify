@@ -1,7 +1,3 @@
-/**
- * Platform Detection and URL Parsing System
- * Handles URL validation, platform identification, and content type detection
- */
 
 export interface PlatformInfo {
   platform: string;
@@ -30,7 +26,6 @@ export interface DownloadOptions {
   includeThumbnail?: boolean;
 }
 
-// Platform configurations
 export const PLATFORMS: Record<string, PlatformInfo> = {
   instagram: {
     platform: 'instagram',
@@ -88,7 +83,6 @@ export const PLATFORMS: Record<string, PlatformInfo> = {
   }
 };
 
-// URL patterns for platform detection
 export const URL_PATTERNS: Record<string, RegExp[]> = {
   instagram: [
     /(?:https?:\/\/)?(?:www\.)?instagram\.com\/p\/([a-zA-Z0-9_-]+)/i,
@@ -117,44 +111,35 @@ export const URL_PATTERNS: Record<string, RegExp[]> = {
     /(?:https?:\/\/)?fb\.me\/([a-zA-Z0-9_-]+)/i
   ],
   twitter: [
-    // X/Twitter patterns will be added here
     /(?:https?:\/\/)?(?:www\.)?twitter\.com\/\w+\/status\/([a-zA-Z0-9_-]+)/i,
     /(?:https?:\/\/)?(?:www\.)?x\.com\/\w+\/status\/([a-zA-Z0-9_-]+)/i
   ],
   pinterest: [
-    // Pinterest patterns will be added here
     /(?:https?:\/\/)?(?:www\.)?pinterest\.com\/pin\/([a-zA-Z0-9_-]+)/i,
     /(?:https?:\/\/)?pin\.it\/([a-zA-Z0-9_-]+)/i
   ]
 };
 
 export const detectPlatform = (url: string): string | null => {
-  // Try to clean the link first just in case
   const cleanLine = url.trim();
 
   try {
-    // Check direct pattern matches first
-    for (const [key, config] of Object.entries(PLATFORMS)) { // Changed PLATFORM_CONFIGS to PLATFORMS
-      const patterns = URL_PATTERNS[key]; // Get patterns from URL_PATTERNS
+    for (const [key, config] of Object.entries(PLATFORMS)) {
+      const patterns = URL_PATTERNS[key];
       if (Array.isArray(patterns)) {
         if (patterns.some(pattern => pattern.test(cleanLine))) {
-          return config.platform; // Return platform ID string
+          return config.platform;
         }
       }
     }
   } catch (e: unknown) {
-    console.error("Error detecting platform", e);
   }
 
   return null;
 };
 
-/**
- * Parse and validate URL
- */
 export function parseUrl(url: string): ParsedUrl | null {
   try {
-    // Clean and validate URL
     let cleanUrl = url.trim();
     if (!cleanUrl.match(/^https?:\/\//)) {
       cleanUrl = 'https://' + cleanUrl;
@@ -167,7 +152,6 @@ export function parseUrl(url: string): ParsedUrl | null {
       return null;
     }
 
-    // Extract content type and ID
     const contentType = inferContentType(cleanUrl, platform);
     const contentId = extractContentId(cleanUrl, platform);
     const metadata = extractMetadata(cleanUrl, platform);
@@ -181,14 +165,10 @@ export function parseUrl(url: string): ParsedUrl | null {
       metadata
     };
   } catch (error) {
-    console.error('URL parsing error:', error);
     return null;
   }
 }
 
-/**
- * Infer content type from URL patterns
- */
 function inferContentType(url: string, platform: string): ParsedUrl['contentType'] {
   const patterns: Record<string, Record<string, RegExp>> = {
     instagram: {
@@ -222,9 +202,6 @@ function inferContentType(url: string, platform: string): ParsedUrl['contentType
   return 'unknown';
 }
 
-/**
- * Extract content ID from URL
- */
 function extractContentId(url: string, platform: string): string | undefined {
   const patterns = URL_PATTERNS[platform];
   if (Array.isArray(patterns)) {
@@ -238,9 +215,6 @@ function extractContentId(url: string, platform: string): string | undefined {
   return undefined;
 }
 
-/**
- * Extract additional metadata from URL
- */
 function extractMetadata(url: string, platform: string): Record<string, unknown> {
   const urlObj = new URL(url);
   const metadata: Record<string, unknown> = {
@@ -249,13 +223,11 @@ function extractMetadata(url: string, platform: string): Record<string, unknown>
     search: urlObj.search
   };
 
-  // Extract query parameters
   const params = new URLSearchParams(urlObj.search);
   for (const [key, value] of params) {
     metadata[key] = value;
   }
 
-  // Platform-specific metadata
   switch (platform) {
     case 'youtube':
       if (params.get('t')) {
@@ -275,9 +247,6 @@ function extractMetadata(url: string, platform: string): Record<string, unknown>
   return metadata;
 }
 
-/**
- * Validate URL format
- */
 export function validateUrl(url: string): { isValid: boolean; error?: string } {
   if (!url || url.trim().length === 0) {
     return { isValid: false, error: 'URL is required' };
@@ -305,23 +274,14 @@ export function validateUrl(url: string): { isValid: boolean; error?: string } {
   }
 }
 
-/**
- * Get platform info
- */
 export function getPlatformInfo(platform: string): PlatformInfo | null {
   return PLATFORMS[platform] || null;
 }
 
-/**
- * Get supported platforms list
- */
 export function getSupportedPlatforms(): PlatformInfo[] {
   return Object.values(PLATFORMS);
 }
 
-/**
- * Get download options for platform
- */
 export function getDownloadOptions(platform: string): DownloadOptions {
   const platformInfo = getPlatformInfo(platform);
   if (!platformInfo) {
@@ -337,9 +297,6 @@ export function getDownloadOptions(platform: string): DownloadOptions {
   };
 }
 
-/**
- * Generate user-friendly content description
- */
 export function generateContentDescription(parsedUrl: ParsedUrl): string {
   const { platform, contentType } = parsedUrl;
   const platformInfo = getPlatformInfo(platform);
@@ -361,9 +318,6 @@ export function generateContentDescription(parsedUrl: ParsedUrl): string {
   return `${platformInfo.displayName} ${typeLabel}`;
 }
 
-/**
- * Generate example URLs for each platform
- */
 export function generateExampleUrls(): Record<string, string[]> {
   return {
     instagram: [
@@ -395,9 +349,6 @@ export function generateExampleUrls(): Record<string, string[]> {
   };
 }
 
-/**
- * Check if URL supports specific feature
- */
 export function supportsFeature(url: string, feature: string): boolean {
   const parsedUrl = parseUrl(url);
   if (!parsedUrl) {
@@ -414,9 +365,6 @@ export function supportsFeature(url: string, feature: string): boolean {
   );
 }
 
-/**
- * Suggest optimal download options based on content type and platform
- */
 export function suggestOptimalOptions(parsedUrl: ParsedUrl): DownloadOptions {
   const { platform, contentType } = parsedUrl;
   const platformInfo = getPlatformInfo(platform);

@@ -12,14 +12,14 @@ interface BlogCardProps {
 
 export function BlogCard({ post, urlPrefix = '/blog' }: BlogCardProps) {
   const { i18n } = useTranslation();
-  const lang = i18n.language; // 'en' or 'id'
+  const lang = i18n.language;
+
 
   const title = (lang === 'id' && post.title_id) ? post.title_id : post.title;
   const excerpt = (lang === 'id' && post.excerpt_id) ? post.excerpt_id : post.excerpt;
 
-  // Also handle cases where ID content might be empty, fallback to EN is implicitly handled by passing prop? 
-  // No, if post.title_id is empty string, we should fallback.
   const displayTitle = title || post.title;
+
   const displayExcerpt = excerpt || post.excerpt;
 
   return (

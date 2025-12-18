@@ -1,7 +1,6 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import adminApi from "@/lib/admin-api";
-import { toast } from "sonner"; // Assuming sonner is installed as seen in package.json
+import { toast } from "sonner";
 
 export const useAdminConfig = () => {
   const queryClient = useQueryClient();
@@ -234,7 +233,7 @@ export const useAdminBlog = (type: 'blog' | 'news' = 'blog') => {
   };
 
   return {
-    posts: postsQuery.data?.data || [], // Handle pagination structure if needed
+    posts: postsQuery.data?.data || [],
     isLoadingPosts: postsQuery.isLoading,
     categories: categoriesQuery.data || [],
     isLoadingCategories: categoriesQuery.isLoading,
@@ -314,7 +313,6 @@ export const useAdminMessages = () => {
       return data;
     },
     onSuccess: () => {
-      // toast.success("Message status updated");
       queryClient.invalidateQueries({ queryKey: ["admin", "messages"] });
     },
     onError: (error: any) => toast.error(error.response?.data?.error || "Update failed")
@@ -488,7 +486,7 @@ export const useAdminAiProviders = () => {
     onSuccess: () => {
       toast.success("Active provider changed");
       queryClient.invalidateQueries({ queryKey: ["admin", "ai-providers"] });
-      queryClient.invalidateQueries({ queryKey: ["admin", "ai-models"] }); // Models depend on provider
+      queryClient.invalidateQueries({ queryKey: ["admin", "ai-models"] });
     },
     onError: (error: any) => {
       toast.error(error.response?.data?.error || "Failed to set active provider");

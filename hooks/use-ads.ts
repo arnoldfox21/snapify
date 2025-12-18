@@ -16,8 +16,8 @@ export const useActiveAds = () => {
       const response = await axios.get(`${API_URLS.default}/api/ads`);
       return response.data as Ad[];
     },
-    staleTime: 5 * 60 * 1000, // 5 minutes
-    gcTime: 10 * 60 * 1000,   // 10 minutes
+    staleTime: 5 * 60 * 1000,
+    gcTime: 10 * 60 * 1000,
     refetchOnWindowFocus: false,
   });
 };

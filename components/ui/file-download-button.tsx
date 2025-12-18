@@ -17,10 +17,10 @@ interface FileDownloadButtonProps {
   size?: "default" | "sm" | "lg" | "icon";
 }
 
-export function FileDownloadButton({ 
-  url, 
-  filename, 
-  label = "Download", 
+export function FileDownloadButton({
+  url,
+  filename,
+  label = "Download",
   className,
   disabled = false,
   variant = "default",
@@ -28,14 +28,14 @@ export function FileDownloadButton({
 }: FileDownloadButtonProps) {
   const { isDownloading, progress, stats, downloadFile, error } = useFileDownloader();
   const [showProgress, setShowProgress] = useState(false);
-  
-  // Derived state for completion
+
+
   const downloadComplete = showProgress && !isDownloading && !error;
 
   useEffect(() => {
     if (downloadComplete) {
-      // Hide progress modal after 1 second
       const timer = setTimeout(() => setShowProgress(false), 1000);
+
       return () => clearTimeout(timer);
     }
   }, [downloadComplete]);
@@ -47,7 +47,7 @@ export function FileDownloadButton({
     }
   };
 
-  // Helper function to format bytes
+
   const formatBytes = (bytes: number): string => {
     if (bytes === 0) return '0 B';
     const k = 1024;
@@ -58,7 +58,7 @@ export function FileDownloadButton({
 
   return (
     <>
-      <Button 
+      <Button
         onClick={handleDownload}
         disabled={disabled || isDownloading || !url}
         className={cn("relative overflow-hidden", className)}
@@ -83,7 +83,6 @@ export function FileDownloadButton({
         )}
       </Button>
 
-      {/* Portal for Fixed Progress Bar/Modal */}
       {showProgress && typeof document !== 'undefined' && createPortal(
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/20 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="bg-background border rounded-xl shadow-2xl w-full max-w-md p-6 animate-in slide-in-from-bottom-10 duration-300">
@@ -104,7 +103,7 @@ export function FileDownloadButton({
             </div>
 
             <div className="w-full bg-secondary rounded-full h-3 mb-2 overflow-hidden">
-              <div 
+              <div
                 className={cn(
                   "h-full transition-all duration-300 ease-out",
                   downloadComplete ? "bg-green-500" : error ? "bg-red-500" : "bg-primary"
@@ -121,15 +120,15 @@ export function FileDownloadButton({
                 </span>
               )}
             </div>
-            
+
             {error && (
               <p className="text-red-500 text-sm mt-2">{error || "An error occurred"}</p>
             )}
 
             {downloadComplete && (
-              <Button 
-                variant="outline" 
-                size="sm" 
+              <Button
+                variant="outline"
+                size="sm"
                 className="w-full mt-4"
                 onClick={() => setShowProgress(false)}
               >

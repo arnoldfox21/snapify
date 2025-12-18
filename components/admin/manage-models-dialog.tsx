@@ -34,7 +34,7 @@ export function ManageModelsDialog({
   const [newValue, setNewValue] = useState("");
   const [isAdding, setIsAdding] = useState(false);
 
-  // Filter models for this provider only
+
   const providerModels = models.filter(m => m.provider_id === providerId);
 
   const handleAdd = async () => {

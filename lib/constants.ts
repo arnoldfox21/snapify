@@ -1,4 +1,3 @@
-// Application constants
 export const APP_NAME = "Snapify";
 export const APP_DESCRIPTION = "Free online tools for file conversion, text processing, development, and social media";
 export const APP_VERSION = "2.0";
@@ -6,7 +5,6 @@ export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000
 export const TURNSFILE_API_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 export const USER_AGENT = 'Mozilla/5.0 (compatible; SnapifyBot/1.0)'
 
-// Navigation items
 export const PRIMARY_NAVIGATION = [
   { name: "File Tools", href: "/file-tools", icon: "FileText" },
   { name: "Text & SEO", href: "/text-seo", icon: "Hash" },
@@ -21,7 +19,6 @@ export const SECONDARY_NAVIGATION = [
   { name: "Privacy", href: "/privacy", icon: "Shield" },
 ] as const;
 
-// Social links
 export const SOCIAL_LINKS = [
   {
     name: "Twitter",
@@ -31,7 +28,6 @@ export const SOCIAL_LINKS = [
   },
 ] as const;
 
-// Footer links
 export const FOOTER_LINKS = {
   company: [
     { href: "/about", label: "About Us" },
@@ -47,20 +43,17 @@ export const FOOTER_LINKS = {
   ] as const
 } as const;
 
-// Contact information
 export const CONTACT_EMAILS = {
   general: "mailto:help@snapify.cloud",
   privacy: "mailto:help@snapify.cloud"
 } as const;
 
-// External links
 export const EXTERNAL_LINKS = {
   nextjs: "https://nextjs.org",
   tailwindcss: "https://tailwindcss.com",
   shadcn: "https://ui.shadcn.com"
 } as const;
 
-// File types and formats
 export const FILE_TYPES = {
   pdf: ".pdf",
   image: {
@@ -77,14 +70,12 @@ export const FILE_TYPES = {
   }
 } as const;
 
-// Accept attributes for file inputs
 export const ACCEPT_ATTRIBUTES = {
   pdf: "application/pdf",
   images: "image/*",
   text: ".txt,.doc,.docx,.json"
 } as const;
 
-// Default filenames
 export const DEFAULT_FILENAMES = {
   compressed: "compressed.pdf",
   merged: "merged.pdf",
@@ -94,7 +85,6 @@ export const DEFAULT_FILENAMES = {
   wordCountAnalysis: "word-count-analysis.json"
 } as const;
 
-// Social media platform URLs and patterns
 export const SOCIAL_MEDIA_PATTERNS = {
   youtube: {
     thumbnail: (videoId: string, quality: string) => `https://img.youtube.com/vi/${videoId}/${quality}.jpg`,
@@ -117,7 +107,6 @@ export const SOCIAL_MEDIA_PATTERNS = {
   }
 } as const;
 
-// API endpoints
 export const API_ENDPOINTS = {
   pdf: {
     toWord: "/api/pdf/to-word",
@@ -182,14 +171,12 @@ export const API_ENDPOINTS = {
   health: "/api/health"
 } as const;
 
-// Download filename templates
 export const DOWNLOAD_TEMPLATES = {
   pdfConverted: (originalName: string) => `${originalName.replace(/\.pdf$/i, '')}_converted.docx`,
   pdfCompressed: (originalName: string) => `${originalName.replace(/\.pdf$/i, '')}_compressed.pdf`,
   pdfMerged: () => `merged_${Date.now()}.pdf`
 } as const;
 
-// API base URLs
 export const API_URLS = {
   default: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001',
   local: 'http://localhost:3001'

@@ -23,7 +23,6 @@ export default function SitemapPage() {
       </p>
 
       <div className="grid gap-8">
-        {/* Main Pages */}
         <section>
           <h2 className="text-xl font-semibold mb-4 px-1">Pages</h2>
           <Card>
@@ -61,7 +60,6 @@ export default function SitemapPage() {
 
         <Separator />
 
-        {/* Tools Categories */}
         <section>
           <h2 className="text-xl font-semibold mb-4 px-1">Tools</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -81,10 +79,6 @@ export default function SitemapPage() {
                   <ul className="grid grid-cols-1 gap-2">
                     {category.tools.map((tool) => (
                       <li key={tool}>
-                        {/* Note: In a real app, you would mapping tool names to actual routes if available. 
-                            Since we only have category routes in constants, we just list the names here. 
-                            Ideally, TOOL_CATEGORIES should have hrefs for each tool. 
-                            For now, we link to the category page. */}
                         <Link href={category.href} className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center">
                           <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/30 mr-2"></span>
                           {tool}
@@ -100,7 +94,6 @@ export default function SitemapPage() {
 
         <Separator />
 
-        {/* Legal Pages */}
         <section>
           <h2 className="text-xl font-semibold mb-4 px-1">Legal</h2>
           <Card>

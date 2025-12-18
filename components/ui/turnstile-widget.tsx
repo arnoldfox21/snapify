@@ -3,11 +3,11 @@
 import dynamic from "next/dynamic";
 import { TURNSFILE_API_KEY } from "@/lib/constants";
 
-// Dynamically import Turnstile with SSR disabled to prevent hydration mismatch
 const Turnstile = dynamic(() => import("react-turnstile"), {
   ssr: false,
-  loading: () => <div className="w-[300px] h-[65px]" /> // Placeholder to prevent layout shift
+  loading: () => <div className="w-[300px] h-[65px]" />
 });
+
 
 interface TurnstileWidgetProps {
   onVerify: (token: string) => void;

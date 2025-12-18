@@ -25,16 +25,12 @@ export function usePdfCompression() {
 
   return useMutation<CompressionResult, Error, CompressionVariables>({
     mutationFn: async ({ file }: CompressionVariables) => {
-      // Client-side compression using pdf-lib
-      // We ignore 'quality' and 'token' as this is now client-side and pdf-lib
-      // mainly compresses by optimizing object streams.
 
       const arrayBuffer = await file.arrayBuffer();
       const originalSize = arrayBuffer.byteLength;
 
       const pdfDoc = await PDFDocument.load(arrayBuffer);
 
-      // Save with object streams enabled for compression
       const compressedBytes = await pdfDoc.save({
         useObjectStreams: true,
         updateFieldAppearances: false
@@ -43,10 +39,6 @@ export function usePdfCompression() {
       const compressedSize = compressedBytes.length;
       const compressionRatio = Math.round((1 - compressedSize / originalSize) * 100);
 
-      // If compression somehow increases size (possible for already compressed files),
-      // we might want to return the original, but usually tools return the result regardless.
-      // However, for user experience, if ratio is negative, we might want to warn or just show it.
-      // The backend implementation just returned it.
 
       const blob = new Blob([compressedBytes as unknown as BlobPart], { type: 'application/pdf' });
 

@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import * as LucideIcons from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// Define navigation items to match primary navigation
 const navItems = [
   { name: "File Tools", href: "/file-tools", icon: "FileText" },
   { name: "Text & SEO", href: "/text-seo", icon: "Hash" },
@@ -17,12 +16,11 @@ const navItems = [
 export function BottomNav() {
   const pathname = usePathname();
 
-  // Calculate activeTab directly from pathname
-  // Normalize pathname to remove locale if present (e.g. /en/file-tools -> /file-tools)
   const normalizedPath = pathname.replace(/^\/[a-z]{2}(\/|$)/, '/');
 
-  // If not found (e.g. root page "/"), default to 0 to keep UI consistent
+
   const foundIndex = navItems.findIndex((item) => {
+
     if (item.href === '/' && normalizedPath !== '/') return false;
     return normalizedPath.startsWith(item.href);
   });
@@ -30,14 +28,11 @@ export function BottomNav() {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 block lg:hidden">
-      {/* Container for the SVG and items */}
       <div className="relative h-16 w-full bg-transparent filter drop-shadow-[0_-5px_10px_rgba(0,0,0,0.05)]">
-        {/* Animated Background SVG */}
         <div className="absolute inset-0 w-full h-full">
           <BackgroundCurve activeTab={activeTab} totalTabs={navItems.length} />
         </div>
 
-        {/* Navigation Items */}
         <div className="relative flex h-full items-end pb-0">
           {navItems.map((item, index) => {
             const Icon = LucideIcons[item.icon as keyof typeof LucideIcons] as React.ElementType;
@@ -51,7 +46,6 @@ export function BottomNav() {
               >
                 <div className="relative flex flex-col items-center justify-center w-full pb-3">
 
-                  {/* Floating Circle for Active Icon */}
                   {isActive && (
                     <motion.div
                       layoutId="floating-circle"
@@ -63,7 +57,6 @@ export function BottomNav() {
                     </motion.div>
                   )}
 
-                  {/* Icon for Inactive State */}
                   <div className={cn(
                     "flex flex-col items-center transition-all duration-300",
                     isActive ? "opacity-0 translate-y-10" : "opacity-100"
@@ -71,7 +64,6 @@ export function BottomNav() {
                     <Icon size={20} className="text-foreground group-hover:text-purple-600 transition-colors" />
                   </div>
 
-                  {/* Label */}
                   <span className={cn(
                     "text-[10px] font-medium mt-1 transition-all duration-300",
                     isActive ? "text-purple-600 translate-y-1 opacity-100" : "text-foreground opacity-100"
@@ -90,14 +82,12 @@ export function BottomNav() {
 }
 
 function BackgroundCurve({ activeTab, totalTabs }: { activeTab: number; totalTabs: number }) {
-  const width = 400; // Normalized width
+  const width = 400;
   const height = 64;
   const tabWidth = width / totalTabs;
 
-  // Center X of the active tab
   const cX = (activeTab * tabWidth) + (tabWidth / 2);
 
-  // Cubic bezier approximation for organic yet precise notch
   const d = `
       M 0 0
       L ${cX - 45} 0

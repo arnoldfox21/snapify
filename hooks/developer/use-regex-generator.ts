@@ -33,16 +33,12 @@ export const useRegexGenerator = () => {
                 body: JSON.stringify(data)
             });
 
-            // Handle case where AI returns a string that might be JSON
             let responseData: BackendResponse = response.data as BackendResponse;
             if (typeof response.data === 'string') {
                 try {
-                    // Try to parse if it looks like JSON or contains markdown code blocks
                     const cleaned = response.data.replace(/```json\n|\n```|```/g, '');
                     responseData = JSON.parse(cleaned);
                 } catch (e) {
-                    console.error("Failed to parse string response", e);
-                    // Fallback if parsing fails
                     return { regex: "", explanation: response.data };
                 }
             }
@@ -53,7 +49,6 @@ export const useRegexGenerator = () => {
             };
         },
         onError: (error) => {
-            console.error('Generation error:', error);
             toast.error(error instanceof Error ? error.message : t('error.generation_failed'));
         }
     });

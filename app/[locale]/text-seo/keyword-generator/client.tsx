@@ -30,7 +30,6 @@ export default function KeywordGeneratorPage() {
   const handleGenerate = () => {
     if (!seedKeyword.trim()) return;
 
-    // Clear previous results while generating new ones
     setGeneratedKeywords([]);
 
     generateKeywords(
@@ -38,12 +37,12 @@ export default function KeywordGeneratorPage() {
       {
         onSuccess: (data) => {
           setGeneratedKeywords(data.keywords);
-          setToken(""); // Reset token after use
-          setTurnstileKey(prev => prev + 1); // Force reset widget
+          setToken("");
+          setTurnstileKey(prev => prev + 1);
         },
         onError: () => {
-          setToken(""); // Reset token on error too
-          setTurnstileKey(prev => prev + 1); // Force reset widget
+          setToken("");
+          setTurnstileKey(prev => prev + 1);
         }
       }
     );

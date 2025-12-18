@@ -31,7 +31,6 @@ export function useImageCompress() {
         { quality, format, token }
       );
 
-      // Create object URL
       const downloadUrl = URL.createObjectURL(blob);
 
       const responseFilename = filename || `compressed-image.${format === 'auto' ? file.type.split('/')[1] : format}`;
@@ -44,10 +43,10 @@ export function useImageCompress() {
         message: 'Image compressed successfully',
         filename: responseFilename,
         downloadUrl,
-        originalName: file.name, // Keep originalName from the input file
+        originalName: file.name,
         originalSize,
         compressedSize,
-        compressionRatio: compressionRatio > 0 ? compressionRatio : 0, // Ensure non-negative ratio
+        compressionRatio: compressionRatio > 0 ? compressionRatio : 0,
         format: format === 'auto' ? file.type.split('/')[1] : format
       };
     },

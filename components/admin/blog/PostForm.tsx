@@ -34,7 +34,6 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
   const { createPost, updatePost, categories, tags, isCreatingPost, isUpdatingPost, uploadImage, isUploading, generateBlogPost, generateNewsPost } = useAdminBlog(type);
   const router = useRouter();
 
-  // Unified form data state
   const [formData, setFormData] = useState({
     title: initialData?.title || "",
     title_id: initialData?.title_id || "",
@@ -51,13 +50,12 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
     meta_title_id: initialData?.meta_title_id || "",
     meta_description: initialData?.meta_description || "",
     meta_description_id: initialData?.meta_description_id || "",
-    type: type // Set default type
+    type: type
   });
   const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>, lang: 'en' | 'id') => {
     const val = e.target.value;
     setFormData(prev => {
       const updates: Partial<typeof prev> = { [lang === 'en' ? 'title' : 'title_id']: val };
-      // Only auto-generate slug from English title if slug is empty
       if (lang === 'en' && !prev.slug) {
         updates.slug = val.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
       }
@@ -76,11 +74,11 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
     });
   };
 
-  // AI Generation State
   const [showAiInput, setShowAiInput] = useState(false);
   const [aiTopic, setAiTopic] = useState("");
-  const [aiLanguage, setAiLanguage] = useState("English"); // Kept for backwards compatibility if needed, but new logic generates both
-  const [newsInput, setNewsInput] = useState(""); // For News generation
+  const [aiLanguage, setAiLanguage] = useState("English");
+  const [newsInput, setNewsInput] = useState("");
+
   const [isGenerating, setIsGenerating] = useState(false);
 
   const handleGenerateContent = async () => {
@@ -102,7 +100,7 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
       setFormData(prev => ({
         ...prev,
         title: generated.title,
-        title_id: generated.title_id || "", // Ensure we handle if backend doesn't return it yet (though it should)
+        title_id: generated.title_id || "",
         slug: generated.slug,
         excerpt: generated.excerpt,
         excerpt_id: generated.excerpt_id || "",
@@ -112,7 +110,7 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
         meta_title_id: generated.meta_title_id || "",
         meta_description: generated.meta_description,
         meta_description_id: generated.meta_description_id || "",
-        tags: [] // Optional: could try to match returned tags string array to DB tag IDs if we wanted to be fancy, but complex.
+        tags: []
       }));
 
       toast.success("Content generated successfully!");
@@ -125,7 +123,6 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
     }
   };
 
-
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -135,7 +132,6 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
     const file = e.target.files[0];
     setSelectedFile(file);
 
-    // Create preview URL
     const previewUrl = URL.createObjectURL(file);
     setFormData(prev => ({ ...prev, featured_image: previewUrl }));
   };
@@ -157,7 +153,6 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
     try {
       let imageUrl = formData.featured_image;
 
-      // If there's a new file selected, upload it first
       if (selectedFile) {
         const result = await uploadImage(selectedFile);
         imageUrl = result.url;
@@ -166,7 +161,7 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
       const finalData = {
         ...formData,
         featured_image: imageUrl,
-        type: type // Ensure type is enforced
+        type: type
       };
 
       if (initialData?.id && isCustomEdit) {
@@ -196,7 +191,6 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
       </div>
 
       <div className="grid gap-6 p-6 border rounded-lg bg-card shadow-sm">
-        {/* AI Generation Toggle */}
         <div className="flex items-center justify-between p-4 border rounded-lg bg-muted/30">
           <div className="space-y-0.5">
             <Label className="text-base flex items-center gap-2">
@@ -215,7 +209,6 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
           />
         </div>
 
-        {/* AI Input Section */}
         {showAiInput && (
           <div className="p-6 border rounded-lg bg-indigo-50/50 dark:bg-indigo-950/20 space-y-4 animate-in fade-in slide-in-from-top-4">
             {type === 'news' ? (
@@ -238,8 +231,6 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
                     placeholder="e.g. The Future of AI in Web Development"
                   />
                 </div>
-                {/* Language selection is less relevant now as we generate both, but keeping for blog specific if needed or hiding */}
-                {/* Defaulting to English but prompt asks for both now */}
               </div>
             )}
 
@@ -271,7 +262,6 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
           </TabsList>
 
           <TabsContent value="en" className="space-y-6">
-            {/* English Fields */}
             <div className="space-y-2">
               <Label htmlFor="title">Title (EN)</Label>
               <Input
@@ -302,7 +292,7 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
                 placeholder="<p>Write your content here...</p>"
               />
             </div>
-            {/* SEO Metadata EN */}
+
             <div className="border rounded-md p-4 bg-muted/20">
               <h3 className="font-semibold mb-4 text-sm uppercase tracking-wider text-muted-foreground">SEO Settings (EN)</h3>
               <div className="grid gap-4">
@@ -319,7 +309,6 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
           </TabsContent>
 
           <TabsContent value="id" className="space-y-6">
-            {/* Indonesian Fields */}
             <div className="space-y-2">
               <Label htmlFor="title_id">Title (ID)</Label>
               <Input
@@ -349,7 +338,7 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
                 placeholder="<p>Tulis konten anda di sini...</p>"
               />
             </div>
-            {/* SEO Metadata ID */}
+
             <div className="border rounded-md p-4 bg-muted/20">
               <h3 className="font-semibold mb-4 text-sm uppercase tracking-wider text-muted-foreground">SEO Settings (ID)</h3>
               <div className="grid gap-4">
@@ -366,7 +355,6 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
           </TabsContent>
         </Tabs>
 
-        {/* Universal Fields (Category, Slug, Image, Tags, Status) */}
         <div className="grid md:grid-cols-2 gap-8 pt-6 border-t">
           <div className="space-y-6">
             <div className="space-y-2">
@@ -410,7 +398,6 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
           </div>
 
           <div className="space-y-6">
-            {/* Featured Image */}
             <div className="space-y-2">
               <Label htmlFor="image">Featured Image</Label>
               <Input
@@ -444,7 +431,6 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
               )}
             </div>
 
-            {/* Tags Selection */}
             <div className="space-y-2">
               <Label>Tags</Label>
               <div className="flex flex-wrap gap-2 p-4 border rounded-md bg-background min-h-[100px]">
@@ -476,4 +462,3 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
     </form>
   );
 }
-

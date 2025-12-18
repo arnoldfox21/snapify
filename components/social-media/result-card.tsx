@@ -16,7 +16,8 @@ interface ResultCardProps {
     size?: string;
     duration?: string;
     message?: string;
-    audioUrl?: string; // For TikTok audio
+    audioUrl?: string;
+
   };
   onDownload?: () => void;
 }
@@ -26,7 +27,6 @@ export function ResultCard({ result, onDownload }: ResultCardProps) {
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-8 duration-700">
-      {/* Success Message Banner */}
       <div className="bg-green-50 border border-green-200 text-green-800 p-4 rounded-xl flex items-center gap-3 shadow-sm">
         <div className="bg-green-100 p-2 rounded-full">
           <CheckCircle className="h-5 w-5 text-green-600" />
@@ -40,7 +40,6 @@ export function ResultCard({ result, onDownload }: ResultCardProps) {
       <Card className="overflow-hidden border-2 border-primary/10 shadow-lg">
         <CardContent className="p-0">
           <div className="grid md:grid-cols-5 gap-0">
-            {/* Preview Section */}
             <div className="md:col-span-2 bg-muted/30 p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-border">
               {result.mediaType === 'video' && result.url ? (
                 <div className="w-full rounded-lg overflow-hidden shadow-md bg-black">
@@ -70,7 +69,6 @@ export function ResultCard({ result, onDownload }: ResultCardProps) {
               )}
             </div>
 
-            {/* Details Section */}
             <div className="md:col-span-3 p-6 flex flex-col justify-center">
               <div className="mb-6">
                 <h3 className="text-2xl font-bold mb-2 flex items-center gap-2">

@@ -32,16 +32,13 @@ export function useInstagramDownloader() {
   return useMutation<InstagramDownloadResult, Error, InstagramDownloadVariables>({
     mutationFn: async ({ url, onProgress, token }: InstagramDownloadVariables) => {
       try {
-        // Validate URL
         const validation = validateUrl(url);
         if (!validation.isValid) {
           throw new Error(validation.error || 'Invalid Instagram URL');
         }
 
-        // Create progress tracking
         const downloadId = `ig-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
 
-        // Initialize progress
         if (onProgress) {
           onProgress({
             id: downloadId,
@@ -59,7 +56,6 @@ export function useInstagramDownloader() {
           });
         }
 
-        // Call server action to get media info
         const { downloadMedia } = await import("@/app/actions/social-media");
         const result = await downloadMedia(url, token);
 
@@ -70,7 +66,6 @@ export function useInstagramDownloader() {
         const media = result.medias[0];
         const contentUrl = media.url;
 
-        // Update progress
         if (onProgress) {
           onProgress({
             id: downloadId,
@@ -88,7 +83,6 @@ export function useInstagramDownloader() {
           });
         }
 
-        // Update progress to completion
         if (onProgress) {
           onProgress({
             id: downloadId,
@@ -113,7 +107,6 @@ export function useInstagramDownloader() {
           });
         }
 
-        // Return success result
         return {
           success: true,
           message: `Instagram content processed successfully!`,
@@ -129,7 +122,6 @@ export function useInstagramDownloader() {
       } catch (error) {
         console.error('Instagram download error:', error);
 
-        // Update progress to error state
         if (onProgress && error instanceof Error) {
           const errorId = `ig-error-${Date.now()}`;
           onProgress({
@@ -165,7 +157,6 @@ export function useInstagramDownloader() {
     },
   });
 }
-// Helper function to format file size
 function formatFileSize(bytes: number): string {
   if (bytes === 0) return '0 Bytes';
   const k = 1024;

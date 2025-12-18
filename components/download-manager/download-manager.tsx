@@ -535,8 +535,8 @@ function DownloadManager({
                             className={cn(
                               "h-2 rounded-full transition-all duration-300",
                               download.status === 'completed' ? 'bg-green-500' :
-                              download.status === 'paused' ? 'bg-yellow-500' :
-                              'bg-blue-500'
+                                download.status === 'paused' ? 'bg-yellow-500' :
+                                  'bg-blue-500'
                             )}
                             style={{ width: `${download.progress}%` }}
                           />

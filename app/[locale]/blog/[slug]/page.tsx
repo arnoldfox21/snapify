@@ -11,10 +11,9 @@ import { Separator } from "@/components/ui/separator";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 
-export const dynamicParams = true; // Allow rendering pages not found in generateStaticParams
+export const dynamicParams = true;
 
 
-// 1. Generate Static Params for SSG
 export async function generateStaticParams() {
   try {
     const { data: posts } = await getAllBlogPosts(1, 100);
@@ -26,7 +25,6 @@ export async function generateStaticParams() {
   }
 }
 
-// 2. Generate Metadata for SEO
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { locale, slug } = await params;
   const post = await getBlogPost(slug);
@@ -60,11 +58,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-// 3. Server Component
 export default async function BlogDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
 
-  // Parallel fetching for performance
   const postData = getBlogPost(slug);
   const categoriesData = getAllCategories();
   const tagsData = getAllTags();
@@ -75,14 +71,11 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
     notFound();
   }
 
-  // Determine localized content
   const displayTitle = (locale === 'id' && post.title_id) ? post.title_id : post.title;
   const displayContent = (locale === 'id' && post.content_id) ? post.content_id : post.content;
-  // Fallback to excerpt if needed for subtitle or just ignore
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 font-sans">
-      {/* Breadcrumb Navigation */}
       <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <nav className="flex items-center text-sm text-gray-500 dark:text-gray-400">
@@ -112,9 +105,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
 
-          {/* Main Content Column */}
           <article className="lg:col-span-8">
-            {/* Header Section */}
             <header className="mb-8">
               {post.categories && (
                 <Badge variant="secondary" className="mb-4 hover:bg-secondary/80 text-primary bg-primary/10 border-none">
@@ -147,7 +138,6 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
               </div>
             </header>
 
-            {/* Featured Image */}
             {post.featured_image && (
               <figure className="relative aspect-video rounded-xl overflow-hidden mb-10 shadow-lg border border-gray-100 dark:border-gray-800">
                 <Image
@@ -160,7 +150,6 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
               </figure>
             )}
 
-            {/* Post Content */}
             <div className="bg-white dark:bg-gray-900 rounded-xl p-0 sm:p-0">
               <div
                 className="prose prose-lg dark:prose-invert max-w-none 
@@ -172,7 +161,6 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
               />
             </div>
 
-            {/* Ad Slot - Content Bottom */}
             <ClientOnly>
               <div className="mt-12">
                 <AdSlot
@@ -185,12 +173,9 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
 
           </article>
 
-          {/* Sidebar Column */}
           <aside className="lg:col-span-4 space-y-8">
-            {/* Sticky Container */}
             <div className="lg:sticky lg:top-24 space-y-8">
 
-              {/* NEW Ad Slot - Sidebar Square (1:1) */}
               <ClientOnly>
                 <div className="flex justify-center">
                   <AdSlot
@@ -201,7 +186,6 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
                 </div>
               </ClientOnly>
 
-              {/* Categories Widget */}
               <Card className="shadow-sm border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
                 <CardHeader className="pb-3 border-b border-gray-100 dark:border-gray-800">
                   <CardTitle className="flex items-center gap-2 text-lg font-bold">
@@ -226,7 +210,6 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
                 </CardContent>
               </Card>
 
-              {/* Tags Widget */}
               <Card className="shadow-sm border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
                 <CardHeader className="pb-3 border-b border-gray-100 dark:border-gray-800">
                   <CardTitle className="flex items-center gap-2 text-lg font-bold">
@@ -250,7 +233,6 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
                 </CardContent>
               </Card>
 
-              {/* Ad Slot - Sidebar Bottom (Optional) */}
               <ClientOnly>
                 <div className="flex justify-center my-4">
                   <AdSlot placementKey="square" />

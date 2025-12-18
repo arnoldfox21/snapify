@@ -1,10 +1,8 @@
-// API configuration and utilities
 import { API_ENDPOINTS, DOWNLOAD_TEMPLATES, API_URLS } from './constants';
 import { saveAs } from 'file-saver';
 
 export const API_BASE_URL = API_URLS.default || 'http://localhost:3001';
 
-// API response types
 export interface ApiResponse<T = unknown> {
   success: boolean;
   data?: T;
@@ -44,7 +42,6 @@ export interface FileUploadResponse {
   totalFiles?: number;
 }
 
-// Error handling
 export class ApiError extends Error {
   status: number;
   operationId?: string;
@@ -57,7 +54,6 @@ export class ApiError extends Error {
   }
 }
 
-// Generic API client
 export class ApiClient {
   private baseUrl: string;
 
@@ -122,7 +118,6 @@ export class ApiClient {
       });
 
       if (!response.ok) {
-        // Try to parse error as JSON even if we expected blob
         const errorData = await response.json().catch(() => ({}));
         throw new ApiError(
           errorData.error || errorData.message || 'Request failed',
@@ -133,13 +128,6 @@ export class ApiClient {
 
       const blob = await response.blob();
 
-      // Attach headers to blob (custom property) for filename extraction if needed
-      // Note: Blob is immutable, so we can't attach properties easily without a wrapper or just relying on side-channel params.
-      // But for simple consistency, we just return blob.
-      // Consumers might need headers (like Content-Disposition). 
-      // Current implementation of hooks using fetch extracts filename from headers.
-      // If we strictly return Blob, we lose headers. 
-      // We might need to return { blob, filename } or similar.
 
       return blob;
     } catch (error) {
@@ -152,7 +140,6 @@ export class ApiClient {
     }
   }
 
-  // Request that returns both Blob and Headers (needed for filename extraction)
   public async requestBlobWithHeaders(
     endpoint: string,
     options: RequestInit = {}
@@ -178,8 +165,6 @@ export class ApiClient {
 
       const blob = await response.blob();
 
-      // Extract filename
-      // Get filename from header or generate one
       const contentDisposition = response.headers.get('Content-Disposition');
       const filename = contentDisposition?.split('filename="')[1]?.split('"')[0];
 
@@ -194,7 +179,6 @@ export class ApiClient {
     }
   }
 
-  // File upload helper returning Blob
   async uploadFileBlob(
     endpoint: string,
     file: File,
@@ -220,7 +204,6 @@ export class ApiClient {
     });
   }
 
-  // Multiple files upload helper returning Blob
   async uploadFilesBlob(
     endpoint: string,
     files: File[],
@@ -248,7 +231,6 @@ export class ApiClient {
     });
   }
 
-  // File upload helper
   async uploadFile(
     endpoint: string,
     file: File,
@@ -257,7 +239,6 @@ export class ApiClient {
     const formData = new FormData();
     formData.append('file', file);
 
-    // Add additional form data
     if (additionalData) {
       Object.entries(additionalData).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
@@ -273,7 +254,6 @@ export class ApiClient {
     });
   }
 
-  // Multiple files upload helper
   async uploadFiles(
     endpoint: string,
     files: File[],
@@ -301,7 +281,6 @@ export class ApiClient {
     });
   }
 
-  // Download file helper
   async downloadFile(url: string, filename?: string): Promise<void> {
     try {
       const response = await fetch(url);
@@ -313,14 +292,12 @@ export class ApiClient {
 
       const blob = await response.blob();
 
-      // Check if blob is empty or corrupted
       if (blob.size === 0) {
         throw new Error('Downloaded file is empty or corrupted');
       }
 
       saveAs(blob, filename || 'download');
     } catch (error) {
-      // Handle specific error types
       if (error instanceof TypeError) {
         throw new ApiError('Network error: Please check your internet connection and try again');
       } else if (error instanceof Error && error.message?.includes('Failed to fetch')) {
@@ -335,10 +312,8 @@ export class ApiClient {
   }
 }
 
-// Create default API client
 const apiClient = new ApiClient();
 
-// PDF operations
 export const pdfApi = {
   convertToWord: async (file: File, token: string): Promise<{
     success: boolean;
@@ -354,7 +329,6 @@ export const pdfApi = {
         { token }
       );
 
-      // Determine filename
       const filename = responseFilename || DOWNLOAD_TEMPLATES.pdfConverted(file.name);
 
       if (blob.size === 0) {
@@ -445,7 +419,6 @@ export const pdfApi = {
 };
 
 
-// Utility functions
 export const formatFileSize = (bytes: number): string => {
   if (bytes === 0) return '0 Bytes';
   const k = 1024;

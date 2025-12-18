@@ -9,7 +9,8 @@ import Image from 'next/image';
 export interface FileUploadProps {
   accept?: string;
   multiple?: boolean;
-  maxSize?: number; // in bytes
+  maxSize?: number;
+
   maxFiles?: number;
   onUpload: (files: File[]) => void;
   onError?: (error: string) => void;
@@ -31,7 +32,8 @@ interface UploadedFile {
 export default function FileUpload({
   accept = '*/*',
   multiple = false,
-  maxSize = 50 * 1024 * 1024, // 50MB default
+  maxSize = 50 * 1024 * 1024,
+
   maxFiles = 10,
   onUpload,
   onError,
@@ -58,13 +60,13 @@ export default function FileUpload({
     const valid: File[] = [];
 
     files.forEach((file, index) => {
-      // Check file size
+
       if (file.size > maxSize) {
         errors.push(`${file.name} is too large (${formatFileSize(file.size)} > ${formatFileSize(maxSize)})`);
         return;
       }
 
-      // Check file type if accept is specified
+
       if (accept !== '*/*') {
         const acceptedTypes = accept.split(',').map(type => type.trim());
         const fileType = file.type;
@@ -90,7 +92,7 @@ export default function FileUpload({
       valid.push(file);
     });
 
-    // Check file count limit
+
     if (multiple && valid.length > maxFiles) {
       errors.push(`Maximum ${maxFiles} files allowed`);
       valid.splice(maxFiles);
@@ -106,7 +108,7 @@ export default function FileUpload({
         return;
       }
 
-      // Check if file is an image
+
       if (!file.type.startsWith('image/')) {
         resolve(undefined);
         return;
@@ -134,7 +136,7 @@ export default function FileUpload({
       return;
     }
 
-    // Create uploaded file objects with status
+
     const newUploadedFiles: UploadedFile[] = valid.map(file => ({
       file,
       id: Math.random().toString(36).substr(2, 9),
@@ -143,7 +145,7 @@ export default function FileUpload({
 
     setUploadedFiles(prev => [...prev, ...newUploadedFiles]);
 
-    // Generate previews for images
+
     for (const uploadedFile of newUploadedFiles) {
       const preview = await createPreview(uploadedFile.file);
       setUploadedFiles(prev =>
@@ -151,11 +153,11 @@ export default function FileUpload({
       );
     }
 
-    // Call onUpload callback
+
     try {
       await onUpload(valid);
 
-      // Update status to success
+
       setUploadedFiles(prev =>
         prev.map(f =>
           newUploadedFiles.find(nf => nf.id === f.id)
@@ -164,7 +166,7 @@ export default function FileUpload({
         )
       );
     } catch (error) {
-      // Update status to error
+
       setUploadedFiles(prev =>
         prev.map(f =>
           newUploadedFiles.find(nf => nf.id === f.id)
@@ -212,7 +214,7 @@ export default function FileUpload({
       processFiles(files);
     }
 
-    // Reset input
+
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
@@ -234,7 +236,7 @@ export default function FileUpload({
 
   return (
     <div className={cn("w-full space-y-4", className)}>
-      {/* Upload Area */}
+
       <div
         className={cn(
           "relative border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors",
@@ -281,7 +283,7 @@ export default function FileUpload({
         </div>
       </div>
 
-      {/* File List */}
+
       {uploadedFiles.length > 0 && (
         <div className="space-y-2">
           <div className="flex items-center justify-between">

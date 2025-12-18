@@ -36,7 +36,8 @@ export interface ProgressBarProps {
   compact?: boolean;
   className?: string;
   autoRemove?: boolean;
-  autoRemoveDelay?: number; // milliseconds
+  autoRemoveDelay?: number;
+
 }
 
 const API_BASE_URL = API_URLS.default;
@@ -60,7 +61,7 @@ export default function ProgressBar({
   const [isPolling, setIsPolling] = useState(false);
   const [shouldRemove, setShouldRemove] = useState(false);
 
-  // Fetch progress from API
+
   const fetchProgress = useCallback(async (id: string) => {
     try {
       const response = await fetch(`${API_BASE_URL}${API_ENDPOINTS.pdf.status}/${id}`);
@@ -77,7 +78,7 @@ export default function ProgressBar({
 
       setStatus(data);
 
-      // Call callbacks
+
       if (data.status === 'completed') {
         onComplete?.(data);
         setIsPolling(false);
@@ -113,11 +114,11 @@ export default function ProgressBar({
     }
   }, [onComplete, onError, onProgress, autoRemove, autoRemoveDelay]);
 
-  // Start polling when operationId is provided
+
   useEffect(() => {
     if (!operationId || isPolling) return;
 
-    // Don't poll for temporary operation IDs
+
     if (operationId.startsWith('temp-')) {
       setStatus(null);
       setShouldRemove(true);
@@ -130,7 +131,7 @@ export default function ProgressBar({
       const data = await fetchProgress(operationId!);
 
       if (data && (data.status === 'processing' || data.status === 'not_found')) {
-        // Continue polling if still processing or Not found yet
+
         const timer = setTimeout(pollProgress, 1000);
         return () => clearTimeout(timer);
       }
@@ -139,7 +140,7 @@ export default function ProgressBar({
     pollProgress();
   }, [operationId, isPolling, fetchProgress]);
 
-  // Update status when initialStatus changes
+
   useEffect(() => {
     if (initialStatus) {
       setStatus(initialStatus);
@@ -158,7 +159,7 @@ export default function ProgressBar({
     }
   }, [initialStatus, autoRemove, autoRemoveDelay]);
 
-  // Format duration
+
   const formatDuration = (ms: number): string => {
     const seconds = Math.floor(ms / 1000);
     const minutes = Math.floor(seconds / 60);
@@ -170,7 +171,7 @@ export default function ProgressBar({
     return `${remainingSeconds}s`;
   };
 
-  // Format file size
+
   const formatFileSize = (bytes: number): string => {
     if (bytes === 0) return '0 Bytes';
     const k = 1024;
@@ -179,7 +180,7 @@ export default function ProgressBar({
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
   };
 
-  // Get status color
+
   const getStatusColor = (status: ProgressStatus['status']) => {
     switch (status) {
       case 'processing':
@@ -193,7 +194,7 @@ export default function ProgressBar({
     }
   };
 
-  // Get progress bar color
+
   const getProgressColor = (status: ProgressStatus['status']) => {
     switch (status) {
       case 'processing':
@@ -207,7 +208,7 @@ export default function ProgressBar({
     }
   };
 
-  // Get status icon
+
   const getStatusIcon = (status: ProgressStatus['status']) => {
     switch (status) {
       case 'processing':
@@ -258,12 +259,12 @@ export default function ProgressBar({
     <Card className={className}>
       <CardContent className="p-4">
         <div className="flex items-start space-x-3">
-          {/* Status Icon */}
+
           <div className={cn("flex items-center justify-center w-8 h-8 rounded-full", getStatusColor(status.status))}>
             {getStatusIcon(status.status)}
           </div>
 
-          {/* Content */}
+
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between mb-2">
               <h4 className="text-sm font-medium text-gray-900 capitalize">
@@ -276,7 +277,7 @@ export default function ProgressBar({
               )}
             </div>
 
-            {/* Progress Bar */}
+
             <div className="w-full bg-gray-200 rounded-full h-2 mb-3">
               <div
                 className={cn("h-2 rounded-full transition-all duration-300", getProgressColor(status.status))}
@@ -284,12 +285,12 @@ export default function ProgressBar({
               />
             </div>
 
-            {/* Message */}
+
             <p className="text-sm text-gray-600 mb-2">
               {status.message}
             </p>
 
-            {/* Additional Info */}
+
             <div className="flex items-center justify-between text-xs text-gray-500">
               <div className="flex items-center space-x-4">
                 {showTime && status.startTime && (
@@ -309,7 +310,7 @@ export default function ProgressBar({
                 )}
               </div>
 
-              {/* Download Button */}
+
               {showDownload && status.status === 'completed' && status.downloadUrl && (
                 <Button
                   size="sm"
@@ -325,7 +326,7 @@ export default function ProgressBar({
               )}
             </div>
 
-            {/* Error Details */}
+
             {status.status === 'failed' && status.error && (
               <div className="mt-2 p-2 bg-red-50 border border-red-200 rounded text-xs text-red-700">
                 Error: {status.error}

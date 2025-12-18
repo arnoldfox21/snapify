@@ -6,7 +6,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const locales = ['en', 'id'];
   const defaultLocale = 'en';
 
-  // Base routes
   const baseRoutes = [
     "",
     "/about",
@@ -26,7 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const locale of locales) {
     const localePrefix = locale === defaultLocale ? '' : `/${locale}`;
 
-    // Add base routes for this locale
     const baseEntries = baseRoutes.map((route) => ({
       url: `${baseUrl}${localePrefix}${route}`,
       lastModified: new Date(),
@@ -34,7 +32,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: route === "" ? 1 : 0.8,
     }));
 
-    // Add tool routes for this locale
     const toolEntries = ALL_TOOLS.map((tool) => ({
       url: `${baseUrl}${localePrefix}${tool.href}`,
       lastModified: new Date(),

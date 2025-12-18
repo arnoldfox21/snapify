@@ -36,10 +36,11 @@ export function ConfigProvider({ children }: { children: ReactNode }) {
       const response = await axios.get(`${API_URLS.default}/api/config/public`);
       return response.data;
     },
-    staleTime: Infinity, // Fetch once and cache indefinitely (until reload)
-    gcTime: Infinity,    // Keep in cache
+    staleTime: Infinity,
+    gcTime: Infinity,
     refetchOnWindowFocus: false,
     refetchOnMount: false,
+
   });
 
   const value = {

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-// Footer link component for consistent styling
+
 interface FooterLinkProps {
   href: string;
   children: React.ReactNode;
