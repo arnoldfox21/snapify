@@ -58,6 +58,7 @@ export function ResultCard({ result, onDownload }: ResultCardProps) {
                     src={result.thumbnail}
                     alt="Content Thumbnail"
                     fill
+                    sizes="(max-width: 768px) 100vw, 300px"
                     className="object-cover"
                     unoptimized
                   />

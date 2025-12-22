@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { GoogleAdLandscape } from "@/components/ads/GoogleAdLandscape";
 
 export const dynamicParams = true;
 
@@ -144,6 +145,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
                   src={post.featured_image}
                   alt={displayTitle}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 800px" // Optimized for blog detail layout
                   className="object-cover transition-transform hover:scale-105 duration-700"
                   priority
                 />
@@ -163,11 +165,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
 
             <ClientOnly>
               <div className="mt-12">
-                <AdSlot
-                  placementKey="landscape"
-                  type="landscape"
-                  className="w-full bg-gray-50 dark:bg-gray-900/50 rounded-lg p-6 border border-dashed border-gray-200 dark:border-gray-800 flex justify-center"
-                />
+                <GoogleAdLandscape />
               </div>
             </ClientOnly>
 

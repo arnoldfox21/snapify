@@ -153,6 +153,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ loc
                   src={post.featured_image}
                   alt={displayTitle}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 800px"
                   className="object-cover transition-transform hover:scale-105 duration-700"
                   priority
                 />
