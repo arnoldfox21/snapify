@@ -157,7 +157,15 @@ export default function Navigation() {
       <div className="container mx-auto w-full px-10 py-4 flex items-center justify-between">
 
         <Link href="/" className="flex items-center space-x-2">
-          <Image src="/images/snapify-logo.png" alt="Snapify" width={100} height={40} className="h-10 w-auto" />
+          <Image
+            src="/images/snapify-logo.png"
+            alt="Snapify"
+            width={100}
+            height={40}
+            className="h-10 w-auto"
+            priority
+            style={{ width: 'auto', height: 'auto' }}
+          />
         </Link>
 
 

@@ -114,6 +114,7 @@ export default function Home() {
                 fill
                 className="object-contain drop-shadow-2xl"
                 priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
           </motion.div>
