@@ -48,27 +48,9 @@ export const CONTACT_EMAILS = {
   privacy: "mailto:help@snapify.cloud"
 } as const;
 
-export const EXTERNAL_LINKS = {
-  nextjs: "https://nextjs.org",
-  tailwindcss: "https://tailwindcss.com",
-  shadcn: "https://ui.shadcn.com"
-} as const;
 
-export const FILE_TYPES = {
-  pdf: ".pdf",
-  image: {
-    jpg: ".jpg",
-    png: ".png",
-    webp: ".webp",
-    gif: ".gif",
-    bmp: ".bmp"
-  },
-  text: {
-    txt: ".txt",
-    doc: ".doc",
-    json: ".json"
-  }
-} as const;
+
+
 
 export const ACCEPT_ATTRIBUTES = {
   pdf: "application/pdf",
@@ -76,64 +58,23 @@ export const ACCEPT_ATTRIBUTES = {
   text: ".txt,.doc,.docx,.json"
 } as const;
 
-export const DEFAULT_FILENAMES = {
-  compressed: "compressed.pdf",
-  merged: "merged.pdf",
-  youtubeThumbnail: (quality: string) => `youtube-thumbnail-${quality}.jpg`,
-  convertedText: (selectedCase: string) => `converted-text-${selectedCase}.txt`,
-  duplicatesRemoved: "removed-duplicates.txt",
-  wordCountAnalysis: "word-count-analysis.json"
-} as const;
 
-export const SOCIAL_MEDIA_PATTERNS = {
-  youtube: {
-    thumbnail: (videoId: string, quality: string) => `https://img.youtube.com/vi/${videoId}/${quality}.jpg`,
-    watch: (videoId: string) => `https://www.youtube.com/watch?v=${videoId}`,
-    embed: (videoId: string) => `https://www.youtube.com/embed/${videoId}`,
-    shorts: (videoId: string) => `https://www.youtube.com/shorts/${videoId}`,
-    urlPatterns: [
-      "youtube.com/watch?v=VIDEO_ID",
-      "youtu.be/VIDEO_ID",
-      "youtube.com/embed/VIDEO_ID",
-      "youtube.com/shorts/VIDEO_ID"
-    ],
-    sampleVideo: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-  },
-  tiktok: {
-    video: "https://www.tiktok.com/@username/video/...",
-  },
-  instagram: {
-    post: "https://www.instagram.com/p/..."
-  }
-} as const;
+
+
 
 export const API_ENDPOINTS = {
   pdf: {
     toWord: "/api/pdf/to-word",
     compress: "/api/pdf/compress",
     merge: "/api/pdf/merge",
-    protect: "/api/pdf/protect",
-    unlock: "/api/pdf/unlock",
     status: "/api/pdf/status"
   },
   image: {
-    convert: "/api/image/convert",
-    compress: "/api/image/compress",
-    resize: "/api/image/resize",
-    batch: "/api/image/batch"
+    convert: "/api/image/convert"
   },
-  file: {
-    info: "/api/file/info",
-    batchInfo: "/api/file/batch-info",
-    validate: "/api/file/validate"
-  },
+
   text: {
-    extract: "/api/text/extract",
-    caseConverter: "/api/text/case-converter",
-    keywordGenerator: "/api/text/keyword-generator",
-    removeDuplicates: "/api/text/remove-duplicates",
-    urlExtractor: "/api/text/url-extractor",
-    wordCounter: "/api/text/word-counter"
+    extract: "/api/text/extract"
   },
   seo: {
     caseConverter: "/api/seo/case-converter",
@@ -143,32 +84,21 @@ export const API_ENDPOINTS = {
     wordCounter: "/api/seo/word-counter"
   },
   developer: {
-    base64: "/api/developer/base64",
-    hashGenerator: "/api/developer/hash",
-    jwtDecoder: "/api/developer/jwt",
-    jsonFormatter: "/api/developer/json",
-    uuidGenerator: "/api/developer/uuid",
     regexGenerator: "/api/ai/generate-regex"
   },
-  social: {
-    instagram: "/api/social/instagram",
-    tiktok: "/api/social/tiktok",
-    youtube: "/api/social/youtube"
-  },
+
   ai: {
     generateCaption: "/api/ai/generate-caption",
     generateHashtags: "/api/ai/generate-hashtags",
-    generatePost: "/api/ai/generate-post",
-    generateBio: "/api/ai/generate-bio",
+
     generateIdeas: "/api/ai/generate-ideas",
     generateScript: "/api/ai/generate-script",
     generateComments: "/api/ai/generate-comments",
     image: {
-      generateCaption: "/api/ai/image/generate-caption",
-      generateHashtags: "/api/ai/image/generate-hashtags"
+      generateCaption: "/api/ai/image/generate-caption"
     }
   },
-  health: "/api/health"
+
 } as const;
 
 export const DOWNLOAD_TEMPLATES = {

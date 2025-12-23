@@ -174,7 +174,7 @@ export default function ExtractTextPage() {
                       <div className="absolute inset-0 flex items-center justify-center">
                         <Input
                           type="file"
-                          accept=".pdf,image/*"
+                          accept=".pdf"
                           onChange={handleFileSelect}
                           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                         />
