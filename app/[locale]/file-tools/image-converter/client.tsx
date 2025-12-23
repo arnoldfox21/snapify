@@ -14,9 +14,7 @@ import { useImageConvert } from "@/hooks/file-tools/use-image-convert";
 import { useFileDownloader } from "@/hooks/use-file-downloader";
 import { motion, AnimatePresence } from "framer-motion";
 import { generateFileName } from "@/lib/utils";
-import { TURNSFILE_API_KEY } from "@/lib/constants";
 
-import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import { useTranslation } from "react-i18next";
 
 const supportedFormats = [
@@ -49,7 +47,6 @@ export default function ImageConverterPage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [outputFormat, setOutputFormat] = useState("jpg");
   const [quality, setQuality] = useState([90]);
-  const [token, setToken] = useState<string>("");
 
   const convertMutation = useImageConvert();
 
@@ -63,13 +60,11 @@ export default function ImageConverterPage() {
 
   const handleConvert = () => {
     if (!selectedFile) return;
-    convertMutation.mutate({ file: selectedFile, format: outputFormat, quality: quality[0], token });
+    convertMutation.mutate({ file: selectedFile, format: outputFormat, quality: quality[0], token: "" });
   };
 
   const getDisabledState = () => {
     if (convertMutation.isPending) return true;
-    if (!token && TURNSFILE_API_KEY) return true;
-
     return false;
   };
 
@@ -224,11 +219,6 @@ export default function ImageConverterPage() {
                           step={1}
                           className="py-2"
                         />
-                      </div>
-
-
-                      <div className="flex justify-center my-4">
-                        <TurnstileWidget onVerify={setToken} />
                       </div>
 
                       <div className="flex items-end">

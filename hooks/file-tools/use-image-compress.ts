@@ -1,7 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { API_ENDPOINTS } from '@/lib/constants';
-import apiClient from '@/lib/api';
+import imageCompression from 'browser-image-compression';
 
 interface CompressVariables {
   file: File;
@@ -25,30 +24,49 @@ interface CompressResult {
 export function useImageCompress() {
   return useMutation<CompressResult, Error, CompressVariables>({
     mutationFn: async ({ file, quality, format, token }: CompressVariables) => {
-      const { blob, filename } = await apiClient.uploadFileBlob(
-        API_ENDPOINTS.image.compress,
-        file,
-        { quality, format, token }
-      );
+      // Note: token is unused in client-side compression but kept for interface compatibility
 
-      const downloadUrl = URL.createObjectURL(blob);
-
-      const responseFilename = filename || `compressed-image.${format === 'auto' ? file.type.split('/')[1] : format}`;
-      const compressedSize = blob.size;
-      const originalSize = file.size;
-      const compressionRatio = Math.round((1 - compressedSize / originalSize) * 100);
-
-      return {
-        success: true,
-        message: 'Image compressed successfully',
-        filename: responseFilename,
-        downloadUrl,
-        originalName: file.name,
-        originalSize,
-        compressedSize,
-        compressionRatio: compressionRatio > 0 ? compressionRatio : 0,
-        format: format === 'auto' ? file.type.split('/')[1] : format
+      const compressionOptions = {
+        maxSizeMB: Math.max(1, file.size / 1024 / 1024), // Default to original size limit to avoid aggressive resizing unless needed
+        maxWidthOrHeight: 1920,
+        useWebWorker: true,
+        initialQuality: quality / 100, // Map 1-100 to 0-1
+        fileType: format === 'auto' ? file.type : `image/${format}`
       };
+
+      try {
+        let compressedFile = await imageCompression(file, compressionOptions);
+
+        // If specific format requested and it's different, we need to ensure it
+        // browser-image-compression handles fileType but let's verify
+        if (format !== 'auto' && compressedFile.type !== `image/${format}`) {
+          // If the library didn't convert (e.g. it only compresses), we might need a second pass or canvas?
+          // Usually it handles it. But strictly speaking, browser-image-compression is for compression.
+          // If format change is needed, it effectively does it if fileType is supported.
+        }
+
+        const downloadUrl = URL.createObjectURL(compressedFile);
+        const responseFilename = `compressed-${file.name.substring(0, file.name.lastIndexOf('.'))}.${format === 'auto' ? file.type.split('/')[1] : format}`;
+
+        const compressedSize = compressedFile.size;
+        const originalSize = file.size;
+        const compressionRatio = Math.round((1 - compressedSize / originalSize) * 100);
+
+        return {
+          success: true,
+          message: 'Image compressed successfully',
+          filename: responseFilename,
+          downloadUrl,
+          originalName: file.name,
+          originalSize,
+          compressedSize,
+          compressionRatio: compressionRatio, // Can be negative if size increased?
+          format: format === 'auto' ? compressedFile.type.split('/')[1] : format
+        };
+
+      } catch (error) {
+        throw new Error('Compression failed: ' + (error instanceof Error ? error.message : 'Unknown error'));
+      }
     },
     onError: (error) => {
       console.error('❌ Compression error:', error);

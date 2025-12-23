@@ -1,7 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { API_ENDPOINTS } from "@/lib/constants";
-import apiClient from "@/lib/api";
 
 interface ConvertResult {
   success: boolean;
@@ -30,22 +28,45 @@ interface ConvertVariables {
 export function useImageConvert() {
   return useMutation<ConvertResult, Error, ConvertVariables>({
     mutationFn: async ({ file, format, quality, token }: ConvertVariables) => {
-      const { blob, filename } = await apiClient.uploadFileBlob(
-        API_ENDPOINTS.image.convert,
-        file,
-        { format, quality: quality?.toString(), token }
-      );
+      // 1. Load image into Image object
+      const imageBitmap = await createImageBitmap(file);
+
+      // 2. Create Canvas
+      const canvas = document.createElement('canvas');
+      canvas.width = imageBitmap.width;
+      canvas.height = imageBitmap.height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Could not get canvas context');
+
+      // 3. Draw image
+      ctx.drawImage(imageBitmap, 0, 0);
+
+      // 4. Convert to Blob
+      const targetMimeType = `image/${format}`;
+      // Map quality 1-100 to 0-1 for toBlob
+      const qualityParam = quality ? quality / 100 : 0.92;
+
+      const blob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob(
+          (b) => {
+            if (b) resolve(b);
+            else reject(new Error('Conversion failed'));
+          },
+          targetMimeType,
+          qualityParam
+        );
+      });
 
       // Create object URL
       const downloadUrl = URL.createObjectURL(blob);
+      const outputExtension = format === 'jpeg' ? 'jpg' : format;
+      const responseFilename = `converted-${file.name.substring(0, file.name.lastIndexOf('.'))}.${outputExtension}`;
 
-      const responseFilename = filename || `converted-image.${format}`;
       // Calculate stats
       const originalSize = file.size;
       const convertedSize = blob.size;
       const compressionRatio = Math.round((1 - convertedSize / originalSize) * 100);
 
-      // Return result matching the interface
       return {
         success: true,
         message: 'Image converted successfully',
@@ -57,11 +78,10 @@ export function useImageConvert() {
         size: convertedSize,
         originalSize: originalSize,
         convertedSize: convertedSize,
-        compressedSize: convertedSize,
-        compressionRatio: compressionRatio > 0 ? compressionRatio : 0,
+        compressionRatio: compressionRatio,
         dimensions: {
-          original: { width: 0, height: 0 },
-          converted: { width: 0, height: 0 }
+          original: { width: imageBitmap.width, height: imageBitmap.height },
+          converted: { width: imageBitmap.width, height: imageBitmap.height }
         }
       };
     },

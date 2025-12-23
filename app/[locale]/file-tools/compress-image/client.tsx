@@ -3,7 +3,6 @@ import { useState, useCallback } from "react";
 import { useDropzone } from "react-dropzone";
 import { motion, AnimatePresence } from "framer-motion";
 import { Upload, FileImage, X, Download, ArrowRight, Loader2, Settings2, Image as ImageIcon } from "lucide-react";
-import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -12,7 +11,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useImageCompress } from "@/hooks/file-tools/use-image-compress";
 import { useFileDownloader } from "@/hooks/use-file-downloader";
 import { cn, generateFileName } from "@/lib/utils";
-import { TURNSFILE_API_KEY } from "@/lib/constants";
 import ToolLayout from "@/components/tool-layout";
 import { FeatureCard } from "@/components/social-media/feature-card";
 import { useTranslation } from "react-i18next";
@@ -30,7 +28,6 @@ export default function CompressImagePage() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [quality, setQuality] = useState([70]);
   const [outputFormat, setOutputFormat] = useState<"auto" | "jpeg" | "png" | "webp">("auto");
-  const [token, setToken] = useState<string>("");
 
   const compressMutation = useImageCompress();
   const { downloadFile, isDownloading } = useFileDownloader();
@@ -57,14 +54,12 @@ export default function CompressImagePage() {
       file: selectedFile,
       quality: quality[0],
       format: outputFormat,
-      token
+      token: "" // Token unused for client-side compression
     });
   };
 
   const getDisabledState = () => {
     if (compressMutation.isPending) return true;
-    if (!token && TURNSFILE_API_KEY) return true;
-
     return false;
   };
 
@@ -220,10 +215,6 @@ export default function CompressImagePage() {
                           </SelectContent>
                         </Select>
                       </div>
-                    </div>
-
-                    <div className="flex justify-center my-4">
-                      <TurnstileWidget onVerify={setToken} />
                     </div>
 
                     <Button
