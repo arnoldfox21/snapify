@@ -8,6 +8,7 @@ import { useState, useEffect } from "react";
 import { marked } from "marked";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import ToolLayout from "@/components/tool-layout";
+import { useConfig } from "@/components/providers/config-provider";
 
 import { LucideIcon } from "lucide-react";
 import { TURNSFILE_API_KEY } from "@/lib/constants";
@@ -76,9 +77,12 @@ export default function AiToolLayout({
     }
   };
 
+  const { config } = useConfig();
+  const enableTurnstile = config.features?.enable_turnstile !== false;
+
   const getDisabledState = () => {
     if (isLoading) return true;
-    if (!token && TURNSFILE_API_KEY) return true;
+    if (enableTurnstile && !token && TURNSFILE_API_KEY) return true;
 
     return false;
   };

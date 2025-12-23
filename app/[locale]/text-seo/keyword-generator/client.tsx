@@ -11,6 +11,8 @@ import { useGenerateKeywords } from "@/hooks/use-seo";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import ToolLayout from "@/components/tool-layout";
 import { FeatureCard } from "@/components/social-media/feature-card";
+import { useConfig } from "@/components/providers/config-provider";
+import { TURNSFILE_API_KEY } from "@/lib/constants";
 
 const keywordSuggestions = [
   "web development", "frontend tools", "online converter", "file processor",
@@ -27,13 +29,16 @@ export default function KeywordGeneratorPage() {
   const [token, setToken] = useState<string>("");
   const [turnstileKey, setTurnstileKey] = useState(0);
 
+  const { config } = useConfig();
+  const enableTurnstile = config.features?.enable_turnstile !== false;
+
   const handleGenerate = () => {
     if (!seedKeyword.trim()) return;
 
     setGeneratedKeywords([]);
 
     generateKeywords(
-      { seedKeyword, token },
+      { seedKeyword, token: enableTurnstile ? token : "" },
       {
         onSuccess: (data) => {
           setGeneratedKeywords(data.keywords);
@@ -58,6 +63,12 @@ export default function KeywordGeneratorPage() {
     const url = URL.createObjectURL(blob);
     await downloadFile(url, `keywords-${seedKeyword.replace(/\s+/g, '-')}.txt`);
     URL.revokeObjectURL(url);
+  };
+
+  const getDisabledState = () => {
+    if (!seedKeyword.trim() || isGenerating) return true;
+    if (enableTurnstile && !token && TURNSFILE_API_KEY) return true;
+    return false;
   };
 
   return (
@@ -93,7 +104,7 @@ export default function KeywordGeneratorPage() {
 
             <TurnstileWidget key={turnstileKey} onVerify={setToken} />
 
-            <Button onClick={handleGenerate} disabled={!seedKeyword.trim() || isGenerating}>
+            <Button onClick={handleGenerate} disabled={getDisabledState()}>
               {isGenerating ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               ) : (

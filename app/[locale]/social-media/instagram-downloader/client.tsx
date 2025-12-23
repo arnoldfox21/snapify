@@ -14,6 +14,8 @@ import { FeatureCard } from "@/components/social-media/feature-card";
 import { FAQCard } from "@/components/social-media/faq-card";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import ToolLayout from "@/components/tool-layout";
+import { useConfig } from "@/components/providers/config-provider";
+import { TURNSFILE_API_KEY } from "@/lib/constants";
 
 interface DownloadState {
   result?: InstagramDownloadResult;
@@ -32,7 +34,11 @@ export default function InstagramDownloaderPage() {
     setDownloadState(prev => ({ ...prev, progress }));
   };
 
+
   const [token, setToken] = useState<string>("");
+
+  const { config } = useConfig();
+  const enableTurnstile = config.features?.enable_turnstile !== false;
 
   // Handle download initiation
   const handleDownload = async () => {
@@ -55,6 +61,10 @@ export default function InstagramDownloaderPage() {
           error: "Please enter a valid Instagram URL"
         }
       }));
+      return;
+    }
+
+    if (enableTurnstile && !token && TURNSFILE_API_KEY) {
       return;
     }
 
@@ -88,7 +98,7 @@ export default function InstagramDownloaderPage() {
       const result = await instagramDownloader.mutateAsync({
         url: url.trim(),
         options,
-        token,
+        token: enableTurnstile ? token : "",
         onProgress: handleProgress
       });
 
@@ -127,7 +137,7 @@ export default function InstagramDownloaderPage() {
                 />
                 <Button
                   onClick={handleDownload}
-                  disabled={instagramDownloader.isPending || !url}
+                  disabled={instagramDownloader.isPending || (enableTurnstile && !token && !!TURNSFILE_API_KEY) || !url}
                   size="lg"
                   className="h-12 px-8 text-lg font-semibold bg-linear-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 transition-all shadow-md hover:shadow-lg"
                 >

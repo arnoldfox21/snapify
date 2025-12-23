@@ -15,6 +15,7 @@ import { toast } from "sonner";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { TURNSFILE_API_KEY } from "@/lib/constants";
 import { useRegexGenerator } from "@/hooks/developer/use-regex-generator";
+import { useConfig } from "@/components/providers/config-provider";
 
 export default function RegexGeneratorPage() {
   const { t } = useTranslation('regex-generator');
@@ -28,10 +29,13 @@ export default function RegexGeneratorPage() {
   const [targetLanguage, setTargetLanguage] = useState("javascript");
   const [explanationLanguage, setExplanationLanguage] = useState("english");
 
+  const { config } = useConfig();
+  const enableTurnstile = config.features?.enable_turnstile !== false;
+
   const getDisabledState = () => {
     if (!description.trim()) return true;
     if (isPending) return true;
-    if (TURNSFILE_API_KEY && !token) return true;
+    if (enableTurnstile && TURNSFILE_API_KEY && !token) return true;
     return false;
   };
 

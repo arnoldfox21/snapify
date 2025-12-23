@@ -14,6 +14,8 @@ import { FeatureCard } from "@/components/social-media/feature-card";
 import { FAQCard } from "@/components/social-media/faq-card";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import ToolLayout from "@/components/tool-layout";
+import { useConfig } from "@/components/providers/config-provider";
+import { TURNSFILE_API_KEY } from "@/lib/constants";
 
 interface DownloadState {
   result?: TikTokDownloadResult;
@@ -31,6 +33,10 @@ export default function TikTokDownloaderPage() {
   };
 
   const [token, setToken] = useState<string>("");
+
+
+  const { config } = useConfig();
+  const enableTurnstile = config.features?.enable_turnstile !== false;
 
   const handleDownload = async () => {
     if (!url.trim()) {
@@ -52,6 +58,11 @@ export default function TikTokDownloaderPage() {
           error: "Please enter a valid TikTok URL"
         }
       }));
+      return;
+    }
+
+    if (enableTurnstile && !token && TURNSFILE_API_KEY) {
+      // Should be blocked by disabled button, but double check
       return;
     }
 
@@ -77,7 +88,7 @@ export default function TikTokDownloaderPage() {
 
       const result = await tiktokDownloader.mutateAsync({
         url: url.trim(),
-        token,
+        token: enableTurnstile ? token : "",
         onProgress: handleProgress
       });
 
@@ -113,7 +124,7 @@ export default function TikTokDownloaderPage() {
                 />
                 <Button
                   onClick={handleDownload}
-                  disabled={tiktokDownloader.isPending || !url}
+                  disabled={tiktokDownloader.isPending || (enableTurnstile && !token && !!TURNSFILE_API_KEY) || !url}
                   size="lg"
                   className="h-12 px-8 text-lg font-semibold bg-linear-to-r from-cyan-400 to-pink-500 text-white transition-all shadow-md hover:shadow-lg"
                 >

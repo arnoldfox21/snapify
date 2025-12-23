@@ -16,6 +16,7 @@ import { generateFileName } from "@/lib/utils";
 import { TURNSFILE_API_KEY } from "@/lib/constants";
 import { FeatureCard } from "@/components/social-media/feature-card";
 import { useTranslation } from "react-i18next";
+import { useConfig } from "@/components/providers/config-provider";
 
 const container = {
   hidden: { opacity: 0 },
@@ -39,6 +40,9 @@ export default function ExtractTextPage() {
   const [outputFormat, setOutputFormat] = useState("text");
   const [token, setToken] = useState<string>("");
   const [turnstileKey, setTurnstileKey] = useState(0);
+
+  const { config } = useConfig();
+  const enableTurnstile = config.features?.enable_turnstile !== false;
 
   const extractMutation = useTextExtract();
   const { downloadFile, isDownloading } = useFileDownloader();
@@ -70,7 +74,7 @@ export default function ExtractTextPage() {
 
   const getDisabledState = () => {
     if (extractMutation.isPending) return true;
-    if (!token && TURNSFILE_API_KEY) return true;
+    if (enableTurnstile && !token && TURNSFILE_API_KEY) return true;
 
     return false;
   };
