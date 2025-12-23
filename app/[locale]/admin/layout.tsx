@@ -60,6 +60,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: "/admin/messages", label: "Messages", icon: MessageSquare },
   ];
 
+  // Helper to strip locale from pathname for active state check
+  // e.g. /en/admin/configuration -> /admin/configuration
+  const normalizedPathname = pathname?.replace(/^\/[a-zA-Z-]{2,}(\/admin)/, '$1') || pathname || "";
+
   return (
     <div className="flex min-h-screen flex-col bg-muted/40">
       <AdminHeader />
@@ -70,7 +74,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <nav className="flex-1 space-y-2">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const isActive = pathname === item.href;
+              const isActive = normalizedPathname === item.href;
               return (
                 <Button
                   key={item.href}
@@ -118,7 +122,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`flex items-center gap-2 px-4 py-3 rounded-md transition-colors ${pathname === item.href
+                    className={`flex items-center gap-2 px-4 py-3 rounded-md transition-colors ${normalizedPathname === item.href
                       ? "bg-primary text-primary-foreground font-medium"
                       : "hover:bg-muted"
                       }`}

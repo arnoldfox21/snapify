@@ -6,7 +6,7 @@ import Footer from "@/components/footer";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isAdmin = pathname?.startsWith("/admin");
+  const isAdmin = pathname?.match(/^\/(?:[a-zA-Z-]{2,}\/)?admin/);
 
   if (isAdmin) {
     return <>{children}</>;
