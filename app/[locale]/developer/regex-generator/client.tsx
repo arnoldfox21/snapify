@@ -13,6 +13,7 @@ import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { MarkdownRenderer } from "@/components/ui/markdown-renderer";
 import { TURNSFILE_API_KEY } from "@/lib/constants";
 import { useRegexGenerator } from "@/hooks/developer/use-regex-generator";
 import { useConfig } from "@/components/providers/config-provider";
@@ -200,9 +201,7 @@ export default function RegexGeneratorPage() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="prose dark:prose-invert max-w-none">
-                      <p className="whitespace-pre-line">{explanation}</p>
-                    </div>
+                    <MarkdownRenderer content={explanation} />
                   </CardContent>
                 </Card>
 
@@ -268,15 +267,15 @@ export default function RegexGeneratorPage() {
                   <div className="space-y-2 font-mono text-sm">
                     <div className="flex justify-between items-center bg-muted/50 p-2 rounded">
                       <span className="text-purple-600 dark:text-purple-400">^</span>
-                      <span className="text-muted-foreground">Start of string</span>
+                      <span className="text-muted-foreground">{t('cheatsheet.desc_start_string')}</span>
                     </div>
                     <div className="flex justify-between items-center bg-muted/50 p-2 rounded">
                       <span className="text-purple-600 dark:text-purple-400">$</span>
-                      <span className="text-muted-foreground">End of string</span>
+                      <span className="text-muted-foreground">{t('cheatsheet.desc_end_string')}</span>
                     </div>
                     <div className="flex justify-between items-center bg-muted/50 p-2 rounded">
                       <span className="text-purple-600 dark:text-purple-400">\b</span>
-                      <span className="text-muted-foreground">Word boundary</span>
+                      <span className="text-muted-foreground">{t('cheatsheet.desc_word_boundary')}</span>
                     </div>
                   </div>
                 </div>
@@ -289,15 +288,15 @@ export default function RegexGeneratorPage() {
                   <div className="space-y-2 font-mono text-sm">
                     <div className="flex justify-between items-center bg-muted/50 p-2 rounded">
                       <span className="text-purple-600 dark:text-purple-400">*</span>
-                      <span className="text-muted-foreground">0 or more</span>
+                      <span className="text-muted-foreground">{t('cheatsheet.desc_zero_or_more')}</span>
                     </div>
                     <div className="flex justify-between items-center bg-muted/50 p-2 rounded">
                       <span className="text-purple-600 dark:text-purple-400">+</span>
-                      <span className="text-muted-foreground">1 or more</span>
+                      <span className="text-muted-foreground">{t('cheatsheet.desc_one_or_more')}</span>
                     </div>
                     <div className="flex justify-between items-center bg-muted/50 p-2 rounded">
                       <span className="text-purple-600 dark:text-purple-400">?</span>
-                      <span className="text-muted-foreground">0 or 1</span>
+                      <span className="text-muted-foreground">{t('cheatsheet.desc_zero_or_one')}</span>
                     </div>
                   </div>
                 </div>
@@ -310,19 +309,19 @@ export default function RegexGeneratorPage() {
                   <div className="space-y-2 font-mono text-sm">
                     <div className="flex justify-between items-center bg-muted/50 p-2 rounded">
                       <span className="text-purple-600 dark:text-purple-400">\d</span>
-                      <span className="text-muted-foreground">Digit</span>
+                      <span className="text-muted-foreground">{t('cheatsheet.desc_digit')}</span>
                     </div>
                     <div className="flex justify-between items-center bg-muted/50 p-2 rounded">
                       <span className="text-purple-600 dark:text-purple-400">\w</span>
-                      <span className="text-muted-foreground">Word char</span>
+                      <span className="text-muted-foreground">{t('cheatsheet.desc_word_char')}</span>
                     </div>
                     <div className="flex justify-between items-center bg-muted/50 p-2 rounded">
                       <span className="text-purple-600 dark:text-purple-400">\s</span>
-                      <span className="text-muted-foreground">Whitespace</span>
+                      <span className="text-muted-foreground">{t('cheatsheet.desc_whitespace')}</span>
                     </div>
                     <div className="flex justify-between items-center bg-muted/50 p-2 rounded">
                       <span className="text-purple-600 dark:text-purple-400">.</span>
-                      <span className="text-muted-foreground">Any char</span>
+                      <span className="text-muted-foreground">{t('cheatsheet.desc_any_char')}</span>
                     </div>
                   </div>
                 </div>

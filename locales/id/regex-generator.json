@@ -32,7 +32,17 @@
     "anchors": "Jangkar",
     "quantifiers": "Kuantifier",
     "groups": "Grup & Rentang",
-    "classes": "Kelas Karakter"
+    "classes": "Kelas Karakter",
+    "desc_start_string": "Awal string",
+    "desc_end_string": "Akhir string",
+    "desc_word_boundary": "Batas kata",
+    "desc_zero_or_more": "0 atau lebih",
+    "desc_one_or_more": "1 atau lebih",
+    "desc_zero_or_one": "0 atau 1",
+    "desc_digit": "Digit",
+    "desc_word_char": "Karakter kata",
+    "desc_whitespace": "Spasi (Whitespace)",
+    "desc_any_char": "Karakter apapun"
   },
   "error": {
     "generation_failed": "Gagal membuat regex",

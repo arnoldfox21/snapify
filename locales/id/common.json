@@ -10,6 +10,9 @@
     "contact": "Kontak",
     "blog": "Blog"
   },
+  "actions": {
+    "copy": "Salin"
+  },
   "hero": {
     "title": "Platform Kreasi Konten & Produktivitas All-in-One",
     "description": "Tingkatkan produktivitas Anda dengan rangkaian alat gratis kami yang lengkap.",

@@ -32,7 +32,17 @@
     "anchors": "Anchors",
     "quantifiers": "Quantifiers",
     "groups": "Groups & Ranges",
-    "classes": "Character Classes"
+    "classes": "Character Classes",
+    "desc_start_string": "Start of string",
+    "desc_end_string": "End of string",
+    "desc_word_boundary": "Word boundary",
+    "desc_zero_or_more": "0 or more",
+    "desc_one_or_more": "1 or more",
+    "desc_zero_or_one": "0 or 1",
+    "desc_digit": "Digit",
+    "desc_word_char": "Word char",
+    "desc_whitespace": "Whitespace",
+    "desc_any_char": "Any char"
   },
   "error": {
     "generation_failed": "Failed to generate regex",

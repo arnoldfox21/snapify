@@ -5,10 +5,10 @@ import { Copy, Loader2, RefreshCw } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
 import { useState, useEffect } from "react";
-import { marked } from "marked";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import ToolLayout from "@/components/tool-layout";
 import { useConfig } from "@/components/providers/config-provider";
+import { MarkdownRenderer } from "@/components/ui/markdown-renderer";
 
 import { LucideIcon } from "lucide-react";
 import { TURNSFILE_API_KEY } from "@/lib/constants";
@@ -67,15 +67,7 @@ export default function AiToolLayout({
   };
 
 
-  const parseMarkdown = (text: string) => {
-    try {
-      return marked.parse(text, { async: false, breaks: true, gfm: true }) as string;
-    } catch (e) {
-      console.error("Markdown parsing error:", e);
-      return text;
 
-    }
-  };
 
   const { config } = useConfig();
   const enableTurnstile = config.features?.enable_turnstile !== false;
@@ -140,19 +132,19 @@ export default function AiToolLayout({
           </CardHeader>
           <CardContent className="p-2 md:p-4 bg-muted/10 overflow-x-auto w-full">
             {Array.isArray(result) ? (
-              <div className="gap-4">
+              <div className="gap-4 grid">
                 {result.map((item, index) => (
-                  <div key={index} className="bg-background">
-                    <div
-                      className="p-4 pr-12 md:p-6 md:pr-14 text-sm md:text-lg leading-relaxed text-foreground/90 font-medium prose dark:prose-invert max-w-none [&>h1]:text-lg md:[&>h1]:text-xl [&>h1]:font-bold [&>h1]:mb-2 [&>p]:mb-2 [&>ul]:list-disc [&>ul]:pl-4 md:[&>ul]:pl-5 [&>ol]:list-decimal [&>ol]:pl-4 md:[&>ol]:pl-5 [&>li]:mb-1 [&>strong]:text-primary"
-                      dangerouslySetInnerHTML={{ __html: parseMarkdown(item) }}
-                    />
+                  <div key={index} className="bg-background relative group rounded-xl border border-border/50 shadow-sm overflow-hidden hover:shadow-md transition-all duration-300">
+                    <div className="p-5 md:p-6 pr-12">
+                      <MarkdownRenderer content={item} className="text-sm md:text-base" />
+                    </div>
+
                     {copyable && (
                       <div className="absolute top-2 right-2 flex gap-2">
                         <Button
                           size="icon"
-                          variant="secondary"
-                          className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-all duration-200 shadow-sm"
+                          variant="ghost"
+                          className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-all duration-200"
                           onClick={() => handleCopy(item)}
                           title="Copy to clipboard"
                         >
@@ -164,16 +156,15 @@ export default function AiToolLayout({
                 ))}
               </div>
             ) : (
-              <div className="relative group bg-background overflow-hidden transition-all">
-                <div
-                  className="p-4 text-sm md:text-lg leading-relaxed text-foreground/90 font-medium prose dark:prose-invert max-w-none [&>h1]:text-lg md:[&>h1]:text-xl [&>h1]:font-bold [&>h1]:mb-2 [&>p]:mb-2 [&>ul]:list-disc [&>ul]:pl-4 md:[&>ul]:pl-5 [&>ol]:list-decimal [&>ol]:pl-4 md:[&>ol]:pl-5 [&>li]:mb-1 [&>strong]:text-primary"
-                  dangerouslySetInnerHTML={{ __html: parseMarkdown(result) }}
-                />
+              <div className="relative group bg-background rounded-xl border border-border/50 shadow-sm overflow-hidden">
+                <div className="p-5 md:p-6 md:pr-14">
+                  <MarkdownRenderer content={result as string} className="text-sm md:text-base" />
+                </div>
                 {copyable && (
                   <Button
                     size="icon"
-                    variant="secondary"
-                    className="absolute top-0 right-2 hover:bg-gray-200 transition-all duration-200 shadow-sm"
+                    variant="ghost"
+                    className="absolute top-3 right-3 hover:bg-muted transition-all duration-200"
                     onClick={() => handleCopy(result)}
                     title="Copy to clipboard"
                   >
@@ -184,9 +175,8 @@ export default function AiToolLayout({
             )}
           </CardContent>
         </Card>
-      )}
-
-
-    </ToolLayout>
+      )
+      }
+    </ToolLayout >
   );
 }
