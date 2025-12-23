@@ -14,8 +14,13 @@ interface TurnstileWidgetProps {
   onError?: (error: unknown) => void;
 }
 
+import { useConfig } from "@/components/providers/config-provider";
+
 export function TurnstileWidget({ onVerify, onError }: TurnstileWidgetProps) {
-  if (!TURNSFILE_API_KEY) {
+  const { config } = useConfig();
+  const enableTurnstile = config.features?.enable_turnstile !== false;
+
+  if (!TURNSFILE_API_KEY || !enableTurnstile) {
     return null;
   }
 

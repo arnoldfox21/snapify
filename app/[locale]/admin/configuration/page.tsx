@@ -12,10 +12,11 @@ import { Separator } from "@/components/ui/separator"; // Need separate, assumin
 
 export default function ConfigurationPage() {
   const { data: config, isLoading, updateConfig, isUpdating } = useAdminConfig();
-  
+
   const [siteName, setSiteName] = useState("");
   const [maintenanceMode, setMaintenanceMode] = useState(false);
   const [enableNews, setEnableNews] = useState(true);
+  const [enableTurnstile, setEnableTurnstile] = useState(true);
 
   // Sync state when data is loaded
   useEffect(() => {
@@ -26,6 +27,7 @@ export default function ConfigurationPage() {
       }
       if (config.features) {
         setEnableNews(config.features.enable_news !== false);
+        setEnableTurnstile(config.features.enable_turnstile !== false);
       }
     }
   }, [config]);
@@ -39,7 +41,8 @@ export default function ConfigurationPage() {
       },
       features: {
         ...config.features,
-        enable_news: enableNews
+        enable_news: enableNews,
+        enable_turnstile: enableTurnstile
       }
     };
     updateConfig(updates);
@@ -47,7 +50,7 @@ export default function ConfigurationPage() {
 
   if (isLoading) {
     return (
-       <div className="flex items-center justify-center min-h-[400px]">
+      <div className="flex items-center justify-center min-h-[400px]">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
       </div>
     );
@@ -65,7 +68,7 @@ export default function ConfigurationPage() {
           {isUpdating ? "Saving..." : "Save Changes"}
         </Button>
       </div>
-      
+
       <div className="grid gap-6">
         <Card>
           <CardHeader>
@@ -79,14 +82,14 @@ export default function ConfigurationPage() {
             <div className="grid gap-2">
               <Label htmlFor="siteName" className="text-base font-medium">Site Name</Label>
               <p className="text-sm text-muted-foreground mb-2">The name of your application displayed in the title bar and emails.</p>
-              <Input 
-                id="siteName" 
-                value={siteName} 
-                onChange={(e) => setSiteName(e.target.value)} 
+              <Input
+                id="siteName"
+                value={siteName}
+                onChange={(e) => setSiteName(e.target.value)}
                 className="max-w-md"
               />
             </div>
-            
+
             <Separator />
 
             <div className="flex items-center justify-between rounded-lg border p-4 shadow-sm bg-muted/40">
@@ -96,9 +99,9 @@ export default function ConfigurationPage() {
                   Prevent users from accessing the site while you perform updates.
                 </div>
               </div>
-              <Switch 
-                checked={maintenanceMode} 
-                onCheckedChange={setMaintenanceMode} 
+              <Switch
+                checked={maintenanceMode}
+                onCheckedChange={setMaintenanceMode}
               />
             </div>
           </CardContent>
@@ -106,7 +109,7 @@ export default function ConfigurationPage() {
 
         <Card>
           <CardHeader>
-             <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2">
               <Shield className="h-5 w-5 text-primary" />
               <CardTitle>Feature Management</CardTitle>
             </div>
@@ -115,12 +118,25 @@ export default function ConfigurationPage() {
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between rounded-lg border p-4 shadow-sm bg-muted/40">
               <div className="space-y-0.5">
+                <Label className="text-base font-medium">Turnstile Verification</Label>
+                <div className="text-sm text-muted-foreground">
+                  Enable Cloudflare Turnstile CAPTCHA to protect against bots.
+                </div>
+              </div>
+              <Switch
+                checked={enableTurnstile}
+                onCheckedChange={setEnableTurnstile}
+              />
+            </div>
+
+            <div className="flex items-center justify-between rounded-lg border p-4 shadow-sm bg-muted/40">
+              <div className="space-y-0.5">
                 <Label className="text-base font-medium">News Section</Label>
                 <p className="text-sm text-muted-foreground">Display the news and updates page to users.</p>
               </div>
-              <Switch 
-                checked={enableNews} 
-                onCheckedChange={setEnableNews} 
+              <Switch
+                checked={enableNews}
+                onCheckedChange={setEnableNews}
               />
             </div>
           </CardContent>

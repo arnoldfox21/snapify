@@ -12,6 +12,7 @@ interface SiteSettings {
 
 interface Features {
   enable_news?: boolean;
+  enable_turnstile?: boolean;
 }
 
 interface ConfigData {
