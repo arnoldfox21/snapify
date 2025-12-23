@@ -1,0 +1,17 @@
+{
+    "title": "Hashtag Generator",
+    "description": "Generate strategic hashtags to increase your reach and visibility.",
+    "form": {
+        "platform": "Platform",
+        "platform_placeholder": "Select platform",
+        "topic": "Topic / Niche",
+        "topic_placeholder": "e.g., Digital Marketing, Fitness, Vegan Food",
+        "generate": "Generate Hashtags"
+    },
+    "platforms": {
+        "Instagram": "Instagram",
+        "TikTok": "TikTok",
+        "LinkedIn": "LinkedIn",
+        "Twitter": "Twitter / X"
+    }
+}

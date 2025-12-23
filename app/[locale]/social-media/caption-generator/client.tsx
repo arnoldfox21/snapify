@@ -1,4 +1,5 @@
 "use client";
+import { useTranslation } from "react-i18next";
 
 import { useState } from "react";
 import { MessageSquareText } from "lucide-react";
@@ -11,6 +12,7 @@ import { useMutation } from "@tanstack/react-query";
 import { aiService } from "@/services/aiService";
 
 export default function CaptionGeneratorPage() {
+  const { t } = useTranslation('caption-generator');
   const [topic, setTopic] = useState("");
   const [platform, setPlatform] = useState("Instagram");
   const [tone, setTone] = useState("Professional");
@@ -28,26 +30,26 @@ export default function CaptionGeneratorPage() {
   const inputComponent = (
     <div className="grid gap-4">
       <div className="grid gap-2">
-        <Label htmlFor="platform">Platform</Label>
+        <Label htmlFor="platform">{t('form.platform')}</Label>
         <Select value={platform} onValueChange={setPlatform}>
           <SelectTrigger>
-            <SelectValue placeholder="Select platform" />
+            <SelectValue placeholder={t('form.platform_placeholder')} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="Instagram">Instagram</SelectItem>
-            <SelectItem value="TikTok">TikTok</SelectItem>
-            <SelectItem value="LinkedIn">LinkedIn</SelectItem>
-            <SelectItem value="Twitter">Twitter / X</SelectItem>
-            <SelectItem value="Facebook">Facebook</SelectItem>
+            <SelectItem value="Instagram">{t('platforms.Instagram')}</SelectItem>
+            <SelectItem value="TikTok">{t('platforms.TikTok')}</SelectItem>
+            <SelectItem value="LinkedIn">{t('platforms.LinkedIn')}</SelectItem>
+            <SelectItem value="Twitter">{t('platforms.Twitter')}</SelectItem>
+            <SelectItem value="Facebook">{t('platforms.Facebook')}</SelectItem>
           </SelectContent>
         </Select>
       </div>
 
       <div className="grid gap-2">
-        <Label htmlFor="topic">Topic / Context</Label>
+        <Label htmlFor="topic">{t('form.topic')}</Label>
         <Input
           id="topic"
-          placeholder="e.g., Launching a new coffee product, Summer vacation photos"
+          placeholder={t('form.topic_placeholder')}
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
         />
@@ -55,20 +57,21 @@ export default function CaptionGeneratorPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="grid gap-2">
-          <Label htmlFor="tone">Tone</Label>
+          <Label htmlFor="tone">{t('form.tone')}</Label>
           <Select value={tone} onValueChange={setTone}>
             <SelectTrigger>
-              <SelectValue placeholder="Select tone" />
+              <SelectValue placeholder={t('form.tone_placeholder')} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="Professional">Professional</SelectItem>
-              <SelectItem value="Casual">Casual</SelectItem>
-              <SelectItem value="Funny">Funny</SelectItem>
-              <SelectItem value="Inspirational">Inspirational</SelectItem>
-              <SelectItem value="Sales">Sales-oriented</SelectItem>
+              <SelectItem value="Professional">{t('tones.Professional')}</SelectItem>
+              <SelectItem value="Casual">{t('tones.Casual')}</SelectItem>
+              <SelectItem value="Funny">{t('tones.Funny')}</SelectItem>
+              <SelectItem value="Inspirational">{t('tones.Inspirational')}</SelectItem>
+              <SelectItem value="Sales">{t('tones.Sales')}</SelectItem>
             </SelectContent>
           </Select>
         </div>
+
         <LanguageSelector value={language} onValueChange={setLanguage} />
       </div>
     </div>
@@ -76,8 +79,8 @@ export default function CaptionGeneratorPage() {
 
   return (
     <AiToolLayout
-      title="Caption Generator"
-      description="Create engaging captions with hashtags for your social media posts."
+      title={t('title')}
+      description={t('description')}
       icon={MessageSquareText}
       iconColor="text-blue-600"
       iconBgColor="bg-blue-50"

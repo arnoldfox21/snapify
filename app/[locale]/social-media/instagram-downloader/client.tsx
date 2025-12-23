@@ -1,4 +1,5 @@
 "use client";
+import { useTranslation } from "react-i18next";
 
 import { useState } from "react";
 import { Instagram } from "lucide-react";
@@ -23,6 +24,7 @@ interface DownloadState {
 }
 
 export default function InstagramDownloaderPage() {
+  const { t } = useTranslation('instagram-downloader');
   const [url, setUrl] = useState<string>("");
   const [downloadState, setDownloadState] = useState<DownloadState>({});
 
@@ -114,8 +116,8 @@ export default function InstagramDownloaderPage() {
 
   return (
     <ToolLayout
-      title="Instagram Downloader"
-      description="Download Instagram videos, reels, photos, and stories in high quality. Fast, free, and secure."
+      title={t('title')}
+      description={t('description')}
       icon={Instagram}
       iconBgColor="bg-linear-to-br from-purple-600 to-pink-600"
       backHref="/social-media"
@@ -126,13 +128,13 @@ export default function InstagramDownloaderPage() {
           <CardContent className="p-6 md:p-8">
             <div className="space-y-4">
               <label className="text-sm font-medium text-foreground ml-1">
-                Paste Instagram Link Here
+                {t('form.label')}
               </label>
               <div className="flex flex-col md:flex-row gap-3">
                 <Input
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
-                  placeholder="https://www.instagram.com/p/..."
+                  placeholder={t('form.placeholder')}
                   className="flex-1 h-12 text-lg"
                 />
                 <Button
@@ -141,11 +143,11 @@ export default function InstagramDownloaderPage() {
                   size="lg"
                   className="h-12 px-8 text-lg font-semibold bg-linear-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 transition-all shadow-md hover:shadow-lg"
                 >
-                  {instagramDownloader.isPending ? "Processing..." : "Generate"}
+                  {instagramDownloader.isPending ? t('form.processing') : t('form.button')}
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground ml-1">
-                Supports: Posts, Reels, IGTV, Stories
+                {t('form.note')}
               </p>
 
               <div className="flex justify-center mt-4">
@@ -178,12 +180,12 @@ export default function InstagramDownloaderPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
           <FeatureCard
             features={[
-              "Download Photos & Videos",
-              "Save Reels & Stories",
-              "High Quality (HD/4K)",
-              "No Watermark",
-              "Fast & Secure",
-              "No Login Required"
+              t('features.download_photos'),
+              t('features.save_reels'),
+              t('features.high_quality'),
+              t('features.no_watermark'),
+              t('features.fast_secure'),
+              t('features.no_login')
             ]}
           />
           <InstructionCard platform="Instagram" />

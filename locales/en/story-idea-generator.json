@@ -1,0 +1,18 @@
+{
+    "title": "Story Idea Generator",
+    "description": "Get creative Instagram/Facebook Story ideas to boost audience interaction.",
+    "form": {
+        "goal": "Goal",
+        "goal_placeholder": "Select goal",
+        "topic": "Niche / Context",
+        "topic_placeholder": "e.g., Fashion Brand, Coffee Shop, Personal Blog",
+        "generate": "Generate Ideas"
+    },
+    "goals": {
+        "Engagement": "Engagement (Replies/Reactions)",
+        "Traffic": "Drive Traffic (Link clicks)",
+        "Sales": "Sales / Promotion",
+        "Community": "Community Building",
+        "Behind the Scenes": "Behind the Scenes"
+    }
+}

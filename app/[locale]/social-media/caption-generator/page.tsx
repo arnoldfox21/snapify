@@ -21,10 +21,10 @@ import TranslationsProvider from '@/components/TranslationsProvider';
 
 export default async function CaptionGeneratorPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const { resources } = await initTranslations(locale, ['common']);
+  const { resources } = await initTranslations(locale, ['common', 'caption-generator']);
 
   return (
-    <TranslationsProvider locale={locale} namespaces={['common']} resources={resources}>
+    <TranslationsProvider locale={locale} namespaces={['common', 'caption-generator']} resources={resources}>
       <CaptionGeneratorClient />
     </TranslationsProvider>
   );

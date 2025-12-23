@@ -1,0 +1,18 @@
+{
+    "title": "Pembuat Ide Story",
+    "description": "Dapatkan ide Story Instagram/Facebook kreatif untuk meningkatkan interaksi audiens.",
+    "form": {
+        "goal": "Tujuan",
+        "goal_placeholder": "Pilih tujuan",
+        "topic": "Niche / Konteks",
+        "topic_placeholder": "mis., Merek Fashion, Kedai Kopi, Blog Pribadi",
+        "generate": "Buat Ide"
+    },
+    "goals": {
+        "Engagement": "Keterlibatan (Balasan/Reaksi)",
+        "Traffic": "Meningkatkan Trafik (Klik tautan)",
+        "Sales": "Penjualan / Promosi",
+        "Community": "Membangun Komunitas",
+        "Behind the Scenes": "Di Balik Layar"
+    }
+}

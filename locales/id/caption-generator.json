@@ -1,0 +1,27 @@
+{
+    "title": "Pembuat Caption",
+    "description": "Buat caption menarik dengan hashtag untuk postingan media sosial Anda.",
+    "form": {
+        "platform": "Platform",
+        "platform_placeholder": "Pilih platform",
+        "topic": "Topik / Konteks",
+        "topic_placeholder": "mis. Meluncurkan produk kopi baru, Foto liburan musim panas",
+        "tone": "Nada Bicara",
+        "tone_placeholder": "Pilih nada bicara",
+        "generate": "Buat Caption"
+    },
+    "platforms": {
+        "Instagram": "Instagram",
+        "TikTok": "TikTok",
+        "LinkedIn": "LinkedIn",
+        "Twitter": "Twitter / X",
+        "Facebook": "Facebook"
+    },
+    "tones": {
+        "Professional": "Profesional",
+        "Casual": "Santai",
+        "Funny": "Lucu",
+        "Inspirational": "Inspiratif",
+        "Sales": "Penjualan"
+    }
+}

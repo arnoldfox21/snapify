@@ -1,0 +1,18 @@
+{
+    "title": "Pengunduh TikTok",
+    "description": "Unduh video TikTok publik dengan kualitas tinggi. Cepat, gratis, dan aman.",
+    "form": {
+        "label": "Tempel Tautan TikTok Di Sini",
+        "placeholder": "https://www.tiktok.com/@user/video/...",
+        "button": "Buat",
+        "processing": "Memproses..."
+    },
+    "features": {
+        "no_watermark": "Tanpa Tanda Air (Watermark)",
+        "original_quality": "Kualitas Asli",
+        "fast_server": "Server Cepat",
+        "mp4_format": "Format MP4",
+        "unlimited": "Unduhan Tanpa Batas",
+        "user_friendly": "Mudah Digunakan"
+    }
+}

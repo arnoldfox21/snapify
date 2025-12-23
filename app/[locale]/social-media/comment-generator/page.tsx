@@ -21,10 +21,10 @@ import TranslationsProvider from '@/components/TranslationsProvider';
 
 export default async function CommentGeneratorPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const { resources } = await initTranslations(locale, ['common']);
+  const { resources } = await initTranslations(locale, ['common', 'comment-generator']);
 
   return (
-    <TranslationsProvider locale={locale} namespaces={['common']} resources={resources}>
+    <TranslationsProvider locale={locale} namespaces={['common', 'comment-generator']} resources={resources}>
       <CommentGeneratorClient />
     </TranslationsProvider>
   );

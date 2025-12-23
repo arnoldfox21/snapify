@@ -1,4 +1,5 @@
 "use client";
+import { useTranslation } from "react-i18next";
 
 import { useState } from "react";
 import { Music2 } from "lucide-react";
@@ -23,6 +24,7 @@ interface DownloadState {
 }
 
 export default function TikTokDownloaderPage() {
+  const { t } = useTranslation('tiktok-downloader');
   const [url, setUrl] = useState<string>("");
   const [downloadState, setDownloadState] = useState<DownloadState>({});
 
@@ -101,8 +103,8 @@ export default function TikTokDownloaderPage() {
 
   return (
     <ToolLayout
-      title="TikTok Downloader"
-      description="Download TikTok public videos in high quality. Fast, free, and secure."
+      title={t('title')}
+      description={t('description')}
       icon={Music2}
       iconBgColor="bg-linear-to-br from-black to-gray-800"
       backHref="/social-media"
@@ -113,13 +115,13 @@ export default function TikTokDownloaderPage() {
           <CardContent className="p-6 md:p-8">
             <div className="space-y-4">
               <label className="text-sm font-medium text-foreground ml-1">
-                Paste TikTok Link Here
+                {t('form.label')}
               </label>
               <div className="flex flex-col md:flex-row gap-3">
                 <Input
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
-                  placeholder="https://www.tiktok.com/@user/video/..."
+                  placeholder={t('form.placeholder')}
                   className="flex-1 h-12 text-lg"
                 />
                 <Button
@@ -128,7 +130,7 @@ export default function TikTokDownloaderPage() {
                   size="lg"
                   className="h-12 px-8 text-lg font-semibold bg-linear-to-r from-cyan-400 to-pink-500 text-white transition-all shadow-md hover:shadow-lg"
                 >
-                  {tiktokDownloader.isPending ? "Processing..." : "Generate"}
+                  {tiktokDownloader.isPending ? t('form.processing') : t('form.button')}
                 </Button>
               </div>
 
@@ -161,12 +163,12 @@ export default function TikTokDownloaderPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
         <FeatureCard
           features={[
-            "No Watermark",
-            "Original Quality",
-            "Fast Server",
-            "MP4 Format",
-            "Unlimited Downloads",
-            "User Friendly"
+            t('features.no_watermark'),
+            t('features.original_quality'),
+            t('features.fast_server'),
+            t('features.mp4_format'),
+            t('features.unlimited'),
+            t('features.user_friendly')
           ]}
         />
         <InstructionCard platform="TikTok" />

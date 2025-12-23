@@ -21,10 +21,10 @@ import TranslationsProvider from '@/components/TranslationsProvider';
 
 export default async function ScriptGeneratorPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const { resources } = await initTranslations(locale, ['common']);
+  const { resources } = await initTranslations(locale, ['common', 'script-generator']);
 
   return (
-    <TranslationsProvider locale={locale} namespaces={['common']} resources={resources}>
+    <TranslationsProvider locale={locale} namespaces={['common', 'script-generator']} resources={resources}>
       <ScriptGeneratorClient />
     </TranslationsProvider>
   );

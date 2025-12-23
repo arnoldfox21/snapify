@@ -1,4 +1,5 @@
 "use client";
+import { useTranslation } from "react-i18next";
 
 import { useState } from "react";
 import { MessageCircle } from "lucide-react";
@@ -11,6 +12,7 @@ import { useMutation } from "@tanstack/react-query";
 import { aiService } from "@/services/aiService";
 
 export default function CommentGeneratorPage() {
+  const { t } = useTranslation('comment-generator');
   const [content, setContent] = useState("");
   const [tone, setTone] = useState("Friendly");
   const [language, setLanguage] = useState("English");
@@ -27,10 +29,10 @@ export default function CommentGeneratorPage() {
   const inputComponent = (
     <div className="grid gap-4">
       <div className="grid gap-2">
-        <Label htmlFor="content">Post Content to Reply To</Label>
+        <Label htmlFor="content">{t('form.content')}</Label>
         <Textarea
           id="content"
-          placeholder="Paste the caption or content of the post you want to comment on..."
+          placeholder={t('form.content_placeholder')}
           className="min-h-[100px]"
           value={content}
           onChange={(e) => setContent(e.target.value)}
@@ -39,17 +41,17 @@ export default function CommentGeneratorPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="grid gap-2">
-          <Label htmlFor="tone">Tone</Label>
+          <Label htmlFor="tone">{t('form.tone')}</Label>
           <Select value={tone} onValueChange={setTone}>
             <SelectTrigger>
-              <SelectValue placeholder="Select tone" />
+              <SelectValue placeholder={t('form.tone_placeholder')} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="Friendly">Friendly</SelectItem>
-              <SelectItem value="Professional">Professional</SelectItem>
-              <SelectItem value="Appreciative">Appreciative</SelectItem>
-              <SelectItem value="Questioning">Ask a Question</SelectItem>
-              <SelectItem value="Witty">Witty</SelectItem>
+              <SelectItem value="Friendly">{t('tones.Friendly')}</SelectItem>
+              <SelectItem value="Professional">{t('tones.Professional')}</SelectItem>
+              <SelectItem value="Appreciative">{t('tones.Appreciative')}</SelectItem>
+              <SelectItem value="Questioning">{t('tones.Questioning')}</SelectItem>
+              <SelectItem value="Witty">{t('tones.Witty')}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -60,8 +62,8 @@ export default function CommentGeneratorPage() {
 
   return (
     <AiToolLayout
-      title="Comment Generator"
-      description="Generate thoughtful comments to reply to posts and save time."
+      title={t('title')}
+      description={t('description')}
       icon={MessageCircle}
       iconColor="text-green-600"
       iconBgColor="bg-green-50"

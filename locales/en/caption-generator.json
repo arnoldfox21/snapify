@@ -1,0 +1,27 @@
+{
+    "title": "Caption Generator",
+    "description": "Create engaging captions with hashtags for your social media posts.",
+    "form": {
+        "platform": "Platform",
+        "platform_placeholder": "Select platform",
+        "topic": "Topic / Context",
+        "topic_placeholder": "e.g., Launching a new coffee product, Summer vacation photos",
+        "tone": "Tone",
+        "tone_placeholder": "Select tone",
+        "generate": "Generate Caption"
+    },
+    "platforms": {
+        "Instagram": "Instagram",
+        "TikTok": "TikTok",
+        "LinkedIn": "LinkedIn",
+        "Twitter": "Twitter / X",
+        "Facebook": "Facebook"
+    },
+    "tones": {
+        "Professional": "Professional",
+        "Casual": "Casual",
+        "Funny": "Funny",
+        "Inspirational": "Inspirational",
+        "Sales": "Sales-oriented"
+    }
+}

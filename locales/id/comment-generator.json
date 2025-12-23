@@ -1,0 +1,18 @@
+{
+    "title": "Pembuat Komentar",
+    "description": "Buat komentar yang bijaksana untuk membalas postingan dan hemat waktu.",
+    "form": {
+        "content": "Konten Postingan untuk Dibalas",
+        "content_placeholder": "Tempel caption atau konten postingan yang ingin Anda komentari...",
+        "tone": "Nada Bicara",
+        "tone_placeholder": "Pilih nada bicara",
+        "generate": "Buat Komentar"
+    },
+    "tones": {
+        "Friendly": "Ramah",
+        "Professional": "Profesional",
+        "Appreciative": "Apresiatif",
+        "Questioning": "Bertanya",
+        "Witty": "Cerdas/Lucu"
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "title": "Instagram Downloader",
+    "description": "Download Instagram videos, reels, photos, and stories in high quality. Fast, free, and secure.",
+    "form": {
+        "label": "Paste Instagram Link Here",
+        "placeholder": "https://www.instagram.com/p/...",
+        "button": "Generate",
+        "processing": "Processing...",
+        "note": "Supports: Posts, Reels, IGTV, Stories"
+    },
+    "features": {
+        "download_photos": "Download Photos & Videos",
+        "save_reels": "Save Reels & Stories",
+        "high_quality": "High Quality (HD/4K)",
+        "no_watermark": "No Watermark",
+        "fast_secure": "Fast & Secure",
+        "no_login": "No Login Required"
+    }
+}

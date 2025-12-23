@@ -1,0 +1,18 @@
+{
+    "title": "TikTok Downloader",
+    "description": "Download TikTok public videos in high quality. Fast, free, and secure.",
+    "form": {
+        "label": "Paste TikTok Link Here",
+        "placeholder": "https://www.tiktok.com/@user/video/...",
+        "button": "Generate",
+        "processing": "Processing..."
+    },
+    "features": {
+        "no_watermark": "No Watermark",
+        "original_quality": "Original Quality",
+        "fast_server": "Fast Server",
+        "mp4_format": "MP4 Format",
+        "unlimited": "Unlimited Downloads",
+        "user_friendly": "User Friendly"
+    }
+}

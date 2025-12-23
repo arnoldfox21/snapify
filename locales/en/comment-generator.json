@@ -1,0 +1,18 @@
+{
+    "title": "Comment Generator",
+    "description": "Generate thoughtful comments to reply to posts and save time.",
+    "form": {
+        "content": "Post Content to Reply To",
+        "content_placeholder": "Paste the caption or content of the post you want to comment on...",
+        "tone": "Tone",
+        "tone_placeholder": "Select tone",
+        "generate": "Generate Comment"
+    },
+    "tones": {
+        "Friendly": "Friendly",
+        "Professional": "Professional",
+        "Appreciative": "Appreciative",
+        "Questioning": "Ask a Question",
+        "Witty": "Witty"
+    }
+}

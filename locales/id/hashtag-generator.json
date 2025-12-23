@@ -1,0 +1,17 @@
+{
+    "title": "Pembuat Hashtag",
+    "description": "Buat hashtag strategis untuk meningkatkan jangkauan dan visibilitas Anda.",
+    "form": {
+        "platform": "Platform",
+        "platform_placeholder": "Pilih platform",
+        "topic": "Topik / Niche",
+        "topic_placeholder": "mis. Pemasaran Digital, Kebugaran, Makanan Vegan",
+        "generate": "Buat Hashtag"
+    },
+    "platforms": {
+        "Instagram": "Instagram",
+        "TikTok": "TikTok",
+        "LinkedIn": "LinkedIn",
+        "Twitter": "Twitter / X"
+    }
+}

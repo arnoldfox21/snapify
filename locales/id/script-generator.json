@@ -1,0 +1,25 @@
+{
+    "title": "Pembuat Skrip Reel/TikTok",
+    "description": "Buat skrip viral dengan hook, poin utama, dan ajakan bertindak (CTA).",
+    "form": {
+        "topic": "Topik Video",
+        "topic_placeholder": "mis., 5 tips tidur lebih nyenyak, perekrutan tim yang beragam",
+        "duration": "Durasi",
+        "duration_placeholder": "Pilih durasi",
+        "tone": "Nada Bicara",
+        "tone_placeholder": "Pilih nada bicara",
+        "generate": "Buat Skrip"
+    },
+    "durations": {
+        "15s": "15 detik (Pendek)",
+        "30s": "30 detik (Standar)",
+        "60s": "60 detik (Panjang)"
+    },
+    "tones": {
+        "Educational": "Edukasi",
+        "Entertainment": "Hiburan",
+        "Funny": "Lucu",
+        "Engaging": "Hook Menarik",
+        "Storytelling": "Bercerita"
+    }
+}

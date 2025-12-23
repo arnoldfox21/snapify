@@ -1,4 +1,5 @@
 "use client";
+import { useTranslation } from "react-i18next";
 
 import { useState } from "react";
 import { ScrollText } from "lucide-react";
@@ -11,6 +12,7 @@ import { useMutation } from "@tanstack/react-query";
 import { aiService } from "@/services/aiService";
 
 export default function ScriptGeneratorPage() {
+  const { t } = useTranslation('script-generator');
   const [topic, setTopic] = useState("");
   const [duration, setDuration] = useState("30s");
   const [tone, setTone] = useState("Engaging");
@@ -28,42 +30,42 @@ export default function ScriptGeneratorPage() {
   const inputComponent = (
     <div className="grid gap-4">
       <div className="grid gap-2">
-        <Label htmlFor="topic">Video Topic</Label>
+        <Label htmlFor="topic">{t('form.topic')}</Label>
         <Input
           id="topic"
-          placeholder="e.g., 5 tips for better sleep, diverse team hiring"
+          placeholder={t('form.topic_placeholder')}
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
         />
       </div>
 
       <div className="grid gap-2">
-        <Label htmlFor="duration">Duration</Label>
+        <Label htmlFor="duration">{t('form.duration')}</Label>
         <Select value={duration} onValueChange={setDuration}>
           <SelectTrigger>
-            <SelectValue placeholder="Select duration" />
+            <SelectValue placeholder={t('form.duration_placeholder')} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="15s">15 seconds (Short)</SelectItem>
-            <SelectItem value="30s">30 seconds (Standard)</SelectItem>
-            <SelectItem value="60s">60 seconds (Long)</SelectItem>
+            <SelectItem value="15s">{t('durations.15s')}</SelectItem>
+            <SelectItem value="30s">{t('durations.30s')}</SelectItem>
+            <SelectItem value="60s">{t('durations.60s')}</SelectItem>
           </SelectContent>
         </Select>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="grid gap-2">
-          <Label htmlFor="tone">Tone</Label>
+          <Label htmlFor="tone">{t('form.tone')}</Label>
           <Select value={tone} onValueChange={setTone}>
             <SelectTrigger>
-              <SelectValue placeholder="Select tone" />
+              <SelectValue placeholder={t('form.tone_placeholder')} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="Educational">Educational</SelectItem>
-              <SelectItem value="Entertainment">Entertainment</SelectItem>
-              <SelectItem value="Funny">Funny</SelectItem>
-              <SelectItem value="Engaging">Engaging Hook</SelectItem>
-              <SelectItem value="Storytelling">Storytelling</SelectItem>
+              <SelectItem value="Educational">{t('tones.Educational')}</SelectItem>
+              <SelectItem value="Entertainment">{t('tones.Entertainment')}</SelectItem>
+              <SelectItem value="Funny">{t('tones.Funny')}</SelectItem>
+              <SelectItem value="Engaging">{t('tones.Engaging')}</SelectItem>
+              <SelectItem value="Storytelling">{t('tones.Storytelling')}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -74,8 +76,8 @@ export default function ScriptGeneratorPage() {
 
   return (
     <AiToolLayout
-      title="Reel/TikTok Script Generator"
-      description="Generate viral scripts with hooks, key points, and call-to-actions."
+      title={t('title')}
+      description={t('description')}
       icon={ScrollText}
       iconColor="text-pink-600"
       iconBgColor="bg-pink-50"

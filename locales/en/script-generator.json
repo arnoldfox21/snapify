@@ -1,0 +1,25 @@
+{
+    "title": "Reel/TikTok Script Generator",
+    "description": "Generate viral scripts with hooks, key points, and call-to-actions.",
+    "form": {
+        "topic": "Video Topic",
+        "topic_placeholder": "e.g., 5 tips for better sleep, diverse team hiring",
+        "duration": "Duration",
+        "duration_placeholder": "Select duration",
+        "tone": "Tone",
+        "tone_placeholder": "Select tone",
+        "generate": "Generate Script"
+    },
+    "durations": {
+        "15s": "15 seconds (Short)",
+        "30s": "30 seconds (Standard)",
+        "60s": "60 seconds (Long)"
+    },
+    "tones": {
+        "Educational": "Educational",
+        "Entertainment": "Entertainment",
+        "Funny": "Funny",
+        "Engaging": "Engaging Hook",
+        "Storytelling": "Storytelling"
+    }
+}

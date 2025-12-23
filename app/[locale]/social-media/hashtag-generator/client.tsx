@@ -1,4 +1,5 @@
 "use client";
+import { useTranslation } from "react-i18next";
 
 import { useState } from "react";
 import { Hash } from "lucide-react";
@@ -11,6 +12,7 @@ import { useMutation } from "@tanstack/react-query";
 import { aiService } from "@/services/aiService";
 
 export default function HashtagGeneratorPage() {
+  const { t } = useTranslation('hashtag-generator');
   const [topic, setTopic] = useState("");
   const [platform, setPlatform] = useState("Instagram");
   const [language, setLanguage] = useState("English");
@@ -27,25 +29,25 @@ export default function HashtagGeneratorPage() {
   const inputComponent = (
     <div className="grid gap-4">
       <div className="grid gap-2">
-        <Label htmlFor="platform">Platform</Label>
+        <Label htmlFor="platform">{t('form.platform')}</Label>
         <Select value={platform} onValueChange={setPlatform}>
           <SelectTrigger>
-            <SelectValue placeholder="Select platform" />
+            <SelectValue placeholder={t('form.platform_placeholder')} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="Instagram">Instagram</SelectItem>
-            <SelectItem value="TikTok">TikTok</SelectItem>
-            <SelectItem value="LinkedIn">LinkedIn</SelectItem>
-            <SelectItem value="Twitter">Twitter / X</SelectItem>
+            <SelectItem value="Instagram">{t('platforms.Instagram')}</SelectItem>
+            <SelectItem value="TikTok">{t('platforms.TikTok')}</SelectItem>
+            <SelectItem value="LinkedIn">{t('platforms.LinkedIn')}</SelectItem>
+            <SelectItem value="Twitter">{t('platforms.Twitter')}</SelectItem>
           </SelectContent>
         </Select>
       </div>
 
       <div className="grid gap-2">
-        <Label htmlFor="topic">Topic / Niche</Label>
+        <Label htmlFor="topic">{t('form.topic')}</Label>
         <Input
           id="topic"
-          placeholder="e.g., Digital Marketing, Fitness, Vegan Food"
+          placeholder={t('form.topic_placeholder')}
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
         />
@@ -57,8 +59,8 @@ export default function HashtagGeneratorPage() {
 
   return (
     <AiToolLayout
-      title="Hashtag Generator"
-      description="Generate strategic hashtags to increase your reach and visibility."
+      title={t('title')}
+      description={t('description')}
       icon={Hash}
       iconColor="text-purple-600"
       iconBgColor="bg-purple-50"
