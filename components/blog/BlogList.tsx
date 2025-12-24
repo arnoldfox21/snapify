@@ -4,13 +4,16 @@ import { useBlogPosts } from "@/hooks/use-blog";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { Loader2 } from "lucide-react";
 import { BlogPost } from "@/lib/api/blog";
+import { useSearchParams } from "next/navigation";
 
 interface BlogListProps {
   type?: 'blog' | 'news';
 }
 
 export default function BlogList({ type = 'blog' }: BlogListProps) {
-  const { data, isLoading } = useBlogPosts(1, 12, 'published', type);
+  const searchParams = useSearchParams();
+  const tagId = searchParams.get('tag') || undefined;
+  const { data, isLoading } = useBlogPosts(1, 12, 'published', type, tagId);
 
   const urlPrefix = type === 'news' ? '/news' : '/blog';
   const title = type === 'news' ? 'Latest News' : 'Our Blog';

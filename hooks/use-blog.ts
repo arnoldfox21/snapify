@@ -51,12 +51,12 @@ export const useTags = () => {
   });
 };
 
-export const useBlogPosts = (page = 1, limit = 10, status = 'published', type = 'blog') => {
+export const useBlogPosts = (page = 1, limit = 10, status = 'published', type = 'blog', tag?: string) => {
   return useQuery({
-    queryKey: ['blog-posts', page, limit, status, type],
+    queryKey: ['blog-posts', page, limit, status, type, tag],
     queryFn: async () => {
       const response = await axios.get(`${API_URLS.default}/api/blog/posts`, {
-        params: { page, limit, status, type }
+        params: { page, limit, status, type, tag }
       });
       return response.data;
     }

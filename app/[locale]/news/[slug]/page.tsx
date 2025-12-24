@@ -2,6 +2,7 @@ import { getBlogPost, getAllBlogPosts, getAllTags } from "@/lib/api/blog";
 import { AdSlot } from "@/components/ads/AdSlot";
 import ClientOnly from "@/components/ClientOnly";
 import Image from "next/image";
+import { getImageUrl } from "@/lib/utils";
 import { Calendar, Tag as TagIcon, User, ChevronRight, Home } from "lucide-react";
 import { format } from "date-fns";
 import Link from "next/link";
@@ -48,13 +49,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       type: "article",
       publishedTime: post.published_at,
       authors: ["Snapify Team"],
-      images: post.featured_image ? [post.featured_image] : [],
+      images: post.featured_image ? [getImageUrl(post.featured_image)] : [],
     },
     twitter: {
       card: "summary_large_image",
       title: title,
       description: excerpt,
-      images: post.featured_image ? [post.featured_image] : [],
+      images: post.featured_image ? [getImageUrl(post.featured_image)] : [],
     },
   };
 }
@@ -150,7 +151,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ loc
             {post.featured_image && (
               <figure className="relative aspect-video rounded-xl overflow-hidden mb-10 shadow-lg border border-gray-100 dark:border-gray-800">
                 <Image
-                  src={post.featured_image}
+                  src={getImageUrl(post.featured_image)}
                   alt={displayTitle}
                   fill
                   sizes="(max-width: 1024px) 100vw, 800px"
