@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
         hostname: 'api.snapify.cloud',
       },
       {
+        protocol: 'https',
+        hostname: 'cdn.snapify.cloud',
+      },
+      {
         protocol: 'http',
         hostname: 'localhost',
       },
