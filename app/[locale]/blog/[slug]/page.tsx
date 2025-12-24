@@ -2,6 +2,7 @@ import { getBlogPost, getAllBlogPosts, getAllCategories, getAllTags, getRelatedP
 import { AdSlot } from "@/components/ads/AdSlot";
 import ClientOnly from "@/components/ClientOnly";
 import Image from "next/image";
+import { getImageUrl } from "@/lib/utils";
 import { Calendar, Tag as TagIcon, Folder, User, Clock, ChevronRight, Home } from "lucide-react";
 import { format } from "date-fns";
 import Link from "next/link";
@@ -48,13 +49,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       type: "article",
       publishedTime: post.published_at,
       authors: ["Admin"],
-      images: post.featured_image ? [post.featured_image] : [],
+      images: post.featured_image ? [getImageUrl(post.featured_image)] : [],
     },
     twitter: {
       card: "summary_large_image",
       title: title,
       description: excerpt,
-      images: post.featured_image ? [post.featured_image] : [],
+      images: post.featured_image ? [getImageUrl(post.featured_image)] : [],
     },
   };
 }
@@ -140,7 +141,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
             {post.featured_image && (
               <figure className="relative aspect-video rounded-xl overflow-hidden mb-10 shadow-lg border border-gray-100 dark:border-gray-800">
                 <Image
-                  src={post.featured_image}
+                  src={getImageUrl(post.featured_image)}
                   alt={displayTitle}
                   fill
                   sizes="(max-width: 1024px) 100vw, 800px" // Optimized for blog detail layout
@@ -197,7 +198,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
                           <div className="relative w-16 h-16 rounded-md overflow-hidden flex-shrink-0 bg-muted">
                             {rPost.featured_image && (
                               <Image
-                                src={rPost.featured_image}
+                                src={getImageUrl(rPost.featured_image)}
                                 alt={rPost.title}
                                 fill
                                 sizes="64px"

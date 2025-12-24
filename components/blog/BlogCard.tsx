@@ -4,6 +4,7 @@ import { format } from "date-fns";
 import { BlogPost } from "@/hooks/use-blog";
 import { Calendar } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { getImageUrl } from "@/lib/utils";
 
 interface BlogCardProps {
   post: BlogPost;
@@ -27,7 +28,7 @@ export function BlogCard({ post, urlPrefix = '/blog' }: BlogCardProps) {
       {post.featured_image && (
         <div className="relative h-48 w-full overflow-hidden">
           <Image
-            src={post.featured_image}
+            src={getImageUrl(post.featured_image)}
             alt={displayTitle}
             fill
             className="object-cover group-hover:scale-105 transition-transform duration-300"
