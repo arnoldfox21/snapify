@@ -2,7 +2,7 @@
 import { useTranslation } from "react-i18next";
 
 import { useState } from "react";
-import { Instagram } from "lucide-react";
+import { InstagramIcon } from "@/components/icons/instagram-icon";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -118,7 +118,8 @@ export default function InstagramDownloaderPage() {
     <ToolLayout
       title={t('title')}
       description={t('description')}
-      icon={Instagram}
+      icon={InstagramIcon}
+      iconColor="text-white"
       iconBgColor="bg-linear-to-br from-purple-600 to-pink-600"
       backHref="/social-media"
       backLabel="Back to Social Media Tools"

@@ -3,15 +3,15 @@ import TiktokDownloaderClient from "./client";
 import { APP_NAME } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "TikTok Downloader | Download Video without Watermark",
-  description: "Download TikTok videos without watermark in HD. Fast, free, and unlimited TikTok video downloader. Supports MP4 format.",
-  keywords: ["tiktok downloader", "tiktok no watermark", "download tiktok video", "save tiktok", "tiktok connect", "tiktok saver"],
+  title: "TikTok Downloader | Download Video in HD",
+  description: "Download TikTok videos in HD quality. Fast, free, and unlimited TikTok video downloader. Supports MP4 format.",
+  keywords: ["tiktok downloader", "tiktok hd", "download tiktok video", "save tiktok", "tiktok connect", "tiktok saver"],
   alternates: {
     canonical: "/social-media/tiktok-downloader",
   },
   openGraph: {
     title: `TikTok Downloader | ${APP_NAME}`,
-    description: "Download TikTok videos without watermark. High quality and unlimited downloads.",
+    description: "Download TikTok videos in HD quality. High speed and unlimited downloads.",
     url: "/social-media/tiktok-downloader",
   },
 };

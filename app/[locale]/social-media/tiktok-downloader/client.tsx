@@ -2,7 +2,7 @@
 import { useTranslation } from "react-i18next";
 
 import { useState } from "react";
-import { Music2 } from "lucide-react";
+import { TikTokIcon } from "@/components/icons/tiktok-icon";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -105,7 +105,8 @@ export default function TikTokDownloaderPage() {
     <ToolLayout
       title={t('title')}
       description={t('description')}
-      icon={Music2}
+      icon={TikTokIcon}
+      iconColor="text-white"
       iconBgColor="bg-linear-to-br from-black to-gray-800"
       backHref="/social-media"
       backLabel="Back to Social Media Tools"
