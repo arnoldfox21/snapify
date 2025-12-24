@@ -136,21 +136,24 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {TOOL_CATEGORIES.map((category) => {
               const Icon = category.icon;
-              const tools = category.tools.slice(0, 3);
+              // Display more tools to show off variety
+              const tools = category.tools.slice(0, 5);
 
               return (
                 <motion.div key={category.title} variants={item}>
-                  <Card className="group h-full bg-background/50 backdrop-blur-sm border-muted/60 transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 overflow-hidden relative">
-                    <div className={`absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity duration-500 bg-linear-to-br ${category.color.replace('text-', 'from-').replace('600', '500')} to-transparent pointer-events-none`} />
+                  <Card className="group h-full bg-background/50 backdrop-blur-md border-muted/60 transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 overflow-hidden relative">
+                    {/* Gradient Background Effect */}
+                    <div className={`absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-linear-to-br ${category.gradient || 'from-primary to-primary/50'} pointer-events-none`} />
 
                     <CardHeader>
                       <div className="flex items-center gap-4 mb-2">
-                        <div className={`p-4 rounded-2xl ${category.bgColor} group-hover:scale-110 transition-transform duration-300 ring-1 ring-inset ring-black/5 dark:ring-white/10`}>
-                          <Icon className={`h-8 w-8 ${category.color}`} />
+                        <div className={`p-4 rounded-2xl ${category.bgColor} group-hover:scale-110 transition-transform duration-300 ring-1 ring-inset ring-black/5 dark:ring-white/10 relative overflow-hidden`}>
+                          <div className={`absolute inset-0 opacity-0 group-hover:opacity-20 bg-linear-to-br ${category.gradient} transition-opacity duration-300`} />
+                          <Icon className={`h-8 w-8 ${category.color} relative z-10`} />
                         </div>
                         <CardTitle className="text-2xl font-bold">{t(category.titleKey || category.title)}</CardTitle>
                       </div>
-                      <CardDescription className="text-base">
+                      <CardDescription className="text-base line-clamp-2">
                         {t(category.descriptionKey || category.description)}
                       </CardDescription>
                     </CardHeader>
@@ -158,13 +161,16 @@ export default function Home() {
                       <ul className="space-y-3 mb-8">
                         {tools.map((tool) => (
                           <li key={tool} className="flex items-center text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors">
-                            <div className="w-1.5 h-1.5 rounded-full mr-3 bg-primary/60 group-hover:bg-primary transition-colors"></div>
+                            <div className={`w-1.5 h-1.5 rounded-full mr-3 bg-gradient-to-r ${category.gradient || 'from-primary to-primary/50'} opacity-60 group-hover:opacity-100 transition-opacity`}></div>
                             {tool}
                           </li>
                         ))}
                       </ul>
                       <Button
-                        className="w-full rounded-xl group-hover:bg-primary group-hover:text-primary-foreground transition-all"
+                        className={`w-full rounded-xl transition-all duration-300 border border-transparent group-hover:scale-[1.02] active:scale-[0.98]
+                          bg-muted hover:bg-linear-to-r hover:text-white dark:hover:text-white
+                          ${category.gradient ? `hover:${category.gradient}` : 'hover:bg-primary'}
+                        `}
                         variant="secondary"
                         asChild
                       >

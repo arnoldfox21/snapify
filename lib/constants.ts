@@ -124,14 +124,15 @@ export const TOOL_CATEGORIES = [
     descriptionKey: "tools.categories.file_tools.description",
     icon: FileText,
     color: "text-blue-600",
-    bgColor: "bg-blue-100",
+    bgColor: "bg-blue-100 dark:bg-blue-900/20",
+    gradient: "from-blue-500 to-cyan-500",
     href: "/file-tools",
     tools: [
       "PDF to Word Converter",
       "Image Compressor",
-      "File Merger",
-      "Text Extractor",
-      "Format Converter"
+      "PDF Compressor",
+      "Merge PDF",
+      "QR Code Generator"
     ]
   },
   {
@@ -141,13 +142,14 @@ export const TOOL_CATEGORIES = [
     descriptionKey: "tools.categories.text_seo.description",
     icon: Hash,
     color: "text-green-600",
-    bgColor: "bg-green-100",
+    bgColor: "bg-green-100 dark:bg-green-900/20",
+    gradient: "from-green-500 to-emerald-500",
     href: "/text-seo",
     tools: [
       "Word Counter",
       "Keyword Generator",
-      "Meta Tag Creator",
-      "Text Formatter",
+      "Case Converter",
+      "URL Extractor",
       "Duplicate Remover"
     ]
   },
@@ -158,32 +160,33 @@ export const TOOL_CATEGORIES = [
     descriptionKey: "tools.categories.developer.description",
     icon: Code,
     color: "text-purple-600",
-    bgColor: "bg-purple-100",
+    bgColor: "bg-purple-100 dark:bg-purple-900/20",
+    gradient: "from-purple-500 to-violet-500",
     href: "/developer",
     tools: [
       "JSON Formatter",
-      "Base64 Encoder/Decoder",
-      "Hash Generator",
-      "URL Encoder",
+      "Base64 Converter",
       "JWT Decoder",
-      "Regex Generator"
+      "Regex Generator",
+      "UUID Generator"
     ]
   },
   {
     title: "Social Media",
     titleKey: "tools.categories.social_media.title",
-    description: "Download, optimize, and analyze social media content efficiently",
+    description: "Create, optimize, and download social media content efficiently",
     descriptionKey: "tools.categories.social_media.description",
     icon: Share2,
     color: "text-pink-600",
-    bgColor: "bg-pink-100",
+    bgColor: "bg-pink-100 dark:bg-pink-900/20",
+    gradient: "from-pink-500 to-rose-500",
     href: "/social-media",
     tools: [
       "Instagram Downloader",
-      "TikTok Watermark Remover",
-      "YouTube Thumbnail Grabber",
-      "Twitter Video Downloader",
-      "Facebook Video Downloader"
+      "TikTok Downloader",
+      "Caption Generator",
+      "Hashtag Generator",
+      "Script Generator"
     ]
   }
 ];
