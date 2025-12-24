@@ -112,6 +112,8 @@ export const API_URLS = {
   local: 'http://localhost:3001'
 } as const;
 
+export const HOST_URL = 'https://cdn.snapify.cloud' as const;
+
 import { FileText, Hash, Code, Share2 } from "lucide-react";
 
 // Tool categories for homepage

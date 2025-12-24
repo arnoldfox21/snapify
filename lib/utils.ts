@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
-import { API_URLS } from "@/lib/constants"
+import { HOST_URL } from "@/lib/constants"
 
 
 export function cn(...inputs: ClassValue[]) {
@@ -24,9 +24,5 @@ export function generateFileName(originalName: string, extension?: string): stri
 
 export function getImageUrl(path: string | null | undefined): string {
   if (!path) return '';
-  if (path.startsWith('http')) return path;
-  if (path.startsWith('/api/image')) {
-    return `${API_URLS.default}${path}`;
-  }
-  return path;
+  return `${HOST_URL}${path}`;
 }

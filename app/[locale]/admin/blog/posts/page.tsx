@@ -7,6 +7,7 @@ import { Plus, Trash, Edit, Eye, EyeOff, Calendar } from "lucide-react";
 import Link from "next/link";
 
 import { format } from "date-fns";
+import { getImageUrl } from "@/lib/utils";
 
 export default function AdminBlogPostsPage() {
   const { posts, isLoadingPosts, deletePost } = useAdminBlog();
@@ -40,7 +41,7 @@ export default function AdminBlogPostsPage() {
             <CardContent className="p-6 flex flex-col md:flex-row gap-4 items-start md:items-center">
               {post.featured_image && (
                 <div className="w-full md:w-32 h-20 rounded overflow-hidden shrink-0">
-                  <img src={post.featured_image} alt={post.title} className="w-full h-full object-cover" />
+                  <img src={getImageUrl(post.featured_image)} alt={post.title} className="w-full h-full object-cover" />
                 </div>
               )}
               <div className="flex-1">
