@@ -31,7 +31,7 @@ interface PostFormProps {
 }
 
 export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormProps & { type?: 'blog' | 'news' }) {
-  const { createPost, updatePost, categories, tags, isCreatingPost, isUpdatingPost, uploadImage, isUploading, generateBlogPost, generateNewsPost } = useAdminBlog(type);
+  const { createPost, updatePost, categories, tags, isCreatingPost, isUpdatingPost, uploadImage, isUploading, generateBlogPost, generateNewsPost, createTag } = useAdminBlog(type);
   const router = useRouter();
 
   const [formData, setFormData] = useState({
@@ -76,10 +76,29 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
 
   const [showAiInput, setShowAiInput] = useState(false);
   const [aiTopic, setAiTopic] = useState("");
+  const [aiContentInput, setAiContentInput] = useState("");
   const [aiLanguage, setAiLanguage] = useState("English");
   const [newsInput, setNewsInput] = useState("");
 
   const [isGenerating, setIsGenerating] = useState(false);
+
+  const [newTagName, setNewTagName] = useState("");
+  const [isAddingTag, setIsAddingTag] = useState(false);
+
+  const handleAddTag = async () => {
+    if (!newTagName.trim()) return;
+    setIsAddingTag(true);
+    try {
+      await createTag(newTagName);
+      setNewTagName("");
+      toast.success("Tag added!");
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setIsAddingTag(false);
+    }
+  };
+
 
   const handleGenerateContent = async () => {
     setIsGenerating(true);
@@ -89,8 +108,13 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
         if (!newsInput) return;
         data = await generateNewsPost(newsInput);
       } else {
-        if (!aiTopic) return;
-        data = await generateBlogPost(aiTopic, aiLanguage);
+        if (!aiTopic && !aiContentInput) return;
+        // Pass aiContentInput if topic is empty or if we want to prioritize content
+        // The service logic handles "topic OR content". 
+        // We'll pass both, but if using tabs, one might be empty.
+        // If "By Content" tab is active, we might want to pass topic as empty string or a placeholder.
+        // Simpler approach: pass both state values.
+        data = await generateBlogPost(aiTopic, aiContentInput, aiLanguage);
       }
 
       if (!data.success) throw new Error(data.error || "Failed to generate");
@@ -179,6 +203,48 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
 
   const isSaving = isCreatingPost || isUpdatingPost || isUploading;
 
+  const handlePreview = () => {
+    // 1. Resolve Category Name
+    const category = categories.find((c: Category) => c.id === formData.category_id);
+
+    // 2. Resolve Tag Names
+    const selectedTags = tags.filter((t: Tag) => formData.tags.includes(t.id));
+
+    // 3. Construct Preview Object
+    // Check if we are in ID tab or EN tab? 
+    // Usually preview shows the current language being edited, 
+    // but the unified preview component expects one title/content.
+    // Let's detect active tab or just preview English by default unless ID is explicitly requested?
+    // Better: Allow previewing both? For simplicity, let's Preview based on the 'en' data for now, 
+    // or maybe we should pass both and let the preview page handle locale? 
+    // The previous preview page uses 'post.title' directly.
+    // Let's construct a "rendered" version.
+
+    // Simple approach: Preview "English" version as base, or maybe check a hidden state for active tab?
+    // Since we don't track active tab in state, let's just preview the English version.
+    // Or we could try to guess. Let's stick to 'title' and 'content' from formData keys.
+
+    const previewData = {
+      post: {
+        title: formData.title,
+        content: formData.content,
+        // If user wants to preview Indonesian, they might expect that. 
+        // For now, let's stick to English fields mapping to the preview component's expectations.
+        excerpt: formData.excerpt,
+        featured_image: formData.featured_image,
+        published_at: new Date().toISOString(),
+        categories: category ? { id: category.id, name: category.name } : undefined,
+        tags: selectedTags.map((t: Tag) => ({ id: t.id, name: t.name }))
+      },
+      allCategories: categories // Pass all categories for the sidebar in preview
+    };
+
+    localStorage.setItem("adminBlogPreview", JSON.stringify(previewData));
+
+    // Open in new tab
+    window.open("/admin/blog/preview", "_blank");
+  };
+
   return (
     <form onSubmit={handleSubmit} className="space-y-8 max-w-5xl mx-auto">
       <div className="flex items-center gap-4 mb-6">
@@ -188,9 +254,20 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
           </Button>
         </Link>
         <h1 className="text-2xl font-bold">{initialData ? `Edit ${type === 'news' ? 'News' : 'Post'}` : `Create New ${type === 'news' ? 'News' : 'Post'}`}</h1>
+
+        <div className="ml-auto flex gap-2">
+          <Button type="button" variant="secondary" onClick={handlePreview}>
+            Preview
+          </Button>
+          <Button type="button" variant="outline" onClick={() => router.back()}>Cancel</Button>
+          <Button type="submit" disabled={isSaving}>
+            {isUploading ? 'Uploading Image...' : (isSaving ? 'Saving...' : (initialData ? 'Update' : 'Create'))}
+          </Button>
+        </div>
       </div>
 
       <div className="grid gap-6 p-6 border rounded-lg bg-card shadow-sm">
+
         <div className="flex items-center justify-between p-4 border rounded-lg bg-muted/30">
           <div className="space-y-0.5">
             <Label className="text-base flex items-center gap-2">
@@ -222,22 +299,40 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
                 />
               </div>
             ) : (
-              <div className="grid md:grid-cols-2 gap-4">
-                <div className="space-y-2">
+              <Tabs defaultValue="topic" className="w-full">
+                <TabsList className="grid w-full grid-cols-2 mb-4">
+                  <TabsTrigger value="topic">By Topic</TabsTrigger>
+                  <TabsTrigger value="content">By Content (Rewrite/Expand)</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="topic" className="space-y-2">
                   <Label>Topic / Title Idea</Label>
                   <Input
                     value={aiTopic}
                     onChange={(e) => setAiTopic(e.target.value)}
                     placeholder="e.g. The Future of AI in Web Development"
                   />
-                </div>
-              </div>
+                </TabsContent>
+
+                <TabsContent value="content" className="space-y-2">
+                  <Label>Draft Content / Notes</Label>
+                  <Textarea
+                    value={aiContentInput}
+                    onChange={(e) => setAiContentInput(e.target.value)}
+                    placeholder="Paste your rough draft, bullet points, or existing content here to be rewritten..."
+                    className="min-h-[120px]"
+                  />
+                </TabsContent>
+              </Tabs>
             )}
 
             <Button
               type="button"
               onClick={handleGenerateContent}
-              disabled={isGenerating || (type === 'news' ? !newsInput : !aiTopic)}
+              disabled={
+                isGenerating ||
+                (type === 'news' ? !newsInput : (!aiTopic && !aiContentInput))
+              }
               className="w-full"
             >
               {isGenerating ? (
@@ -433,7 +528,7 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
 
             <div className="space-y-2">
               <Label>Tags</Label>
-              <div className="flex flex-wrap gap-2 p-4 border rounded-md bg-background min-h-[100px]">
+              <div className="flex flex-wrap gap-2 p-4 border rounded-md bg-background min-h-[100px] content-start">
                 {tags.map((tag: Tag) => {
                   const isSelected = formData.tags?.includes(tag.id);
                   return (
@@ -447,6 +542,29 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
                     </Badge>
                   );
                 })}
+              </div>
+              <div className="flex gap-2 mt-2">
+                <Input
+                  placeholder="Add new tag..."
+                  value={newTagName}
+                  onChange={(e) => setNewTagName(e.target.value)}
+                  className="h-8 text-sm"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      handleAddTag();
+                    }
+                  }}
+                />
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="secondary"
+                  onClick={handleAddTag}
+                  disabled={isAddingTag || !newTagName.trim()}
+                >
+                  {isAddingTag ? <Loader2 className="w-3 h-3 animate-spin" /> : "Add"}
+                </Button>
               </div>
             </div>
           </div>

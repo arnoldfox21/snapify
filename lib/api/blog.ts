@@ -21,6 +21,7 @@ export interface BlogPost {
     name: string;
     slug: string;
   };
+  tags?: Tag[];
 }
 
 export interface Category {
@@ -122,6 +123,25 @@ export async function getAllTags(): Promise<Tag[]> {
     }
 
     return await res.json();
+  } catch (error) {
+    return [];
+  }
+}
+
+export async function getRelatedPosts(categoryId: string, excludeId: string, limit = 3): Promise<BlogPost[]> {
+  try {
+    const res = await fetch(`${API_URLS.default}/api/blog/posts?category_id=${categoryId}&exclude_id=${excludeId}&limit=${limit}&status=published`, {
+      next: { revalidate: REVALIDATE_TIME },
+      headers: {
+        'User-Agent': USER_AGENT,
+        'Content-Type': 'application/json'
+      }
+    });
+
+    if (!res.ok) return [];
+
+    const json = await res.json();
+    return json.data || [];
   } catch (error) {
     return [];
   }

@@ -1,4 +1,4 @@
-import { getBlogPost, getAllBlogPosts, getAllCategories, getAllTags } from "@/lib/api/blog";
+import { getBlogPost, getAllBlogPosts, getAllCategories, getAllTags, getRelatedPosts } from "@/lib/api/blog";
 import { AdSlot } from "@/components/ads/AdSlot";
 import ClientOnly from "@/components/ClientOnly";
 import Image from "next/image";
@@ -62,15 +62,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function BlogDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
 
-  const postData = getBlogPost(slug);
-  const categoriesData = getAllCategories();
-  const tagsData = getAllTags();
-
-  const [post, categories, tags] = await Promise.all([postData, categoriesData, tagsData]);
+  const post = await getBlogPost(slug);
 
   if (!post) {
     notFound();
   }
+
+  const relatedPosts = post.category_id ? await getRelatedPosts(post.category_id, post.id) : [];
 
   const displayTitle = (locale === 'id' && post.title_id) ? post.title_id : post.title;
   const displayContent = (locale === 'id' && post.content_id) ? post.content_id : post.content;
@@ -184,49 +182,86 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
                 </div>
               </ClientOnly>
 
+              {/* Related Posts */}
+              {relatedPosts.length > 0 && (
+                <Card className="shadow-sm border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+                  <CardHeader className="pb-3 border-b border-gray-100 dark:border-gray-800">
+                    <CardTitle className="flex items-center gap-2 text-lg font-bold">
+                      <Folder className="w-5 h-5 text-primary" /> Related Posts
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="pt-4">
+                    <div className="space-y-4">
+                      {relatedPosts.map((rPost) => (
+                        <Link key={rPost.id} href={`/blog/${rPost.slug}`} className="group flex gap-3 items-start">
+                          <div className="relative w-16 h-16 rounded-md overflow-hidden flex-shrink-0 bg-muted">
+                            {rPost.featured_image && (
+                              <Image
+                                src={rPost.featured_image}
+                                alt={rPost.title}
+                                fill
+                                className="object-cover group-hover:scale-105 transition-transform"
+                              />
+                            )}
+                          </div>
+                          <div>
+                            <h4 className="text-sm font-medium line-clamp-2 text-gray-900 dark:text-gray-100 group-hover:text-primary transition-colors">
+                              {rPost.title}
+                            </h4>
+                            <time className="text-xs text-muted-foreground mt-1 block">
+                              {rPost.published_at ? format(new Date(rPost.published_at), 'MMM d, yyyy') : 'Draft'}
+                            </time>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+
               <Card className="shadow-sm border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
                 <CardHeader className="pb-3 border-b border-gray-100 dark:border-gray-800">
                   <CardTitle className="flex items-center gap-2 text-lg font-bold">
-                    <Folder className="w-5 h-5 text-primary" /> Categories
+                    <Folder className="w-5 h-5 text-primary" /> Category
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="pt-4">
-                  <ul className="space-y-1">
-                    {categories.map((cat) => (
-                      <li key={cat.id}>
-                        <Link
-                          href={`/blog?category=${cat.id}`}
-                          className="flex items-center justify-between group p-2 rounded-md hover:bg-gray-50 dark:hover:bg-gray-800 transition-all text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary"
-                        >
-                          <span>{cat.name}</span>
-                          <ChevronRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-gray-400" />
-                        </Link>
-                      </li>
-                    ))}
-                    {categories.length === 0 && <p className="text-muted-foreground text-sm">No categories found.</p>}
-                  </ul>
+                  {post.categories ? (
+                    <Link
+                      href={`/blog?category=${post.categories.id}`}
+                      className="flex items-center justify-between group p-2 rounded-md hover:bg-gray-50 dark:hover:bg-gray-800 transition-all text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary"
+                    >
+                      <span>{post.categories.name}</span>
+                      <ChevronRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-gray-400" />
+                    </Link>
+                  ) : (
+                    <p className="text-muted-foreground text-sm">Uncategorized</p>
+                  )}
                 </CardContent>
               </Card>
 
               <Card className="shadow-sm border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
                 <CardHeader className="pb-3 border-b border-gray-100 dark:border-gray-800">
                   <CardTitle className="flex items-center gap-2 text-lg font-bold">
-                    <TagIcon className="w-5 h-5 text-primary" /> Popular Tags
+                    <TagIcon className="w-5 h-5 text-primary" /> Tags
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="pt-4">
                   <div className="flex flex-wrap gap-2">
-                    {tags.map((tag) => (
-                      <Link key={tag.id} href={`/blog?tag=${tag.id}`}>
-                        <Badge
-                          variant="secondary"
-                          className="px-3 py-1 hover:bg-primary hover:text-white transition-all cursor-pointer font-normal"
-                        >
-                          #{tag.name}
-                        </Badge>
-                      </Link>
-                    ))}
-                    {tags.length === 0 && <p className="text-muted-foreground text-sm">No tags found.</p>}
+                    {post.tags && post.tags.length > 0 ? (
+                      post.tags.map((tag) => (
+                        <Link key={tag.id} href={`/blog?tag=${tag.id}`}>
+                          <Badge
+                            variant="secondary"
+                            className="px-3 py-1 hover:bg-primary hover:text-white transition-all cursor-pointer font-normal"
+                          >
+                            #{tag.name}
+                          </Badge>
+                        </Link>
+                      ))
+                    ) : (
+                      <p className="text-muted-foreground text-sm">No tags.</p>
+                    )}
                   </div>
                 </CardContent>
               </Card>

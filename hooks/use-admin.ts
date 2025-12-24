@@ -208,6 +208,18 @@ export const useAdminBlog = (type: 'blog' | 'news' = 'blog') => {
     onError: (error: any) => toast.error(error.response?.data?.error || "Failed")
   });
 
+  const createTagMutation = useMutation({
+    mutationFn: async (name: string) => {
+      const { data } = await adminApi.post('/tags', { name });
+      return data;
+    },
+    onSuccess: () => {
+      toast.success("Tag created");
+      queryClient.invalidateQueries({ queryKey: ["admin", "tags"] });
+    },
+    onError: (error: any) => toast.error(error.response?.data?.error || "Failed to create tag")
+  });
+
   const uploadImageMutation = useMutation({
     mutationFn: async (file: File) => {
       const formData = new FormData();
@@ -222,8 +234,8 @@ export const useAdminBlog = (type: 'blog' | 'news' = 'blog') => {
     }
   });
 
-  const generateBlogPost = async (topic: string, language: string) => {
-    const { data } = await adminApi.post('/generate-blog-post', { topic, language });
+  const generateBlogPost = async (topic: string, content: string, language: string) => {
+    const { data } = await adminApi.post('/generate-blog-post', { topic, content, language });
     return data;
   };
 
@@ -243,6 +255,7 @@ export const useAdminBlog = (type: 'blog' | 'news' = 'blog') => {
     deletePost: deletePostMutation.mutateAsync,
     createCategory: createCategoryMutation.mutateAsync,
     deleteCategory: deleteCategoryMutation.mutateAsync,
+    createTag: createTagMutation.mutateAsync,
     isCreatingPost: createPostMutation.isPending,
     isUpdatingPost: updatePostMutation.isPending,
     uploadImage: uploadImageMutation.mutateAsync,
