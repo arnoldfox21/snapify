@@ -383,7 +383,7 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
                 id="content"
                 value={formData.content}
                 onChange={e => setFormData({ ...formData, content: e.target.value })}
-                className="min-h-[400px] font-mono text-sm"
+                className="min-h-[400px] max-h-[500px] font-mono text-sm"
                 placeholder="<p>Write your content here...</p>"
               />
             </div>
@@ -429,7 +429,7 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
                 id="content_id"
                 value={formData.content_id}
                 onChange={e => setFormData({ ...formData, content_id: e.target.value })}
-                className="min-h-[400px] font-mono text-sm"
+                className="min-h-[400px] max-h-[500px] font-mono text-sm"
                 placeholder="<p>Tulis konten anda di sini...</p>"
               />
             </div>
