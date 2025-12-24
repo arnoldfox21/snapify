@@ -200,6 +200,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
                                 src={rPost.featured_image}
                                 alt={rPost.title}
                                 fill
+                                sizes="64px"
                                 className="object-cover group-hover:scale-105 transition-transform"
                               />
                             )}
