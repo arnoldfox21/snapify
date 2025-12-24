@@ -15,6 +15,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { BlogPost, Category, Tag } from "@/lib/api/blog";
+import { getImageUrl } from "@/lib/utils";
 
 interface PostFormProps {
   initialData?: Partial<BlogPost> & {
@@ -508,7 +509,7 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
                 <div className="mt-4 relative group w-fit">
                   <div className="relative rounded-md overflow-hidden border">
                     <img
-                      src={formData.featured_image}
+                      src={getImageUrl(formData.featured_image)}
                       alt="Preview"
                       className="h-48 w-auto object-cover"
                     />
