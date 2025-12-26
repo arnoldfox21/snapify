@@ -120,7 +120,7 @@ export default function Base64Page() {
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="grid gap-6 md:grid-cols-2">
-              <div className="space-y-2">
+              <div className="space-y-2 min-w-0">
                 <label className="text-sm font-medium">Input</label>
                 <textarea
                   className="w-full h-64 p-4 rounded-lg bg-background border border-border focus:ring-2 focus:ring-green-500/20 focus:border-green-500 transition-all font-mono text-sm resize-none"
@@ -133,7 +133,7 @@ export default function Base64Page() {
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2 min-w-0">
                 <label className="text-sm font-medium">Output</label>
                 <textarea
                   className="w-full h-64 p-4 rounded-lg bg-muted/50 border border-border font-mono text-sm resize-none"
