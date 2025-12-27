@@ -104,11 +104,11 @@ export default function TermsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+    <div className="min-h-screen bg-linear-to-br from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900 transition-colors duration-300">
       <div className="container mx-auto px-4 py-16">
         <div className="mb-8">
-          <Button variant="ghost" asChild className="mb-6">
-            <Link href="/" className="flex items-center gap-2">
+          <Button variant="ghost" asChild className="mb-6 hover:bg-slate-200 dark:hover:bg-slate-800">
+            <Link href="/" className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
               <ArrowLeft className="h-4 w-4" />
               Back to Home
             </Link>
@@ -118,17 +118,17 @@ export default function TermsPage() {
         {/* Header */}
         <div className="text-center mb-16">
           <div className="flex justify-center mb-6">
-            <div className="p-4 bg-blue-100 rounded-full">
-              <FileText className="h-12 w-12 text-blue-600" />
+            <div className="p-4 bg-blue-100 dark:bg-blue-900/30 rounded-full">
+              <FileText className="h-12 w-12 text-blue-600 dark:text-blue-400" />
             </div>
           </div>
-          <h1 className="text-5xl font-bold text-gray-900 mb-6">
+          <h1 className="text-5xl font-bold text-gray-900 dark:text-gray-50 mb-6">
             Terms of Service
           </h1>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto mb-4">
+          <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-4">
             These terms govern your use of Snapify's services. By using our platform, you agree to follow these rules and guidelines.
           </p>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-gray-500">
             Last updated: {lastUpdated}
           </p>
         </div>
@@ -138,11 +138,11 @@ export default function TermsPage() {
           {termsSections.map((section, index) => {
             const Icon = section.icon;
             return (
-              <Card key={index} className="hover:shadow-lg transition-shadow duration-300">
+              <Card key={index} className="hover:shadow-lg transition-all duration-300 border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-3 text-2xl">
-                    <div className="p-2 bg-blue-100 rounded-lg">
-                      <Icon className="h-6 w-6 text-blue-600" />
+                  <CardTitle className="flex items-center gap-3 text-2xl text-gray-900 dark:text-gray-100">
+                    <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
+                      <Icon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
                     </div>
                     {section.title}
                   </CardTitle>
@@ -151,8 +151,8 @@ export default function TermsPage() {
                   <ul className="space-y-4">
                     {section.content.map((item, itemIndex) => (
                       <li key={itemIndex} className="flex items-start gap-3">
-                        <div className="w-2 h-2 bg-blue-600 rounded-full mt-2 flex-shrink-0"></div>
-                        <span className="text-gray-700 leading-relaxed">{item}</span>
+                        <div className="w-2 h-2 bg-blue-600 dark:bg-blue-400 rounded-full mt-2 flex-shrink-0"></div>
+                        <span className="text-gray-700 dark:text-gray-300 leading-relaxed">{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -163,18 +163,18 @@ export default function TermsPage() {
         </div>
 
         {/* Limitations */}
-        <Card className="bg-orange-50 border-orange-200 mb-16">
+        <Card className="bg-orange-50/50 dark:bg-orange-950/10 border-orange-200 dark:border-orange-900/30 mb-16">
           <CardHeader>
-            <CardTitle className="text-2xl text-center mb-8 text-orange-800">
+            <CardTitle className="text-2xl text-center mb-8 text-orange-800 dark:text-orange-200">
               Service Limitations and Disclaimers
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-6">
               {limitations.map((limitation, index) => (
-                <div key={index} className="p-6 bg-white rounded-lg border border-orange-200">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">{limitation.title}</h3>
-                  <p className="text-gray-700 leading-relaxed">{limitation.content}</p>
+                <div key={index} className="p-6 bg-white dark:bg-slate-900/50 rounded-lg border border-orange-200 dark:border-orange-900/30">
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">{limitation.title}</h3>
+                  <p className="text-gray-700 dark:text-gray-300 leading-relaxed">{limitation.content}</p>
                 </div>
               ))}
             </div>
@@ -182,22 +182,22 @@ export default function TermsPage() {
         </Card>
 
         {/* Contact */}
-        <Card className="bg-gradient-to-r from-blue-50 to-purple-50">
+        <Card className="bg-linear-to-r from-blue-50 to-purple-50 dark:from-blue-950/30 dark:to-purple-950/30 border-slate-200 dark:border-slate-800">
           <CardContent className="text-center py-12">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">
               Questions About These Terms?
             </h2>
-            <p className="text-gray-700 mb-8 max-w-2xl mx-auto">
+            <p className="text-gray-700 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
               If you have any questions about these Terms of Service, please don't hesitate to contact us.
               We're here to help clarify any concerns you may have.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" asChild>
+              <Button size="lg" asChild className="bg-blue-600 hover:bg-blue-700 text-white dark:bg-blue-600 dark:hover:bg-blue-500">
                 <Link href="/contact">
                   Contact Support
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" asChild>
+              <Button size="lg" variant="outline" asChild className="border-slate-300 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 text-gray-700 dark:text-gray-200">
                 <Link href="/privacy">
                   <Shield className="mr-2 h-4 w-4" />
                   Privacy Policy
@@ -209,7 +209,7 @@ export default function TermsPage() {
 
         {/* Footer Note */}
         <div className="text-center mt-12">
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-gray-500">
             By continuing to use Snapify, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.
           </p>
         </div>

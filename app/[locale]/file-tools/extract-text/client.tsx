@@ -50,6 +50,10 @@ export default function ExtractTextPage() {
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
+      if (file.type !== 'application/pdf') {
+        toast.error(t('errors.invalid_file_type', { defaultValue: 'Please select a PDF file' }));
+        return;
+      }
       setSelectedFile(file);
       extractMutation.reset();
     }
@@ -190,8 +194,6 @@ export default function ExtractTextPage() {
                       </p>
                       <div className="flex flex-wrap justify-center gap-2">
                         <span className="px-2 py-1 bg-muted rounded text-xs font-medium text-muted-foreground">PDF</span>
-                        <span className="px-2 py-1 bg-muted rounded text-xs font-medium text-muted-foreground">JPG</span>
-                        <span className="px-2 py-1 bg-muted rounded text-xs font-medium text-muted-foreground">PNG</span>
                       </div>
                     </motion.div>
                   ) : (
@@ -362,15 +364,7 @@ export default function ExtractTextPage() {
                     <div className="text-xs text-muted-foreground">{t('supported_files.pdf.desc')}</div>
                   </div>
                 </div>
-                <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
-                  <div className="p-2 bg-blue-100 dark:bg-blue-900/50 rounded-lg">
-                    <FileType className="h-4 w-4 text-blue-600" />
-                  </div>
-                  <div>
-                    <div className="font-medium text-sm">{t('supported_files.image.title')}</div>
-                    <div className="text-xs text-muted-foreground">{t('supported_files.image.desc')}</div>
-                  </div>
-                </div>
+
               </div>
             </CardContent>
           </Card>

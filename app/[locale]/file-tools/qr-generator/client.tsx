@@ -2,7 +2,7 @@
 
 import { useState, useRef } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import { Download, QrCode, Upload, RefreshCw, Type, Link as LinkIcon, Palette, Image as ImageIcon, CheckCircle2, Shield, Zap } from 'lucide-react';
+import { Download, QrCode, Upload, Trash2, Type, Link as LinkIcon, Palette, Image as ImageIcon, CheckCircle2, Shield, Zap } from 'lucide-react';
 import ToolLayout from '@/components/tool-layout';
 import { FeatureCard } from '@/components/social-media/feature-card';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -212,7 +212,7 @@ export default function QrCodeGeneratorClient() {
                         <Button
                           variant="outline"
                           onClick={() => fileInputRef.current?.click()}
-                          className="w-full"
+                          className="flex-1"
                         >
                           <Upload className="w-4 h-4 mr-2" />
                           {includeImage ? t('config.change_logo') : t('config.upload_logo')}
@@ -231,10 +231,14 @@ export default function QrCodeGeneratorClient() {
                             onClick={() => {
                               setIncludeImage(false);
                               setImageSrc('');
+                              if (fileInputRef.current) {
+                                fileInputRef.current.value = '';
+                              }
                             }}
-                            className="text-destructive"
+                            className="text-destructive hover:text-white hover:bg-destructive"
+                            title={t('config.remove_logo') || "Remove Logo"}
                           >
-                            <RefreshCw className="w-4 h-4" />
+                            <Trash2 className="w-4 h-4" />
                           </Button>
                         )}
                       </div>
@@ -249,7 +253,7 @@ export default function QrCodeGeneratorClient() {
                             value={imageSize}
                             onValueChange={setImageSize}
                             min={10}
-                            max={size[0] / 3}
+                            max={size[0] / 5}
                             step={1}
                           />
                         </div>

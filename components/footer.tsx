@@ -39,7 +39,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
 
 
-          <div className="lg:col-span-1 space-y-6">
+          <div className="lg:col-span-1 space-y-6 text-center md:text-left">
             <Link href="/" className="inline-block">
               <span className="font-bold text-2xl bg-clip-text text-transparent bg-linear-to-r from-blue-600 to-purple-600">
                 {siteName}
@@ -48,7 +48,7 @@ export default function Footer() {
             <p className="text-sm text-muted-foreground leading-relaxed">
               {texts['footer_about'] || t('hero.description')}
             </p>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 justify-center md:justify-start">
               {SOCIAL_LINKS.map((social) => {
                 const IconComponent =
                   social.icon.toLowerCase() === "github"
@@ -81,7 +81,7 @@ export default function Footer() {
           </div>
 
 
-          <div className="lg:col-span-1">
+          <div className="lg:col-span-1 text-center md:text-left">
             <h3 className="font-semibold text-foreground mb-4">{t('home.tools_title')}</h3>
             <ul className="space-y-3 text-sm">
               <li><Link href="/file-tools" className="text-muted-foreground hover:text-foreground transition-colors">{t('nav.file_tools')}</Link></li>
@@ -92,12 +92,12 @@ export default function Footer() {
           </div>
 
 
-          <div className="lg:col-span-1">
+          <div className="lg:col-span-1 text-center md:text-left">
             <FooterSection title={t("nav.more")} links={companyLinks} />
           </div>
 
 
-          <div className="lg:col-span-1 space-y-8">
+          <div className="lg:col-span-1 space-y-8 text-center md:text-left">
             <FooterSection title="Support" links={supportLinks} />
             <div className="space-y-3">
               <h3 className="font-semibold text-foreground">Legal</h3>

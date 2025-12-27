@@ -44,11 +44,11 @@ const faqs = [
 
 export default function FAQPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+    <div className="min-h-screen bg-linear-to-br from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900 transition-colors duration-300">
       <div className="container mx-auto px-4 py-16">
         <div className="mb-8">
-          <Button variant="ghost" asChild className="mb-6">
-            <Link href="/" className="flex items-center gap-2">
+          <Button variant="ghost" asChild className="mb-6 hover:bg-slate-200 dark:hover:bg-slate-800">
+            <Link href="/" className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
               <ArrowLeft className="h-4 w-4" />
               Back to Home
             </Link>
@@ -58,14 +58,14 @@ export default function FAQPage() {
         {/* Header */}
         <div className="text-center mb-16">
           <div className="flex justify-center mb-8">
-            <div className="p-4 bg-blue-100 rounded-full">
-              <HelpCircle className="h-12 w-12 text-blue-600" />
+            <div className="p-4 bg-blue-100 dark:bg-blue-900/30 rounded-full">
+              <HelpCircle className="h-12 w-12 text-blue-600 dark:text-blue-400" />
             </div>
           </div>
-          <h1 className="text-5xl font-bold text-foreground mb-6">
+          <h1 className="text-5xl font-bold text-gray-900 dark:text-gray-50 mb-6">
             Frequently Asked Questions
           </h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-12">
+          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-12">
             Find answers to common questions about Snapify tools and services.
           </p>
         </div>
@@ -76,14 +76,14 @@ export default function FAQPage() {
             const categoryFaqs = faqs.filter(faq => faq.category === category);
 
             return (
-              <Card key={category} className="hover:shadow-lg transition-shadow duration-300">
+              <Card key={category} className="hover:shadow-lg transition-all duration-300 border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-3 text-2xl">
+                  <CardTitle className="flex items-center gap-3 text-2xl text-gray-900 dark:text-gray-100">
                     {categoryFaqs.length > 0 && categoryFaqs[0].icon && (
-                      <div className="p-3 bg-blue-100 rounded-lg">
+                      <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
                         {(() => {
                           const IconComponent = categoryFaqs[0].icon;
-                          return <IconComponent className="h-6 w-6 text-blue-600" />;
+                          return <IconComponent className="h-6 w-6 text-blue-600 dark:text-blue-400" />;
                         })()}
                       </div>
                     )}
@@ -93,24 +93,24 @@ export default function FAQPage() {
                 <CardContent>
                   <div className="space-y-6">
                     {categoryFaqs.map((faq, index) => (
-                      <div key={index} className="border-b border-gray-100 pb-6 last:border-0 last:pb-0">
+                      <div key={index} className="border-b border-gray-100 dark:border-slate-800/50 pb-6 last:border-0 last:pb-0">
                         <div className="flex items-start gap-4 mb-4">
                           <div className="flex-shrink-0">
-                            <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
+                            <div className="w-2 h-2 bg-blue-600 dark:bg-blue-400 rounded-full mt-2"></div>
                           </div>
                           <div className="flex-1">
-                            <h3 className="text-lg font-semibold text-foreground mb-3">
+                            <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-3">
                               {faq.question}
                             </h3>
-                            <p className="text-muted-foreground leading-relaxed">
+                            <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
                               {faq.answer}
                             </p>
                           </div>
                         </div>
                       </div>
                     ))}
-                    </div>
-                  </CardContent>
+                  </div>
+                </CardContent>
               </Card>
             );
           })}
@@ -118,27 +118,27 @@ export default function FAQPage() {
 
         {/* Contact for More Help */}
         <div className="text-center mt-16">
-          <Card className="bg-gradient-to-r from-blue-50 to-purple-50 max-w-2xl mx-auto">
+          <Card className="bg-linear-to-r from-blue-50 to-purple-50 dark:from-blue-950/30 dark:to-purple-950/30 max-w-2xl mx-auto border-slate-200 dark:border-slate-800">
             <CardContent className="text-center py-12">
               <div className="flex justify-center mb-8">
-                <div className="p-4 bg-blue-100 rounded-full">
-                  <Mail className="h-12 w-12 text-blue-600" />
+                <div className="p-4 bg-blue-100 dark:bg-blue-900/30 rounded-full">
+                  <Mail className="h-12 w-12 text-blue-600 dark:text-blue-400" />
                 </div>
               </div>
-              <h2 className="text-2xl font-bold text-foreground mb-4">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">
                 Can&apos;t find what you&apos;re looking for?
               </h2>
-              <p className="text-muted-foreground mb-8">
+              <p className="text-gray-600 dark:text-gray-400 mb-8">
                 Our support team is here to help you with any questions or concerns.
                 Don&apos;t hesitate to reach out if you need assistance.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" asChild>
+                <Button size="lg" asChild className="bg-blue-600 hover:bg-blue-700 text-white dark:bg-blue-600 dark:hover:bg-blue-500">
                   <Link href="/contact">
                     Contact Support
                   </Link>
                 </Button>
-                <Button size="lg" variant="outline" asChild>
+                <Button size="lg" variant="outline" asChild className="border-slate-300 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-800 text-gray-700 dark:text-gray-200">
                   <Link href="/about">
                     Learn More
                   </Link>
@@ -150,62 +150,62 @@ export default function FAQPage() {
 
         {/* Additional Resources */}
         <div className="mt-16">
-          <h2 className="text-3xl font-bold text-center text-foreground mb-8">
+          <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-gray-100 mb-8">
             Additional Resources
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card>
+            <Card className="border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
               <CardHeader>
-                <CardTitle className="flex items-center gap-3">
-                  <div className="p-2 bg-green-100 rounded-lg">
-                    <Settings className="h-5 w-5 text-green-600" />
+                <CardTitle className="flex items-center gap-3 text-gray-900 dark:text-gray-100">
+                  <div className="p-2 bg-green-100 dark:bg-green-900/30 rounded-lg">
+                    <Settings className="h-5 w-5 text-green-600 dark:text-green-400" />
                   </div>
                   <span>Documentation</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground mb-4">
+                <p className="text-gray-600 dark:text-gray-400 mb-4">
                   Learn how to use each tool with our comprehensive documentation.
                 </p>
-                <Button variant="outline" className="w-full">
+                <Button variant="outline" className="w-full border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-200">
                   View Documentation
                 </Button>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
               <CardHeader>
-                <CardTitle className="flex items-center gap-3">
-                  <div className="p-2 bg-purple-100 rounded-lg">
-                    <Search className="h-5 w-5 text-purple-600" />
+                <CardTitle className="flex items-center gap-3 text-gray-900 dark:text-gray-100">
+                  <div className="p-2 bg-purple-100 dark:bg-purple-900/30 rounded-lg">
+                    <Search className="h-5 w-5 text-purple-600 dark:text-purple-400" />
                   </div>
                   <span>Tutorials</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground mb-4">
+                <p className="text-gray-600 dark:text-gray-400 mb-4">
                   Step-by-step guides for using our tools effectively.
                 </p>
-                <Button variant="outline" className="w-full">
+                <Button variant="outline" className="w-full border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-200">
                   View Tutorials
                 </Button>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
               <CardHeader>
-                <CardTitle className="flex items-center gap-3">
-                  <div className="p-2 bg-orange-100 rounded-lg">
-                    <MessageCircle className="h-5 w-5 text-orange-600" />
+                <CardTitle className="flex items-center gap-3 text-gray-900 dark:text-gray-100">
+                  <div className="p-2 bg-orange-100 dark:bg-orange-900/30 rounded-lg">
+                    <MessageCircle className="h-5 w-5 text-orange-600 dark:text-orange-400" />
                   </div>
                   <span>Blog</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground mb-4">
+                <p className="text-gray-600 dark:text-gray-400 mb-4">
                   Tips, tricks, and best practices for maximizing productivity.
                 </p>
-                <Button variant="outline" className="w-full">
+                <Button variant="outline" className="w-full border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-200">
                   Read Blog
                 </Button>
               </CardContent>
