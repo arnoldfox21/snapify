@@ -4,6 +4,7 @@ export const APP_VERSION = "2.0";
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 export const TURNSFILE_API_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 export const USER_AGENT = 'Mozilla/5.0 (compatible; SnapifyBot/1.0)'
+export const GA_ID = 'G-B6P6S2MNFQ';
 
 export const PRIMARY_NAVIGATION = [
   { name: "File Tools", href: "/file-tools", icon: "FileText" },
@@ -48,19 +49,11 @@ export const CONTACT_EMAILS = {
   privacy: "mailto:help@snapify.cloud"
 } as const;
 
-
-
-
-
 export const ACCEPT_ATTRIBUTES = {
   pdf: "application/pdf",
   images: "image/*",
   text: ".txt,.doc,.docx,.json"
 } as const;
-
-
-
-
 
 export const API_ENDPOINTS = {
   pdf: {
@@ -116,8 +109,6 @@ export const HOST_URL = 'https://cdn.snapify.cloud' as const;
 
 import { FileText, Hash, Code, Share2 } from "lucide-react";
 
-// Tool categories for homepage
-// Tool categories for homepage
 export const TOOL_CATEGORIES = [
   {
     title: "File Tools",

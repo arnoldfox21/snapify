@@ -5,9 +5,10 @@ import Providers from "@/components/providers";
 import JsonLd from "@/components/json-ld";
 import SiteLayout from "@/components/layouts/site-layout";
 import { Toaster } from "sonner";
-import { APP_NAME, APP_DESCRIPTION, APP_URL } from "@/lib/constants";
+import { APP_NAME, APP_DESCRIPTION, APP_URL, GA_ID } from "@/lib/constants";
 import TranslationsProvider from "@/components/TranslationsProvider";
 import initTranslations from "@/app/i18n";
+import { GoogleAnalytics } from "@next/third-parties/google";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -106,20 +107,6 @@ export default async function RootLayout({
 
   return (
     <html lang={locale}>
-      <head>
-        {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-B6P6S2MNFQ"></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-B6P6S2MNFQ');
-            `,
-          }}
-        />
-      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
       >
@@ -132,6 +119,7 @@ export default async function RootLayout({
             <Toaster />
           </TranslationsProvider>
         </Providers>
+        <GoogleAnalytics gaId={GA_ID} />
       </body>
     </html>
   );
