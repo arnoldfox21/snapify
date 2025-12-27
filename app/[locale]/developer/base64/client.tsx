@@ -123,7 +123,7 @@ export default function Base64Page() {
               <div className="space-y-2 min-w-0">
                 <label className="text-sm font-medium">Input</label>
                 <textarea
-                  className="w-full h-64 p-4 rounded-lg bg-background border border-border focus:ring-2 focus:ring-green-500/20 focus:border-green-500 transition-all font-mono text-sm resize-none"
+                  className="w-full h-64 p-4 rounded-lg bg-background border border-border focus:ring-2 focus:ring-green-500/20 focus:border-green-500 transition-all font-mono text-sm resize-none whitespace-pre-wrap break-all"
                   placeholder="Type or paste content here..."
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
@@ -136,7 +136,7 @@ export default function Base64Page() {
               <div className="space-y-2 min-w-0">
                 <label className="text-sm font-medium">Output</label>
                 <textarea
-                  className="w-full h-64 p-4 rounded-lg bg-muted/50 border border-border font-mono text-sm resize-none"
+                  className="w-full h-64 p-4 rounded-lg bg-muted/50 border border-border font-mono text-sm resize-none whitespace-pre-wrap break-all"
                   placeholder="Result will appear here..."
                   value={outputText}
                   readOnly

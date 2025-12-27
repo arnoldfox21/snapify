@@ -198,7 +198,7 @@ export default function ImageBase64Page() {
                         <Textarea
                           value={base64Output}
                           readOnly
-                          className="h-[200px] font-mono text-xs resize-none bg-muted/30 focus-visible:ring-0"
+                          className="h-[200px] font-mono text-xs resize-none bg-muted/30 focus-visible:ring-0 whitespace-pre-wrap break-all"
                         />
                       </div>
 
@@ -235,7 +235,7 @@ export default function ImageBase64Page() {
                 </div>
                 <Textarea
                   placeholder="Paste your Base64 string here (with or without 'data:image/...')..."
-                  className="h-[200px] font-mono text-xs resize-none bg-muted/30"
+                  className="h-[200px] font-mono text-xs resize-none bg-muted/30 whitespace-pre-wrap break-all"
                   value={base64Input}
                   onChange={(e) => setBase64Input(e.target.value)}
                 />
