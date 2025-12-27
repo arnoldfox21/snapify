@@ -32,7 +32,7 @@ interface PostFormProps {
 }
 
 export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormProps & { type?: 'blog' | 'news' }) {
-  const { createPost, updatePost, categories, tags, isCreatingPost, isUpdatingPost, uploadImage, isUploading, generateBlogPost, generateNewsPost, createTag } = useAdminBlog(type);
+  const { createPost, updatePost, categories, tags, isCreatingPost, isUpdatingPost, uploadImage, isUploading, generateBlogPost, translateBlogPost, generateNewsPost, createTag } = useAdminBlog(type);
   const router = useRouter();
 
   const [formData, setFormData] = useState({
@@ -80,6 +80,7 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
   const [aiContentInput, setAiContentInput] = useState("");
   const [aiLanguage, setAiLanguage] = useState("English");
   const [newsInput, setNewsInput] = useState("");
+  const [generationStep, setGenerationStep] = useState<'idle' | 'generating' | 'translating'>('idle');
 
   const [isGenerating, setIsGenerating] = useState(false);
 
@@ -103,48 +104,70 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
 
   const handleGenerateContent = async () => {
     setIsGenerating(true);
+    setGenerationStep('generating');
     try {
-      let data;
+      let mainData: any;
+
       if (type === 'news') {
         if (!newsInput) return;
-        data = await generateNewsPost(newsInput);
+        // News generation might still be monolithic for now unless we refactor it too.
+        // Assuming news stays as is or follows similar pattern later.
+        const data = await generateNewsPost(newsInput);
+        if (!data.success) throw new Error(data.error || "Failed to generate news");
+        mainData = data.data;
       } else {
         if (!aiTopic && !aiContentInput) return;
-        // Pass aiContentInput if topic is empty or if we want to prioritize content
-        // The service logic handles "topic OR content". 
-        // We'll pass both, but if using tabs, one might be empty.
-        // If "By Content" tab is active, we might want to pass topic as empty string or a placeholder.
-        // Simpler approach: pass both state values.
-        data = await generateBlogPost(aiTopic, aiContentInput, aiLanguage);
+
+        // Step 1: Generate English Content (skip translation)
+        const data = await generateBlogPost(aiTopic, aiContentInput, aiLanguage, true); // true = skipTranslation
+        if (!data.success) throw new Error(data.error || "Failed to generate content");
+
+        mainData = data.data;
+
+        // Immediately update state with English content
+        setFormData(prev => ({
+          ...prev,
+          title: mainData.title,
+          slug: mainData.slug,
+          excerpt: mainData.excerpt,
+          content: mainData.content,
+          meta_title: mainData.meta_title,
+          meta_description: mainData.meta_description,
+          // Clear ID fields initially
+          title_id: "", excerpt_id: "", content_id: "", meta_title_id: "", meta_description_id: "",
+          tags: []
+        }));
+
+        toast.success("English content generated! Translating now...");
+
+        // Step 2: Translate to Indonesian
+        setGenerationStep('translating');
+        const translationData = await translateBlogPost(mainData);
+
+        if (!translationData.success) {
+          toast.error("Translation failed, but English content is saved.");
+        } else {
+          const finalData = translationData.data;
+          setFormData(prev => ({
+            ...prev,
+            // Merge translation fields
+            title_id: finalData.title_id || "",
+            excerpt_id: finalData.excerpt_id || "",
+            content_id: finalData.content_id || "",
+            meta_title_id: finalData.meta_title_id || "",
+            meta_description_id: finalData.meta_description_id || "",
+          }));
+          toast.success("Content generated and translated successfully!");
+        }
       }
 
-      if (!data.success) throw new Error(data.error || "Failed to generate");
-
-      const generated = data.data;
-
-      setFormData(prev => ({
-        ...prev,
-        title: generated.title,
-        title_id: generated.title_id || "",
-        slug: generated.slug,
-        excerpt: generated.excerpt,
-        excerpt_id: generated.excerpt_id || "",
-        content: generated.content,
-        content_id: generated.content_id || "",
-        meta_title: generated.meta_title,
-        meta_title_id: generated.meta_title_id || "",
-        meta_description: generated.meta_description,
-        meta_description_id: generated.meta_description_id || "",
-        tags: []
-      }));
-
-      toast.success("Content generated successfully!");
       setShowAiInput(false);
     } catch (error) {
       console.error(error);
       toast.error("Failed to generate content");
     } finally {
       setIsGenerating(false);
+      setGenerationStep('idle');
     }
   };
 
@@ -348,6 +371,11 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
                 </>
               )}
             </Button>
+            {generationStep === 'translating' && (
+              <p className="text-xs text-center text-muted-foreground animate-pulse">
+                Step 2/2: Translating content to Indonesian...
+              </p>
+            )}
           </div>
         )}
 
@@ -578,6 +606,6 @@ export function PostForm({ initialData, isCustomEdit, type = 'blog' }: PostFormP
           </Button>
         </div>
       </div>
-    </form>
+    </form >
   );
 }

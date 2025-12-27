@@ -234,8 +234,13 @@ export const useAdminBlog = (type: 'blog' | 'news' = 'blog') => {
     }
   });
 
-  const generateBlogPost = async (topic: string, content: string, language: string) => {
-    const { data } = await adminApi.post('/generate-blog-post', { topic, content, language });
+  const generateBlogPost = async (topic: string, content: string, language: string, skipTranslation: boolean = false) => {
+    const { data } = await adminApi.post('/generate-blog-post', { topic, content, language, skipTranslation });
+    return data;
+  };
+
+  const translateBlogPost = async (blogPostData: any) => {
+    const { data } = await adminApi.post('/translate-blog-post', { data: blogPostData });
     return data;
   };
 
@@ -261,6 +266,7 @@ export const useAdminBlog = (type: 'blog' | 'news' = 'blog') => {
     uploadImage: uploadImageMutation.mutateAsync,
     isUploading: uploadImageMutation.isPending,
     generateBlogPost,
+    translateBlogPost,
     generateNewsPost
   };
 };
