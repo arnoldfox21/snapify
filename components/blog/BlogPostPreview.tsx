@@ -3,7 +3,6 @@ import { Calendar, User, Clock, ChevronRight } from "lucide-react";
 import { format } from "date-fns";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { GoogleAdLandscape } from "@/components/ads/GoogleAdLandscape";
 import { AdSlot } from "@/components/ads/AdSlot";
 import ClientOnly from "@/components/ClientOnly";
 import Link from "next/link"; // Import Link
@@ -85,11 +84,6 @@ export function BlogPostPreview({ post, categories = [] }: BlogPostProps) {
                             />
                         </div>
 
-                        <ClientOnly>
-                            <div className="mt-12">
-                                <GoogleAdLandscape />
-                            </div>
-                        </ClientOnly>
                     </article>
 
                     <aside className="lg:col-span-4 space-y-8">

@@ -11,7 +11,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { GoogleAdLandscape } from "@/components/ads/GoogleAdLandscape";
 
 export const dynamicParams = true;
 
@@ -161,12 +160,6 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ loc
                 dangerouslySetInnerHTML={{ __html: displayContent }}
               />
             </div>
-
-            <ClientOnly>
-              <div className="mt-12">
-                <GoogleAdLandscape />
-              </div>
-            </ClientOnly>
 
           </article>
 

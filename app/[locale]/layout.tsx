@@ -90,9 +90,7 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   manifest: "/manifest.json",
-  other: {
-    "google-adsense-account": "ca-pub-7717354278227896",
-  },
+
 };
 
 const i18nNamespaces = ['common'];
@@ -112,11 +110,21 @@ export default async function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
       >
-        <script
+
+        <Script
           async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7717354278227896"
-          crossOrigin="anonymous"
+          src="https://www.googletagmanager.com/gtag/js?id=G-B6P6S2MNFQ"
         />
+        <Script id="google-analytics">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-B6P6S2MNFQ');
+          `}
+        </Script>
+
         <Providers>
           <TranslationsProvider locale={locale} namespaces={i18nNamespaces} resources={resources}>
             <JsonLd />
