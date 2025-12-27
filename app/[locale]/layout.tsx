@@ -107,8 +107,9 @@ export default async function RootLayout({
 
   return (
     <html lang={locale}>
-      <head>
-        {/* Google Analytics */}
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
+      >
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-B6P6S2MNFQ"
           strategy="afterInteractive"
@@ -121,10 +122,6 @@ export default async function RootLayout({
             gtag('config', 'G-B6P6S2MNFQ');
           `}
         </Script>
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
-      >
         <Providers>
           <TranslationsProvider locale={locale} namespaces={i18nNamespaces} resources={resources}>
             <JsonLd />
