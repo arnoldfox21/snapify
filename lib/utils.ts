@@ -24,5 +24,8 @@ export function generateFileName(originalName: string, extension?: string): stri
 
 export function getImageUrl(path: string | null | undefined): string {
   if (!path) return '';
+  if (path.startsWith('http') || path.startsWith('blob:') || path.startsWith('data:')) {
+    return path;
+  }
   return `${HOST_URL}${path}`;
 }
