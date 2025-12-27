@@ -322,7 +322,7 @@
     },
     "image_base64": {
       "title": "Gambar ke Base64",
-      "description": "Konversi gambar ke string Base64",
+      "description": "Konversi gambar ke string Base64 dan sebaliknya (Base64 ke Gambar). Optimalkan gambar untuk penggunaan web dengan pratinjau instan.",
       "features": [
         "Enkode Gambar",
         "Dekode Base64",

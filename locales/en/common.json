@@ -322,7 +322,7 @@
     },
     "image_base64": {
       "title": "Image Base64",
-      "description": "Convert images to Base64 strings",
+      "description": "Convert images to Base64 strings and vice-versa (Base64 to Image). Optimize images for web use with instant previews.",
       "features": [
         "Image Encoding",
         "Base64 Decoding",
