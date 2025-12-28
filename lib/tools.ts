@@ -216,40 +216,7 @@ export const SOCIAL_MEDIA_TOOLS: Tool[] = [
     bgColor: "bg-cyan-500/10",
     borderColor: "group-hover:border-cyan-500/50",
     href: "/social-media/tiktok-downloader",
-  },
-  {
-    id: "caption_generator",
-    icon: MessageSquareText,
-    color: "text-purple-500",
-    bgColor: "bg-purple-500/10",
-    borderColor: "group-hover:border-purple-500/50",
-    href: "/social-media/caption-generator",
-  },
-  {
-    id: "viral_script_writer",
-    icon: ScrollText,
-    color: "text-orange-500",
-    bgColor: "bg-orange-500/10",
-    borderColor: "group-hover:border-orange-500/50",
-    href: "/social-media/script-generator",
-  },
-  {
-    id: "hashtag_optimizer",
-    icon: Hash,
-    color: "text-blue-500",
-    bgColor: "bg-blue-500/10",
-    borderColor: "group-hover:border-blue-500/50",
-    href: "/social-media/hashtag-generator",
-  },
-  {
-    id: "story_ideator",
-    icon: Lightbulb,
-    color: "text-yellow-500",
-    bgColor: "bg-yellow-500/10",
-    borderColor: "group-hover:border-yellow-500/50",
-    href: "/social-media/story-idea-generator",
-  },
-
+  }
 ];
 
 export const ALL_TOOLS = [

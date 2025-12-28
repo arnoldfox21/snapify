@@ -81,12 +81,6 @@ export const API_ENDPOINTS = {
   },
 
   ai: {
-    generateCaption: "/api/ai/generate-caption",
-    generateHashtags: "/api/ai/generate-hashtags",
-
-    generateIdeas: "/api/ai/generate-ideas",
-    generateScript: "/api/ai/generate-script",
-    generateComments: "/api/ai/generate-comments",
     image: {
       generateCaption: "/api/ai/image/generate-caption"
     }
@@ -176,10 +170,7 @@ export const TOOL_CATEGORIES = [
     href: "/social-media",
     tools: [
       "Instagram Downloader",
-      "TikTok Downloader",
-      "Caption Generator",
-      "Hashtag Generator",
-      "Script Generator"
+      "TikTok Downloader"
     ]
   }
 ];
