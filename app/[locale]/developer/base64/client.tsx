@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import { useFileDownloader } from "@/hooks/use-file-downloader";
 import { Base64 } from 'js-base64';
 import ToolLayout from "@/components/tool-layout";
-import { FeatureCard } from "@/components/social-media/feature-card";
+import { FeatureCard } from "@/components/creator-studio/feature-card";
 
 export default function Base64Page() {
   const [inputText, setInputText] = useState("");

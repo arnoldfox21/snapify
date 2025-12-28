@@ -86,8 +86,8 @@ export default function AiToolLayout({
       icon={Icon}
       iconColor={iconColor}
       iconBgColor={iconBgColor}
-      backHref="/social-media"
-      backLabel="Back to Social Media Tools"
+      backHref="/creator-studio"
+      backLabel="Back to Creator Studio"
     >
       <Card className="border-0 shadow-lg ring-1 ring-border/50 bg-card/50 backdrop-blur-sm overflow-hidden">
         <div className="h-1 w-full bg-linear-to-r from-primary via-purple-500 to-primary/50" />

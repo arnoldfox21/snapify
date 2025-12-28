@@ -2,7 +2,7 @@
 import { useState, useRef } from 'react';
 import { Lock, FileText, Upload, Shield, Eye, EyeOff, Loader2, Download, CheckCircle, FileClock, ShieldCheck, HardDrive } from 'lucide-react';
 import ToolLayout from '@/components/tool-layout';
-import { FeatureCard } from '@/components/social-media/feature-card';
+import { FeatureCard } from '@/components/creator-studio/feature-card';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

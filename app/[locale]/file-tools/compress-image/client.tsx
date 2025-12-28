@@ -12,7 +12,7 @@ import { useImageCompress } from "@/hooks/file-tools/use-image-compress";
 import { useFileDownloader } from "@/hooks/use-file-downloader";
 import { cn, generateFileName } from "@/lib/utils";
 import ToolLayout from "@/components/tool-layout";
-import { FeatureCard } from "@/components/social-media/feature-card";
+import { FeatureCard } from "@/components/creator-studio/feature-card";
 import { useTranslation } from "react-i18next";
 
 const supportedFormats = [

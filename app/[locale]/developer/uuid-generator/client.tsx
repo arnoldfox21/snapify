@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import ToolLayout from "@/components/tool-layout";
-import { FeatureCard } from "@/components/social-media/feature-card";
+import { FeatureCard } from "@/components/creator-studio/feature-card";
 
 export default function UuidGeneratorPage() {
   const [uuids, setUuids] = useState<string[]>([]);

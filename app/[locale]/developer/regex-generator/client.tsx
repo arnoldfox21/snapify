@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import ToolLayout from "@/components/tool-layout";
-import { FeatureCard } from "@/components/social-media/feature-card";
+import { FeatureCard } from "@/components/creator-studio/feature-card";
 import { Wand2, Copy, Check, X, Play, Loader2, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";

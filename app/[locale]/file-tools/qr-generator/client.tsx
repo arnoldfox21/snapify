@@ -4,7 +4,7 @@ import { useState, useRef } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { Download, QrCode, Upload, Trash2, Type, Link as LinkIcon, Palette, Image as ImageIcon, CheckCircle2, Shield, Zap } from 'lucide-react';
 import ToolLayout from '@/components/tool-layout';
-import { FeatureCard } from '@/components/social-media/feature-card';
+import { FeatureCard } from '@/components/creator-studio/feature-card';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';

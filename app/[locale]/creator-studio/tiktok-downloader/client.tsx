@@ -6,13 +6,13 @@ import { TikTokIcon } from "@/components/icons/tiktok-icon";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { useTikTokDownloader, TikTokDownloadResult } from "@/hooks/social-media/use-tiktok-downloader";
+import { useTikTokDownloader, TikTokDownloadResult } from "@/hooks/creator-studio/use-tiktok-downloader";
 import { DownloadItem } from "@/components/download-manager/download-manager";
-import { ProgressCard, ProgressCardProps } from "@/components/social-media/progress-card";
-import { ResultCard } from "@/components/social-media/result-card";
-import { InstructionCard } from "@/components/social-media/instruction-card";
-import { FeatureCard } from "@/components/social-media/feature-card";
-import { FAQCard } from "@/components/social-media/faq-card";
+import { ProgressCard, ProgressCardProps } from "@/components/creator-studio/progress-card";
+import { ResultCard } from "@/components/creator-studio/result-card";
+import { InstructionCard } from "@/components/creator-studio/instruction-card";
+import { FeatureCard } from "@/components/creator-studio/feature-card";
+import { FAQCard } from "@/components/creator-studio/faq-card";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import ToolLayout from "@/components/tool-layout";
 import { useConfig } from "@/components/providers/config-provider";
@@ -108,8 +108,8 @@ export default function TikTokDownloaderPage() {
       icon={TikTokIcon}
       iconColor="text-white"
       iconBgColor="bg-linear-to-br from-black to-gray-800"
-      backHref="/social-media"
-      backLabel="Back to Social Media Tools"
+      backHref="/creator-studio"
+      backLabel="Back to Creator Studio"
     >
       <div className="max-w-3xl mx-auto space-y-8 mb-16">
         <Card className="border-2 shadow-xl">

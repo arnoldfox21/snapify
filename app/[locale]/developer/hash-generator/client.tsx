@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import ToolLayout from "@/components/tool-layout";
-import { FeatureCard } from "@/components/social-media/feature-card";
+import { FeatureCard } from "@/components/creator-studio/feature-card";
 
 interface HashResult {
   algorithm: string;

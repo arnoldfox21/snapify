@@ -9,7 +9,7 @@ import { formatFileSize } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
 
 import ToolLayout from "@/components/tool-layout";
-import { FeatureCard } from "@/components/social-media/feature-card";
+import { FeatureCard } from "@/components/creator-studio/feature-card";
 import { generateFileName } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 import { usePdfToWord } from "@/hooks/file-tools/use-pdf-to-word";

@@ -10,7 +10,7 @@ export const PRIMARY_NAVIGATION = [
   { name: "File Tools", href: "/file-tools", icon: "FileText" },
   { name: "Text & SEO", href: "/text-seo", icon: "Hash" },
   { name: "Developer", href: "/developer", icon: "Code" },
-  { name: "Social Media", href: "/social-media", icon: "Share2" },
+  { name: "Creator Studio", href: "/creator-studio", icon: "Share2" },
 ] as const;
 
 export const SECONDARY_NAVIGATION = [
@@ -159,18 +159,19 @@ export const TOOL_CATEGORIES = [
     ]
   },
   {
-    title: "Social Media",
-    titleKey: "tools.categories.social_media.title",
+    title: "Creator Studio",
+    titleKey: "tools.categories.creator_studio.title",
     description: "Create, optimize, and download social media content efficiently",
-    descriptionKey: "tools.categories.social_media.description",
+    descriptionKey: "tools.categories.creator_studio.description",
     icon: Share2,
     color: "text-pink-600",
     bgColor: "bg-pink-100 dark:bg-pink-900/20",
     gradient: "from-pink-500 to-rose-500",
-    href: "/social-media",
+    href: "/creator-studio",
     tools: [
       "Instagram Downloader",
-      "TikTok Downloader"
+      "TikTok Downloader",
+      "Photo Editor"
     ]
   }
 ];

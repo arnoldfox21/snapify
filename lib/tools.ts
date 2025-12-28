@@ -202,12 +202,20 @@ export const TEXT_SEO_TOOLS: Tool[] = [
 
 export const SOCIAL_MEDIA_TOOLS: Tool[] = [
   {
+    id: "photo_editor",
+    icon: ImageIcon,
+    color: "text-purple-500",
+    bgColor: "bg-purple-500/10",
+    borderColor: "group-hover:border-purple-500/50",
+    href: "/creator-studio/photo-editor",
+  },
+  {
     id: "instagram_downloader",
     icon: Instagram,
     color: "text-pink-500",
     bgColor: "bg-pink-500/10",
     borderColor: "group-hover:border-pink-500/50",
-    href: "/social-media/instagram-downloader",
+    href: "/creator-studio/instagram-downloader",
   },
   {
     id: "tiktok_downloader",
@@ -215,7 +223,7 @@ export const SOCIAL_MEDIA_TOOLS: Tool[] = [
     color: "text-cyan-500",
     bgColor: "bg-cyan-500/10",
     borderColor: "group-hover:border-cyan-500/50",
-    href: "/social-media/tiktok-downloader",
+    href: "/creator-studio/tiktok-downloader",
   }
 ];
 

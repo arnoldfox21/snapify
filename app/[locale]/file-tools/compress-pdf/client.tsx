@@ -2,7 +2,7 @@
 
 import { FileText } from "lucide-react";
 import ToolLayout from "@/components/tool-layout";
-import { FeatureCard } from "@/components/social-media/feature-card";
+import { FeatureCard } from "@/components/creator-studio/feature-card";
 import { useState } from "react";
 import { Upload, File, Download, Loader2, Gauge, CheckCircle2, Shield, Zap, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";

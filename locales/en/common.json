@@ -1,7 +1,7 @@
 {
   "nav": {
     "home": "Home",
-    "social_media": "Social Media",
+    "social_media": "Creator Studio",
     "file_tools": "File Tools",
     "text_seo": "Text & SEO",
     "developer": "Developer",
@@ -151,8 +151,8 @@
         "title": "Developer Tools",
         "description": "Essential utilities for coding, debugging, and web development"
       },
-      "social_media": {
-        "title": "Social Media",
+      "creator_studio": {
+        "title": "Creator Studio",
         "description": "Download, optimize, and analyze social media content efficiently"
       }
     }
@@ -242,8 +242,8 @@
       },
       "start_optimizing": "Start Optimizing"
     },
-    "social_media": {
-      "badge": "Social Growth Engine",
+    "creator_studio": {
+      "badge": "Creator Studio Engine",
       "hero_title": "Create Content That Goes Viral",
       "hero_desc": "Everything you need to grow your audience. Download videos, generate captions, and find trending tags—all in one place.",
       "why_title": "Why Creators Love Us",
@@ -499,6 +499,15 @@
         "Tone selection",
         "Emoji suggestion",
         "Multi-language"
+      ]
+    },
+    "photo_editor": {
+      "title": "Photo Editor",
+      "description": "Powerful online photo editor. Crop, resize, filter, and enhance your images.",
+      "features": [
+        "Advanced filters",
+        "Layer support",
+        "Export options"
       ]
     },
     "viral_script_writer": {

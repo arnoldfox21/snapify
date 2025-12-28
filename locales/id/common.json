@@ -1,7 +1,7 @@
 {
   "nav": {
     "home": "Beranda",
-    "social_media": "Media Sosial",
+    "social_media": "Creator Studio",
     "file_tools": "Alat File",
     "text_seo": "Teks & SEO",
     "developer": "Developer",
@@ -151,8 +151,8 @@
         "title": "Alat Pengembang",
         "description": "Utilitas penting untuk coding, debugging, dan pengembangan web"
       },
-      "social_media": {
-        "title": "Media Sosial",
+      "creator_studio": {
+        "title": "Creator Studio",
         "description": "Unduh, optimalkan, dan analisis konten media sosial secara efisien"
       }
     }
@@ -242,8 +242,8 @@
       },
       "start_optimizing": "Mulai Mengoptimalkan"
     },
-    "social_media": {
-      "badge": "Mesin Pertumbuhan Sosial",
+    "creator_studio": {
+      "badge": "Creator Studio Engine",
       "hero_title": "Buat Konten Yang Viral",
       "hero_desc": "Segala yang Anda butuhkan untuk menumbuhkan audiens Anda. Unduh video, buat teks, dan temukan tag yang sedang tren—semua di satu tempat.",
       "why_title": "Mengapa Kreator Menyukai Kami",
@@ -499,6 +499,15 @@
         "Pilihan nada",
         "Saran emoji",
         "Multi-bahasa"
+      ]
+    },
+    "photo_editor": {
+      "title": "Editor Foto",
+      "description": "Editor foto online yang canggih. Pangkas, ubah ukuran, filter, dan tingkatkan gambar Anda.",
+      "features": [
+        "Filter canggih",
+        "Dukungan layer",
+        "Opsi ekspor"
       ]
     },
     "viral_script_writer": {

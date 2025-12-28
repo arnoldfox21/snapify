@@ -54,7 +54,7 @@ export function useTikTokDownloader(): UseMutationResult<TikTokDownloadResult, E
       }
 
       try {
-        const { downloadMedia } = await import("@/app/actions/social-media");
+        const { downloadMedia } = await import("@/app/actions/creator-studio");
         const result = await downloadMedia(url, token);
 
         if (onProgress) {

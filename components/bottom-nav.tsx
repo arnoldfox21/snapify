@@ -10,7 +10,7 @@ const navItems = [
   { name: "File Tools", href: "/file-tools", icon: "FileText" },
   { name: "Text & SEO", href: "/text-seo", icon: "Hash" },
   { name: "Developer", href: "/developer", icon: "Code" },
-  { name: "Social Media", href: "/social-media", icon: "Share2" },
+  { name: "Creator", href: "/creator-studio", icon: "Share2" },
 ];
 
 export function BottomNav() {

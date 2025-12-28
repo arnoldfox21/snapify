@@ -53,15 +53,15 @@ export default function SocialMediaClient() {
             <div className="flex-1 space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-600 dark:text-pink-400 text-sm font-medium">
                 <Share2 className="w-4 h-4" />
-                <span>{t('pages.social_media.badge')}</span>
+                <span>{t('pages.creator_studio.badge')}</span>
               </div>
 
               <h1 className="text-4xl lg:text-6xl font-bold tracking-tight">
-                {t('pages.social_media.hero_title')}
+                {t('pages.creator_studio.hero_title')}
               </h1>
 
               <p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
-                {t('pages.social_media.hero_desc')}
+                {t('pages.creator_studio.hero_desc')}
               </p>
             </div>
 
@@ -127,7 +127,7 @@ export default function SocialMediaClient() {
                     <div className="pt-2 mt-auto">
                       <Button className="w-full transition-colors" variant="secondary" asChild>
                         <Link href={tool.href} className="flex items-center justify-center">
-                          {t('pages.social_media.open_tool')}
+                          {t('pages.creator_studio.open_tool')}
                           <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                         </Link>
                       </Button>
@@ -147,8 +147,8 @@ export default function SocialMediaClient() {
           className="rounded-3xl bg-secondary/30 border border-border/50 p-8 md:p-12"
         >
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">{t('pages.social_media.why_title')}</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">{t('pages.social_media.why_desc')}</p>
+            <h2 className="text-3xl font-bold mb-4">{t('pages.creator_studio.why_title')}</h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">{t('pages.creator_studio.why_desc')}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -156,9 +156,9 @@ export default function SocialMediaClient() {
               <div className="bg-pink-100 dark:bg-pink-900/30 w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                 <Heart className="h-7 w-7 text-pink-600 dark:text-pink-400" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">{t('pages.social_media.benefits.audience.title')}</h3>
+              <h3 className="text-lg font-semibold mb-2">{t('pages.creator_studio.benefits.audience.title')}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                {t('pages.social_media.benefits.audience.desc')}
+                {t('pages.creator_studio.benefits.audience.desc')}
               </p>
             </div>
 
@@ -166,9 +166,9 @@ export default function SocialMediaClient() {
               <div className="bg-purple-100 dark:bg-purple-900/30 w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                 <Sparkles className="h-7 w-7 text-purple-600 dark:text-purple-400" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">{t('pages.social_media.benefits.ai.title')}</h3>
+              <h3 className="text-lg font-semibold mb-2">{t('pages.creator_studio.benefits.ai.title')}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                {t('pages.social_media.benefits.ai.desc')}
+                {t('pages.creator_studio.benefits.ai.desc')}
               </p>
             </div>
 
@@ -176,9 +176,9 @@ export default function SocialMediaClient() {
               <div className="bg-blue-100 dark:bg-blue-900/30 w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                 <Share2 className="h-7 w-7 text-blue-600 dark:text-blue-400" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">{t('pages.social_media.benefits.sharing.title')}</h3>
+              <h3 className="text-lg font-semibold mb-2">{t('pages.creator_studio.benefits.sharing.title')}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                {t('pages.social_media.benefits.sharing.desc')}
+                {t('pages.creator_studio.benefits.sharing.desc')}
               </p>
             </div>
           </div>

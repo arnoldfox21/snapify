@@ -7,8 +7,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { t } = await initTranslations(locale, ['common']);
 
   return {
-    title: `${t('pages.social_media.badge')} - Snapify`,
-    description: t('pages.social_media.hero_desc'),
+    title: `${t('pages.creator_studio.badge')} - Snapify`,
+    description: t('pages.creator_studio.hero_desc'),
   };
 }
 

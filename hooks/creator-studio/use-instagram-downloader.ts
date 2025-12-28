@@ -56,7 +56,7 @@ export function useInstagramDownloader() {
           });
         }
 
-        const { downloadMedia } = await import("@/app/actions/social-media");
+        const { downloadMedia } = await import("@/app/actions/creator-studio");
         const result = await downloadMedia(url, token);
 
         if (!result.success || !result.medias || result.medias.length === 0) {

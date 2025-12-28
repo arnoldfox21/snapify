@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { useGenerateKeywords } from "@/hooks/use-seo";
 import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import ToolLayout from "@/components/tool-layout";
-import { FeatureCard } from "@/components/social-media/feature-card";
+import { FeatureCard } from "@/components/creator-studio/feature-card";
 import { useConfig } from "@/components/providers/config-provider";
 import { TURNSFILE_API_KEY } from "@/lib/constants";
 

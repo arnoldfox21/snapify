@@ -14,7 +14,7 @@ import { TurnstileWidget } from "@/components/ui/turnstile-widget";
 import ToolLayout from "@/components/tool-layout";
 import { generateFileName } from "@/lib/utils";
 import { TURNSFILE_API_KEY } from "@/lib/constants";
-import { FeatureCard } from "@/components/social-media/feature-card";
+import { FeatureCard } from "@/components/creator-studio/feature-card";
 import { useTranslation } from "react-i18next";
 import { useConfig } from "@/components/providers/config-provider";
 

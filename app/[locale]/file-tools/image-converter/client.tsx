@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import ToolLayout from "@/components/tool-layout";
-import { FeatureCard } from "@/components/social-media/feature-card";
+import { FeatureCard } from "@/components/creator-studio/feature-card";
 import { Upload, Image as ImageIcon, Download, Loader2, RefreshCw, CheckCircle2, FileImage, Shield, Zap, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";

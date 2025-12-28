@@ -134,7 +134,7 @@ export default function Navigation() {
     { name: t("nav.file_tools"), href: "/file-tools", icon: "FileText" },
     { name: t("nav.text_seo"), href: "/text-seo", icon: "Hash" },
     { name: t("nav.developer"), href: "/developer", icon: "Code" },
-    { name: t("nav.social_media"), href: "/social-media", icon: "Share2" },
+    { name: t("nav.social_media"), href: "/creator-studio", icon: "Share2" },
   ];
 
   const toggleMobileMenu = () => {
