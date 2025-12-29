@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect } from "react";
 // @ts-ignore
-import type { Canvas, FabricImage, FabricObject } from "fabric";
+import type { FabricObject } from "fabric";
 import { useLayers } from "./useLayers";
 import { useFabric } from "./useFabric";
 import { styleObject } from "../utils/fabric-utils";
@@ -21,6 +21,8 @@ export const useEditor = () => {
                 import("fabric").then((mod) => {
                     const ImgClass = mod.FabricImage;
                     const imgInstance = new ImgClass(imgElement);
+                    // @ts-ignore
+                    imgInstance.set('name', file.name);
                     styleObject(imgInstance);
 
                     const maxWidth = canvas.width! * 0.8;
@@ -46,6 +48,8 @@ export const useEditor = () => {
             import("fabric").then((mod) => {
                 const ImgClass = mod.FabricImage;
                 const imgInstance = new ImgClass(imgElement);
+                // @ts-ignore
+                imgInstance.set('name', url.split('/').pop() || 'Sticker');
                 styleObject(imgInstance);
 
                 // Scale sticker if too big (e.g. 1/3 of canvas)
@@ -70,6 +74,8 @@ export const useEditor = () => {
                 fill: "#000000",
                 fontSize: 40
             });
+            // @ts-ignore
+            text.set('name', 'Text Layer');
             styleObject(text);
             canvas.add(text);
             canvas.centerObject(text);
@@ -86,6 +92,8 @@ export const useEditor = () => {
                 width: 100,
                 height: 100
             });
+            // @ts-ignore
+            rect.set('name', 'Rectangle');
             styleObject(rect);
             canvas.add(rect);
             canvas.centerObject(rect);
@@ -101,6 +109,8 @@ export const useEditor = () => {
                 fill: '#00ff00',
                 radius: 50
             });
+            // @ts-ignore
+            circle.set('name', 'Circle');
             styleObject(circle);
             canvas.add(circle);
             canvas.centerObject(circle);
