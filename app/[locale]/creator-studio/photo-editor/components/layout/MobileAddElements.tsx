@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import {
     Image as ImageIcon,
     Type,
@@ -36,42 +37,44 @@ export const MobileAddElements = ({
         }
     };
 
+    const { t } = useTranslation();
+
     const actions = [
         {
-            label: "Image",
+            label: t('photo-editor:toolbar.image'),
             icon: ImageIcon,
             onClick: () => fileInputRef.current?.click(),
-            description: "Upload from gallery"
+            description: t('photo-editor:mobile.desc.image')
         },
         {
-            label: "Text",
+            label: t('photo-editor:toolbar.text'),
             icon: Type,
             onClick: () => { onAddText(); onClose(); },
-            description: "Add custom text"
+            description: t('photo-editor:mobile.desc.text')
         },
         {
-            label: "Sticker",
+            label: t('photo-editor:mobile.sticker'),
             icon: Smile,
             onClick: () => { onToggleStickers(); }, // Don't close, switches sheet
-            description: "Fun stickers"
+            description: t('photo-editor:mobile.desc.sticker')
         },
         {
-            label: "Rectangle",
+            label: t('photo-editor:toolbar.rectangle'),
             icon: Square,
             onClick: () => { onAddRectangle(); onClose(); },
-            description: "Geometric shape"
+            description: t('photo-editor:mobile.desc.rectangle')
         },
         {
-            label: "Circle",
+            label: t('photo-editor:toolbar.circle'),
             icon: CircleIcon,
             onClick: () => { onAddCircle(); onClose(); },
-            description: "Round shape"
+            description: t('photo-editor:mobile.desc.circle')
         },
         {
-            label: "Crop",
+            label: t('photo-editor:toolbar.crop'),
             icon: Crop,
             onClick: () => { onCrop(); onClose(); },
-            description: "Resize canvas"
+            description: t('photo-editor:mobile.desc.crop')
         },
     ];
 

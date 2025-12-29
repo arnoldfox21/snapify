@@ -1,0 +1,54 @@
+{
+    "header": {
+        "title": "STUDIO",
+        "export": "EXPORT",
+        "unsaved": "Unsaved",
+        "undo": "Undo",
+        "redo": "Redo"
+    },
+    "toolbar": {
+        "select": "Select",
+        "image": "Image",
+        "text": "Text",
+        "shapes": "Shapes",
+        "crop": "Crop",
+        "stickers": "Stickers",
+        "filters": "Filters",
+        "rectangle": "Rectangle",
+        "circle": "Circle"
+    },
+    "welcome": {
+        "title": "Photo Editor Studio",
+        "subtitle": "Professional tools for your creative journey",
+        "open_photo": "Open Photo",
+        "drag_drop": "or drag and drop here",
+        "start_blank": "Start with Blank Canvas",
+        "formats": "Supports JPG, PNG, WEBP",
+        "filters": "Filters",
+        "stickers": "Stickers",
+        "shapes": "Shapes"
+    },
+    "loading": "Loading Studio...",
+    "unsaved_changes": "Unsaved changes",
+    "crop": {
+        "canvas": "Crop Canvas",
+        "selection": "Crop Selection",
+        "adjust_canvas": "Adjust canvas size",
+        "adjust_selection": "Adjust image selection",
+        "cancel": "Cancel"
+    },
+    "mobile": {
+        "layers": "Layers",
+        "properties": "Properties",
+        "add_elements": "Add Elements",
+        "sticker": "Sticker",
+        "desc": {
+            "image": "Upload from gallery",
+            "text": "Add custom text",
+            "sticker": "Fun stickers",
+            "rectangle": "Geometric shape",
+            "circle": "Round shape",
+            "crop": "Resize canvas"
+        }
+    }
+}

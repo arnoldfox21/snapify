@@ -11,7 +11,7 @@ interface EditorLayoutProps {
 
 export const EditorLayout = ({ header, toolbar, canvas, propertiesStats, bottomBar }: EditorLayoutProps) => {
     return (
-        <div className="flex flex-col h-screen bg-background overflow-hidden">
+        <div className="flex flex-col h-full w-full bg-background overflow-hidden relative">
             {/* Header - Fixed Top */}
             <div className="h-14 border-b border-border bg-card flex-shrink-0 z-20">
                 {header}
@@ -34,10 +34,12 @@ export const EditorLayout = ({ header, toolbar, canvas, propertiesStats, bottomB
                 </div>
             </div>
 
-            {/* Mobile Bottom Bar - Fixed Bottom */}
-            <div className="md:hidden h-16 border-t border-border bg-card z-20 flex-shrink-0">
-                {bottomBar}
-            </div>
+            {/* Mobile Bottom Bar - Static Flex Item (Pushes Canvas Up) */}
+            {bottomBar && (
+                <div className="md:hidden w-full h-16 border-t border-border bg-card z-50 shrink-0">
+                    {bottomBar}
+                </div>
+            )}
         </div>
     );
 };

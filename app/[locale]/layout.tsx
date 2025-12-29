@@ -93,7 +93,7 @@ export const metadata: Metadata = {
 
 };
 
-const i18nNamespaces = ['common'];
+const i18nNamespaces = ['common', 'photo-editor'];
 
 export default async function RootLayout({
   children,

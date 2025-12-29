@@ -130,11 +130,11 @@ export const PropertiesPanel = ({ activeObject, onUpdate, onApplyFilter, onApply
                         <div className="grid grid-cols-2 gap-4 pt-4 border-t border-border">
                             <div className="space-y-1">
                                 <label className="text-[10px] text-muted-foreground uppercase">Width</label>
-                                <div className="text-sm font-mono text-foreground">{canvasSize.width}px</div>
+                                <div className="text-sm font-mono text-foreground">{Math.round(canvasSize.width)}px</div>
                             </div>
                             <div className="space-y-1">
                                 <label className="text-[10px] text-muted-foreground uppercase">Height</label>
-                                <div className="text-sm font-mono text-foreground">{canvasSize.height}px</div>
+                                <div className="text-sm font-mono text-foreground">{Math.round(canvasSize.height)}px</div>
                             </div>
                         </div>
                     </div>

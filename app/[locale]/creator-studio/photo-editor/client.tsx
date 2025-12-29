@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRef, useEffect, useState } from "react";
@@ -11,21 +10,57 @@ import { CanvasArea } from "./components/canvas/CanvasArea";
 import { useHistory } from "./hooks/useHistory";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { ExportDialog } from "./components/features/export/ExportDialog";
-import { Check, X, Crop } from "lucide-react";
+import { X, Crop } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EditorLayout } from "./components/layout/EditorLayout";
 import { EditorRightPanel } from "./components/panels/EditorRightPanel";
 import { MobileNavigation } from "./components/layout/MobileNavigation";
 import { MobileAddElements } from "./components/layout/MobileAddElements";
 import { StickerPanel } from "./components/panels/StickerPanel";
+import { WelcomeScreen } from "./components/layout/WelcomeScreen";
+import { useTranslation } from "react-i18next";
+
+
 
 export default function PhotoEditorClient() {
     const containerRef = useRef<HTMLDivElement>(null);
-    const { canvas, initCanvas, addImage, layers, activeObject, addText, addRectangle, addCircle, addSticker, updateActiveObject, applyFilter, applyPreset, download, resizeCanvas, canvasSize, zoom, setZoom, moveUp, moveDown, deleteObject, addCrop, fitToImage, isCropping, performCrop, cancelCrop, cropType, isGlobalFilterMode, setIsGlobalFilterMode, isDirty } = useEditor();
+    const {
+        canvas, initCanvas, addImage, layers, activeObject, addText, addRectangle,
+        addCircle, addSticker, updateActiveObject, applyFilter, applyPreset,
+        download, resizeCanvas, canvasSize, zoom, setZoom, moveUp, moveDown,
+        deleteObject, addCrop, fitToImage, isCropping, performCrop, cancelCrop,
+        cropType, isGlobalFilterMode, setIsGlobalFilterMode, isDirty, scaleObject
+    } = useEditor();
+
     const { undo, redo, canUndo, canRedo } = useHistory(canvas);
 
     const [isExportOpen, setIsExportOpen] = useState(false);
     const [isMobileAlertVisible, setIsMobileAlertVisible] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
+    const [activeMobileSheet, setActiveMobileSheet] = useState<'layers' | 'properties' | 'add' | 'stickers' | null>(null);
+    const [hasStarted, setHasStarted] = useState(false);
+
+
+    useEffect(() => {
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.body.style.overflow = '';
+        };
+    }, []);
+
+    // Show welcome screen if no layers AND user hasn't started an action
+    // We check layers.length === 0 as a proxy for "empty canvas"
+    // hasStarted ensures we don't show it if user just deleted everything manually but wants to stay
+    const showWelcome = !hasStarted && layers.length === 0;
+
+    const handleStartEmpty = () => {
+        setHasStarted(true);
+    };
+
+    const handleAddImage = (file: File) => {
+        addImage(file);
+        setHasStarted(true);
+    };
 
     // Show mobile alert when dirty state changes to true
     useEffect(() => {
@@ -34,38 +69,45 @@ export default function PhotoEditorClient() {
         }
     }, [isDirty]);
 
-    // Mobile State
-    const [activeMobileSheet, setActiveMobileSheet] = useState<'layers' | 'properties' | 'add' | 'stickers' | null>(null);
-
-    // Desktop: we can have a state to auto-switch tabs if desired, but default tabs work fine.
-    // However, if we click 'Stickers' in toolbar, we ideally want to switch the RightPanel tab to 'stickers'.
-    // Since basic Tabs component is uncontrolled in internal state (using defaultValue), we might need to control it
-    // OR just use mobile sheet for stickers on desktop too? No, desktop should use sidebar.
-    // For now, let's keep it simple: Clicking sticker button toggles the Sticker Tab if we control the tab value.
-    // Let's rely on user clicking the tab manually on desktop OR implementation of controlled tabs later. 
-    // Actually, let's just make the Toolbar Sticker button strictly for Mobile Sheet triggering, 
-    // OR make it focus the Stickers tab on desktop. 
-    // Easier: Toolbar "Stickers" button opens Mobile Sheet on Mobile. On Desktop, maybe it does nothing/alerts? 
-    // Better: Make Toolbar Sticker button switch the tab. We need state for activeRightTab.
-    // BUT for this iteration, let's just enable the Stickers tab in the panel.
-
-    // Controlled Tab State for Desktop
-    const [activeRightTab, setActiveRightTab] = useState("design");
-
+    // Initialize canvas
     useEffect(() => {
         if (containerRef.current && !canvas) {
             initCanvas(containerRef.current);
         }
-    }, [canvas]);
+    }, [canvas, initCanvas]);
 
-    // Mobile Logic
+    // Initial fit to screen when canvas is ready
+    useEffect(() => {
+        if (canvas) {
+            const timer = setTimeout(() => {
+                const width = containerRef.current?.clientWidth || 800;
+                const height = containerRef.current?.clientHeight || 600;
+                resizeCanvas(width, height);
+                setIsLoading(false);
+            }, 100);
+
+            // Add Resize Listener for responsiveness
+            const handleResize = () => {
+                const width = containerRef.current?.clientWidth || 800;
+                const height = containerRef.current?.clientHeight || 600;
+                resizeCanvas(width, height);
+            };
+
+            window.addEventListener('resize', handleResize);
+
+            return () => {
+                clearTimeout(timer);
+                window.removeEventListener('resize', handleResize);
+            };
+        }
+    }, [canvas, resizeCanvas]);
+
     const closeMobileSheet = () => setActiveMobileSheet(null);
 
     const stickersNode = (
         <StickerPanel onAddSticker={(url) => {
             addSticker(url);
             closeMobileSheet();
-            // Popover auto-closes on interaction usually if button is inside.
         }} />
     );
 
@@ -125,8 +167,6 @@ export default function PhotoEditorClient() {
         />
     );
 
-
-
     const rightPanelNode = (
         <EditorRightPanel
             properties={propertiesNode}
@@ -134,7 +174,6 @@ export default function PhotoEditorClient() {
         />
     );
 
-    // Mobile Bottom Logic
     const mobileBottomNode = (
         <MobileNavigation
             onToggleLayers={() => setActiveMobileSheet(activeMobileSheet === 'layers' ? null : 'layers')}
@@ -144,14 +183,38 @@ export default function PhotoEditorClient() {
         />
     );
 
+    const { t } = useTranslation();
+
     return (
         <>
+            {showWelcome && !isLoading && (
+                <WelcomeScreen
+                    onUpload={handleAddImage}
+                    onStartEmpty={handleStartEmpty}
+                />
+            )}
+
             <EditorLayout
                 header={headerNode}
-                toolbar={toolbarNode}
-                canvas={<CanvasArea containerRef={containerRef} zoom={zoom} />}
-                propertiesStats={rightPanelNode}
-                bottomBar={mobileBottomNode}
+                toolbar={!showWelcome ? toolbarNode : null}
+                canvas={
+                    <div ref={containerRef} className="relative w-full h-full flex items-center justify-center">
+                        {isLoading && (
+                            <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-background/80 backdrop-blur-sm">
+                                <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+                                <p className="mt-4 text-sm font-medium text-muted-foreground">{t('photo-editor:loading')}</p>
+                            </div>
+                        )}
+                        <CanvasArea
+                            zoom={zoom}
+                            onZoomChange={setZoom}
+                            activeObject={activeObject}
+                            onPinchObject={scaleObject}
+                        />
+                    </div>
+                }
+                propertiesStats={!showWelcome ? rightPanelNode : null}
+                bottomBar={!showWelcome ? mobileBottomNode : null}
             />
 
             <ExportDialog
@@ -164,7 +227,7 @@ export default function PhotoEditorClient() {
             {/* Mobile Sheets */}
             <Sheet open={activeMobileSheet === 'layers'} onOpenChange={(open) => !open && closeMobileSheet()}>
                 <SheetContent side="bottom" className="h-[50vh] flex flex-col p-0">
-                    <SheetHeader className="p-4 pb-0"><SheetTitle>Layers</SheetTitle></SheetHeader>
+                    <SheetHeader className="p-4 pb-0"><SheetTitle>{t('photo-editor:mobile.layers')}</SheetTitle></SheetHeader>
                     <div className="flex-1 overflow-y-auto p-4 pt-2">
                         {layersNode}
                     </div>
@@ -173,7 +236,7 @@ export default function PhotoEditorClient() {
 
             <Sheet open={activeMobileSheet === 'properties'} onOpenChange={(open) => !open && closeMobileSheet()}>
                 <SheetContent side="bottom" className="h-[60vh] flex flex-col p-0">
-                    <SheetHeader className="p-4 pb-0"><SheetTitle>Properties</SheetTitle></SheetHeader>
+                    <SheetHeader className="p-4 pb-0"><SheetTitle>{t('photo-editor:mobile.properties')}</SheetTitle></SheetHeader>
                     <div className="flex-1 overflow-y-auto p-4 pt-2">
                         {propertiesNode}
                     </div>
@@ -182,7 +245,7 @@ export default function PhotoEditorClient() {
 
             <Sheet open={activeMobileSheet === 'stickers'} onOpenChange={(open) => !open && closeMobileSheet()}>
                 <SheetContent side="bottom" className="h-[50vh] flex flex-col p-0">
-                    <SheetHeader className="p-4 pb-0"><SheetTitle>Stickers</SheetTitle></SheetHeader>
+                    <SheetHeader className="p-4 pb-0"><SheetTitle>{t('photo-editor:toolbar.stickers')}</SheetTitle></SheetHeader>
                     <div className="flex-1 overflow-y-auto p-4 pt-2">
                         {stickersNode}
                     </div>
@@ -192,7 +255,7 @@ export default function PhotoEditorClient() {
             <Sheet open={activeMobileSheet === 'add'} onOpenChange={(open) => !open && closeMobileSheet()}>
                 <SheetContent side="bottom" className="h-auto max-h-[85vh] flex flex-col p-4">
                     <SheetHeader className="mb-4">
-                        <SheetTitle>Add Elements</SheetTitle>
+                        <SheetTitle>{t('photo-editor:mobile.add_elements')}</SheetTitle>
                     </SheetHeader>
                     <div className="flex-1 overflow-y-auto">
                         <MobileAddElements
@@ -218,14 +281,14 @@ export default function PhotoEditorClient() {
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                                 </svg>
                             </div>
-                            <span className="text-xs font-medium truncate">Unsaved changes</span>
+                            <span className="text-xs font-medium truncate">{t('photo-editor:unsaved_changes')}</span>
                         </div>
                         <div className="flex items-center gap-2 flex-shrink-0">
                             <button
                                 onClick={() => download()}
                                 className="bg-white text-yellow-600 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm active:scale-95 transition-transform"
                             >
-                                Export
+                                {t('photo-editor:header.export')}
                             </button>
                             <button
                                 onClick={() => setIsMobileAlertVisible(false)}
@@ -243,7 +306,7 @@ export default function PhotoEditorClient() {
                 <div className="absolute bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-50 animate-in fade-in slide-in-from-bottom-4 w-full max-w-sm px-4">
                     <div className="bg-background/80 backdrop-blur-md border border-border p-4 rounded-xl shadow-2xl flex items-center gap-3 w-full justify-between">
                         <span className="text-sm font-medium text-foreground px-2 hidden sm:block">
-                            {cropType === 'canvas' ? 'Adjust canvas size' : 'Adjust image selection'}
+                            {cropType === 'canvas' ? t('photo-editor:crop.adjust_canvas') : t('photo-editor:crop.adjust_selection')}
                         </span>
                         <div className="flex items-center gap-2 ml-auto w-full sm:w-auto justify-end">
                             <Button
@@ -253,7 +316,7 @@ export default function PhotoEditorClient() {
                                 className="gap-2"
                             >
                                 <X className="w-4 h-4" />
-                                Cancel
+                                {t('photo-editor:crop.cancel')}
                             </Button>
                             <Button
                                 size="sm"
@@ -261,7 +324,7 @@ export default function PhotoEditorClient() {
                                 className="gap-2 min-w-[130px]"
                             >
                                 <Crop className="w-4 h-4" />
-                                {cropType === 'canvas' ? 'Crop Canvas' : 'Crop Selection'}
+                                {cropType === 'canvas' ? t('photo-editor:crop.canvas') : t('photo-editor:crop.selection')}
                             </Button>
                         </div>
                     </div>

@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { Download, Undo, Redo, ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -13,53 +14,61 @@ interface HeaderProps {
 }
 
 export const Header = ({ onDownload, onUndo, onRedo, canUndo, canRedo, isDirty }: HeaderProps) => {
+    const { t } = useTranslation();
+
     return (
-        <div className="h-14 border-b border-border flex items-center px-4 justify-between bg-card text-card-foreground">
+        <div className="h-16 border-b border-border/50 flex items-center px-4 justify-between bg-background/95 backdrop-blur-md z-50 sticky top-0 shadow-sm">
+            <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-50" />
+
             <div className="flex items-center gap-4">
-                <Link href="/creator-studio" className="text-muted-foreground hover:text-foreground">
+                <Link href="/creator-studio" className="text-muted-foreground hover:text-primary transition-colors p-2 hover:bg-muted/50 rounded-full">
                     <motion.div whileHover={{ x: -2 }} whileTap={{ scale: 0.95 }}>
-                        <ChevronLeft size={20} />
+                        <ChevronLeft size={24} strokeWidth={2.5} />
                     </motion.div>
                 </Link>
-                <h1 className="font-bold text-lg hidden sm:block">Snapify Editor</h1>
-                {isDirty && (
-                    <span className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 text-xs font-medium border border-yellow-500/20 animate-in fade-in slide-in-from-left-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-yellow-500 animate-pulse" />
-                        Unsaved changes. Please export to save.
-                    </span>
-                )}
-                <h1 className="font-bold text-lg sm:hidden block truncate max-w-[150px]">Editor</h1>
+                <div className="flex flex-col">
+                    <span className="font-bold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-600">{t('photo-editor:header.title')}</span>
+                    {isDirty && (
+                        <span className="text-[10px] text-amber-500 font-bold uppercase tracking-wider animate-pulse flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                            {t('photo-editor:header.unsaved')}
+                        </span>
+                    )}
+                </div>
             </div>
 
             <div className="flex items-center gap-2">
                 <motion.button
-                    whileHover={{ scale: 1.05 }}
+                    whileHover={{ scale: 1.05, backgroundColor: "var(--muted)" }}
                     whileTap={{ scale: 0.95 }}
                     onClick={onUndo}
                     disabled={!canUndo}
-                    className={`p-2 rounded hover:bg-accent hover:text-accent-foreground ${!canUndo ? 'opacity-30 cursor-not-allowed' : 'text-muted-foreground'}`}
+                    title={t('photo-editor:header.undo')}
+                    className={`p-2.5 rounded-xl border border-transparent transition-colors ${!canUndo ? 'opacity-30 cursor-not-allowed text-muted-foreground' : 'text-foreground hover:text-primary hover:border-border cursor-pointer'}`}
                 >
-                    <Undo size={18} />
+                    <Undo size={18} strokeWidth={2} />
                 </motion.button>
                 <motion.button
-                    whileHover={{ scale: 1.05 }}
+                    whileHover={{ scale: 1.05, backgroundColor: "var(--muted)" }}
                     whileTap={{ scale: 0.95 }}
                     onClick={onRedo}
                     disabled={!canRedo}
-                    className={`p-2 rounded hover:bg-accent hover:text-accent-foreground ${!canRedo ? 'opacity-30 cursor-not-allowed' : 'text-muted-foreground'}`}
+                    title={t('photo-editor:header.redo')}
+                    className={`p-2.5 rounded-xl border border-transparent transition-colors ${!canRedo ? 'opacity-30 cursor-not-allowed text-muted-foreground' : 'text-foreground hover:text-primary hover:border-border cursor-pointer'}`}
                 >
-                    <Redo size={18} />
+                    <Redo size={18} strokeWidth={2} />
                 </motion.button>
-                <div className="w-px h-6 bg-border mx-2" />
+
+                <div className="w-px h-8 bg-gradient-to-b from-transparent via-border to-transparent mx-2" />
 
                 <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
+                    whileHover={{ scale: 1.02, boxShadow: "0 0 15px rgba(var(--primary), 0.5)" }}
+                    whileTap={{ scale: 0.98 }}
                     onClick={onDownload}
-                    className="flex items-center gap-2 px-4 py-1.5 bg-primary text-primary-foreground hover:bg-primary/90 rounded-full text-sm font-medium transition-colors shadow-sm"
+                    className="flex items-center gap-2 px-6 py-2 bg-gradient-to-r from-primary to-indigo-600 hover:from-primary/90 hover:to-indigo-600/90 text-primary-foreground rounded-xl text-sm font-bold tracking-wide shadow-lg transition-all"
                 >
-                    <Download size={16} />
-                    Export
+                    <Download size={16} strokeWidth={2.5} />
+                    {t('photo-editor:header.export')}
                 </motion.button>
             </div>
         </div>

@@ -25,10 +25,12 @@ export const useEditor = () => {
                     imgInstance.set('name', file.name);
                     styleObject(imgInstance);
 
-                    const maxWidth = canvas.width! * 0.8;
-                    if (imgInstance.width! > maxWidth) {
-                        imgInstance.scaleToWidth(maxWidth);
-                    }
+                    // Scale to fit canvas (contain) with slight padding
+                    const maxWidth = canvas.width! * 0.95;
+                    const maxHeight = canvas.height! * 0.95;
+                    const scale = Math.min(maxWidth / imgInstance.width!, maxHeight / imgInstance.height!);
+
+                    imgInstance.scale(scale);
 
                     canvas.add(imgInstance);
                     canvas.centerObject(imgInstance);
@@ -173,15 +175,20 @@ export const useEditor = () => {
                     height: height,
                     fill: 'rgba(0,0,0,0.3)',
                     stroke: '#fff',
-                    strokeWidth: 2,
-                    strokeDashArray: [5, 5],
+                    strokeWidth: 1.5,
+                    strokeDashArray: [6, 6],
                     cornerColor: '#fff',
                     cornerStrokeColor: '#000',
                     borderColor: '#fff',
                     cornerStyle: 'circle',
                     transparentCorners: false,
+                    cornerSize: 12,
+                    touchCornerSize: 40, // Keep large touch area for usability
+                    padding: 10,
                     originX: 'center',
-                    originY: 'center'
+                    originY: 'center',
+                    // @ts-ignore
+                    isCropRect: true
                 });
 
                 canvas.add(rect);
@@ -192,27 +199,32 @@ export const useEditor = () => {
                 setCropType('canvas');
                 canvas.discardActiveObject(); // Deselect generic objects
 
-                // Create rect matching entire canvas
-                const width = canvas.width || 800;
-                const height = canvas.height || 600;
+                // Create rect matching entire canvas (slightly inset so handles are visible)
+                const width = (canvas.width || 800) * 0.9;
+                const height = (canvas.height || 600) * 0.9;
 
                 const rect = new Rect({
-                    left: width / 2,
-                    top: height / 2,
+                    left: (canvas.width || 800) / 2,
+                    top: (canvas.height || 600) / 2,
                     width: width,
                     height: height,
                     fill: 'rgba(0,0,0,0)', // Transparent for canvas crop
                     stroke: '#2563eb', // Primary blue
-                    strokeWidth: 2,
-                    strokeDashArray: [5, 5],
-                    cornerColor: '#fff',
-                    cornerStrokeColor: '#2563eb', // Blue handles
+                    strokeWidth: 1.5,
+                    strokeDashArray: [6, 6],
+                    cornerColor: '#fff', // White handles
+                    cornerStrokeColor: '#2563eb', // Blue border for handles
                     borderColor: '#2563eb',
                     cornerStyle: 'circle',
                     transparentCorners: false,
+                    cornerSize: 12,
+                    touchCornerSize: 40, // Keep large touch area for usability
+                    padding: 10,
                     originX: 'center',
                     originY: 'center',
-                    lockRotation: true
+                    lockRotation: true,
+                    // @ts-ignore
+                    isCropRect: true // Helper flag
                 });
 
                 canvas.add(rect);
@@ -504,8 +516,14 @@ export const useEditor = () => {
 
     const resizeCanvas = useCallback((width: number, height: number) => {
         if (!canvas) return;
-        canvas.setDimensions({ width, height });
-        setCanvasSize({ width, height });
+
+        // Calculate safe height for mobile
+        const isMobile = window.innerWidth < 768;
+        // Header (56px) + Bottom Bar (64px) + Safe Area ~ 20px = 140px offset
+        const finalHeight = isMobile ? height - 120 : height;
+
+        canvas.setDimensions({ width, height: finalHeight });
+        setCanvasSize({ width, height: finalHeight });
         canvas.requestRenderAll();
         // Reset zoom to fit new size
         // setZoom(0.75);
@@ -601,6 +619,66 @@ export const useEditor = () => {
         return () => window.removeEventListener('beforeunload', handleBeforeUnload);
     }, [isDirty]);
 
+    const scaleObject = useCallback((scaleFactor: number) => {
+        if (!canvas) return;
+        const active = canvas.getActiveObject();
+        if (active) {
+            // @ts-ignore
+            active.scaleX = (active.scaleX || 1) * scaleFactor;
+            // @ts-ignore
+            active.scaleY = (active.scaleY || 1) * scaleFactor;
+            // @ts-ignore
+            active.setCoords();
+            canvas.requestRenderAll();
+        }
+    }, [canvas]);
+
+    // Check for mobile to disable controls
+    useEffect(() => {
+        if (!canvas) return;
+        const isMobile = window.innerWidth < 768;
+
+        const updateControls = () => {
+            const objects = canvas.getObjects();
+            objects.forEach((obj: any) => {
+                // SKIP CROP RECT from mobile controls stripping
+                // @ts-ignore
+                if (obj.isCropRect) {
+                    obj.setControlsVisibility({
+                        tl: true, tr: true, bl: true, br: true,
+                        ml: true, mr: true, mt: true, mb: true,
+                        mtr: false // No rotation for crop usually
+                    });
+                    obj.cornerSize = 30; // Keep aggressive size
+                    return;
+                }
+
+                if (isMobile) {
+                    obj.setControlsVisibility({
+                        tl: false, tr: false, bl: false, br: false,
+                        ml: false, mr: false, mt: false, mb: false,
+                        mtr: true // Keep rotation
+                    });
+                    obj.cornerSize = 0; // Hide corners
+                } else {
+                    obj.setControlsVisibility({
+                        tl: true, tr: true, bl: true, br: true,
+                        ml: true, mr: true, mt: true, mb: true,
+                        mtr: true
+                    });
+                    obj.cornerSize = 12;
+                }
+            });
+            canvas.requestRenderAll();
+        };
+
+        updateControls();
+        canvas.on('object:added', updateControls);
+        return () => {
+            canvas.off('object:added', updateControls);
+        };
+    }, [canvas]);
+
     return {
         canvas,
         initCanvas,
@@ -623,6 +701,7 @@ export const useEditor = () => {
         fitToImage,
         download,
         resizeCanvas,
+        scaleObject,
         canvasSize,
         zoom,
         setZoom,

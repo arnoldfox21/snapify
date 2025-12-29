@@ -1,0 +1,54 @@
+{
+    "header": {
+        "title": "STUDIO",
+        "export": "EKSPOR",
+        "unsaved": "Belum Disimpan",
+        "undo": "Urungkan",
+        "redo": "Ulangi"
+    },
+    "toolbar": {
+        "select": "Pilih",
+        "image": "Gambar",
+        "text": "Teks",
+        "shapes": "Bentuk",
+        "crop": "Pangkas",
+        "stickers": "Stiker",
+        "filters": "Filter",
+        "rectangle": "Persegi Panjang",
+        "circle": "Lingkaran"
+    },
+    "welcome": {
+        "title": "Studio Editor Foto",
+        "subtitle": "Alat profesional untuk perjalanan kreatif Anda",
+        "open_photo": "Buka Foto",
+        "drag_drop": "atau seret dan lepas di sini",
+        "start_blank": "Mulai dengan Kanvas Kosong",
+        "formats": "Mendukung JPG, PNG, WEBP",
+        "filters": "Filter",
+        "stickers": "Stiker",
+        "shapes": "Bentuk"
+    },
+    "loading": "Memuat Studio...",
+    "unsaved_changes": "Perubahan belum disimpan",
+    "crop": {
+        "canvas": "Pangkas Kanvas",
+        "selection": "Pangkas Pilihan",
+        "adjust_canvas": "Sesuaikan ukuran kanvas",
+        "adjust_selection": "Sesuaikan pilihan gambar",
+        "cancel": "Batal"
+    },
+    "mobile": {
+        "layers": "Lapisan",
+        "properties": "Properti",
+        "add_elements": "Tambah Elemen",
+        "sticker": "Stiker",
+        "desc": {
+            "image": "Unggah dari galeri",
+            "text": "Tambahkan teks kustom",
+            "sticker": "Stiker seru",
+            "rectangle": "Bentuk geometris",
+            "circle": "Bentuk bulat",
+            "crop": "Ubah ukuran kanvas"
+        }
+    }
+}
