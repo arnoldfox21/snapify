@@ -3,10 +3,12 @@ import React from "react";
 import { filterConfig } from "../../../utils/filter-utils";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FILTER_PRESETS } from "../../../utils/filters/presets";
+import { RotateCcw } from "lucide-react";
 
 interface FilterControlsProps {
     onChange: (filterName: string, value: number) => void;
     onPresetChange?: (presetId: string) => void;
+    currentValues?: Record<string, number>;
 }
 
 const getCSSFilter = (id: string) => {
@@ -21,7 +23,7 @@ const getCSSFilter = (id: string) => {
     }
 };
 
-export const FilterControls = ({ onChange, onPresetChange }: FilterControlsProps) => {
+export const FilterControls = ({ onChange, onPresetChange, currentValues = {} }: FilterControlsProps) => {
     return (
         <Tabs defaultValue="presets" className="w-full">
             <TabsList className="grid w-full grid-cols-2 mb-4">
@@ -81,44 +83,88 @@ export const FilterControls = ({ onChange, onPresetChange }: FilterControlsProps
 
             <TabsContent value="adjust" className="space-y-6">
                 {filterConfig.map((config) => {
-                    const isBipolar = config.min < 0; // e.g. -1 to 1
-
-                    // Convert raw (-1..1) to percentage (-100..100)
-                    const toPercentage = (val: number) => Math.round(val * 100);
-                    // Convert percentage (-100..100) to raw
-                    const toRaw = (val: number) => val / 100;
-
+                    const currentValue = currentValues[config.filter] || 0;
                     return (
-                        <div key={config.id} className="space-y-2">
-                            <div className="flex justify-between text-xs text-muted-foreground">
-                                <span>{config.label}</span>
-                                <span className="text-foreground font-mono">
-                                    {/* Placeholder, will need real value passed in props or state if we want 2-way binding */}
-                                </span>
-                            </div>
-                            <div className="flex items-center gap-3">
-                                <span className="text-[10px] w-8 text-right text-muted-foreground">
-                                    {isBipolar ? '-100' : '0'}%
-                                </span>
-                                <input
-                                    type="range"
-                                    min={isBipolar ? -100 : 0}
-                                    max={100}
-                                    step={1}
-                                    defaultValue={0}
-                                    onChange={(e) => {
-                                        const percent = parseFloat(e.target.value);
-                                        const raw = toRaw(percent);
-                                        onChange(config.filter, raw);
-                                    }}
-                                    className="flex-1 accent-primary h-1 bg-muted rounded-lg appearance-none cursor-pointer"
-                                />
-                                <span className="text-[10px] w-8 text-muted-foreground">100%</span>
-                            </div>
-                        </div>
+                        <FilterSlider
+                            key={config.id}
+                            config={config}
+                            defaultValue={currentValue}
+                            onChange={onChange}
+                        />
                     );
                 })}
             </TabsContent>
         </Tabs>
+    );
+};
+
+interface FilterSliderProps {
+    config: any;
+    defaultValue: number;
+    onChange: (filterName: string, value: number) => void;
+}
+
+const FilterSlider = ({ config, defaultValue, onChange }: FilterSliderProps) => {
+    const isBipolar = config.min < 0;
+    // Local state for immediate UI feedback
+    const [localValue, setLocalValue] = React.useState(defaultValue);
+
+    // Sync local state when external value changes significantly (e.g. object switch)
+    // We compare with a threshold to avoid jitter if round-trip updates happen, 
+    // though here parent likely won't update during drag.
+    React.useEffect(() => {
+        setLocalValue(defaultValue);
+    }, [defaultValue]);
+
+    const toPercentage = (val: number) => Math.round(val * 100);
+    const toRaw = (val: number) => val / 100;
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const percent = parseFloat(e.target.value);
+        const raw = toRaw(percent);
+        setLocalValue(raw); // Immediate UI update
+        onChange(config.filter, raw); // Propagate to canvas
+    };
+
+    const handleReset = () => {
+        setLocalValue(0);
+        onChange(config.filter, 0);
+    };
+
+    return (
+        <div className="space-y-2">
+            <div className="flex justify-between items-center text-xs text-muted-foreground">
+                <div className="flex items-center gap-2">
+                    <span>{config.label}</span>
+                    {localValue !== 0 && (
+                        <button
+                            onClick={handleReset}
+                            className="p-1 hover:bg-muted rounded-full text-muted-foreground hover:text-foreground transition-colors"
+                            title="Reset to default"
+                        >
+                            <RotateCcw className="w-3 h-3" />
+                        </button>
+                    )}
+                </div>
+                <span className="text-foreground font-mono font-medium">
+                    {toPercentage(localValue)}%
+                </span>
+            </div>
+            <div className="flex items-center gap-3">
+                <span className="text-[10px] w-8 text-right text-muted-foreground">
+                    {isBipolar ? '-100' : '0'}%
+                </span>
+                <input
+                    type="range"
+                    min={isBipolar ? -100 : 0}
+                    max={100}
+                    step={1}
+                    value={toPercentage(localValue)}
+                    onChange={handleChange}
+                    className="flex-1 accent-primary h-1 bg-muted rounded-lg appearance-none cursor-pointer"
+                />
+                <span className="text-[10px] w-8 text-muted-foreground">100%</span>
+            </div>
+        </div>
     );
 };

@@ -150,7 +150,7 @@ export const PropertiesPanel = ({ activeObject, onUpdate, onApplyFilter, onApply
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 20 }}
                 transition={{ duration: 0.2 }}
-                className="p-4 text-card-foreground"
+                className="p-4 pb-16 text-card-foreground"
             >
                 <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-6 border-b border-border pb-2">
                     Global Filters
@@ -172,7 +172,7 @@ export const PropertiesPanel = ({ activeObject, onUpdate, onApplyFilter, onApply
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 20 }}
             transition={{ duration: 0.2 }}
-            className="p-4 text-card-foreground"
+            className="p-4 pb-32 text-card-foreground"
         >
             <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-6 border-b border-border pb-2">
                 {type} Properties
@@ -186,7 +186,27 @@ export const PropertiesPanel = ({ activeObject, onUpdate, onApplyFilter, onApply
 
             {/* @ts-ignore */}
             {type === 'image' && (
-                <FilterControls onChange={onApplyFilter} onPresetChange={onApplyPreset} />
+                <FilterControls
+                    onChange={onApplyFilter}
+                    onPresetChange={onApplyPreset}
+                    currentValues={(() => {
+                        const values: Record<string, number> = {};
+                        // @ts-ignore
+                        if (activeObject.filters) {
+                            // @ts-ignore
+                            activeObject.filters.forEach((f: any) => {
+                                // Map Fabric filter values to our controls
+                                // e.g. f.type = 'Brightness', f.brightness = 0.5
+                                const key = f.type;
+                                const valKey = key.toLowerCase();
+                                if (typeof f[valKey] === 'number') {
+                                    values[key] = f[valKey];
+                                }
+                            });
+                        }
+                        return values;
+                    })()}
+                />
             )}
 
             {/* @ts-ignore */}
@@ -230,6 +250,8 @@ export const PropertiesPanel = ({ activeObject, onUpdate, onApplyFilter, onApply
                     className="w-full accent-primary h-1 bg-muted rounded-lg appearance-none cursor-pointer"
                 />
             </div>
+
+            <div className="h-32" /> {/* Bottom Spacer */}
         </motion.div>
     );
 };

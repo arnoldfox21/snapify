@@ -56,8 +56,88 @@ export const FILTER_PRESETS: FilterPreset[] = [
         name: 'Polaroid',
         thumbnailColor: '#ffebd4',
         filters: [
-            { type: 'ColorMatrix', options: { matrix: MATRICES.Polaroid } },
+            { type: 'ColorMatrix', options: { matrix: MATRICES.PolaroidLegacy } },
             { type: 'AppBrightness', options: { brightness: 0.05 } }
+        ]
+    }, // <-- Added comma here
+    // NEW PRESETS
+    {
+        id: 'lomography',
+        name: 'Lomo',
+        thumbnailColor: 'linear-gradient(45deg, #0aa 0%, #a00 100%)',
+        filters: [
+            { type: 'ColorMatrix', options: { matrix: MATRICES.TechnicolorLegacy } }, // High saturation/contrast
+            { type: 'Contrast', options: { contrast: 0.15 } },
+            { type: 'AppBrightness', options: { brightness: -0.05 } } // Slight vignette feel
+        ]
+    },
+    {
+        id: 'cinematic',
+        name: 'Cinema',
+        thumbnailColor: 'linear-gradient(45deg, #099 0%, #f90 100%)',
+        filters: [
+            // Simulation of Teal & Orange using matrix + adjustments
+            { type: 'Contrast', options: { contrast: 0.1 } },
+            { type: 'Saturation', options: { saturation: 0.2 } },
+            // We can use a custom matrix or reuse Vintage/Sepia slightly blended
+            // For now, let's try VintagePinhole which acts as a good base for 'Look'
+            { type: 'ColorMatrix', options: { matrix: MATRICES.VintagePinhole } }
+        ]
+    },
+    {
+        id: 'warmth',
+        name: 'Warmth',
+        thumbnailColor: '#fe8',
+        filters: [
+            {
+                type: 'ColorMatrix', options: {
+                    matrix: [
+                        1.1, 0, 0, 0, 0,
+                        0, 1.05, 0, 0, 0,
+                        0, 0, 0.9, 0, 0,
+                        0, 0, 0, 1, 0
+                    ]
+                }
+            }, // Manual simple warm matrix
+            { type: 'Saturation', options: { saturation: 0.1 } }
+        ]
+    },
+    {
+        id: 'cool',
+        name: 'Cool',
+        thumbnailColor: '#8ef',
+        filters: [
+            {
+                type: 'ColorMatrix', options: {
+                    matrix: [
+                        0.9, 0, 0, 0, 0,
+                        0, 0.95, 0, 0, 0,
+                        0, 0, 1.15, 0, 0,
+                        0, 0, 0, 1, 0
+                    ]
+                }
+            }, // Manual simple cool matrix
+            { type: 'AppBrightness', options: { brightness: 0.05 } }
+        ]
+    },
+    {
+        id: 'noir',
+        name: 'Noir',
+        thumbnailColor: '#222',
+        filters: [
+            { type: 'ColorMatrix', options: { matrix: MATRICES.BlackAndWhite } },
+            { type: 'Contrast', options: { contrast: 0.3 } },
+            { type: 'AppBrightness', options: { brightness: -0.1 } } // Darker
+        ]
+    },
+    {
+        id: 'fade',
+        name: 'Fade',
+        thumbnailColor: '#abc',
+        filters: [
+            { type: 'Contrast', options: { contrast: -0.15 } },
+            { type: 'AppBrightness', options: { brightness: 0.1 } },
+            { type: 'Saturation', options: { saturation: -0.2 } }
         ]
     }
 ];

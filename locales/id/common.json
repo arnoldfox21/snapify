@@ -243,23 +243,23 @@
       "start_optimizing": "Mulai Mengoptimalkan"
     },
     "creator_studio": {
-      "badge": "Creator Studio Engine",
-      "hero_title": "Buat Konten Yang Viral",
-      "hero_desc": "Segala yang Anda butuhkan untuk menumbuhkan audiens Anda. Unduh video, buat teks, dan temukan tag yang sedang tren—semua di satu tempat.",
-      "why_title": "Mengapa Kreator Menyukai Kami",
-      "why_desc": "Alat yang dirancang untuk membantu Anda membuat konten yang lebih baik, lebih cepat.",
+      "badge": "Studio Kreator",
+      "hero_title": "Desain, Edit & Unduh",
+      "hero_desc": "Toolkit lengkap untuk kreator media sosial. Edit foto dengan alat profesional dan unduh video dari Instagram & TikTok secara instan.",
+      "why_title": "Mengapa Menggunakan Studio Kreator?",
+      "why_desc": "Sederhanakan alur kerja kreatif Anda dengan alat gratis kami yang ampuh.",
       "benefits": {
         "audience": {
-          "title": "Fokus Audiens",
-          "desc": "Fitur yang dibangun khusus untuk meningkatkan keterlibatan dan pertumbuhan pengikut."
+          "title": "Siap untuk Sosial Media",
+          "desc": "Buat aset sempurna yang disesuaikan untuk Instagram, TikTok, dan platform lainnya."
         },
         "ai": {
-          "title": "Bertenaga AI",
-          "desc": "Manfaatkan AI canggih untuk menghasilkan ide kreatif dan teks tanpa akhir."
+          "title": "Pengeditan Profesional",
+          "desc": "Editor foto canggih dengan layer, filter, dan bentuk untuk menghidupkan visi Anda."
         },
         "sharing": {
-          "title": "Berbagi Mudah",
-          "desc": "Unduh konten dalam format yang dioptimalkan siap untuk berbagi lintas platform instan."
+          "title": "Unduhan Instan",
+          "desc": "Simpan video dan konten dari platform favorit Anda dengan cepat dan mudah."
         }
       },
       "open_tool": "Buka Alat"
@@ -503,11 +503,11 @@
     },
     "photo_editor": {
       "title": "Editor Foto",
-      "description": "Editor foto online yang canggih. Pangkas, ubah ukuran, filter, dan tingkatkan gambar Anda.",
+      "description": "Editor foto online canggih. Layer, filter, stiker, bentuk, dan banyak lagi.",
       "features": [
-        "Filter canggih",
-        "Dukungan layer",
-        "Opsi ekspor"
+        "Filter Profesional",
+        "Dukungan Multi-layer",
+        "Stiker & Bentuk"
       ]
     },
     "viral_script_writer": {

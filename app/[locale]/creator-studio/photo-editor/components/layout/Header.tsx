@@ -21,7 +21,8 @@ export const Header = ({ onDownload, onUndo, onRedo, canUndo, canRedo, onOpenMob
                         <ChevronLeft size={20} />
                     </motion.div>
                 </Link>
-                <h1 className="font-bold text-lg sm:block hidden">Snapify Editor</h1>
+                <h1 className="font-bold text-lg hidden sm:block">Snapify Editor</h1>
+                <h1 className="font-bold text-lg sm:hidden block truncate max-w-[150px]">Editor</h1>
             </div>
 
             <div className="flex items-center gap-2">

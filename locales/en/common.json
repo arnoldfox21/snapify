@@ -243,23 +243,23 @@
       "start_optimizing": "Start Optimizing"
     },
     "creator_studio": {
-      "badge": "Creator Studio Engine",
-      "hero_title": "Create Content That Goes Viral",
-      "hero_desc": "Everything you need to grow your audience. Download videos, generate captions, and find trending tags—all in one place.",
-      "why_title": "Why Creators Love Us",
-      "why_desc": "Tools designed to help you create better content, faster.",
+      "badge": "Creator Studio",
+      "hero_title": "Design, Edit & Download",
+      "hero_desc": "The ultimate toolkit for social media creators. Edit photos with professional tools and download videos from Instagram & TikTok instantly.",
+      "why_title": "Why Use Creator Studio?",
+      "why_desc": "Streamline your creative workflow with our powerful, free tools.",
       "benefits": {
         "audience": {
-          "title": "Audience Focused",
-          "desc": "Features built specifically to increase engagement and follower growth."
+          "title": "Social Ready",
+          "desc": "Create perfect assets tailored for Instagram, TikTok, and other social platforms."
         },
         "ai": {
-          "title": "AI Powered",
-          "desc": "Leverage advanced AI to generate endless creative ideas and captions."
+          "title": "Professional Editing",
+          "desc": "Advanced photo editor with layers, filters, and shapes to bring your vision to life."
         },
         "sharing": {
-          "title": "Easy Sharing",
-          "desc": "Download content in optimized formats ready for instant cross-platform sharing."
+          "title": "Instant Downloads",
+          "desc": "Save videos and content from your favorite platforms quickly and easily."
         }
       },
       "open_tool": "Open Tool"
@@ -503,11 +503,11 @@
     },
     "photo_editor": {
       "title": "Photo Editor",
-      "description": "Powerful online photo editor. Crop, resize, filter, and enhance your images.",
+      "description": "Powerful online photo editor. Layers, filters, stickers, shapes, and more.",
       "features": [
-        "Advanced filters",
-        "Layer support",
-        "Export options"
+        "Professional Filters",
+        "Multi-layer Support",
+        "Stickers & Shapes"
       ]
     },
     "viral_script_writer": {
