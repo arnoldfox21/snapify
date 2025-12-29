@@ -17,7 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/file-tools",
     "/text-seo",
     "/developer",
-    "/developer",
     "/creator-studio",
   ];
 

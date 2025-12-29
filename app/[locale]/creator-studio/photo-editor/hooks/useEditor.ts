@@ -566,7 +566,40 @@ export const useEditor = () => {
         canvas.requestRenderAll();
     }, [canvas]);
 
-    // Update state if canvas changes (though init is fixed)
+    // State for unsaved changes
+    const [isDirty, setIsDirty] = useState(false);
+
+    // Monitor canvas changes
+    useEffect(() => {
+        if (!canvas) return;
+
+        const markDirty = () => setIsDirty(true);
+
+        canvas.on('object:added', markDirty);
+        canvas.on('object:modified', markDirty);
+        canvas.on('object:removed', markDirty);
+        // Note: Filter applications fire object:modified usually, or we manually call it
+
+        return () => {
+            canvas.off('object:added', markDirty);
+            canvas.off('object:modified', markDirty);
+            canvas.off('object:removed', markDirty);
+        };
+    }, [canvas]);
+
+    // Prevent closing/reloading if dirty
+    useEffect(() => {
+        const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+            if (isDirty) {
+                e.preventDefault();
+                e.returnValue = ''; // Universal legacy method
+                return ''; // Modern method
+            }
+        };
+
+        window.addEventListener('beforeunload', handleBeforeUnload);
+        return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+    }, [isDirty]);
 
     return {
         canvas,
@@ -580,7 +613,7 @@ export const useEditor = () => {
         addSticker,
         updateActiveObject,
         applyFilter,
-        addCrop: startCrop, // Alias for compatibility/toolbar
+        addCrop: startCrop,
         applyPreset,
         startCrop,
         performCrop,
@@ -597,6 +630,7 @@ export const useEditor = () => {
         moveDown,
         isGlobalFilterMode,
         setIsGlobalFilterMode,
-        deleteObject
+        deleteObject,
+        isDirty
     };
 };

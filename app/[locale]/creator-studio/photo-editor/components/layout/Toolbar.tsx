@@ -43,9 +43,10 @@ export const Toolbar = ({ onAddImage, onAddText, onAddRectangle, onAddCircle, on
         if (isCropping) return 'crop';
         if (isGlobalFilterMode) return 'filters';
         if (isStickerMode) return 'stickers';
-        if (activeType === 'i-text') return 'text';
-        if (activeType === 'rect') return 'shapes';
-        if (activeType === 'circle') return 'shapes';
+
+        // If any object is selected, the Select tool should be active
+        if (activeType) return 'select';
+
         return null;
     };
 
