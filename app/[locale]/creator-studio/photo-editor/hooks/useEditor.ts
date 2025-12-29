@@ -35,22 +35,44 @@ export const useEditor = () => {
             };
         };
         reader.readAsDataURL(file);
+
     }, [canvas]);
 
+    const addSticker = useCallback((url: string) => {
+        if (!canvas) return;
+        const imgElement = new Image();
+        imgElement.src = url;
+        imgElement.onload = () => {
+            import("fabric").then((mod) => {
+                const ImgClass = mod.FabricImage;
+                const imgInstance = new ImgClass(imgElement);
+                styleObject(imgInstance);
+
+                // Scale sticker if too big (e.g. 1/3 of canvas)
+                const targetWidth = canvas.width! * 0.3;
+                if (imgInstance.width! > targetWidth) {
+                    imgInstance.scaleToWidth(targetWidth);
+                }
+
+                canvas.add(imgInstance);
+                canvas.centerObject(imgInstance);
+                canvas.setActiveObject(imgInstance);
+            });
+        };
+    }, [canvas]);
 
     const addText = useCallback(() => {
         if (!canvas) return;
         import("fabric").then((mod) => {
             const IText = mod.IText;
             const text = new IText("Tap to edit", {
-                left: 100,
-                top: 100,
                 fontFamily: "Arial",
                 fill: "#000000",
                 fontSize: 40
             });
             styleObject(text);
             canvas.add(text);
+            canvas.centerObject(text);
             canvas.setActiveObject(text);
         });
     }, [canvas]);
@@ -60,14 +82,13 @@ export const useEditor = () => {
         import("fabric").then((mod) => {
             const Rect = mod.Rect;
             const rect = new Rect({
-                left: 100,
-                top: 100,
                 fill: '#ff0000',
                 width: 100,
                 height: 100
             });
             styleObject(rect);
             canvas.add(rect);
+            canvas.centerObject(rect);
             canvas.setActiveObject(rect);
         });
     }, [canvas]);
@@ -77,13 +98,12 @@ export const useEditor = () => {
         import("fabric").then((mod) => {
             const Circle = mod.Circle;
             const circle = new Circle({
-                left: 150,
-                top: 150,
                 fill: '#00ff00',
                 radius: 50
             });
             styleObject(circle);
             canvas.add(circle);
+            canvas.centerObject(circle);
             canvas.setActiveObject(circle);
         });
     }, [canvas]);
@@ -547,6 +567,7 @@ export const useEditor = () => {
         addText,
         addRectangle,
         addCircle,
+        addSticker,
         updateActiveObject,
         applyFilter,
         addCrop: startCrop, // Alias for compatibility/toolbar

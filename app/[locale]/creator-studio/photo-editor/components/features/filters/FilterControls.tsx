@@ -1,3 +1,4 @@
+import Image from "next/image";
 import React from "react";
 import { filterConfig } from "../../../utils/filter-utils";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -37,10 +38,12 @@ export const FilterControls = ({ onChange, onPresetChange }: FilterControlsProps
                             className="flex flex-col items-center gap-2 group"
                         >
                             <div className="w-full aspect-square rounded-lg border border-border group-hover:border-primary transition-colors overflow-hidden relative bg-muted">
-                                <img
-                                    src="/images/home_hero_3d.png"
+                                <Image
+                                    src="/images/filter-ilustration.webp"
                                     alt={preset.name}
-                                    className="w-full h-full object-cover"
+                                    fill
+                                    sizes="(max-width: 768px) 33vw, 15vw"
+                                    className="object-cover"
                                     style={{
                                         filter: getCSSFilter(preset.id)
                                     }}

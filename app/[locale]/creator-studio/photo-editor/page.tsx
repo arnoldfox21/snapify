@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useRef, useEffect, useState } from "react";
@@ -12,13 +13,36 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sh
 import { ExportDialog } from "./components/features/export/ExportDialog";
 import { Check, X, Crop } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { EditorLayout } from "./components/layout/EditorLayout";
+import { EditorRightPanel } from "./components/panels/EditorRightPanel";
+import { MobileNavigation } from "./components/layout/MobileNavigation";
+import { MobileAddElements } from "./components/layout/MobileAddElements";
+import { StickerPanel } from "./components/panels/StickerPanel";
 
 export default function PhotoEditorPage() {
     const containerRef = useRef<HTMLDivElement>(null);
-    const { canvas, initCanvas, addImage, layers, activeObject, addText, addRectangle, addCircle, updateActiveObject, applyFilter, applyPreset, download, resizeCanvas, canvasSize, zoom, setZoom, moveUp, moveDown, deleteObject, addCrop, fitToImage, isCropping, performCrop, cancelCrop, cropType, isGlobalFilterMode, setIsGlobalFilterMode } = useEditor();
+    const { canvas, initCanvas, addImage, layers, activeObject, addText, addRectangle, addCircle, addSticker, updateActiveObject, applyFilter, applyPreset, download, resizeCanvas, canvasSize, zoom, setZoom, moveUp, moveDown, deleteObject, addCrop, fitToImage, isCropping, performCrop, cancelCrop, cropType, isGlobalFilterMode, setIsGlobalFilterMode } = useEditor();
     const { undo, redo, canUndo, canRedo } = useHistory(canvas);
-    const [isMobilePanelOpen, setIsMobilePanelOpen] = useState(false);
+
     const [isExportOpen, setIsExportOpen] = useState(false);
+
+    // Mobile State
+    const [activeMobileSheet, setActiveMobileSheet] = useState<'layers' | 'properties' | 'add' | 'stickers' | null>(null);
+
+    // Desktop: we can have a state to auto-switch tabs if desired, but default tabs work fine.
+    // However, if we click 'Stickers' in toolbar, we ideally want to switch the RightPanel tab to 'stickers'.
+    // Since basic Tabs component is uncontrolled in internal state (using defaultValue), we might need to control it
+    // OR just use mobile sheet for stickers on desktop too? No, desktop should use sidebar.
+    // For now, let's keep it simple: Clicking sticker button toggles the Sticker Tab if we control the tab value.
+    // Let's rely on user clicking the tab manually on desktop OR implementation of controlled tabs later. 
+    // Actually, let's just make the Toolbar Sticker button strictly for Mobile Sheet triggering, 
+    // OR make it focus the Stickers tab on desktop. 
+    // Easier: Toolbar "Stickers" button opens Mobile Sheet on Mobile. On Desktop, maybe it does nothing/alerts? 
+    // Better: Make Toolbar Sticker button switch the tab. We need state for activeRightTab.
+    // BUT for this iteration, let's just enable the Stickers tab in the panel.
+
+    // Controlled Tab State for Desktop
+    const [activeRightTab, setActiveRightTab] = useState("design");
 
     useEffect(() => {
         if (containerRef.current && !canvas) {
@@ -26,97 +50,101 @@ export default function PhotoEditorPage() {
         }
     }, [canvas]);
 
+    // Mobile Logic
+    const closeMobileSheet = () => setActiveMobileSheet(null);
+
+    const stickersNode = (
+        <StickerPanel onAddSticker={(url) => {
+            addSticker(url);
+            closeMobileSheet();
+            // Popover auto-closes on interaction usually if button is inside.
+        }} />
+    );
+
+    const headerNode = (
+        <Header
+            onDownload={() => setIsExportOpen(true)}
+            onUndo={undo}
+            onRedo={redo}
+            canUndo={canUndo}
+            canRedo={canRedo}
+            onOpenMobilePanel={() => { }} // Deprecated in new layout
+        />
+    );
+
+    const toolbarNode = (
+        <Toolbar
+            onAddImage={addImage}
+            onAddText={addText}
+            onAddRectangle={addRectangle}
+            onAddCircle={addCircle}
+            onCrop={addCrop}
+            onToggleFilters={() => setIsGlobalFilterMode(!isGlobalFilterMode)}
+            onToggleStickers={() => {
+                setActiveMobileSheet('stickers');
+            }}
+            activeType={activeObject?.type}
+            isCropping={isCropping}
+            isGlobalFilterMode={isGlobalFilterMode}
+            isStickerMode={activeMobileSheet === 'stickers'}
+            stickerPopoverContent={stickersNode}
+        />
+    );
+
+    const propertiesNode = (
+        <PropertiesPanel
+            activeObject={activeObject}
+            onUpdate={updateActiveObject}
+            onApplyFilter={applyFilter}
+            onApplyPreset={applyPreset}
+            canvasSize={canvasSize}
+            onResize={resizeCanvas}
+            onFitToImage={fitToImage}
+            zoom={zoom}
+            onZoomChange={setZoom}
+            layers={layers}
+            isGlobalFilterMode={isGlobalFilterMode}
+        />
+    );
+
+    const layersNode = (
+        <LayersPanel
+            layers={layers}
+            activeObject={activeObject}
+            onMoveUp={moveUp}
+            onMoveDown={moveDown}
+            onDelete={deleteObject}
+        />
+    );
+
+
+
+    const rightPanelNode = (
+        <EditorRightPanel
+            properties={propertiesNode}
+            layers={layersNode}
+        />
+    );
+
+    // Mobile Bottom Logic
+    const mobileBottomNode = (
+        <MobileNavigation
+            onToggleLayers={() => setActiveMobileSheet(activeMobileSheet === 'layers' ? null : 'layers')}
+            onToggleProperties={() => setActiveMobileSheet(activeMobileSheet === 'properties' ? null : 'properties')}
+            onAdd={() => setActiveMobileSheet(activeMobileSheet === 'add' ? null : 'add')}
+            activeTab={activeMobileSheet === 'layers' ? 'layers' : (activeMobileSheet === 'properties' ? 'properties' : (activeMobileSheet === 'add' ? 'add' : null))}
+        />
+    );
+
     return (
-        <div className="flex flex-col h-[calc(100vh-64px)] md:h-[calc(100vh-64px)] sm:h-[calc(100dvh-64px)] bg-background text-foreground overflow-hidden mb-24 md:mb-0">
-            <Header
-                onDownload={() => setIsExportOpen(true)}
-                onUndo={undo}
-                onRedo={redo}
-                canUndo={canUndo}
-                canRedo={canRedo}
-                onOpenMobilePanel={() => setIsMobilePanelOpen(true)}
+        <>
+            <EditorLayout
+                header={headerNode}
+                toolbar={toolbarNode}
+                canvas={<CanvasArea containerRef={containerRef} zoom={zoom} />}
+                propertiesStats={rightPanelNode}
+                bottomBar={mobileBottomNode}
             />
-
-            <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
-                {/* Toolbar */}
-                <div className="order-first w-full md:w-20 h-16 md:h-auto border-b md:border-b-0 md:border-r border-border bg-card z-10 flex-shrink-0">
-                    <Toolbar
-                        onAddImage={addImage}
-                        onAddText={addText}
-                        onAddRectangle={addRectangle}
-                        onAddCircle={addCircle}
-                        onCrop={addCrop}
-                        onToggleFilters={() => setIsGlobalFilterMode(!isGlobalFilterMode)}
-                        activeType={activeObject?.type}
-                        isCropping={isCropping}
-                        isGlobalFilterMode={isGlobalFilterMode}
-                    />
-                </div>
-
-                {/* Canvas Area */}
-                <CanvasArea containerRef={containerRef} zoom={zoom} />
-
-                {/* Properties Panel & Layers - Desktop */}
-                <div className="hidden md:flex w-80 border-l border-border bg-card flex-col">
-                    <div className="flex-1 overflow-y-auto border-b border-border">
-                        <PropertiesPanel
-                            activeObject={activeObject}
-                            onUpdate={updateActiveObject}
-                            onApplyFilter={applyFilter}
-                            onApplyPreset={applyPreset}
-                            canvasSize={canvasSize}
-                            onResize={resizeCanvas}
-                            onFitToImage={fitToImage}
-                            zoom={zoom}
-                            onZoomChange={setZoom}
-                            layers={layers}
-                            isGlobalFilterMode={isGlobalFilterMode}
-                        />
-                    </div>
-                    <div className="h-1/3 min-h-[200px] overflow-y-auto bg-muted/10">
-                        <LayersPanel
-                            layers={layers}
-                            activeObject={activeObject}
-                            onMoveUp={moveUp}
-                            onMoveDown={moveDown}
-                            onDelete={deleteObject}
-                        />
-                    </div>
-                </div>
-
-                {/* Mobile Sheet */}
-                <Sheet open={isMobilePanelOpen} onOpenChange={setIsMobilePanelOpen}>
-                    <SheetContent side="right" className="w-[300px] sm:w-[340px] p-0 flex flex-col">
-                        <SheetHeader className="px-4 py-2 border-b border-border">
-                            <SheetTitle>Editor Controls</SheetTitle>
-                        </SheetHeader>
-                        <div className="flex-1 overflow-y-auto border-b border-border">
-                            <PropertiesPanel
-                                activeObject={activeObject}
-                                onUpdate={updateActiveObject}
-                                onApplyFilter={applyFilter}
-                                onApplyPreset={applyPreset}
-                                canvasSize={canvasSize}
-                                onResize={resizeCanvas}
-                                onFitToImage={fitToImage}
-                                zoom={zoom}
-                                onZoomChange={setZoom}
-                                layers={layers}
-                                isGlobalFilterMode={isGlobalFilterMode}
-                            />
-                        </div>
-                        <div className="h-1/3 min-h-[200px] overflow-y-auto bg-muted/10">
-                            <LayersPanel
-                                layers={layers}
-                                activeObject={activeObject}
-                                onMoveUp={moveUp}
-                                onMoveDown={moveDown}
-                                onDelete={deleteObject}
-                            />
-                        </div>
-                    </SheetContent>
-                </Sheet>
-            </div>
 
             <ExportDialog
                 open={isExportOpen}
@@ -124,9 +152,57 @@ export default function PhotoEditorPage() {
                 onExport={download}
                 canvasSize={canvasSize}
             />
+
+            {/* Mobile Sheets */}
+            <Sheet open={activeMobileSheet === 'layers'} onOpenChange={(open) => !open && closeMobileSheet()}>
+                <SheetContent side="bottom" className="h-[50vh] flex flex-col p-0">
+                    <SheetHeader className="p-4 pb-0"><SheetTitle>Layers</SheetTitle></SheetHeader>
+                    <div className="flex-1 overflow-y-auto p-4 pt-2">
+                        {layersNode}
+                    </div>
+                </SheetContent>
+            </Sheet>
+
+            <Sheet open={activeMobileSheet === 'properties'} onOpenChange={(open) => !open && closeMobileSheet()}>
+                <SheetContent side="bottom" className="h-[60vh] flex flex-col p-0">
+                    <SheetHeader className="p-4 pb-0"><SheetTitle>Properties</SheetTitle></SheetHeader>
+                    <div className="flex-1 overflow-y-auto p-4 pt-2">
+                        {propertiesNode}
+                    </div>
+                </SheetContent>
+            </Sheet>
+
+            <Sheet open={activeMobileSheet === 'stickers'} onOpenChange={(open) => !open && closeMobileSheet()}>
+                <SheetContent side="bottom" className="h-[50vh] flex flex-col p-0">
+                    <SheetHeader className="p-4 pb-0"><SheetTitle>Stickers</SheetTitle></SheetHeader>
+                    <div className="flex-1 overflow-y-auto p-4 pt-2">
+                        {stickersNode}
+                    </div>
+                </SheetContent>
+            </Sheet>
+
+            <Sheet open={activeMobileSheet === 'add'} onOpenChange={(open) => !open && closeMobileSheet()}>
+                <SheetContent side="bottom" className="h-auto max-h-[85vh] flex flex-col p-4">
+                    <SheetHeader className="mb-4">
+                        <SheetTitle>Add Elements</SheetTitle>
+                    </SheetHeader>
+                    <div className="flex-1 overflow-y-auto">
+                        <MobileAddElements
+                            onAddImage={addImage}
+                            onAddText={addText}
+                            onAddRectangle={addRectangle}
+                            onAddCircle={addCircle}
+                            onCrop={addCrop}
+                            onToggleStickers={() => setActiveMobileSheet('stickers')}
+                            onClose={closeMobileSheet}
+                        />
+                    </div>
+                </SheetContent>
+            </Sheet>
+
             {/* Crop Overlay */}
             {isCropping && (
-                <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-50 animate-in fade-in slide-in-from-bottom-4 w-full max-w-sm px-4">
+                <div className="absolute bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-50 animate-in fade-in slide-in-from-bottom-4 w-full max-w-sm px-4">
                     <div className="bg-background/80 backdrop-blur-md border border-border p-4 rounded-xl shadow-2xl flex items-center gap-3 w-full justify-between">
                         <span className="text-sm font-medium text-foreground px-2 hidden sm:block">
                             {cropType === 'canvas' ? 'Adjust canvas size' : 'Adjust image selection'}
@@ -153,6 +229,6 @@ export default function PhotoEditorPage() {
                     </div>
                 </div>
             )}
-        </div>
+        </>
     );
 }
