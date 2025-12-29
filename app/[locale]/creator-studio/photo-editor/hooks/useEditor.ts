@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 // @ts-ignore
 import type { Canvas, FabricImage, FabricObject } from "fabric";
 import { useLayers } from "./useLayers";
@@ -97,54 +97,220 @@ export const useEditor = () => {
         // @ts-ignore
         active.set(key, value);
         canvas.requestRenderAll();
+        // @ts-ignore
+        canvas.fire('object:modified', { target: active });
     }, [canvas]);
 
-    const addCrop = useCallback(() => {
+    const [isCropping, setIsCropping] = useState(false);
+    const [cropTarget, setCropTarget] = useState<FabricObject | null>(null);
+    const [cropRect, setCropRect] = useState<FabricObject | null>(null);
+    const [cropType, setCropType] = useState<'canvas' | 'object' | null>(null);
+    const [isGlobalFilterMode, setIsGlobalFilterMode] = useState(false);
+    const [activePresetId, setActivePresetId] = useState<string>('none');
+    const [filterIntensity, setFilterIntensity] = useState(1);
+
+    useEffect(() => {
+        if (activeObject) {
+            setIsGlobalFilterMode(false);
+        }
+    }, [activeObject]);
+
+    const startCrop = useCallback(() => {
         if (!canvas) return;
         const active = canvas.getActiveObject();
-        if (!active) {
-            // If no object selected, maybe crop canvas? For now, just return or toast.
-            return;
-        }
 
-        if (!active) {
-            return;
-        }
+        import("fabric").then((mod) => {
+            const Rect = mod.Rect;
 
-        // @ts-ignore
-        if (active.type === 'image') {
+            if (active && active.type === 'image') {
+                // OBJECT CROP MODE
+                setCropType('object');
+                setCropTarget(active);
+
+                // Lock the image
+                active.selectable = false;
+                active.evented = false;
+
+                // @ts-ignore
+                const width = active.getScaledWidth();
+                // @ts-ignore
+                const height = active.getScaledHeight();
+
+                const rect = new Rect({
+                    left: active.left,
+                    top: active.top,
+                    width: width,
+                    height: height,
+                    fill: 'rgba(0,0,0,0.3)',
+                    stroke: '#fff',
+                    strokeWidth: 2,
+                    strokeDashArray: [5, 5],
+                    cornerColor: '#fff',
+                    cornerStrokeColor: '#000',
+                    borderColor: '#fff',
+                    cornerStyle: 'circle',
+                    transparentCorners: false,
+                    originX: 'center',
+                    originY: 'center'
+                });
+
+                canvas.add(rect);
+                canvas.setActiveObject(rect);
+                setCropRect(rect);
+            } else {
+                // CANVAS CROP MODE
+                setCropType('canvas');
+                canvas.discardActiveObject(); // Deselect generic objects
+
+                // Create rect matching entire canvas
+                const width = canvas.width || 800;
+                const height = canvas.height || 600;
+
+                const rect = new Rect({
+                    left: width / 2,
+                    top: height / 2,
+                    width: width,
+                    height: height,
+                    fill: 'rgba(0,0,0,0)', // Transparent for canvas crop
+                    stroke: '#2563eb', // Primary blue
+                    strokeWidth: 2,
+                    strokeDashArray: [5, 5],
+                    cornerColor: '#fff',
+                    cornerStrokeColor: '#2563eb', // Blue handles
+                    borderColor: '#2563eb',
+                    cornerStyle: 'circle',
+                    transparentCorners: false,
+                    originX: 'center',
+                    originY: 'center',
+                    lockRotation: true
+                });
+
+                canvas.add(rect);
+                canvas.setActiveObject(rect);
+                setCropRect(rect);
+            }
+
+            setIsCropping(true);
+            canvas.requestRenderAll();
+        });
+    }, [canvas]);
+
+    const performCrop = useCallback(() => {
+        if (!canvas || !cropRect) return;
+
+        if (cropType === 'object') {
+            if (!cropTarget) return;
             import("fabric").then((mod) => {
                 const Rect = mod.Rect;
 
+                // Calculate crop relative to image
                 // @ts-ignore
-                if (active.clipPath) {
+                const cropLeft = cropRect.left - cropTarget.left;
+                // @ts-ignore
+                const cropTop = cropRect.top - cropTarget.top;
+
+                const clipPath = new Rect({
                     // @ts-ignore
-                    active.clipPath = null;
-                } else {
-                    const size = Math.min(active.width!, active.height!);
-                    const clipRect = new Rect({
-                        left: -size / 2,
-                        top: -size / 2,
-                        width: size,
-                        height: size,
-                    });
+                    width: cropRect.getScaledWidth(),
                     // @ts-ignore
-                    active.clipPath = clipRect;
-                }
-                active.dirty = true;
+                    height: cropRect.getScaledHeight(),
+                    left: cropLeft,
+                    top: cropTop,
+                    originX: 'center',
+                    originY: 'center'
+                });
+
+                // @ts-ignore
+                cropTarget.clipPath = clipPath;
+
+                // Reset
+                canvas.remove(cropRect);
+                cropTarget.selectable = true;
+                cropTarget.evented = true;
+                canvas.setActiveObject(cropTarget);
+
+                setCropTarget(null);
+                setCropRect(null);
+                setCropType(null);
+                setIsCropping(false);
+
                 canvas.requestRenderAll();
+                // @ts-ignore
+                canvas.fire('object:modified', { target: cropTarget });
             });
+        } else if (cropType === 'canvas') {
+            // CANVAS CROP
+            // @ts-ignore
+            const newWidth = cropRect.getScaledWidth();
+            // @ts-ignore
+            const newHeight = cropRect.getScaledHeight();
+            // @ts-ignore
+            const rectLeft = cropRect.left - (newWidth / 2);
+            // @ts-ignore
+            const rectTop = cropRect.top - (newHeight / 2);
+
+            // 1. Shift all objects
+            const objects = canvas.getObjects();
+            objects.forEach((obj) => {
+                if (obj === cropRect) return;
+                // @ts-ignore
+                obj.left -= rectLeft;
+                // @ts-ignore
+                obj.top -= rectTop;
+                // @ts-ignore
+                obj.setCoords();
+            });
+
+            // 2. Resize Canvas
+            canvas.setDimensions({ width: newWidth, height: newHeight });
+            setCanvasSize({ width: newWidth, height: newHeight });
+
+            // 3. Reset Crop UI
+            canvas.remove(cropRect);
+            setCropRect(null);
+            setCropType(null);
+            setIsCropping(false);
+
+            canvas.requestRenderAll();
         }
-    }, [canvas]);
+    }, [canvas, cropTarget, cropRect, cropType]);
+
+    const cancelCrop = useCallback(() => {
+        if (!canvas || !cropRect) return;
+
+        canvas.remove(cropRect);
+
+        if (cropTarget) {
+            cropTarget.selectable = true;
+            cropTarget.evented = true;
+            canvas.setActiveObject(cropTarget);
+        }
+
+        setCropTarget(null);
+        setCropRect(null);
+        setCropType(null);
+        setIsCropping(false);
+
+        canvas.requestRenderAll();
+    }, [canvas, cropTarget, cropRect]);
 
     const applyFilter = useCallback((filterName: string, value: number) => {
         if (!canvas) return;
-        const active = canvas.getActiveObject();
 
+        // Define targets: either active object or ALL images if global mode
+        let targets: FabricObject[] = [];
+
+        const active = canvas.getActiveObject();
         // @ts-ignore
-        if (!active || active.type !== 'image') {
-            return;
+        if (!isGlobalFilterMode && active && active.type === 'image') {
+            targets = [active];
+        } else if (isGlobalFilterMode) {
+            // Select all images
+            // @ts-ignore
+            targets = canvas.getObjects().filter(obj => obj.type === 'image');
         }
+
+        if (targets.length === 0) return;
 
         import("fabric").then((mod) => {
             // @ts-ignore
@@ -152,35 +318,136 @@ export const useEditor = () => {
             // @ts-ignore
             const FilterClass = filters[filterName];
 
-            if (!FilterClass) {
-                return;
-            }
+            if (!FilterClass) return;
 
-            if (!FilterClass) {
-                return;
-            }
-
-            // @ts-ignore
-            const existingFilterIndex = active.filters.findIndex(f => f.type === filterName);
-
-            if (existingFilterIndex > -1) {
+            targets.forEach(target => {
                 // @ts-ignore
-                const filter = active.filters[existingFilterIndex];
-                // @ts-ignore
-                filter[filterName.toLowerCase()] = value;
-            } else {
-                const filter = new FilterClass({
-                    [filterName.toLowerCase()]: value
-                });
-                // @ts-ignore
-                active.filters.push(filter);
-            }
+                const existingFilterIndex = target.filters.findIndex(f => f.type === filterName);
 
-            // @ts-ignore
-            active.applyFilters();
+                if (existingFilterIndex > -1) {
+                    // @ts-ignore
+                    const filter = target.filters[existingFilterIndex];
+                    // @ts-ignore
+                    filter[filterName.toLowerCase()] = value;
+                } else {
+                    const filter = new FilterClass({
+                        [filterName.toLowerCase()]: value
+                    });
+                    // @ts-ignore
+                    target.filters.push(filter);
+                }
+                // @ts-ignore
+                target.applyFilters();
+            });
+
             canvas.requestRenderAll();
         });
-    }, [canvas]);
+    }, [canvas, isGlobalFilterMode]);
+
+    const applyPreset = useCallback((val: string) => {
+        if (!canvas) return;
+
+        // Parse input: could be "presetId" OR "intensity-0.5"
+        let presetId = activePresetId;
+        let intensity = filterIntensity;
+
+        if (val.startsWith('intensity-')) {
+            intensity = parseFloat(val.split('-')[1]);
+            setFilterIntensity(intensity);
+        } else {
+            presetId = val;
+            setActivePresetId(presetId);
+            intensity = 1; // Reset intensity on new preset? Or keep? User usually wants 100% on switch.
+            setFilterIntensity(1);
+        }
+
+        let targets: FabricObject[] = [];
+        const active = canvas.getActiveObject();
+
+        // @ts-ignore
+        if (!isGlobalFilterMode && active && active.type === 'image') {
+            targets = [active];
+        } else if (isGlobalFilterMode) {
+            // @ts-ignore
+            targets = canvas.getObjects().filter(obj => obj.type === 'image');
+        }
+
+        if (targets.length === 0) return;
+
+        import("fabric").then((mod) => {
+            // @ts-ignore
+            const fabricFilters = mod.filters;
+
+            import("../utils/filters/presets").then(({ FILTER_PRESETS }) => {
+                const preset = FILTER_PRESETS.find(p => p.id === presetId);
+                // If preset is 'none', we clear. If preset not found (and not 'none'), return.
+                if (!preset && presetId !== 'none') return;
+
+                targets.forEach(target => {
+                    // 1. Clear existing ColorMatrix filters
+                    // @ts-ignore
+                    target.filters = target.filters.filter((f: any) => f.type !== 'ColorMatrix');
+                    // @ts-ignore
+                    // Also clear other preset adjustment filters if we want "pure" switch, 
+                    // but keeping them allows stacking manual adjustments. 
+                    // ideally we should tag them. For now, strict replacement of matrices is key.
+
+                    // 2. Apply new filters
+                    if (presetId === 'none') {
+                        // @ts-ignore
+                        target.filters = [];
+                    } else if (preset) {
+                        preset.filters.forEach(filterConfig => {
+                            const filterType = filterConfig.type;
+                            const fabricType = filterType === 'AppBrightness' ? 'Brightness' : filterType;
+                            // @ts-ignore
+                            const FilterClass = fabricFilters[fabricType];
+                            if (FilterClass) {
+                                let options = { ...filterConfig.options };
+
+                                // APPLY INTENSITY logic
+                                if (filterType === 'ColorMatrix' && options.matrix) {
+                                    // Interpolate Matrix: Identity + (Target - Identity) * intensity
+                                    const identity = [
+                                        1, 0, 0, 0, 0,
+                                        0, 1, 0, 0, 0,
+                                        0, 0, 1, 0, 0,
+                                        0, 0, 0, 1, 0
+                                    ];
+                                    const target = options.matrix as number[];
+                                    const interpolated = target.map((v, i) => {
+                                        const idVal = identity[i];
+                                        return idVal + (v - idVal) * intensity;
+                                    });
+                                    options.matrix = interpolated;
+                                } else if (typeof options.value === 'number') {
+                                    // Simple scalar (Brightness, Contrast etc mostly work this way?)
+                                    // NOTE: Fabric filters often use different prop names (brightness, contrast).
+                                    // filterConfig.options usually has the correct key.
+                                    // We iterate keys to find the number and scale it.
+                                    Object.keys(options).forEach(key => {
+                                        if (typeof options[key] === 'number') {
+                                            options[key] = options[key] * intensity;
+                                        }
+                                    });
+                                }
+
+                                const filterInstance = new FilterClass(options);
+                                // @ts-ignore
+                                target.filters.push(filterInstance);
+                            }
+                        });
+                    }
+                    // @ts-ignore
+                    target.applyFilters();
+                    // @ts-ignore
+                    canvas.fire('object:modified', { target: target });
+                });
+
+                canvas.requestRenderAll();
+            });
+        });
+    }, [canvas, isGlobalFilterMode, activePresetId, filterIntensity]);
 
 
     const download = useCallback((options: { format: 'png' | 'jpeg' | 'webp', quality: number, multiplier: number } = { format: 'png', quality: 1, multiplier: 2 }) => {
@@ -282,7 +549,13 @@ export const useEditor = () => {
         addCircle,
         updateActiveObject,
         applyFilter,
-        addCrop,
+        addCrop: startCrop, // Alias for compatibility/toolbar
+        applyPreset,
+        startCrop,
+        performCrop,
+        cancelCrop,
+        isCropping,
+        cropType,
         fitToImage,
         download,
         resizeCanvas,
@@ -291,6 +564,8 @@ export const useEditor = () => {
         setZoom,
         moveUp,
         moveDown,
+        isGlobalFilterMode,
+        setIsGlobalFilterMode,
         deleteObject
     };
 };

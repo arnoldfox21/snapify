@@ -16,16 +16,18 @@ export interface PropertiesPanelProps {
     activeObject: FabricObject | null;
     onUpdate: (key: string, value: any) => void;
     onApplyFilter: (filterName: string, value: number) => void;
+    onApplyPreset?: (presetId: string) => void;
     canvasSize?: { width: number; height: number };
     onResize?: (width: number, height: number) => void;
     onFitToImage?: (target?: FabricObject) => void;
     zoom?: number;
     onZoomChange?: (value: number) => void;
     layers?: FabricObject[];
+    isGlobalFilterMode?: boolean;
 }
 
-export const PropertiesPanel = ({ activeObject, onUpdate, onApplyFilter, canvasSize, onResize, onFitToImage, zoom, onZoomChange, layers = [] }: PropertiesPanelProps) => {
-    if (!activeObject) {
+export const PropertiesPanel = ({ activeObject, onUpdate, onApplyFilter, onApplyPreset, canvasSize, onResize, onFitToImage, zoom, onZoomChange, layers = [], isGlobalFilterMode = false }: PropertiesPanelProps) => {
+    if (!activeObject && !isGlobalFilterMode) {
         return (
             <motion.div
                 initial={{ opacity: 0, y: 10 }}
@@ -141,6 +143,26 @@ export const PropertiesPanel = ({ activeObject, onUpdate, onApplyFilter, canvasS
         );
     }
 
+    if (isGlobalFilterMode) {
+        return (
+            <motion.div
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 20 }}
+                transition={{ duration: 0.2 }}
+                className="p-4 text-card-foreground"
+            >
+                <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-6 border-b border-border pb-2">
+                    Global Filters
+                </h3>
+                <p className="text-xs text-muted-foreground mb-4">
+                    Applies to all images on the canvas.
+                </p>
+                <FilterControls onChange={onApplyFilter} onPresetChange={onApplyPreset} />
+            </motion.div>
+        );
+    }
+
     // @ts-ignore
     const type = activeObject.type;
 
@@ -157,13 +179,14 @@ export const PropertiesPanel = ({ activeObject, onUpdate, onApplyFilter, canvasS
             </h3>
 
             {/* @ts-ignore */}
-            {(type === 'i-text' || type === 'text') && (
+            {/* @ts-ignore */}
+            {(type === 'i-text' || type === 'text') && activeObject && (
                 <TextControls object={activeObject} onChange={onUpdate} />
             )}
 
             {/* @ts-ignore */}
             {type === 'image' && (
-                <FilterControls onChange={onApplyFilter} />
+                <FilterControls onChange={onApplyFilter} onPresetChange={onApplyPreset} />
             )}
 
             {/* @ts-ignore */}
@@ -189,7 +212,13 @@ export const PropertiesPanel = ({ activeObject, onUpdate, onApplyFilter, canvasS
             )}
 
             <div className="mt-6 pt-6 border-t border-border space-y-2">
-                <label className="text-xs text-muted-foreground">Opacity</label>
+                <div className="flex justify-between">
+                    <label className="text-xs text-muted-foreground">Opacity</label>
+                    <span className="text-xs text-foreground font-medium">
+                        {/* @ts-ignore */}
+                        {Math.round((activeObject.opacity || 1) * 100)}%
+                    </span>
+                </div>
                 <input
                     type="range"
                     min={0}
