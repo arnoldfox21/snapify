@@ -6,6 +6,10 @@ const STICKERS = [
     '/images/stickers/cat_02_angry.png',
     '/images/stickers/cat_03_stretch.png',
     '/images/stickers/cat_04_ball.png',
+    '/images/stickers/cat_05_dizzy.png',
+    '/images/stickers/cat_06_love.png',
+    '/images/stickers/cat_07_writing.png',
+    '/images/stickers/cat_08_hearteyes.png',
 ];
 
 interface StickerPanelProps {
