@@ -2,11 +2,12 @@ import React, { LegacyRef } from "react";
 
 
 
-export const CanvasArea = ({ zoom, onZoomChange, onPinchObject, activeObject }: {
+export const CanvasArea = ({ zoom, onZoomChange, onPinchObject, activeObject, canvasBackgroundColor }: {
     zoom: number,
     onZoomChange?: (zoom: number) => void
     onPinchObject?: (scaleFactor: number) => void
     activeObject?: any
+    canvasBackgroundColor?: string | null
 }) => {
 
     // Pinch Zoom Logic
@@ -52,9 +53,9 @@ export const CanvasArea = ({ zoom, onZoomChange, onPinchObject, activeObject }: 
                 }
             } else if (onZoomChange) {
                 // Zoom Canvas
-                // Damping factor: reduce sensitivity by making delta closer to 1
+                // Damping factor
                 const dampedDelta = 1 + (delta - 1) * 0.5;
-                const newZoom = Math.min(Math.max(startZoom.current * dampedDelta, 0.1), 5); // Limit zoom 0.1x to 5x
+                const newZoom = Math.min(Math.max(startZoom.current * dampedDelta, 0.1), 5);
                 onZoomChange(newZoom);
             }
         }
@@ -62,13 +63,22 @@ export const CanvasArea = ({ zoom, onZoomChange, onPinchObject, activeObject }: 
 
     return (
         <div
-            className="flex-1 bg-muted/30 relative overflow-hidden flex items-center justify-center p-0 bg-grid-pattern dark:bg-grid-pattern-dark touch-none"
+            className="flex-1 bg-muted/30 relative overflow-hidden flex items-start md:items-center justify-center p-0 bg-grid-pattern dark:bg-grid-pattern-dark touch-none"
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
         >
             <div
-                className="shadow-2xl shadow-black/20 dark:shadow-black/50 transition-transform duration-75 origin-center bg-white will-change-transform"
-                style={{ transform: `scale(${zoom})` }}
+                className="shadow-2xl shadow-black/20 dark:shadow-black/50 transition-transform duration-75 origin-center will-change-transform"
+                style={{
+                    transform: `scale(${zoom})`,
+                    backgroundColor: canvasBackgroundColor || 'white',
+                    backgroundImage: !canvasBackgroundColor ?
+                        `conic-gradient(#e5e7eb 90deg, transparent 90deg 180deg, #e5e7eb 180deg 270deg, transparent 270deg)`
+                        : 'none',
+                    backgroundSize: !canvasBackgroundColor ? '20px 20px' : 'auto',
+                    backgroundPosition: 'center',
+                    boxShadow: !canvasBackgroundColor ? '0 0 0 1px #e5e7eb' : undefined // subtle border for transparent
+                }}
             >
                 <canvas id="fabric-canvas" />
             </div>

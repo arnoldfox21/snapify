@@ -24,7 +24,7 @@ export const EditorLayout = ({ header, toolbar, canvas, propertiesStats, bottomB
                 </div>
 
                 {/* Canvas Area - Flexible */}
-                <div className="flex-1 bg-muted/20 relative overflow-hidden flex items-center justify-center">
+                <div className="flex-1 bg-muted/20 relative overflow-hidden flex items-start md:items-center justify-center">
                     {canvas}
                 </div>
 
@@ -36,7 +36,7 @@ export const EditorLayout = ({ header, toolbar, canvas, propertiesStats, bottomB
 
             {/* Mobile Bottom Bar - Static Flex Item (Pushes Canvas Up) */}
             {bottomBar && (
-                <div className="md:hidden w-full h-16 border-t border-border bg-card z-50 shrink-0">
+                <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 w-full h-auto shrink-0 touch-none">
                     {bottomBar}
                 </div>
             )}

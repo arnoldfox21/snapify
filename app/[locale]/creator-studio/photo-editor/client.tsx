@@ -29,15 +29,16 @@ export default function PhotoEditorClient() {
         addCircle, addSticker, updateActiveObject, applyFilter, applyPreset,
         download, resizeCanvas, canvasSize, zoom, setZoom, moveUp, moveDown,
         deleteObject, addCrop, fitToImage, isCropping, performCrop, cancelCrop,
-        cropType, isGlobalFilterMode, setIsGlobalFilterMode, isDirty, scaleObject
+        cropType, isGlobalFilterMode, setIsGlobalFilterMode, isDirty, scaleObject,
+        canvasBackgroundColor, setBackgroundColor
     } = useEditor();
 
     const { undo, redo, canUndo, canRedo } = useHistory(canvas);
 
     const [isExportOpen, setIsExportOpen] = useState(false);
-    const [isMobileAlertVisible, setIsMobileAlertVisible] = useState(false);
+
     const [isLoading, setIsLoading] = useState(true);
-    const [activeMobileSheet, setActiveMobileSheet] = useState<'layers' | 'properties' | 'add' | 'stickers' | null>(null);
+    const [activeMobileSheet, setActiveMobileSheet] = useState<'layers' | 'properties' | 'add' | 'stickers' | 'background' | null>(null);
     const [hasStarted, setHasStarted] = useState(false);
 
 
@@ -63,11 +64,7 @@ export default function PhotoEditorClient() {
     };
 
     // Show mobile alert when dirty state changes to true
-    useEffect(() => {
-        if (isDirty) {
-            setIsMobileAlertVisible(true);
-        }
-    }, [isDirty]);
+
 
     // Initialize canvas
     useEffect(() => {
@@ -154,6 +151,8 @@ export default function PhotoEditorClient() {
             onZoomChange={setZoom}
             layers={layers}
             isGlobalFilterMode={isGlobalFilterMode}
+            canvasBackgroundColor={canvasBackgroundColor}
+            onSetBackgroundColor={setBackgroundColor}
         />
     );
 
@@ -179,7 +178,19 @@ export default function PhotoEditorClient() {
             onToggleLayers={() => setActiveMobileSheet(activeMobileSheet === 'layers' ? null : 'layers')}
             onToggleProperties={() => setActiveMobileSheet(activeMobileSheet === 'properties' ? null : 'properties')}
             onAdd={() => setActiveMobileSheet(activeMobileSheet === 'add' ? null : 'add')}
+            onCrop={addCrop}
+            onFilter={() => {
+                setIsGlobalFilterMode(!isGlobalFilterMode);
+                // If opening filter, we might want to ensure properties sheet is open too to see controls?
+                // Or maybe Global Filter Mode handles its own UI in PropertiesPanel.
+                // For mobile, we might want to explicitly open properties sheet if we enter global mode.
+                if (!isGlobalFilterMode) {
+                    setActiveMobileSheet('properties');
+                }
+            }}
             activeTab={activeMobileSheet === 'layers' ? 'layers' : (activeMobileSheet === 'properties' ? 'properties' : (activeMobileSheet === 'add' ? 'add' : null))}
+            isCropping={isCropping}
+            isGlobalFilterMode={isGlobalFilterMode}
         />
     );
 
@@ -198,7 +209,7 @@ export default function PhotoEditorClient() {
                 header={headerNode}
                 toolbar={!showWelcome ? toolbarNode : null}
                 canvas={
-                    <div ref={containerRef} className="relative w-full h-full flex items-center justify-center">
+                    <div ref={containerRef} className="relative w-full h-full flex items-start md:items-center justify-center">
                         {isLoading && (
                             <div className="absolute inset-0 z-50 flex flex-col items-center justify-center bg-background/80 backdrop-blur-sm">
                                 <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
@@ -210,6 +221,7 @@ export default function PhotoEditorClient() {
                             onZoomChange={setZoom}
                             activeObject={activeObject}
                             onPinchObject={scaleObject}
+                            canvasBackgroundColor={canvasBackgroundColor}
                         />
                     </div>
                 }
@@ -271,35 +283,7 @@ export default function PhotoEditorClient() {
                 </SheetContent>
             </Sheet>
 
-            {/* Unsaved Changes Info Alert (Mobile Fixed Bottom) */}
-            {isDirty && isMobileAlertVisible && (
-                <div className="fixed bottom-[4.5rem] left-0 right-0 z-40 px-4 md:hidden animate-in slide-in-from-bottom-4 pointer-events-none">
-                    <div className="bg-yellow-500/90 backdrop-blur-md text-white p-3 rounded-xl shadow-lg flex items-center justify-between pointer-events-auto mx-auto max-w-sm gap-3">
-                        <div className="flex items-center gap-3 flex-1 min-w-0">
-                            <div className="p-1.5 bg-white/20 rounded-full flex-shrink-0">
-                                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                                </svg>
-                            </div>
-                            <span className="text-xs font-medium truncate">{t('photo-editor:unsaved_changes')}</span>
-                        </div>
-                        <div className="flex items-center gap-2 flex-shrink-0">
-                            <button
-                                onClick={() => download()}
-                                className="bg-white text-yellow-600 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm active:scale-95 transition-transform"
-                            >
-                                {t('photo-editor:header.export')}
-                            </button>
-                            <button
-                                onClick={() => setIsMobileAlertVisible(false)}
-                                className="p-1.5 hover:bg-white/20 rounded-full transition-colors active:bg-white/30"
-                            >
-                                <X className="w-4 h-4" />
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            )}
+
 
             {/* Crop Overlay */}
             {isCropping && (

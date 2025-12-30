@@ -184,7 +184,8 @@ export const useEditor = () => {
                     transparentCorners: false,
                     cornerSize: 12,
                     touchCornerSize: 40, // Keep large touch area for usability
-                    padding: 10,
+                    padding: 0, // Reduced from 10
+                    hasBorders: false, // Hide default selection border
                     originX: 'center',
                     originY: 'center',
                     // @ts-ignore
@@ -219,7 +220,8 @@ export const useEditor = () => {
                     transparentCorners: false,
                     cornerSize: 12,
                     touchCornerSize: 40, // Keep large touch area for usability
-                    padding: 10,
+                    padding: 0, // Reduced from 10
+                    hasBorders: false, // Hide default selection border
                     originX: 'center',
                     originY: 'center',
                     lockRotation: true,
@@ -513,6 +515,28 @@ export const useEditor = () => {
 
     const [canvasSize, setCanvasSize] = useState({ width: 1920, height: 1080 });
     const [zoom, setZoom] = useState(0.75);
+    const [canvasBackgroundColor, setCanvasBackgroundColor] = useState<string | null>('#ffffff');
+
+    // Set initial zoom for mobile
+    useEffect(() => {
+        if (typeof window !== 'undefined' && window.innerWidth < 768) {
+            setZoom(0.95);
+        }
+    }, []);
+
+    const updateBackgroundColor = useCallback((color: string | null) => {
+        if (!canvas) return;
+
+        // Update state
+        setCanvasBackgroundColor(color);
+
+        // Update Fabric Canvas
+        // If color is null, we set it to transparent string or null (depends on fabric version, usually null/transparent works)
+        // Fabric.js: backgroundColor can be string or objects
+        // @ts-ignore
+        canvas.backgroundColor = color;
+        canvas.requestRenderAll();
+    }, [canvas]);
 
     const resizeCanvas = useCallback((width: number, height: number) => {
         if (!canvas) return;
@@ -649,7 +673,7 @@ export const useEditor = () => {
                         ml: true, mr: true, mt: true, mb: true,
                         mtr: false // No rotation for crop usually
                     });
-                    obj.cornerSize = 30; // Keep aggressive size
+                    obj.cornerSize = 14; // Reduced from 30
                     return;
                 }
 
@@ -710,6 +734,8 @@ export const useEditor = () => {
         isGlobalFilterMode,
         setIsGlobalFilterMode,
         deleteObject,
-        isDirty
+        isDirty,
+        canvasBackgroundColor,
+        setBackgroundColor: updateBackgroundColor
     };
 };
