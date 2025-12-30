@@ -19,29 +19,71 @@ export const MobileAdjustEditor = ({
     isOpen,
     onClose,
     activeObject,
-    onUpdate
-}: MobileAdjustEditorProps) => {
+    onUpdate,
+    canvasBackgroundColor,
+    onSetBackgroundColor
+}: {
+    isOpen: boolean;
+    onClose: () => void;
+    activeObject: FabricObject | null;
+    onUpdate: (key: string, value: any) => void;
+    canvasBackgroundColor?: string;
+    onSetBackgroundColor?: (color: string) => void;
+}) => {
 
     // Determine context based on activeObject
     const type = activeObject?.type || 'canvas';
     const isText = type === 'i-text' || type === 'text';
+    const isCanvas = !activeObject;
 
     // State
-    const [activeTool, setActiveTool] = useState<string>(isText ? 'color' : 'opacity');
+    // If canvas, default to 'color'
+    const [activeTool, setActiveTool] = useState<string>(isText || isCanvas ? 'color' : 'opacity');
+
+    // Safety check - if switching from object to canvas, ensure valid tool
+    useEffect(() => {
+        if (isCanvas && activeTool !== 'color') {
+            setActiveTool('color');
+        } else if (!isCanvas && !isText && activeTool === 'color') {
+            // If switching to image/shape (except text/shape color), might need opacity
+            // But shapes have color. Images don't.
+            if (type === 'image') setActiveTool('opacity');
+        }
+    }, [isCanvas, isText, type]);
+
 
     if (!isOpen) return null;
 
     // Helper Renderers
-    const renderColorPicker = () => (
-        <div className="flex items-center gap-3 justify-center py-2 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+    // Refactored to be generic
+    const renderColorPicker = (currentColor: string, onChange: (val: string) => void, allowTransparent: boolean = false) => (
+        <div className="flex items-center gap-3 py-2 px-4 w-full overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            {allowTransparent && (
+                <button
+                    onClick={() => onChange('transparent')}
+                    className={cn(
+                        "w-8 h-8 rounded-full border border-white/20 shadow-sm shrink-0 flex items-center justify-center overflow-hidden bg-white/10",
+                        currentColor === 'transparent' || !currentColor ? "ring-2 ring-white scale-110" : ""
+                    )}
+                    title="Transparent"
+                >
+                    {/* Checkerboard pattern for transparency indication */}
+                    <div className="w-full h-full opacity-50" style={{
+                        backgroundImage: 'linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%)',
+                        backgroundSize: '8px 8px',
+                        backgroundPosition: '0 0, 0 4px, 4px -4px, -4px 0px'
+                    }} />
+                    {currentColor === 'transparent' && <Check size={14} className="absolute text-black font-bold" />}
+                </button>
+            )}
+
             {['#ffffff', '#000000', '#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'].map(color => (
                 <button
                     key={color}
-                    onClick={() => onUpdate('fill', color)}
+                    onClick={() => onChange(color)}
                     className={cn(
                         "w-8 h-8 rounded-full border border-white/20 shadow-sm shrink-0",
-                        // @ts-ignore
-                        activeObject?.fill === color ? "ring-2 ring-white scale-110" : ""
+                        currentColor === color ? "ring-2 ring-white scale-110" : ""
                     )}
                     style={{ backgroundColor: color }}
                 />
@@ -50,9 +92,8 @@ export const MobileAdjustEditor = ({
                 <input
                     type="color"
                     className="absolute inset-0 w-[150%] h-[150%] -left-1/4 -top-1/4 p-0 border-0 cursor-pointer opacity-0"
-                    // @ts-ignore
-                    value={activeObject?.fill || "#000000"}
-                    onChange={(e) => onUpdate('fill', e.target.value)}
+                    value={currentColor !== 'transparent' ? (currentColor || "#ffffff") : "#ffffff"}
+                    onChange={(e) => onChange(e.target.value)}
                 />
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none bg-black/40">
                     <Pipette size={14} className="text-white" />
@@ -85,15 +126,16 @@ export const MobileAdjustEditor = ({
 
     // Tools Navigation
     const tools = [];
-    if (isText) {
+    if (isCanvas) {
+        tools.push({ id: 'color', label: 'Background', icon: Pipette });
+    } else if (isText) {
         tools.push({ id: 'color', label: 'Color', icon: Pipette });
-        tools.push({ id: 'opacity', label: 'Opacity', icon: Type }); // Using Type icon as placeholder for generic property
-        // Could add text align, bold etc here
+        tools.push({ id: 'opacity', label: 'Opacity', icon: Type });
     } else if (type === 'rect' || type === 'circle' || type === 'triangle') {
         tools.push({ id: 'color', label: 'Color', icon: Pipette });
         tools.push({ id: 'opacity', label: 'Opacity', icon: Type });
     } else {
-        // Image or Canvas
+        // Image or Canvas (though canvas handled above)
         tools.push({ id: 'opacity', label: 'Opacity', icon: Type });
     }
 
@@ -137,8 +179,17 @@ export const MobileAdjustEditor = ({
 
             {/* Content Content Area */}
             <div className="flex flex-col gap-1 pb-4 pt-1 min-h-[80px] justify-center">
-                {activeTool === 'opacity' && renderOpacitySlider()}
-                {activeTool === 'color' && renderColorPicker()}
+                {activeTool === 'opacity' && !isCanvas && renderOpacitySlider()}
+                {activeTool === 'color' && !isCanvas && renderColorPicker(
+                    // @ts-ignore
+                    activeObject?.fill || '#000000',
+                    (val) => onUpdate('fill', val)
+                )}
+                {activeTool === 'color' && isCanvas && renderColorPicker(
+                    canvasBackgroundColor || '#ffffff',
+                    (val) => onSetBackgroundColor && onSetBackgroundColor(val),
+                    true // Allow transparent
+                )}
             </div>
         </motion.div>
     );

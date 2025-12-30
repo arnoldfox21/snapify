@@ -23,6 +23,7 @@ import { MobileAddEditor } from "./components/layout/MobileAddEditor";
 import { MobileLayerEditor } from "./components/layout/MobileLayerEditor";
 import { MobileAdjustEditor } from "./components/layout/MobileAdjustEditor";
 import { MobileCropEditor } from "./components/layout/MobileCropEditor";
+import { MobileStickerEditor } from "./components/layout/MobileStickerEditor";
 import { useTranslation } from "react-i18next";
 
 
@@ -230,6 +231,8 @@ export default function PhotoEditorClient() {
                     onClose={() => setActiveMobileSheet(null)}
                     activeObject={activeObject}
                     onUpdate={updateActiveObject}
+                    canvasBackgroundColor={canvasBackgroundColor || undefined}
+                    onSetBackgroundColor={setBackgroundColor}
                 />
             );
         }
@@ -296,14 +299,12 @@ export default function PhotoEditorClient() {
             />
 
             {/* Mobile Sheets - Stickers Only */}
-            <Sheet open={activeMobileSheet === 'stickers'} onOpenChange={(open) => !open && closeMobileSheet()}>
-                <SheetContent side="bottom" className="h-[50vh] flex flex-col p-0">
-                    <SheetHeader className="p-4 pb-0"><SheetTitle>{t('photo-editor:toolbar.stickers')}</SheetTitle></SheetHeader>
-                    <div className="flex-1 overflow-y-auto p-4 pt-2">
-                        {stickersNode}
-                    </div>
-                </SheetContent>
-            </Sheet>
+            <MobileStickerEditor
+                isOpen={activeMobileSheet === 'stickers'}
+                onClose={() => setActiveMobileSheet(null)}
+                // @ts-ignore
+                onAddSticker={addSticker}
+            />
 
 
 
