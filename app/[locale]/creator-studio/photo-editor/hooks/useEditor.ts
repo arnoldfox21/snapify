@@ -428,13 +428,16 @@ export const useEditor = () => {
                 if (!preset && presetId !== 'none') return;
 
                 targets.forEach(target => {
-                    // 1. Clear existing ColorMatrix filters
+                    // Identify types added by this preset to prevent duplication/stacking
+                    const presetTypes = preset
+                        ? preset.filters.map(f => f.type === 'AppBrightness' ? 'Brightness' : f.type)
+                        : [];
+
+                    // 1. Clear existing ColorMatrix filters AND any filters that this preset controls
                     // @ts-ignore
-                    target.filters = target.filters.filter((f: any) => f.type !== 'ColorMatrix');
-                    // @ts-ignore
-                    // Also clear other preset adjustment filters if we want "pure" switch, 
-                    // but keeping them allows stacking manual adjustments. 
-                    // ideally we should tag them. For now, strict replacement of matrices is key.
+                    target.filters = target.filters.filter((f: any) => {
+                        return f.type !== 'ColorMatrix' && !presetTypes.includes(f.type);
+                    });
 
                     // 2. Apply new filters
                     if (presetId === 'none') {
@@ -464,11 +467,9 @@ export const useEditor = () => {
                                         return idVal + (v - idVal) * intensity;
                                     });
                                     options.matrix = interpolated;
-                                } else if (typeof options.value === 'number') {
-                                    // Simple scalar (Brightness, Contrast etc mostly work this way?)
-                                    // NOTE: Fabric filters often use different prop names (brightness, contrast).
-                                    // filterConfig.options usually has the correct key.
-                                    // We iterate keys to find the number and scale it.
+                                } else {
+                                    // General scaling for numeric options (Brightness, Contrast, etc)
+                                    // We iterate all keys to find numbers and scale them
                                     Object.keys(options).forEach(key => {
                                         if (typeof options[key] === 'number') {
                                             options[key] = options[key] * intensity;
