@@ -19,6 +19,10 @@ import { MobileAddElements } from "./components/layout/MobileAddElements";
 import { StickerPanel } from "./components/panels/StickerPanel";
 import { WelcomeScreen } from "./components/layout/WelcomeScreen";
 import { MobileFilterEditor } from "./components/layout/MobileFilterEditor";
+import { MobileAddEditor } from "./components/layout/MobileAddEditor";
+import { MobileLayerEditor } from "./components/layout/MobileLayerEditor";
+import { MobileAdjustEditor } from "./components/layout/MobileAdjustEditor";
+import { MobileCropEditor } from "./components/layout/MobileCropEditor";
 import { useTranslation } from "react-i18next";
 
 
@@ -174,35 +178,79 @@ export default function PhotoEditorClient() {
         />
     );
 
-    const mobileBottomNode = activeMobileSheet === 'filter-editor' ? (
-        <MobileFilterEditor
-            isOpen={true}
-            onClose={() => setActiveMobileSheet(null)}
-            onApply={() => setActiveMobileSheet(null)}
-            activeObject={activeObject}
-            onUpdate={updateActiveObject}
-            onApplyFilter={applyFilter}
-            onApplyPreset={applyPreset}
-            isGlobalFilterMode={isGlobalFilterMode}
-        />
-    ) : (
-        <MobileNavigation
-            onToggleLayers={() => setActiveMobileSheet(activeMobileSheet === 'layers' ? null : 'layers')}
-            onToggleProperties={() => setActiveMobileSheet(activeMobileSheet === 'properties' ? null : 'properties')}
-            onAdd={() => setActiveMobileSheet(activeMobileSheet === 'add' ? null : 'add')}
-            onCrop={addCrop}
-            onFilter={() => {
-                setActiveMobileSheet('filter-editor');
-                // Auto-enter global mode if no object selected
-                if (!activeObject) {
-                    setIsGlobalFilterMode(true);
-                }
-            }}
-            activeTab={activeMobileSheet === 'layers' ? 'layers' : (activeMobileSheet === 'properties' ? 'properties' : (activeMobileSheet === 'add' ? 'add' : null))}
-            isCropping={isCropping}
-            isGlobalFilterMode={isGlobalFilterMode || activeMobileSheet === 'filter-editor'}
-        />
-    );
+    const mobileBottomNode = (() => {
+        if (activeMobileSheet === 'filter-editor') {
+            return (
+                <MobileFilterEditor
+                    isOpen={true}
+                    onClose={() => setActiveMobileSheet(null)}
+                    onApply={() => setActiveMobileSheet(null)}
+                    activeObject={activeObject}
+                    onUpdate={updateActiveObject}
+                    onApplyFilter={applyFilter}
+                    onApplyPreset={applyPreset}
+                    isGlobalFilterMode={isGlobalFilterMode}
+                />
+            );
+        }
+        if (activeMobileSheet === 'add') {
+            return (
+                <MobileAddEditor
+                    isOpen={true}
+                    onClose={() => setActiveMobileSheet(null)}
+                    onAddImage={addImage}
+                    onAddText={addText}
+                    onAddRectangle={addRectangle}
+                    onAddCircle={addCircle}
+                    onCrop={addCrop}
+                    onToggleStickers={() => setActiveMobileSheet('stickers')}
+                />
+            );
+        }
+        if (activeMobileSheet === 'layers') {
+            return (
+                <MobileLayerEditor
+                    isOpen={true}
+                    onClose={() => setActiveMobileSheet(null)}
+                    layers={layers}
+                    activeObject={activeObject}
+                    // @ts-ignore
+                    onMoveUp={() => activeObject && moveUp(activeObject)}
+                    // @ts-ignore
+                    onMoveDown={() => activeObject && moveDown(activeObject)}
+                    // @ts-ignore
+                    onDelete={() => activeObject && deleteObject(activeObject)}
+                />
+            );
+        }
+        if (activeMobileSheet === 'properties') {
+            return (
+                <MobileAdjustEditor
+                    isOpen={true}
+                    onClose={() => setActiveMobileSheet(null)}
+                    activeObject={activeObject}
+                    onUpdate={updateActiveObject}
+                />
+            );
+        }
+
+        return (
+            <MobileNavigation
+                onToggleLayers={() => setActiveMobileSheet('layers')}
+                onToggleProperties={() => setActiveMobileSheet('properties')}
+                onAdd={() => setActiveMobileSheet('add')}
+                onCrop={addCrop}
+                onFilter={() => {
+                    setActiveMobileSheet('filter-editor');
+                    if (!activeObject) setIsGlobalFilterMode(true);
+                }}
+                // Active tab is handled by the ephemeral nature of the sheets replacing this nav
+                activeTab={null}
+                isCropping={isCropping}
+                isGlobalFilterMode={isGlobalFilterMode}
+            />
+        );
+    })();
 
     const { t } = useTranslation();
 
@@ -230,6 +278,7 @@ export default function PhotoEditorClient() {
                             zoom={zoom}
                             onZoomChange={setZoom}
                             activeObject={activeObject}
+                            // @ts-ignore
                             onPinchObject={scaleObject}
                             canvasBackgroundColor={canvasBackgroundColor}
                         />
@@ -246,25 +295,7 @@ export default function PhotoEditorClient() {
                 canvasSize={canvasSize}
             />
 
-            {/* Mobile Sheets */}
-            <Sheet open={activeMobileSheet === 'layers'} onOpenChange={(open) => !open && closeMobileSheet()}>
-                <SheetContent side="bottom" className="h-[50vh] flex flex-col p-0">
-                    <SheetHeader className="p-4 pb-0"><SheetTitle>{t('photo-editor:mobile.layers')}</SheetTitle></SheetHeader>
-                    <div className="flex-1 overflow-y-auto p-4 pt-2">
-                        {layersNode}
-                    </div>
-                </SheetContent>
-            </Sheet>
-
-            <Sheet open={activeMobileSheet === 'properties'} onOpenChange={(open) => !open && closeMobileSheet()}>
-                <SheetContent side="bottom" className="h-[60vh] flex flex-col p-0">
-                    <SheetHeader className="p-4 pb-0"><SheetTitle>{t('photo-editor:mobile.properties')}</SheetTitle></SheetHeader>
-                    <div className="flex-1 overflow-y-auto p-4 pt-2">
-                        {propertiesNode}
-                    </div>
-                </SheetContent>
-            </Sheet>
-
+            {/* Mobile Sheets - Stickers Only */}
             <Sheet open={activeMobileSheet === 'stickers'} onOpenChange={(open) => !open && closeMobileSheet()}>
                 <SheetContent side="bottom" className="h-[50vh] flex flex-col p-0">
                     <SheetHeader className="p-4 pb-0"><SheetTitle>{t('photo-editor:toolbar.stickers')}</SheetTitle></SheetHeader>
@@ -274,56 +305,15 @@ export default function PhotoEditorClient() {
                 </SheetContent>
             </Sheet>
 
-            <Sheet open={activeMobileSheet === 'add'} onOpenChange={(open) => !open && closeMobileSheet()}>
-                <SheetContent side="bottom" className="h-auto max-h-[85vh] flex flex-col p-4">
-                    <SheetHeader className="mb-4">
-                        <SheetTitle>{t('photo-editor:mobile.add_elements')}</SheetTitle>
-                    </SheetHeader>
-                    <div className="flex-1 overflow-y-auto">
-                        <MobileAddElements
-                            onAddImage={addImage}
-                            onAddText={addText}
-                            onAddRectangle={addRectangle}
-                            onAddCircle={addCircle}
-                            onCrop={addCrop}
-                            onToggleStickers={() => setActiveMobileSheet('stickers')}
-                            onClose={closeMobileSheet}
-                        />
-                    </div>
-                </SheetContent>
-            </Sheet>
-
 
 
             {/* Crop Overlay */}
-            {isCropping && (
-                <div className="absolute bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-50 animate-in fade-in slide-in-from-bottom-4 w-full max-w-sm px-4">
-                    <div className="bg-background/80 backdrop-blur-md border border-border p-4 rounded-xl shadow-2xl flex items-center gap-3 w-full justify-between">
-                        <span className="text-sm font-medium text-foreground px-2 hidden sm:block">
-                            {cropType === 'canvas' ? t('photo-editor:crop.adjust_canvas') : t('photo-editor:crop.adjust_selection')}
-                        </span>
-                        <div className="flex items-center gap-2 ml-auto w-full sm:w-auto justify-end">
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={cancelCrop}
-                                className="gap-2"
-                            >
-                                <X className="w-4 h-4" />
-                                {t('photo-editor:crop.cancel')}
-                            </Button>
-                            <Button
-                                size="sm"
-                                onClick={performCrop}
-                                className="gap-2 min-w-[130px]"
-                            >
-                                <Crop className="w-4 h-4" />
-                                {cropType === 'canvas' ? t('photo-editor:crop.canvas') : t('photo-editor:crop.selection')}
-                            </Button>
-                        </div>
-                    </div>
-                </div>
-            )}
+            <MobileCropEditor
+                isOpen={isCropping}
+                onCancel={cancelCrop}
+                onApply={performCrop}
+                cropType={cropType === 'object' ? 'selection' : 'canvas'}
+            />
         </>
     );
 }

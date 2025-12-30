@@ -217,24 +217,19 @@ export const MobileFilterEditor = ({
         }
 
         return (
-            <div className="w-full px-8 py-0">
-                <div className="flex justify-between items-center mb-2">
-                    {/* Compact Label and Value - Reduced Size [8px] */}
-                    <div className="px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center">
-                        <span className="text-[8px] font-medium text-white capitalize tracking-widest leading-none text-center">{label}</span>
-                    </div>
-                    <div className="px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center">
-                        <span className="text-[8px] font-mono text-white leading-none text-center">{displayValue}</span>
-                    </div>
+            <div className="w-full px-4 py-0 flex justify-center">
+                <div className="w-full max-w-[90%] flex items-center gap-3 px-4 py-2 bg-black/40 backdrop-blur-sm rounded-full border border-white/5 shadow-sm">
+                    <span className="text-[8px] font-medium text-white capitalize tracking-wide min-w-[50px] text-left shrink-0">{label}</span>
+                    <Slider
+                        value={[sliderValue]}
+                        min={min}
+                        max={max}
+                        step={step}
+                        onValueChange={handleSliderChange}
+                        className="flex-1 touch-none [&_[data-slot=slider-track]]:bg-white/20 [&_[data-slot=slider-track]]:h-0.5 [&_[data-slot=slider-range]]:bg-white [&_[data-slot=slider-thumb]]:border-white [&_[data-slot=slider-thumb]]:ring-white/30 [&_[data-slot=slider-thumb]]:h-3 [&_[data-slot=slider-thumb]]:w-3"
+                    />
+                    <span className="text-[8px] font-mono text-white text-right min-w-[30px] shrink-0">{displayValue}</span>
                 </div>
-                <Slider
-                    value={[sliderValue]}
-                    min={min}
-                    max={max}
-                    step={step}
-                    onValueChange={handleSliderChange}
-                    className="py-1 touch-none [&_[data-slot=slider-track]]:bg-white/20 [&_[data-slot=slider-track]]:h-0.5 [&_[data-slot=slider-range]]:bg-white [&_[data-slot=slider-thumb]]:border-white [&_[data-slot=slider-thumb]]:ring-white/30 [&_[data-slot=slider-thumb]]:h-3 [&_[data-slot=slider-thumb]]:w-3"
-                />
             </div>
         );
     };
@@ -248,7 +243,7 @@ export const MobileFilterEditor = ({
             exit={{ y: "100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 450 }}
             // MAX Transparency: bg-transparent with blur
-            className="fixed bottom-0 left-0 right-0 z-[60] bg-transparent backdrop-blur-sm border-t border-white/5 shadow-2xl flex flex-col pb-safe"
+            className="fixed bottom-0 left-0 right-0 z-[60] bg-black/30 backdrop-blur-sm border-t border-white/10 shadow-[0_-4px_20px_rgba(0,0,0,0.2)] flex flex-col pb-safe rounded-t-xl"
         >
             {/* Ultra Compact Header */}
             <div className="relative flex items-center justify-center pt-2 pb-0">
