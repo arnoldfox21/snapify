@@ -608,7 +608,6 @@ export const useEditor = () => {
         if (!active) return;
 
         // Reset rotation
-        // @ts-ignore
         active.rotate(0);
 
         // Center object
