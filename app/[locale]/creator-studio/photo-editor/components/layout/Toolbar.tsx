@@ -54,6 +54,7 @@ export const Toolbar = ({ onAddImage, onAddText, onAddRectangle, onAddCircle, on
         { id: 'text', icon: Type, label: t('photo-editor:toolbar.text') },
         { id: 'shapes', icon: Square, label: t('photo-editor:toolbar.shapes') },
         { id: 'crop', icon: Crop, label: t('photo-editor:toolbar.crop') },
+        { id: 'filters', icon: SlidersHorizontal, label: t('photo-editor:toolbar.filters') },
         { id: 'stickers', icon: Sticker, label: t('photo-editor:toolbar.stickers') },
     ];
 
@@ -87,6 +88,7 @@ export const Toolbar = ({ onAddImage, onAddText, onAddRectangle, onAddCircle, on
                             if (tool.id === 'text') onAddText();
                             // if (tool.id === 'shapes') // Managed by Popover now
                             if (tool.id === 'crop') onCrop();
+                            if (tool.id === 'filters') onToggleFilters();
                         }}
                         className={`flex-shrink-0 w-12 h-12 rounded-xl transition-all flex flex-col items-center justify-center gap-1 group relative ${isActive || isSpecialActive
                             ? 'text-primary bg-primary/10'

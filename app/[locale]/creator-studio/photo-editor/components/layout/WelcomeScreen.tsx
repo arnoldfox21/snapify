@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { motion, useAnimation } from "framer-motion";
 import { useTranslation } from "react-i18next";
 
+import Image from "next/image";
+
 interface WelcomeScreenProps {
     onUpload: (file: File) => void;
     onStartEmpty: () => void;
@@ -24,11 +26,12 @@ const MarqueeColumn = ({ images, duration, reverse = false }: { images: string[]
             {/* Double the images for seamless loop */}
             {[...images, ...images].map((src, idx) => (
                 <div key={idx} className="relative w-full aspect-[3/4] rounded-xl overflow-hidden shadow-lg hover:scale-[1.02] transition-all duration-500">
-                    <img
+                    <Image
                         src={src}
                         alt="Gallery"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 33vw, 20vw"
                     />
                 </div>
             ))}

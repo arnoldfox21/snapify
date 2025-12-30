@@ -52,7 +52,9 @@ export const CanvasArea = ({ zoom, onZoomChange, onPinchObject, activeObject }: 
                 }
             } else if (onZoomChange) {
                 // Zoom Canvas
-                const newZoom = Math.min(Math.max(startZoom.current * delta, 0.1), 5); // Limit zoom 0.1x to 5x
+                // Damping factor: reduce sensitivity by making delta closer to 1
+                const dampedDelta = 1 + (delta - 1) * 0.5;
+                const newZoom = Math.min(Math.max(startZoom.current * dampedDelta, 0.1), 5); // Limit zoom 0.1x to 5x
                 onZoomChange(newZoom);
             }
         }
