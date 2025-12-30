@@ -262,7 +262,7 @@ export default function PhotoEditorClient() {
 
     return (
         <>
-            {showWelcome && !isLoading && (
+            {showWelcome && (
                 <WelcomeScreen
                     onUpload={handleAddImage}
                     onStartEmpty={handleStartEmpty}

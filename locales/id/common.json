@@ -501,6 +501,15 @@
         "Multi-bahasa"
       ]
     },
+    "video_editor": {
+      "title": "Editor Video",
+      "description": "Buat video menakjubkan dengan editor berbasis browser kami. Tambahkan teks, bentuk, dan lainnya.",
+      "features": [
+        "Pratinjau Instan",
+        "Overlay Kanvas",
+        "Pemrosesan Aman"
+      ]
+    },
     "photo_editor": {
       "title": "Editor Foto",
       "description": "Editor foto online canggih. Layer, filter, stiker, bentuk, dan banyak lagi.",

@@ -1,0 +1,26 @@
+.video-editor-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #000;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-element {
+    display: block;
+    max-width: 100%;
+    max-height: 80vh;
+}
+
+.konva-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none; /* Let clicks pass through to video controls if needed, or manage pointers */
+    z-index: 10;
+}

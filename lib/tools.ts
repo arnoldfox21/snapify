@@ -2,7 +2,7 @@ import {
   Code, Key, Hash, Shield, Users, ScanSearch, FileImage, Clock,
   FileText, File, Image as ImageIcon, Zap, Merge, Download, Lock, Unlock,
   Type, TextCursor, CaseSensitive, Link as LinkIcon,
-  Instagram, Music2, MessageSquareText, ScrollText, Lightbulb, QrCode, ScanLine
+  Instagram, Music2, MessageSquareText, ScrollText, Lightbulb, QrCode, ScanLine, Clapperboard
 } from "lucide-react";
 
 export type Tool = {
@@ -201,6 +201,14 @@ export const TEXT_SEO_TOOLS: Tool[] = [
 ];
 
 export const SOCIAL_MEDIA_TOOLS: Tool[] = [
+  {
+    id: "video_editor",
+    icon: Clapperboard,
+    color: "text-red-500",
+    bgColor: "bg-red-500/10",
+    borderColor: "group-hover:border-red-500/50",
+    href: "/creator-studio/video-editor",
+  },
   {
     id: "photo_editor",
     icon: ImageIcon,

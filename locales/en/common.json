@@ -501,6 +501,15 @@
         "Multi-language"
       ]
     },
+    "video_editor": {
+      "title": "Video Editor",
+      "description": "Create stunning videos with our powerful browser-based editor. Overlay text, shapes, and more.",
+      "features": [
+        "Instant Preview",
+        "Canvas Overlays",
+        "Secure Processing"
+      ]
+    },
     "photo_editor": {
       "title": "Photo Editor",
       "description": "Powerful online photo editor. Layers, filters, stickers, shapes, and more.",
