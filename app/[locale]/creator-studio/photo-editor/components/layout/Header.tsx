@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { Download, Undo, Redo, ChevronLeft } from "lucide-react";
+import { Download, Undo, Redo, ChevronLeft, Maximize } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -8,12 +8,14 @@ interface HeaderProps {
     onDownload: () => void;
     onUndo?: () => void;
     onRedo?: () => void;
+    onCenter?: () => void;
     canUndo?: boolean;
     canRedo?: boolean;
     isDirty?: boolean;
+    hasActiveObject?: boolean;
 }
 
-export const Header = ({ onDownload, onUndo, onRedo, canUndo, canRedo, isDirty }: HeaderProps) => {
+export const Header = ({ onDownload, onUndo, onRedo, onCenter, canUndo, canRedo, isDirty, hasActiveObject }: HeaderProps) => {
     const { t } = useTranslation();
 
     return (
@@ -59,6 +61,18 @@ export const Header = ({ onDownload, onUndo, onRedo, canUndo, canRedo, isDirty }
                     className={`p-2 md:p-2.5 rounded-xl border border-transparent transition-colors ${!canRedo ? 'opacity-30 cursor-not-allowed text-muted-foreground' : 'text-foreground hover:text-primary hover:border-border cursor-pointer'}`}
                 >
                     <Redo size={16} strokeWidth={2} className="md:w-[18px] md:h-[18px]" />
+                </motion.button>
+
+                {/* Center Object Button */}
+                <motion.button
+                    whileHover={{ scale: 1.05, backgroundColor: "var(--muted)" }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={onCenter}
+                    disabled={!hasActiveObject}
+                    title={t('photo-editor:header.center_object')}
+                    className={`p-2 md:p-2.5 rounded-xl border border-transparent transition-colors ${!hasActiveObject ? 'opacity-30 cursor-not-allowed text-muted-foreground' : 'text-foreground hover:text-primary hover:border-border cursor-pointer'}`}
+                >
+                    <Maximize size={16} strokeWidth={2} className="md:w-[18px] md:h-[18px]" />
                 </motion.button>
 
                 <div className="w-px h-6 md:h-8 bg-gradient-to-b from-transparent via-border to-transparent mx-1 md:mx-2" />

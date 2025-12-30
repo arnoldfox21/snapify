@@ -600,6 +600,29 @@ export const useEditor = () => {
         }
     }, [canvas]);
 
+
+
+    const centerActiveObject = useCallback(() => {
+        if (!canvas) return;
+        const active = canvas.getActiveObject();
+        if (!active) return;
+
+        // Reset rotation
+        // @ts-ignore
+        active.rotate(0);
+
+        // Center object
+        canvas.centerObject(active);
+
+        // Update coordinates
+        // @ts-ignore
+        active.setCoords();
+
+        canvas.requestRenderAll();
+        // @ts-ignore
+        canvas.fire('object:modified', { target: active });
+    }, [canvas]);
+
     const deleteObject = useCallback((object: FabricObject) => {
         if (!canvas || !object) return;
         canvas.remove(object);
@@ -737,6 +760,7 @@ export const useEditor = () => {
         deleteObject,
         isDirty,
         canvasBackgroundColor,
-        setBackgroundColor: updateBackgroundColor
+        setBackgroundColor: updateBackgroundColor,
+        centerActiveObject
     };
 };

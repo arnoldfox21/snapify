@@ -36,7 +36,7 @@ export default function PhotoEditorClient() {
         download, resizeCanvas, canvasSize, zoom, setZoom, moveUp, moveDown,
         deleteObject, addCrop, fitToImage, isCropping, performCrop, cancelCrop,
         cropType, isGlobalFilterMode, setIsGlobalFilterMode, isDirty, scaleObject,
-        canvasBackgroundColor, setBackgroundColor
+        canvasBackgroundColor, setBackgroundColor, centerActiveObject
     } = useEditor();
 
     const { undo, redo, canUndo, canRedo } = useHistory(canvas);
@@ -122,6 +122,9 @@ export default function PhotoEditorClient() {
             canUndo={canUndo}
             canRedo={canRedo}
             isDirty={isDirty}
+            // @ts-ignore
+            onCenter={centerActiveObject}
+            hasActiveObject={!!activeObject}
         />
     );
 

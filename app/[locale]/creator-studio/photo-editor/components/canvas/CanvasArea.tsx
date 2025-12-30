@@ -13,6 +13,7 @@ export const CanvasArea = ({ zoom, onZoomChange, onPinchObject, activeObject, ca
     // Pinch Zoom Logic
     const touchStartDist = React.useRef<number>(0);
     const startZoom = React.useRef<number>(1);
+    const lastProcessedDist = React.useRef<number>(0);
     // Track pinch for object
     const startObjectScale = React.useRef<number>(1);
 
@@ -23,6 +24,7 @@ export const CanvasArea = ({ zoom, onZoomChange, onPinchObject, activeObject, ca
                 e.touches[0].clientY - e.touches[1].clientY
             );
             touchStartDist.current = dist;
+            lastProcessedDist.current = dist;
 
             if (activeObject && onPinchObject) {
                 // Object Scaling Mode
@@ -43,6 +45,16 @@ export const CanvasArea = ({ zoom, onZoomChange, onPinchObject, activeObject, ca
 
             if (touchStartDist.current <= 0) return;
 
+            // Noise filter: Ignore small movements (< 2px) to prevent jitter
+            if (activeObject && onPinchObject) {
+                // For objects, we usually want finer control, but a small threshold helps too
+                if (Math.abs(dist - lastProcessedDist.current) < 5) return;
+            } else {
+                // For zoom, stricter filter
+                if (Math.abs(dist - lastProcessedDist.current) < 5) return;
+            }
+            lastProcessedDist.current = dist;
+
             const delta = dist / touchStartDist.current;
 
             if (activeObject && onPinchObject) {
@@ -53,8 +65,8 @@ export const CanvasArea = ({ zoom, onZoomChange, onPinchObject, activeObject, ca
                 }
             } else if (onZoomChange) {
                 // Zoom Canvas
-                // Damping factor
-                const dampedDelta = 1 + (delta - 1) * 0.5;
+                // Damping factor - reduced to 0.05 for very smooth/slow zooming
+                const dampedDelta = 1 + (delta - 1) * 0.05;
                 const newZoom = Math.min(Math.max(startZoom.current * dampedDelta, 0.1), 5);
                 onZoomChange(newZoom);
             }
