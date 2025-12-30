@@ -22,5 +22,5 @@ export const filterConfig = [
     { id: 'contrast', label: 'Contrast', min: -1, max: 1, step: 0.05, filter: 'Contrast' },
     { id: 'saturation', label: 'Saturation', min: -1, max: 1, step: 0.05, filter: 'Saturation' },
     { id: 'blur', label: 'Blur', min: 0, max: 1, step: 0.05, filter: 'Blur' },
-    // others...
+    { id: 'noise', label: 'Noise', min: 0, max: 1000, step: 10, filter: 'Noise' },
 ];

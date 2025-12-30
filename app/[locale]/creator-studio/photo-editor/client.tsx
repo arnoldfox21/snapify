@@ -18,6 +18,7 @@ import { MobileNavigation } from "./components/layout/MobileNavigation";
 import { MobileAddElements } from "./components/layout/MobileAddElements";
 import { StickerPanel } from "./components/panels/StickerPanel";
 import { WelcomeScreen } from "./components/layout/WelcomeScreen";
+import { MobileFilterEditor } from "./components/layout/MobileFilterEditor";
 import { useTranslation } from "react-i18next";
 
 
@@ -38,7 +39,7 @@ export default function PhotoEditorClient() {
     const [isExportOpen, setIsExportOpen] = useState(false);
 
     const [isLoading, setIsLoading] = useState(true);
-    const [activeMobileSheet, setActiveMobileSheet] = useState<'layers' | 'properties' | 'add' | 'stickers' | 'background' | null>(null);
+    const [activeMobileSheet, setActiveMobileSheet] = useState<'layers' | 'properties' | 'add' | 'stickers' | 'background' | 'filter-editor' | null>(null);
     const [hasStarted, setHasStarted] = useState(false);
 
 
@@ -173,24 +174,33 @@ export default function PhotoEditorClient() {
         />
     );
 
-    const mobileBottomNode = (
+    const mobileBottomNode = activeMobileSheet === 'filter-editor' ? (
+        <MobileFilterEditor
+            isOpen={true}
+            onClose={() => setActiveMobileSheet(null)}
+            onApply={() => setActiveMobileSheet(null)}
+            activeObject={activeObject}
+            onUpdate={updateActiveObject}
+            onApplyFilter={applyFilter}
+            onApplyPreset={applyPreset}
+            isGlobalFilterMode={isGlobalFilterMode}
+        />
+    ) : (
         <MobileNavigation
             onToggleLayers={() => setActiveMobileSheet(activeMobileSheet === 'layers' ? null : 'layers')}
             onToggleProperties={() => setActiveMobileSheet(activeMobileSheet === 'properties' ? null : 'properties')}
             onAdd={() => setActiveMobileSheet(activeMobileSheet === 'add' ? null : 'add')}
             onCrop={addCrop}
             onFilter={() => {
-                setIsGlobalFilterMode(!isGlobalFilterMode);
-                // If opening filter, we might want to ensure properties sheet is open too to see controls?
-                // Or maybe Global Filter Mode handles its own UI in PropertiesPanel.
-                // For mobile, we might want to explicitly open properties sheet if we enter global mode.
-                if (!isGlobalFilterMode) {
-                    setActiveMobileSheet('properties');
+                setActiveMobileSheet('filter-editor');
+                // Auto-enter global mode if no object selected
+                if (!activeObject) {
+                    setIsGlobalFilterMode(true);
                 }
             }}
             activeTab={activeMobileSheet === 'layers' ? 'layers' : (activeMobileSheet === 'properties' ? 'properties' : (activeMobileSheet === 'add' ? 'add' : null))}
             isCropping={isCropping}
-            isGlobalFilterMode={isGlobalFilterMode}
+            isGlobalFilterMode={isGlobalFilterMode || activeMobileSheet === 'filter-editor'}
         />
     );
 
