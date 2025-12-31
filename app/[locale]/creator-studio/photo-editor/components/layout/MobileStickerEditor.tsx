@@ -36,45 +36,41 @@ export const MobileStickerEditor = ({
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
-            transition={{ type: "spring", damping: 30, stiffness: 450 }}
-            className="fixed bottom-0 left-0 right-0 z-[60] bg-black/30 backdrop-blur-sm border-t border-white/10 shadow-[0_-4px_20px_rgba(0,0,0,0.2)] flex flex-col pb-safe max-h-[50vh] rounded-t-xl"
+            transition={{ type: "spring", damping: 30, stiffness: 400 }}
+            className="fixed bottom-0 left-0 right-0 z-[60] bg-background/50 border-t border-border/50 shadow-2xl flex flex-col pb-safe max-h-[50vh] rounded-t-2xl overflow-hidden"
         >
-            {/* Header */}
-            <div className="relative flex items-center justify-center pt-2 pb-2 shrink-0">
+            <div className="relative flex items-center justify-between px-4 py-3 border-b border-border/50 bg-muted/20">
                 <Button
                     variant="ghost"
                     size="icon"
                     onClick={onClose}
-                    className="absolute left-2 top-1.5 h-6 w-6 rounded-full bg-black/20 hover:bg-black/30 p-1 text-white"
+                    className="h-8 w-8 rounded-full bg-transparent hover:bg-muted text-muted-foreground hover:text-foreground"
                 >
-                    <X className="w-full h-full" />
+                    <X size={18} />
                 </Button>
 
-                {/* Title Pill */}
-                <div className="px-3 py-1 rounded-full bg-black/30 backdrop-blur-md border border-white/5 shadow-sm flex items-center justify-center min-w-[100px]">
-                    <span className="text-[9px] font-medium text-white uppercase tracking-wider text-center w-full leading-none">
+                <div className="px-4 py-1.5 rounded-full bg-muted border border-border/50 flex items-center justify-center">
+                    <span className="text-[10px] font-medium text-foreground uppercase tracking-wider text-center leading-none">
                         {t('photo-editor:mobile.sticker') || "STICKERS"}
                     </span>
                 </div>
+
+                <div className="w-8" />
             </div>
 
-            {/* Sticker Grid */}
-            <div className="flex-1 overflow-y-auto px-4 py-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-                <div className="grid grid-cols-4 gap-3 pb-6">
+            <div className="flex-1 overflow-y-auto px-6 py-6 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] bg-background/50">
+                <div className="grid grid-cols-4 gap-4 pb-6">
                     {STICKERS.map((url, i) => (
                         <button
                             key={i}
                             onClick={() => {
                                 onAddSticker(url);
-                                // Optional: Close on add? Standard behavior usually keeps it open for multiple additions or user explicitly closes.
-                                // But mobile usually closes to show result. Let's keep it open or close based on preference?
-                                // "Add Sticker" usually implies one action. Let's close it.
                                 onClose();
                             }}
-                            className="aspect-square rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all active:scale-95 relative group"
+                            className="aspect-square rounded-2xl border border-border/50 bg-muted/20 hover:bg-muted/50 flex items-center justify-center transition-all active:scale-95 relative group overflow-hidden"
                         >
-                            <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity rounded-xl" />
-                            <div className="relative w-3/4 h-3/4">
+                            <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                            <div className="relative w-4/5 h-4/5">
                                 <Image
                                     src={url}
                                     alt={`Sticker ${i}`}
@@ -87,7 +83,7 @@ export const MobileStickerEditor = ({
                     ))}
                 </div>
                 {STICKERS.length === 0 && (
-                    <p className="text-[10px] text-white/50 text-center py-8">No stickers available.</p>
+                    <p className="text-[10px] text-muted-foreground text-center py-8">No stickers available.</p>
                 )}
             </div>
         </motion.div>

@@ -49,9 +49,9 @@ export const MobileNavigation = ({
         },
         {
             id: 'adjust',
-            label: 'Adjust', // TODO: Add translation key if missing, or use t('toolbar.select')/Properties
-            icon: SlidersHorizontal, // Properties icon
-            action: onToggleProperties,
+            label: 'Adjust',
+            icon: SlidersHorizontal,
+            action: onToggleProperties, // Using Properties as Adjust
             isActive: activeTab === 'properties'
         },
         {
@@ -64,24 +64,29 @@ export const MobileNavigation = ({
     ];
 
     return (
-        <div className="w-full bg-background/95 backdrop-blur-xl border-t border-border/50 pb-safe z-50 shadow-[0_-5px_20px_rgba(0,0,0,0.1)]">
-            <div className="flex items-center justify-between px-2 py-1 overflow-x-auto no-scrollbar gap-1 md:gap-4 md:justify-center">
+        <div className="w-full bg-background/50 border-t border-border/50 pb-safe z-50">
+            <div className="grid grid-cols-5 gap-1 px-2 py-2">
                 {tools.map((tool) => (
                     <button
                         key={tool.id}
                         onClick={tool.action}
-                        className={`flex flex-col items-center gap-0.5 min-w-[3rem] p-1 rounded-lg transition-all duration-200
+                        className={`flex flex-col items-center justify-center transition-all duration-200 group w-full
                             ${tool.isActive
-                                ? "text-primary bg-primary/10 scale-100 font-medium"
-                                : "text-muted-foreground hover:text-foreground hover:bg-muted/30"
+                                ? "text-primary"
+                                : "text-muted-foreground hover:text-foreground"
                             }`}
                     >
-                        <tool.icon
-                            size={18}
-                            strokeWidth={tool.isActive ? 2 : 1.5}
-                            className="transition-transform duration-200"
-                        />
-                        <span className="text-[8px] tracking-wide whitespace-nowrap">
+                        <div className={`p-1.5 rounded-xl transition-all duration-200 ${tool.isActive
+                            ? "bg-primary/10 scale-100"
+                            : "bg-transparent group-hover:bg-muted scale-95"
+                            }`}>
+                            <tool.icon
+                                size={20}
+                                strokeWidth={tool.isActive ? 2.5 : 2}
+                                className="transition-transform duration-200"
+                            />
+                        </div>
+                        <span className="text-[9px] font-medium tracking-wide max-w-full truncate leading-none">
                             {tool.label}
                         </span>
                     </button>

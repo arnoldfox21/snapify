@@ -60,8 +60,8 @@ export const MobileAddEditor = ({
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
-            transition={{ type: "spring", damping: 30, stiffness: 450 }}
-            className="fixed bottom-0 left-0 right-0 z-[60] bg-black/30 backdrop-blur-sm border-t border-white/10 shadow-[0_-4px_20px_rgba(0,0,0,0.2)] flex flex-col pb-safe rounded-t-xl"
+            transition={{ type: "spring", damping: 30, stiffness: 400 }}
+            className="fixed bottom-0 left-0 right-0 z-[60] bg-background/50 border-t border-border/50 shadow-2xl flex flex-col pb-safe rounded-t-2xl overflow-hidden"
         >
             <input
                 type="file"
@@ -71,42 +71,38 @@ export const MobileAddEditor = ({
                 onChange={handleFileChange}
             />
 
-            {/* Header */}
-            <div className="relative flex items-center justify-center pt-2 pb-0">
+            <div className="relative flex items-center justify-between px-4 py-3 border-b border-border/50 bg-muted/20">
                 <Button
                     variant="ghost"
                     size="icon"
                     onClick={onClose}
-                    className="absolute left-2 top-1.5 h-6 w-6 rounded-full bg-black/20 hover:bg-black/30 p-1 text-white"
+                    className="h-8 w-8 rounded-full bg-transparent hover:bg-muted text-muted-foreground hover:text-foreground"
                 >
-                    <X className="w-full h-full" />
+                    <X size={18} />
                 </Button>
 
-                {/* Title Pill */}
-                <div className="px-3 py-1 rounded-full bg-black/30 backdrop-blur-md border border-white/5 shadow-sm flex items-center justify-center min-w-[100px]">
-                    <span className="text-[9px] font-medium text-white uppercase tracking-wider text-center w-full leading-none">
+                <div className="px-4 py-1.5 rounded-full bg-muted border border-border/50 flex items-center justify-center">
+                    <span className="text-[10px] font-medium text-foreground uppercase tracking-wider text-center leading-none">
                         {t('photo-editor:mobile.add_elements')}
                     </span>
                 </div>
+
+                <div className="w-8" />
             </div>
 
-            {/* Horizontal List */}
-            <div className="flex items-center gap-4 px-4 py-6 w-full overflow-x-auto justify-center [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            <div className="grid grid-cols-6 gap-2 px-6 py-6 w-full justify-items-center bg-background/50">
                 {actions.map((action) => (
                     <button
                         key={action.id}
                         onClick={action.onClick}
-                        className="flex flex-col items-center gap-1 group min-w-[50px]"
+                        className="flex flex-col items-center gap-2 group w-full"
                     >
-                        <div className="w-9 h-9 rounded-full flex items-center justify-center border border-white/20 bg-black/30 text-white transition-all active:scale-95 active:bg-primary/20 hover:bg-black/40">
-                            <action.icon size={16} strokeWidth={1.5} />
+                        <div className="w-12 h-12 rounded-2xl flex items-center justify-center border border-border/50 bg-muted/30 text-foreground transition-all active:scale-95 active:bg-muted hover:bg-muted hover:border-border">
+                            <action.icon size={20} strokeWidth={1.5} />
                         </div>
-                        {/* Text Pill */}
-                        <div className="w-full px-1 py-0.5 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center">
-                            <span className="text-[7px] font-medium tracking-wide capitalize text-white/90 w-full text-center leading-none">
-                                {action.label}
-                            </span>
-                        </div>
+                        <span className="text-[9px] font-medium tracking-wide capitalize text-muted-foreground group-hover:text-foreground w-full text-center leading-none">
+                            {action.label}
+                        </span>
                     </button>
                 ))}
             </div>

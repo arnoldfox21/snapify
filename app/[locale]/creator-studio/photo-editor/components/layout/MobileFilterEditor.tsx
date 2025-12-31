@@ -190,7 +190,6 @@ export const MobileFilterEditor = ({
 
     // Slider Section - Unified
     const renderSlider = () => {
-        // Determine Min/Max/Step based on active context
         let min = 0, max = 1, step = 0.01;
         let label = "";
         let displayValue = "";
@@ -207,28 +206,24 @@ export const MobileFilterEditor = ({
             max = selectedAdjustment.max;
             step = selectedAdjustment.step;
             label = selectedAdjustment.label;
-            displayValue = `${Math.round(sliderValue * 100)}%`;
-            // For adjustment, value might be -1 to 1, we show % based on that? or just number?
-            // Since slider is 0-100 visually often, but here it's -1 to 1.
-            // To keep it simple show raw int value 
             displayValue = `${Math.round(sliderValue * 100)}`;
         } else {
             return <div className="h-0" />;
         }
 
         return (
-            <div className="w-full px-4 py-0 flex justify-center">
-                <div className="w-full max-w-[90%] flex items-center gap-3 px-4 py-2 bg-black/40 backdrop-blur-sm rounded-full border border-white/5 shadow-sm">
-                    <span className="text-[8px] font-medium text-white capitalize tracking-wide min-w-[50px] text-left shrink-0">{label}</span>
+            <div className="w-full px-6 py-2 flex justify-center">
+                <div className="w-full flex items-center gap-4">
+                    <span className="text-[10px] font-medium text-muted-foreground capitalize tracking-wide min-w-[50px] text-left shrink-0">{label}</span>
                     <Slider
                         value={[sliderValue]}
                         min={min}
                         max={max}
                         step={step}
                         onValueChange={handleSliderChange}
-                        className="flex-1 touch-none [&_[data-slot=slider-track]]:bg-white/20 [&_[data-slot=slider-track]]:h-0.5 [&_[data-slot=slider-range]]:bg-white [&_[data-slot=slider-thumb]]:border-white [&_[data-slot=slider-thumb]]:ring-white/30 [&_[data-slot=slider-thumb]]:h-3 [&_[data-slot=slider-thumb]]:w-3"
+                        className="flex-1 touch-none"
                     />
-                    <span className="text-[8px] font-mono text-white text-right min-w-[30px] shrink-0">{displayValue}</span>
+                    <span className="text-[10px] font-mono text-muted-foreground text-right min-w-[30px] shrink-0">{displayValue}</span>
                 </div>
             </div>
         );
@@ -242,32 +237,19 @@ export const MobileFilterEditor = ({
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 450 }}
-            // MAX Transparency: bg-transparent with blur
-            className="fixed bottom-0 left-0 right-0 z-[60] bg-black/30 backdrop-blur-sm border-t border-white/10 shadow-[0_-4px_20px_rgba(0,0,0,0.2)] flex flex-col pb-safe rounded-t-xl"
+            className="fixed bottom-0 left-0 right-0 z-[60] bg-background/50 border-t border-border/50 shadow-2xl flex flex-col pb-safe rounded-t-2xl overflow-hidden"
         >
-            {/* Ultra Compact Header */}
-            <div className="relative flex items-center justify-center pt-2 pb-0">
-                {/* Buttons */}
+            <div className="relative flex items-center justify-between px-4 py-3 border-b border-border/50 bg-muted/20">
                 <Button
                     variant="ghost"
                     size="icon"
                     onClick={onClose}
-                    className="absolute left-2 top-1.5 h-6 w-6 rounded-full bg-black/20 hover:bg-black/30 p-1 text-white"
+                    className="h-8 w-8 rounded-full bg-transparent hover:bg-muted text-muted-foreground hover:text-foreground"
                 >
-                    <X className="w-full h-full" />
-                </Button>
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={onApply}
-                    className="absolute right-2 top-1.5 h-6 w-6 rounded-full bg-primary/80 hover:bg-primary text-primary-foreground p-1 shadow-sm"
-                >
-                    <Check className="w-full h-full" />
+                    <X size={18} />
                 </Button>
 
-                {/* Tabs with background pill for contrast - Centered - START CASE */}
-                {/* Tabs kept at [9px] as requested */}
-                <div className="flex gap-0 bg-black/30 p-0.5 rounded-full border border-white/5 shadow-sm scale-75 origin-top backdrop-blur-md justify-center">
+                <div className="flex gap-1 bg-muted p-1 rounded-full border border-border/50">
                     {["Filters", "Adjust", "Opacity"].map((tab) => (
                         <button
                             key={tab}
@@ -276,27 +258,33 @@ export const MobileFilterEditor = ({
                                 if (tab.toLowerCase() === 'opacity') setSelectedAdjustment(null);
                             }}
                             className={cn(
-                                "px-3 py-1 rounded-full text-[9px] font-medium capitalize tracking-wider transition-all flex items-center justify-center",
+                                "px-4 py-1.5 rounded-full text-[10px] font-medium transition-all",
                                 activeTab === tab.toLowerCase()
-                                    ? "bg-white text-black shadow-sm"
-                                    : "text-white/80 hover:text-white"
+                                    ? "bg-background text-foreground shadow-sm"
+                                    : "text-muted-foreground hover:text-foreground hover:bg-background/50"
                             )}
                         >
                             {tab}
                         </button>
                     ))}
                 </div>
+
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={onApply}
+                    className="h-8 w-8 rounded-full bg-transparent hover:bg-muted text-primary hover:text-primary/80"
+                >
+                    <Check size={18} />
+                </Button>
             </div>
 
-            {/* Compact Content Area */}
-            <div className="flex flex-col gap-1 pb-4 pt-1">
-                {/* Slider */}
-                <div className="min-h-[36px] flex items-center justify-center w-full">
+            <div className="flex flex-col gap-4 py-6 bg-background/50">
+                <div className="min-h-[40px] flex items-center justify-center w-full">
                     {renderSlider()}
                 </div>
 
-                {/* Thumbnails */}
-                <div className="min-h-[60px] flex items-center justify-center">
+                <div className="min-h-[80px] flex items-center justify-center">
                     {renderBottomContent()}
                 </div>
             </div>

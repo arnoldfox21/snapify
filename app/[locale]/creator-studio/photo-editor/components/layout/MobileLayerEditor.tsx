@@ -70,35 +70,34 @@ export const MobileLayerEditor = ({
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
-            transition={{ type: "spring", damping: 30, stiffness: 450 }}
-            className="fixed bottom-0 left-0 right-0 z-[60] bg-black/30 backdrop-blur-sm border-t border-white/10 shadow-[0_-4px_20px_rgba(0,0,0,0.2)] flex flex-col pb-safe max-h-[60vh] rounded-t-xl"
+            transition={{ type: "spring", damping: 30, stiffness: 400 }}
+            className="fixed bottom-0 left-0 right-0 z-[60] bg-background/50 border-t border-border/50 shadow-2xl flex flex-col pb-safe max-h-[60vh] rounded-t-2xl overflow-hidden"
         >
-            {/* Header */}
-            <div className="relative flex items-center justify-center pt-2 pb-2 shrink-0">
+            <div className="relative flex items-center justify-between px-4 py-3 border-b border-border/50 bg-muted/20">
                 <Button
                     variant="ghost"
                     size="icon"
                     onClick={onClose}
-                    className="absolute left-2 top-1.5 h-6 w-6 rounded-full bg-black/20 hover:bg-black/30 p-1 text-white"
+                    className="h-8 w-8 rounded-full bg-transparent hover:bg-muted text-muted-foreground hover:text-foreground"
                 >
-                    <X className="w-full h-full" />
+                    <X size={18} />
                 </Button>
 
-                <div className="px-3 py-1 rounded-full bg-black/30 backdrop-blur-md border border-white/5 shadow-sm flex items-center justify-center min-w-[100px]">
-                    <span className="text-[9px] font-medium text-white uppercase tracking-wider text-center w-full leading-none">
+                <div className="px-4 py-1.5 rounded-full bg-muted border border-border/50 flex items-center justify-center">
+                    <span className="text-[10px] font-medium text-foreground uppercase tracking-wider text-center leading-none">
                         {t('photo-editor:mobile.layers')}
                     </span>
                 </div>
+
+                <div className="w-8" />
             </div>
 
-            {/* Layers List */}
-            <div className="flex-1 overflow-y-auto px-4 py-2 space-y-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] bg-background/50">
                 {displayLayers.length === 0 ? (
-                    <div className="text-center text-white/50 text-[10px] py-8">No layers</div>
+                    <div className="text-center text-muted-foreground text-xs py-12">No layers</div>
                 ) : (
                     displayLayers.map((layer, i) => {
                         const Icon = getLayerIcon(layer.type as string);
-                        // Original index needs to be calculated because we reversed
                         const originalIndex = layers.length - 1 - i;
                         const isActive = activeObject === layer;
 
@@ -106,30 +105,28 @@ export const MobileLayerEditor = ({
                             <div
                                 key={originalIndex}
                                 className={cn(
-                                    "flex items-center gap-3 p-2 rounded-xl transition-all border",
+                                    "flex items-center gap-3 p-3 rounded-2xl transition-all border",
                                     isActive
-                                        ? "bg-primary/20 border-primary/30 backdrop-blur-md shadow-sm"
-                                        : "bg-black/20 border-white/5 hover:bg-black/30"
+                                        ? "bg-primary/10 border-primary/20 shadow-sm"
+                                        : "bg-muted/20 border-border/50 hover:bg-muted/40"
                                 )}
                             >
                                 <div className={cn(
-                                    "w-8 h-8 rounded-full flex items-center justify-center shrink-0",
-                                    isActive ? "bg-primary/20 text-white" : "bg-black/20 text-white/70"
+                                    "w-9 h-9 rounded-full flex items-center justify-center shrink-0",
+                                    isActive ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
                                 )}>
-                                    <Icon size={14} />
+                                    <Icon size={16} strokeWidth={2} />
                                 </div>
 
                                 <div className="flex-1 min-w-0">
                                     <p className={cn(
-                                        "text-[10px] font-medium truncate capitalize",
-                                        isActive ? "text-white" : "text-white/80"
+                                        "text-[11px] font-medium truncate capitalize",
+                                        isActive ? "text-foreground" : "text-muted-foreground"
                                     )}>
                                         {getLayerName(layer, originalIndex)}
                                     </p>
                                 </div>
 
-                                {/* Actions - Only Show for Active Layer to reduce clutter? Or show all? */}
-                                {/* Let's show simple actions for all or just selection indication */}
                                 {isActive && (
                                     <div className="flex items-center gap-1">
                                         <Button
@@ -137,21 +134,21 @@ export const MobileLayerEditor = ({
                                             size="icon"
                                             onClick={onMoveUp}
                                             disabled={originalIndex === layers.length - 1}
-                                            className="h-6 w-6 rounded-full hover:bg-white/10 text-white disabled:opacity-30 disabled:hover:bg-transparent"
+                                            className="h-7 w-7 rounded-full hover:bg-muted text-foreground disabled:opacity-30 disabled:hover:bg-transparent"
                                         >
-                                            <ChevronUp size={14} />
+                                            <ChevronUp size={16} />
                                         </Button>
                                         <Button
                                             variant="ghost"
                                             size="icon"
                                             onClick={onMoveDown}
                                             disabled={originalIndex === 0}
-                                            className="h-6 w-6 rounded-full hover:bg-white/10 text-white disabled:opacity-30 disabled:hover:bg-transparent"
+                                            className="h-7 w-7 rounded-full hover:bg-muted text-foreground disabled:opacity-30 disabled:hover:bg-transparent"
                                         >
-                                            <ChevronDown size={14} />
+                                            <ChevronDown size={16} />
                                         </Button>
-                                        <Button variant="ghost" size="icon" onClick={onDelete} className="h-6 w-6 rounded-full hover:bg-red-500/20 text-red-400">
-                                            <Trash2 size={14} />
+                                        <Button variant="ghost" size="icon" onClick={onDelete} className="h-7 w-7 rounded-full hover:bg-destructive/20 text-destructive">
+                                            <Trash2 size={16} />
                                         </Button>
                                     </div>
                                 )}
@@ -161,7 +158,7 @@ export const MobileLayerEditor = ({
                 )}
             </div>
 
-            <div className="p-2" />
+            <div className="p-2 bg-background/50" />
         </motion.div>
     );
 };
