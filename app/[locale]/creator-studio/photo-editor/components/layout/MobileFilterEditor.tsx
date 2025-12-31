@@ -109,7 +109,7 @@ export const MobileFilterEditor = ({
     const renderBottomContent = () => {
         if (activeTab === "filters") {
             return (
-                <div className="flex items-center gap-2 px-4 w-full overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                <div className="flex items-center gap-1 px-4 w-full overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                     {FILTER_PRESETS.map((preset) => (
                         <button
                             key={preset.id}
@@ -117,7 +117,7 @@ export const MobileFilterEditor = ({
                             className="flex flex-col items-center gap-1 group min-w-[54px]"
                         >
                             <div className={cn(
-                                "w-10 h-10 rounded-lg overflow-hidden border transition-all relative shrink-0",
+                                "w-12 h-12 rounded-lg overflow-hidden border transition-all relative shrink-0",
                                 selectedPreset === preset.id ? "border-primary ring-1 ring-primary scale-100 shadow-xl shadow-black/20" : "border-white/20 opacity-90 scale-95"
                             )}>
                                 <Image
@@ -136,7 +136,7 @@ export const MobileFilterEditor = ({
                             </div>
                             {/* Text Pill - Reduced Size [7px] */}
                             <div className={cn(
-                                "w-full max-w-[54px] px-1 py-0.5 rounded-full backdrop-blur-sm flex items-center justify-center",
+                                "w-full max-w-[54px] px-1 py-0.5 rounded-lg backdrop-blur-sm flex items-center justify-center",
                                 selectedPreset === preset.id ? "bg-primary" : "bg-black/40"
                             )}>
                                 <span className={cn(
