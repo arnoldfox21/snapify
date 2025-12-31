@@ -142,7 +142,7 @@ export const MobileAdjustEditor = ({
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 400 }}
-            className="fixed bottom-0 left-0 right-0 z-[60] bg-background/50 border-t border-border/50 shadow-2xl flex flex-col pb-safe rounded-t-2xl overflow-hidden"
+            className="fixed bottom-0 left-0 right-0 z-[60] bg-background border-t border-border/50 shadow-2xl flex flex-col pb-safe rounded-t-2xl overflow-hidden"
         >
             <div className="relative flex items-center justify-between px-4 py-3 border-b border-border/50 bg-muted/20">
                 <Button
@@ -175,7 +175,7 @@ export const MobileAdjustEditor = ({
                 <div className="w-8" />
             </div>
 
-            <div className="flex flex-col gap-2 pb-6 pt-4 min-h-[100px] justify-center bg-background/50">
+            <div className="flex flex-col gap-2 pb-6 pt-4 min-h-[100px] justify-center bg-background">
                 {activeTool === 'opacity' && !isCanvas && renderOpacitySlider()}
                 {activeTool === 'color' && !isCanvas && renderColorPicker(
                     // @ts-ignore

@@ -27,7 +27,7 @@ export const MobileCropEditor = ({
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 400 }}
-            className="fixed bottom-0 left-0 right-0 z-[60] bg-background/50 border-t border-border/50 shadow-2xl flex flex-col pb-safe rounded-t-2xl overflow-hidden"
+            className="fixed bottom-0 left-0 right-0 z-[60] bg-background border-t border-border/50 shadow-2xl flex flex-col pb-safe rounded-t-2xl overflow-hidden"
         >
             <div className="relative flex items-center justify-between px-4 py-3 border-b border-border/50 bg-muted/20">
                 <Button
@@ -55,7 +55,7 @@ export const MobileCropEditor = ({
                 </Button>
             </div>
 
-            <div className="px-6 py-8 text-center bg-background/50">
+            <div className="px-6 py-8 text-center bg-background">
                 <p className="text-xs text-muted-foreground">
                     {cropType === 'canvas' ? t('photo-editor:crop.adjust_canvas') : t('photo-editor:crop.adjust_selection')}
                 </p>

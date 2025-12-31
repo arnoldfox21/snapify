@@ -61,7 +61,7 @@ export const MobileAddEditor = ({
             animate={{ y: 0 }}
             exit={{ y: "100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 400 }}
-            className="fixed bottom-0 left-0 right-0 z-[60] bg-background/50 border-t border-border/50 shadow-2xl flex flex-col pb-safe rounded-t-2xl overflow-hidden"
+            className="fixed bottom-0 left-0 right-0 z-[60] bg-background border-t border-border/50 shadow-2xl flex flex-col pb-safe rounded-t-2xl overflow-hidden"
         >
             <input
                 type="file"
@@ -90,7 +90,7 @@ export const MobileAddEditor = ({
                 <div className="w-8" />
             </div>
 
-            <div className="grid grid-cols-6 gap-2 px-6 py-6 w-full justify-items-center bg-background/50">
+            <div className="grid grid-cols-6 gap-2 px-6 py-6 w-full justify-items-center bg-background">
                 {actions.map((action) => (
                     <button
                         key={action.id}

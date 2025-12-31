@@ -64,7 +64,7 @@ export const MobileNavigation = ({
     ];
 
     return (
-        <div className="w-full bg-background/50 border-t border-border/50 pb-safe z-50">
+        <div className="w-full bg-background border-t border-border/50 pb-safe z-50">
             <div className="grid grid-cols-5 gap-1 px-2 py-2">
                 {tools.map((tool) => (
                     <button
