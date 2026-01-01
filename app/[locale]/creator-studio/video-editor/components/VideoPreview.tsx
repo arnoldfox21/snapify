@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 interface VideoPreviewProps {
     src: string;
@@ -7,6 +7,7 @@ interface VideoPreviewProps {
     onLoadedMetadata: () => void;
     isPlaying: boolean;
     isMuted: boolean;
+    playbackSpeed?: number;
 }
 
 export const VideoPreview: React.FC<VideoPreviewProps> = ({
@@ -15,24 +16,51 @@ export const VideoPreview: React.FC<VideoPreviewProps> = ({
     onTimeUpdate,
     onLoadedMetadata,
     isPlaying,
-    isMuted
+    isMuted,
+    playbackSpeed = 1,
 }) => {
+    const internalRef = useRef<HTMLVideoElement>(null);
+    const effectiveRef = (videoRef as React.RefObject<HTMLVideoElement>) || internalRef;
+
+    // Sync play/pause state
+    useEffect(() => {
+        const video = effectiveRef.current;
+        if (!video) return;
+
+        if (isPlaying) {
+            video.play().catch(console.error);
+        } else {
+            video.pause();
+        }
+    }, [isPlaying, effectiveRef]);
+
+    // Sync playback speed
+    useEffect(() => {
+        const video = effectiveRef.current;
+        if (video) {
+            video.playbackRate = playbackSpeed;
+        }
+    }, [playbackSpeed, effectiveRef]);
+
+    // Sync muted state
+    useEffect(() => {
+        const video = effectiveRef.current;
+        if (video) {
+            video.muted = isMuted;
+        }
+    }, [isMuted, effectiveRef]);
+
     if (!src) return null;
 
     return (
-        <div className="relative w-full h-full flex items-center justify-center">
-            {/* Video Element */}
-            {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-            <video
-                ref={videoRef}
-                src={src}
-                className="max-h-full max-w-full object-contain"
-                onTimeUpdate={onTimeUpdate}
-                onLoadedMetadata={onLoadedMetadata}
-                muted={isMuted}
-                controls={false}
-            />
-        </div>
+        <video
+            ref={effectiveRef}
+            src={src}
+            className="w-full h-full object-contain"
+            onTimeUpdate={onTimeUpdate}
+            onLoadedMetadata={onLoadedMetadata}
+            playsInline
+            muted={isMuted}
+        />
     );
 };
-

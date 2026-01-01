@@ -27,9 +27,14 @@ export const VideoHeader = ({ onExport, title }: VideoHeaderProps) => {
                         <Clapperboard size={20} />
                     </div>
                     <div className="flex flex-col">
-                        <span className="font-bold text-base md:text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-red-500 to-orange-600">
-                            {title || t('common:tool_details.video_editor.title', 'Video Editor')}
-                        </span>
+                        <div className="flex items-center gap-2">
+                            <span className="font-bold text-base md:text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-red-500 to-orange-600">
+                                {title || t('common:tool_details.video_editor.title', 'Video Editor')}
+                            </span>
+                            <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 text-[10px] font-bold uppercase tracking-wider border border-amber-500/30">
+                                Beta Test
+                            </span>
+                        </div>
                     </div>
                 </div>
             </div>
