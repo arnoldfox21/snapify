@@ -6,12 +6,13 @@ import { usePathname } from "next/navigation";
 export default function Header() {
   const pathname = usePathname();
   const isPhotoEditor = pathname?.includes("/creator-studio/photo-editor");
+  const isVideoEditor = pathname?.includes("/creator-studio/video-editor");
 
   return (
     <>
       <Navigation />
       <PwaInstallBanner />
-      {!isPhotoEditor && <BottomNav />}
+      {!isPhotoEditor && !isVideoEditor && <BottomNav />}
     </>
   );
 }

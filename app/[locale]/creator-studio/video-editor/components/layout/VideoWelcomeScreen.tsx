@@ -192,11 +192,11 @@ export const VideoWelcomeScreen = ({ onUpload }: VideoWelcomeScreenProps) => {
                 variants={containerVariants}
                 initial="hidden"
                 animate="visible"
-                className="relative z-10 max-w-5xl w-full p-6"
+                className="relative z-10 max-w-5xl w-full p-4 md:p-6"
             >
-                <div className="grid lg:grid-cols-2 gap-12 items-center">
+                <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
                     {/* Left Column - Hero */}
-                    <motion.div variants={itemVariants} className="text-center lg:text-left space-y-8">
+                    <motion.div variants={itemVariants} className="text-center lg:text-left space-y-6 md:space-y-8">
                         {/* Hero Icon */}
                         <motion.div
                             animate={{
@@ -217,7 +217,7 @@ export const VideoWelcomeScreen = ({ onUpload }: VideoWelcomeScreenProps) => {
                         <div className="space-y-5">
                             <motion.h1
                                 variants={itemVariants}
-                                className="text-5xl md:text-7xl font-black tracking-tighter text-white leading-none"
+                                className="text-4xl md:text-5xl lg:text-7xl font-black tracking-tighter text-white leading-none"
                             >
                                 VIDEO<br />
                                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-orange-500 to-red-500 animate-gradient bg-[length:200%_auto]">
@@ -246,7 +246,7 @@ export const VideoWelcomeScreen = ({ onUpload }: VideoWelcomeScreenProps) => {
                                 onDrop={handleDrop}
                                 className={`
                                     relative group cursor-pointer
-                                    border-2 border-dashed rounded-2xl p-8 md:p-10
+                                    border-2 border-dashed rounded-2xl p-6 md:p-8 lg:p-10
                                     transition-all duration-300
                                     ${isDragging
                                         ? 'border-red-500 bg-red-500/10 scale-[1.02]'

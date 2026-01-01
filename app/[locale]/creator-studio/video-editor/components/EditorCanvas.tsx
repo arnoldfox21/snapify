@@ -20,9 +20,10 @@ interface EditorCanvasProps {
         sepia: number;
         grayscale: number;
     };
+    scale?: number;
 }
 
-export const EditorCanvas: React.FC<EditorCanvasProps> = ({
+const EditorCanvasComponent: React.FC<EditorCanvasProps> = ({
     width,
     height,
     textLayers,
@@ -30,6 +31,7 @@ export const EditorCanvas: React.FC<EditorCanvasProps> = ({
     selectedTextId,
     onSelectText,
     filters,
+    scale = 1,
 }) => {
     const stageRef = useRef<any>(null);
     const transformerRef = useRef<any>(null);
@@ -86,8 +88,10 @@ export const EditorCanvas: React.FC<EditorCanvasProps> = ({
         >
             <Stage
                 ref={stageRef}
-                width={width}
-                height={height}
+                width={width * scale}
+                height={height * scale}
+                scaleX={scale}
+                scaleY={scale}
                 style={{
                     filter: filters ? `
                         brightness(${filters.brightness}%)
@@ -179,3 +183,5 @@ export const EditorCanvas: React.FC<EditorCanvasProps> = ({
         </div>
     );
 };
+
+export const EditorCanvas = React.memo(EditorCanvasComponent);

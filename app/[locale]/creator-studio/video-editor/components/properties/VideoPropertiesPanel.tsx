@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     Sliders,
@@ -22,7 +22,7 @@ import {
     Zap
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { FilterSettings, TextLayer } from '../../hooks/useVideoEditor';
+import { CropSettings, FilterSettings, TextLayer } from '../../hooks/useVideoEditor';
 
 interface VideoPropertiesPanelProps {
     selectedTool?: string;
@@ -34,6 +34,9 @@ interface VideoPropertiesPanelProps {
     onUpdateTextLayer: (id: string, updates: Partial<TextLayer>) => void;
     onDeleteTextLayer: (id: string) => void;
     videoDimensions: { width: number; height: number };
+    crop: CropSettings;
+    onUpdateCrop: (crop: Partial<CropSettings>) => void;
+    onResetCrop: () => void;
 }
 
 type FilterControl = {
@@ -75,11 +78,21 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
     onUpdateTextLayer,
     onDeleteTextLayer,
     videoDimensions,
+    crop,
+    onUpdateCrop,
+    onResetCrop,
 }) => {
-    const [activeTab, setActiveTab] = useState<'filters' | 'adjustments' | 'text' | 'layers'>('filters');
+    const [activeTab, setActiveTab] = useState<'filters' | 'adjustments' | 'text' | 'layers' | 'crop'>('filters');
     const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['basic', 'presets']));
     const [selectedTextId, setSelectedTextId] = useState<string | null>(null);
     const [newText, setNewText] = useState('Text');
+
+    useEffect(() => {
+        if (selectedTool === 'text') setActiveTab('text');
+        else if (selectedTool === 'layers') setActiveTab('layers');
+        else if (selectedTool === 'crop') setActiveTab('crop');
+        else setActiveTab('filters');
+    }, [selectedTool]);
 
     const toggleSection = (section: string) => {
         setExpandedSections(prev => {
@@ -110,6 +123,68 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
         setSelectedTextId(id);
         setNewText('Text');
     };
+
+    const renderCropPanel = () => (
+        <div className="space-y-4">
+            <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                    <label className="text-xs font-medium text-muted-foreground">Zoom (Scale)</label>
+                    <span className="text-xs font-mono">{Math.round(crop.scaleX * 100)}%</span>
+                </div>
+                <input
+                    type="range"
+                    min="1"
+                    max="3"
+                    step="0.01"
+                    value={crop.scaleX}
+                    onChange={(e) => {
+                        const val = parseFloat(e.target.value);
+                        onUpdateCrop({ scaleX: val, scaleY: val });
+                    }}
+                    className="w-full h-1.5 bg-muted rounded-full appearance-none cursor-pointer accent-primary"
+                />
+            </div>
+
+            <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                    <label className="text-xs font-medium text-muted-foreground">Horizontal (X)</label>
+                    <span className="text-xs font-mono">{Math.round(crop.x)}%</span>
+                </div>
+                <input
+                    type="range"
+                    min="-50"
+                    max="50"
+                    step="1"
+                    value={crop.x}
+                    onChange={(e) => onUpdateCrop({ x: parseFloat(e.target.value) })}
+                    className="w-full h-1.5 bg-muted rounded-full appearance-none cursor-pointer accent-primary"
+                />
+            </div>
+
+            <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                    <label className="text-xs font-medium text-muted-foreground">Vertical (Y)</label>
+                    <span className="text-xs font-mono">{Math.round(crop.y)}%</span>
+                </div>
+                <input
+                    type="range"
+                    min="-50"
+                    max="50"
+                    step="1"
+                    value={crop.y}
+                    onChange={(e) => onUpdateCrop({ y: parseFloat(e.target.value) })}
+                    className="w-full h-1.5 bg-muted rounded-full appearance-none cursor-pointer accent-primary"
+                />
+            </div>
+
+            <button
+                onClick={onResetCrop}
+                className="w-full py-2 rounded-lg bg-destructive/10 text-destructive hover:bg-destructive/20 transition-colors text-xs font-medium"
+            >
+                Reset Crop
+            </button>
+        </div>
+    );
 
     const renderFiltersPanel = () => (
         <div className="space-y-4">
@@ -435,6 +510,7 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
                 {activeTab === 'filters' && renderFiltersPanel()}
                 {activeTab === 'text' && renderTextPanel()}
                 {activeTab === 'layers' && renderLayersPanel()}
+                {activeTab === 'crop' && renderCropPanel()}
             </div>
         </div>
     );

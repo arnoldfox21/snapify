@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react';
+import React, { useState, useRef, useCallback, useMemo, useEffect, memo } from 'react';
 import { motion } from 'framer-motion';
 import {
     Play,
@@ -135,7 +135,6 @@ const ClipComponent = ({
     return (
         <motion.div
             ref={clipRef}
-            layout
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
@@ -150,7 +149,11 @@ const ClipComponent = ({
                 top: '4px',
                 bottom: '4px',
             }}
-            onClick={() => onSelect?.(clip)}
+            onClick={(e) => {
+                e.stopPropagation();
+                onSelect?.(clip);
+            }}
+            onMouseDown={(e) => handleMouseDown(e, 'move')}
         >
             {/* Clip Background */}
             <div className={cn(
@@ -167,20 +170,35 @@ const ClipComponent = ({
             </div>
 
             {/* Resize Handles */}
+            {/* Left Handle */}
             <div
                 className={cn(
-                    "absolute left-0 top-0 bottom-0 w-2 cursor-ew-resize",
-                    "hover:bg-white/30 transition-colors opacity-0 group-hover:opacity-100"
+                    "absolute left-0 top-0 bottom-0 w-2.5 cursor-ew-resize z-20 flex items-center justify-center",
+                    "transition-all duration-200",
+                    isSelected
+                        ? "bg-yellow-400 opacity-100"
+                        : "bg-white/30 opacity-0 group-hover:opacity-100"
                 )}
                 onMouseDown={(e) => handleMouseDown(e, 'resize-start')}
-            />
+                onClick={(e) => e.stopPropagation()}
+            >
+                <div className="w-0.5 h-3 bg-black/20 rounded-full" />
+            </div>
+
+            {/* Right Handle */}
             <div
                 className={cn(
-                    "absolute right-0 top-0 bottom-0 w-2 cursor-ew-resize",
-                    "hover:bg-white/30 transition-colors opacity-0 group-hover:opacity-100"
+                    "absolute right-0 top-0 bottom-0 w-2.5 cursor-ew-resize z-20 flex items-center justify-center",
+                    "transition-all duration-200",
+                    isSelected
+                        ? "bg-yellow-400 opacity-100"
+                        : "bg-white/30 opacity-0 group-hover:opacity-100"
                 )}
                 onMouseDown={(e) => handleMouseDown(e, 'resize-end')}
-            />
+                onClick={(e) => e.stopPropagation()}
+            >
+                <div className="w-0.5 h-3 bg-black/20 rounded-full" />
+            </div>
 
             {/* Clip Actions */}
             <div className="absolute right-1 top-1/2 -translate-y-1/2 flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -195,7 +213,7 @@ const ClipComponent = ({
     );
 };
 
-export const VideoTimeline: React.FC<VideoTimelineProps> = ({
+export const VideoTimeline: React.FC<VideoTimelineProps> = React.memo(({
     duration,
     currentTime,
     tracks,
@@ -228,17 +246,19 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
         return isMobile ? 10 : 20; // Lower on mobile for compact view
     }, [isMobile]);
 
+    const HEADER_WIDTH = isMobile ? 0 : 192; // 12rem = 192px
+
     const timelineWidth = useMemo(() => {
-        return Math.max(duration * pixelsPerSecond, timelineRef.current?.offsetWidth || 0);
-    }, [duration, pixelsPerSecond]);
+        return Math.max((duration * pixelsPerSecond) + HEADER_WIDTH, timelineRef.current?.offsetWidth || 0);
+    }, [duration, pixelsPerSecond, HEADER_WIDTH]);
 
     const handleTimelineClick = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
         if (!timelineRef.current) return;
         const rect = timelineRef.current.getBoundingClientRect();
-        const x = e.clientX - rect.left;
+        const x = e.clientX - rect.left - HEADER_WIDTH;
         const time = Math.max(0, Math.min(duration, x / pixelsPerSecond));
         onSeek(time);
-    }, [duration, pixelsPerSecond, onSeek]);
+    }, [duration, pixelsPerSecond, onSeek, HEADER_WIDTH]);
 
     const handleClipSelect = useCallback((clip: TimelineClip) => {
         setSelectedClip(clip);
@@ -262,7 +282,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
     return (
         <div className={cn(
             "flex flex-col bg-card/95 backdrop-blur-xl border-t border-border",
-            isMobile ? "h-full" : ""
+            isMobile ? "h-full" : "h-full"
         )}>
             {/* Timeline Controls */}
             <div className={cn(
@@ -342,12 +362,16 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
             <div className="flex-1 overflow-auto">
                 <div ref={timelineRef} className="relative min-w-full">
                     {/* Time Ruler */}
-                    <div className="h-8 border-b border-border bg-card/50 relative" style={{ width: `${timelineWidth}px` }}>
+                    <div
+                        className="h-8 border-b border-border bg-card/50 relative cursor-pointer"
+                        style={{ width: `${timelineWidth}px` }}
+                        onClick={handleTimelineClick}
+                    >
                         {timeMarkers.map((time) => (
                             <div
                                 key={time}
                                 className="absolute top-0 bottom-0 flex flex-col items-center"
-                                style={{ left: `${time * pixelsPerSecond}px` }}
+                                style={{ left: `${(time * pixelsPerSecond) + HEADER_WIDTH}px` }}
                             >
                                 <div className="h-2 w-px bg-border" />
                                 <span className="text-[10px] text-muted-foreground font-mono mt-0.5">
@@ -360,7 +384,7 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
                     {/* Playhead */}
                     <div
                         className="absolute top-0 bottom-0 w-px bg-primary z-30 pointer-events-none"
-                        style={{ left: `${currentTime * pixelsPerSecond}px` }}
+                        style={{ left: `${(currentTime * pixelsPerSecond) + HEADER_WIDTH}px` }}
                     >
                         <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary rotate-45" />
                     </div>
@@ -467,4 +491,4 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = ({
             </div>
         </div>
     );
-};
+});

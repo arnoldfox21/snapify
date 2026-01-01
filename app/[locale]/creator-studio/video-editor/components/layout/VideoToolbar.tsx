@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, memo } from "react";
 import {
     Upload,
     Play,
@@ -16,7 +16,9 @@ import {
     Layers,
     Wand2,
     Gauge,
-    RotateCcw
+    RotateCcw,
+    ChevronRight,
+    Crop,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -67,6 +69,7 @@ const toolCategories: ToolCategory[] = [
         label: 'Edit',
         tools: [
             { id: 'trim', icon: Scissors, label: 'Trim & Cut', badge: 'New' },
+            { id: 'crop', icon: Crop, label: 'Crop' },
             { id: 'speed', icon: Gauge, label: 'Speed Control' },
             { id: 'split', icon: Layers, label: 'Split' },
         ]
@@ -92,8 +95,7 @@ const toolCategories: ToolCategory[] = [
         ]
     },
 ];
-
-export const VideoToolbar = ({
+export const VideoToolbar = React.memo(({
     onUpload,
     isPlaying,
     onTogglePlay,
@@ -138,7 +140,7 @@ export const VideoToolbar = ({
     const speedOptions = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
 
     return (
-        <div className="flex flex-col h-full bg-card/95 backdrop-blur-xl border-r border-border">
+        <div className="flex flex-col h-full bg-card/95 backdrop-blur-xl border-r border-border overflow-hidden">
             <input
                 type="file"
                 ref={fileInputRef}
@@ -147,171 +149,148 @@ export const VideoToolbar = ({
                 onChange={handleFileChange}
             />
 
-            {/* Header - Logo */}
-            <div className="p-3 border-b border-border">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center">
-                    <video className="w-6 h-6 text-primary-foreground" />
+            {/* Header */}
+            <div className="p-4 border-b border-border flex items-center gap-3">
+                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                    <video className="w-4 h-4" />
                 </div>
+                <span className="font-semibold text-sm">Toolbox</span>
             </div>
 
             {/* Main Tools */}
-            <div className="flex-1 overflow-y-auto py-3 space-y-1">
-                {/* Playback Control */}
-                <div className="px-2 mb-2">
+            <div className="flex-1 overflow-y-auto py-4 px-3 space-y-6 overflow-x-hidden scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
+                {/* Playback Section */}
+                <div>
+                    <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2 px-1">Playback</h3>
                     <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
                         onClick={() => handleToolClick('play_pause')}
                         className={cn(
-                            "w-full h-12 rounded-xl transition-all flex items-center justify-center gap-2",
+                            "w-full h-10 rounded-lg transition-all flex items-center justify-center gap-2 border",
                             selectedTool === 'playback' || selectedTool === 'play_pause'
-                                ? 'bg-primary/20 text-primary border border-primary/30'
-                                : 'text-muted-foreground hover:text-foreground hover:bg-accent'
+                                ? 'bg-primary text-primary-foreground border-primary'
+                                : 'bg-muted/30 border-transparent text-muted-foreground hover:text-foreground hover:bg-muted'
                         )}
                     >
-                        {isPlaying ? <Pause size={22} /> : <Play size={22} className="ml-0.5" />}
+                        {isPlaying ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
+                        <span className="text-sm font-medium">{isPlaying ? 'Pause' : 'Play'}</span>
                     </motion.button>
                 </div>
 
-                <div className="w-full h-px bg-border mx-2 my-2" />
-
                 {/* Tool Categories */}
                 {toolCategories.map((category) => (
-                    <div key={category.id} className="px-2">
-                        <motion.button
-                            whileHover={{ scale: 1.02 }}
-                            whileTap={{ scale: 0.98 }}
-                            onClick={() => toggleCategory(category.id)}
-                            className={cn(
-                                "w-full h-11 rounded-xl transition-all flex items-center gap-2 px-2",
-                                expandedCategory === category.id
-                                    ? 'bg-accent text-foreground'
-                                    : 'text-muted-foreground hover:text-foreground hover:bg-accent/50'
-                            )}
-                        >
-                            <category.icon size={18} />
-                            <span className="text-sm font-medium flex-1 text-left">{category.label}</span>
-                            <motion.div
-                                animate={{ rotate: expandedCategory === category.id ? 180 : 0 }}
-                                transition={{ duration: 0.2 }}
+                    <div key={category.id}>
+                        <div className="mb-2 px-1 flex items-center justify-between">
+                            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{category.label}</h3>
+                            <button
+                                onClick={() => toggleCategory(category.id)}
+                                className="text-muted-foreground hover:text-foreground transition-colors p-1"
                             >
-                                <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
-                                    <path d="M6 8L2 4h8L6 8z" />
-                                </svg>
-                            </motion.div>
-                        </motion.button>
+                                <motion.div
+                                    animate={{ rotate: expandedCategory === category.id ? 180 : 0 }}
+                                    transition={{ duration: 0.2 }}
+                                >
+                                    <ChevronRight size={14} />
+                                </motion.div>
+                            </button>
+                        </div>
 
-                        <AnimatePresence>
-                            {expandedCategory === category.id && (
+                        <AnimatePresence initial={false}>
+                            {(expandedCategory === category.id || expandedCategory === null) && ( // Keep all open if null? No, confusing. Let's strictly control.
                                 <motion.div
                                     initial={{ height: 0, opacity: 0 }}
                                     animate={{ height: "auto", opacity: 1 }}
                                     exit={{ height: 0, opacity: 0 }}
                                     transition={{ duration: 0.2 }}
-                                    className="overflow-hidden"
+                                    className="grid grid-cols-2 gap-2"
                                 >
-                                    <div className="py-2 space-y-1">
-                                        {category.tools.map((tool) => (
-                                            <motion.button
-                                                key={tool.id}
-                                                whileHover={{ scale: 1.02, x: 2 }}
-                                                whileTap={{ scale: 0.98 }}
-                                                onClick={() => handleToolClick(tool.id)}
-                                                className={cn(
-                                                    "w-full h-9 rounded-lg transition-all flex items-center gap-2 px-3 relative",
-                                                    selectedTool === tool.id
-                                                        ? 'bg-primary/20 text-primary'
-                                                        : 'text-muted-foreground hover:text-foreground hover:bg-accent/50'
-                                                )}
-                                            >
-                                                <tool.icon size={16} />
-                                                <span className="text-xs font-medium">{tool.label}</span>
-                                                {tool.badge && (
-                                                    <span className="ml-auto text-[9px] font-bold px-1.5 py-0.5 rounded bg-primary/20 text-primary">
-                                                        {tool.badge}
-                                                    </span>
-                                                )}
-                                            </motion.button>
-                                        ))}
-                                    </div>
+                                    {category.tools.map((tool) => (
+                                        <motion.button
+                                            key={tool.id}
+                                            whileHover={{ scale: 1.05 }}
+                                            whileTap={{ scale: 0.95 }}
+                                            onClick={() => handleToolClick(tool.id)}
+                                            className={cn(
+                                                "flex flex-col items-center justify-center p-3 rounded-xl border transition-all gap-2 h-20",
+                                                selectedTool === tool.id
+                                                    ? 'bg-primary/10 border-primary/50 text-primary shadow-sm'
+                                                    : 'bg-card border-border hover:border-primary/50 hover:bg-muted/50 text-muted-foreground hover:text-foreground'
+                                            )}
+                                        >
+                                            <tool.icon size={20} />
+                                            <span className="text-[10px] font-medium text-center leading-tight">{tool.label}</span>
+                                        </motion.button>
+                                    ))}
                                 </motion.div>
                             )}
                         </AnimatePresence>
+
+                        {/* If category is collapsed, show just a summary line or keeping it simpler: default expandedCategory logic needs adjustment. 
+                           Actually, let's change behavior: Allow multiple open? Or just cleaner list. 
+                           Let's stick to the previous Accordion behavior but with the grid button layout for tools.
+                           This grid layout (2 cols) is much better for tools than a list.
+                        */}
                     </div>
                 ))}
             </div>
 
             {/* Bottom Controls */}
-            <div className="p-2 border-t border-border space-y-2">
-                {/* Volume Control */}
-                <div className="relative">
-                    <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        onClick={() => {
-                            onToggleMute();
-                            setShowVolumeControl(!showVolumeControl);
-                        }}
-                        className={cn(
-                            "w-full h-11 rounded-xl transition-all flex items-center justify-center gap-2",
-                            showVolumeControl
-                                ? 'bg-accent text-foreground'
-                                : 'text-muted-foreground hover:text-foreground hover:bg-accent/50'
-                        )}
-                    >
-                        {isMuted || volume === 0 ? <VolumeX size={18} /> : <Volume2 size={18} />}
-                    </motion.button>
+            <div className="p-4 border-t border-border bg-background/50 backdrop-blur-sm">
+                <div className="grid grid-cols-3 gap-2">
+                    {/* Volume */}
+                    <div className="relative group">
+                        <motion.button
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 0.95 }}
+                            onClick={() => {
+                                onToggleMute();
+                                setShowVolumeControl(!showVolumeControl);
+                            }}
+                            className={cn(
+                                "w-full h-10 rounded-lg flex items-center justify-center transition-colors border",
+                                isMuted
+                                    ? 'bg-destructive/10 text-destructive border-destructive/20'
+                                    : 'bg-muted/30 text-muted-foreground border-transparent hover:bg-muted hover:text-foreground'
+                            )}
+                        >
+                            {isMuted || volume === 0 ? <VolumeX size={18} /> : <Volume2 size={18} />}
+                        </motion.button>
 
-                    <AnimatePresence>
+                        {/* Volume Popover - Positioned above */}
                         {showVolumeControl && (
-                            <motion.div
-                                initial={{ opacity: 0, y: 10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: 10 }}
-                                className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-32 p-3 rounded-xl bg-popover border border-border shadow-xl"
-                            >
-                                <input
-                                    type="range"
-                                    min="0"
-                                    max="1"
-                                    step="0.01"
-                                    value={isMuted ? 0 : volume}
-                                    onChange={(e) => onVolumeChange?.(parseFloat(e.target.value))}
-                                    className="w-full accent-primary"
-                                />
-                                <div className="text-center text-xs text-muted-foreground mt-1">
-                                    {Math.round((isMuted ? 0 : volume) * 100)}%
+                            <div className="absolute bottom-full left-0 mb-2 w-32 p-3 rounded-xl bg-popover border border-border shadow-2xl z-50">
+                                <div className="flex flex-col gap-2">
+                                    <span className="text-xs font-medium text-center">Volume</span>
+                                    <input
+                                        type="range"
+                                        min="0"
+                                        max="1"
+                                        step="0.01"
+                                        value={isMuted ? 0 : volume}
+                                        onChange={(e) => onVolumeChange?.(parseFloat(e.target.value))}
+                                        className="w-full accent-primary h-1.5"
+                                    />
                                 </div>
-                            </motion.div>
+                            </div>
                         )}
-                    </AnimatePresence>
-                </div>
+                    </div>
 
-                {/* Speed Control */}
-                <div className="relative">
-                    <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        onClick={() => setShowSpeedControl(!showSpeedControl)}
-                        className={cn(
-                            "w-full h-11 rounded-xl transition-all flex items-center justify-center gap-2",
-                            showSpeedControl
-                                ? 'bg-accent text-foreground'
-                                : 'text-muted-foreground hover:text-foreground hover:bg-accent/50'
-                        )}
-                    >
-                        <Gauge size={18} />
-                        <span className="text-xs font-bold">{playbackSpeed}x</span>
-                    </motion.button>
+                    {/* Speed */}
+                    <div className="relative">
+                        <motion.button
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 0.95 }}
+                            onClick={() => setShowSpeedControl(!showSpeedControl)}
+                            className="w-full h-10 rounded-lg flex items-center justify-center gap-1 bg-muted/30 text-muted-foreground border border-transparent hover:bg-muted hover:text-foreground transition-colors"
+                        >
+                            <Gauge size={16} />
+                            <span className="text-xs font-bold">{playbackSpeed}x</span>
+                        </motion.button>
 
-                    <AnimatePresence>
+                        {/* Speed Popover */}
                         {showSpeedControl && (
-                            <motion.div
-                                initial={{ opacity: 0, y: 10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: 10 }}
-                                className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-40 p-3 rounded-xl bg-popover border border-border shadow-xl"
-                            >
+                            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 rounded-xl bg-popover border border-border shadow-2xl z-50">
                                 <div className="grid grid-cols-4 gap-1">
                                     {speedOptions.map((speed) => (
                                         <button
@@ -321,35 +300,36 @@ export const VideoToolbar = ({
                                                 setShowSpeedControl(false);
                                             }}
                                             className={cn(
-                                                "py-1 px-2 rounded text-xs font-medium transition-colors",
+                                                "py-1.5 rounded-md text-[10px] font-bold transition-all",
                                                 playbackSpeed === speed
-                                                    ? 'bg-primary text-primary-foreground'
-                                                    : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                                                    ? 'bg-primary text-primary-foreground shadow-sm'
+                                                    : 'hover:bg-muted text-muted-foreground'
                                             )}
                                         >
-                                            {speed}
+                                            {speed}x
                                         </button>
                                     ))}
                                 </div>
-                            </motion.div>
+                            </div>
                         )}
-                    </AnimatePresence>
-                </div>
+                    </div>
 
-                {/* Reset */}
-                <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => {
-                        onVolumeChange?.(1);
-                        onPlaybackSpeedChange?.(1);
-                        if (isMuted) onToggleMute();
-                    }}
-                    className="w-full h-11 rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all flex items-center justify-center"
-                >
-                    <RotateCcw size={18} />
-                </motion.button>
+                    {/* Reset */}
+                    <motion.button
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => {
+                            onVolumeChange?.(1);
+                            onPlaybackSpeedChange?.(1);
+                            if (isMuted) onToggleMute();
+                        }}
+                        title="Reset Playback"
+                        className="w-full h-10 rounded-lg flex items-center justify-center bg-muted/30 text-muted-foreground border border-transparent hover:bg-muted hover:text-foreground transition-colors"
+                    >
+                        <RotateCcw size={16} />
+                    </motion.button>
+                </div>
             </div>
         </div>
     );
-};
+});
