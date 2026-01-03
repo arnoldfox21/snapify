@@ -37,6 +37,7 @@ export default function VideoEditorPage() {
                         startTime: 0,
                         duration: videoState.duration || 0,
                         color: '#ef4444',
+                        layerId: 'videotrack-placeholder' // Main video doesn't have a layer yet in this system, or we mock it
                     }
                 ],
             }
@@ -51,9 +52,10 @@ export default function VideoEditorPage() {
                     {
                         id: layer.id,
                         type: 'text',
-                        name: layer.text,
+                        name: layer.content,
                         startTime: layer.startTime,
-                        duration: layer.endTime - layer.startTime,
+                        duration: layer.duration,
+                        layerId: layer.id
                     }
                 ],
             });

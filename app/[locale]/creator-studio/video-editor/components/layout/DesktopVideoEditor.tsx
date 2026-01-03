@@ -172,12 +172,17 @@ export function DesktopVideoEditor({ videoState, timelineTracks, onExport }: Des
                                 <EditorCanvas
                                     width={videoDimensions.width}
                                     height={videoDimensions.height}
-                                    textLayers={textLayers}
-                                    onUpdateTextLayer={updateTextLayer}
-                                    selectedTextId={selectedTextId}
-                                    onSelectText={setSelectedTextId}
+                                    layers={videoState.layers}
+                                    layerOrder={videoState.layerOrder}
+                                    onUpdateLayer={updateTextLayer}
+                                    selectedLayerId={selectedTextId}
+                                    onSelectLayer={(id) => {
+                                        setSelectedTextId(id);
+                                        if (id && isPlaying) togglePlay();
+                                    }}
                                     filters={filters}
                                     scale={canvasScale}
+                                    currentTime={currentTime}
                                 />
                             </div>
 
@@ -208,6 +213,7 @@ export function DesktopVideoEditor({ videoState, timelineTracks, onExport }: Des
                                         if (clip.type === 'text') {
                                             setSelectedTextId(clip.id);
                                             setSelectedTool('text');
+                                            if (isPlaying) togglePlay();
                                         }
                                     }}
                                     onClipDelete={(clipId) => {

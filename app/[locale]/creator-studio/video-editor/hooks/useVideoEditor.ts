@@ -1,5 +1,24 @@
 import { useState, useRef, useEffect, useCallback, useReducer } from 'react';
+import {
+    EditorState,
+    Layer,
+    TextLayer,
+    MediaLayer,
+    LayerType
+} from './editorTypes';
 
+// Re-export new types
+export type {
+    EditorState,
+    Layer,
+    TextLayer,
+    MediaLayer,
+    LayerType
+} from './editorTypes';
+
+
+
+// Redefining TimelineTrack/Clip for the UI to consume (derived state)
 export interface TimelineTrack {
     id: string;
     type: 'video' | 'audio' | 'text' | 'overlay';
@@ -11,46 +30,14 @@ export interface TimelineTrack {
 
 export interface TimelineClip {
     id: string;
-    type: 'video' | 'audio' | 'text' | 'image';
+    type: LayerType;
     name: string;
     startTime: number;
     duration: number;
     color?: string;
     thumbnail?: string;
     muted?: boolean;
-}
-
-export interface VideoEditorState {
-    videoSrc: string | null;
-    videoFile: File | null;
-    isPlaying: boolean;
-    isMuted: boolean;
-    currentTime: number;
-    duration: number;
-    videoDimensions: { width: number; height: number };
-    playbackSpeed: number;
-    volume: number;
-    trimStart: number;
-    trimEnd: number;
-    selectedClip: TimelineClip | null;
-    textLayers: TextLayer[];
-    filters: FilterSettings;
-    crop: CropSettings;
-}
-
-export interface TextLayer {
-    id: string;
-    text: string;
-    x: number;
-    y: number;
-    fontSize: number;
-    color: string;
-    fontFamily: string;
-    fontWeight: string;
-    opacity: number;
-    rotation: number;
-    startTime: number;
-    endTime: number;
+    layerId: string; // Reference to the actual layer
 }
 
 export interface FilterSettings {
@@ -63,9 +50,18 @@ export interface FilterSettings {
     grayscale: number;
 }
 
+export interface CropSettings {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    rotation: number;
+    scaleX: number;
+    scaleY: number;
+}
+
 type EditorAction =
     | { type: 'SET_FILE'; payload: { file: File; src: string } }
-    | { type: 'TOGGLE_PLAY' }
     | { type: 'SET_PLAYING'; payload: boolean }
     | { type: 'TOGGLE_MUTE' }
     | { type: 'SET_TIME'; payload: number }
@@ -73,33 +69,46 @@ type EditorAction =
     | { type: 'SET_DIMENSIONS'; payload: { width: number; height: number } }
     | { type: 'SET_SPEED'; payload: number }
     | { type: 'SET_VOLUME'; payload: number }
-    | { type: 'ADD_TEXT'; payload: TextLayer }
-    | { type: 'UPDATE_TEXT'; payload: { id: string; updates: Partial<TextLayer> } }
-    | { type: 'DELETE_TEXT'; payload: string }
+    | { type: 'ADD_LAYER'; payload: Layer }
+    | { type: 'UPDATE_LAYER'; payload: { id: string; updates: Partial<Layer> } }
+    | { type: 'DELETE_LAYER'; payload: string }
+    | { type: 'SELECT_LAYER'; payload: string | null }
     | { type: 'SET_FILTER'; payload: { key: keyof FilterSettings; value: number } }
     | { type: 'RESET_FILTERS' }
-    | { type: 'SET_FILTER'; payload: { key: keyof FilterSettings; value: number } }
-    | { type: 'RESET_FILTERS' }
-    | { type: 'SELECT_CLIP'; payload: TimelineClip | null }
     | { type: 'UPDATE_CROP'; payload: Partial<CropSettings> }
-    | { type: 'RESET_CROP' }
-    | { type: 'MOVE_CLIP'; payload: { id: string; newStartTime: number } }
-    | { type: 'RESIZE_CLIP'; payload: { id: string; newDuration: number } };
+    | { type: 'RESET_CROP' };
 
-const initialState: VideoEditorState = {
+// Extended State including non-normalized UI state
+interface FullEditorState extends EditorState {
+    videoSrc: string | null;
+    videoFile: File | null;
+    isMuted: boolean;
+    volume: number;
+    playbackSpeed: number;
+    filters: FilterSettings;
+    crop: CropSettings;
+}
+
+const initialState: FullEditorState = {
+    config: {
+        width: 1920,
+        height: 1080,
+        fps: 30,
+        duration: 0,
+    },
+    layers: {},
+    layerOrder: [],
+    selectedLayerIds: [],
+    currentTime: 0,
+    isPlaying: false,
+    zoomLevel: 1,
+
+    // UI/Legacy State
     videoSrc: null,
     videoFile: null,
-    isPlaying: false,
     isMuted: false,
-    currentTime: 0,
-    duration: 0,
-    videoDimensions: { width: 0, height: 0 },
-    playbackSpeed: 1,
     volume: 1,
-    trimStart: 0,
-    trimEnd: 0,
-    selectedClip: null,
-    textLayers: [],
+    playbackSpeed: 1,
     filters: {
         brightness: 100,
         contrast: 100,
@@ -120,7 +129,7 @@ const initialState: VideoEditorState = {
     }
 };
 
-const editorReducer = (state: VideoEditorState, action: EditorAction): VideoEditorState => {
+const editorReducer = (state: FullEditorState, action: EditorAction): FullEditorState => {
     switch (action.type) {
         case 'SET_FILE':
             return {
@@ -128,8 +137,6 @@ const editorReducer = (state: VideoEditorState, action: EditorAction): VideoEdit
                 videoSrc: action.payload.src,
                 videoFile: action.payload.file,
             };
-        case 'TOGGLE_PLAY':
-            return { ...state, isPlaying: !state.isPlaying };
         case 'SET_PLAYING':
             return { ...state, isPlaying: action.payload };
         case 'TOGGLE_MUTE':
@@ -137,77 +144,77 @@ const editorReducer = (state: VideoEditorState, action: EditorAction): VideoEdit
         case 'SET_TIME':
             return { ...state, currentTime: action.payload };
         case 'SET_DURATION':
-            return { ...state, duration: action.payload, trimEnd: action.payload };
+            return {
+                ...state,
+                config: { ...state.config, duration: action.payload }
+            };
         case 'SET_DIMENSIONS':
-            return { ...state, videoDimensions: action.payload };
+            return {
+                ...state,
+                config: { ...state.config, width: action.payload.width, height: action.payload.height }
+            };
         case 'SET_SPEED':
             return { ...state, playbackSpeed: action.payload };
         case 'SET_VOLUME':
             return { ...state, volume: action.payload };
-        case 'ADD_TEXT':
-            return { ...state, textLayers: [...state.textLayers, action.payload] };
-        case 'UPDATE_TEXT':
+
+        // --- Layer Actions ---
+        case 'ADD_LAYER': {
+            const newLayer = action.payload;
+            // Determine Z-Index: Max + 1
+            const maxZ = state.layerOrder.reduce((max, id) => Math.max(max, state.layers[id]?.zIndex || 0), 0);
+            newLayer.zIndex = maxZ + 1;
+
             return {
                 ...state,
-                textLayers: state.textLayers.map(layer =>
-                    layer.id === action.payload.id ? { ...layer, ...action.payload.updates } : layer
-                ),
+                layers: { ...state.layers, [newLayer.id]: newLayer },
+                layerOrder: [...state.layerOrder, newLayer.id]
             };
-        case 'DELETE_TEXT':
+        }
+        case 'UPDATE_LAYER': {
+            const { id, updates } = action.payload;
+            const existing = state.layers[id];
+            if (!existing) return state;
+
+            // Handle Z-Index reordering if changed (future implementation)
+
             return {
                 ...state,
-                textLayers: state.textLayers.filter(layer => layer.id !== action.payload),
+                layers: {
+                    ...state.layers,
+                    [id]: { ...existing, ...updates } as Layer
+                }
             };
+        }
+        case 'DELETE_LAYER': {
+            const idToDelete = action.payload;
+            const { [idToDelete]: deleted, ...remainingLayers } = state.layers;
+            return {
+                ...state,
+                layers: remainingLayers,
+                layerOrder: state.layerOrder.filter(id => id !== idToDelete),
+                selectedLayerIds: state.selectedLayerIds.filter(id => id !== idToDelete)
+            };
+        }
+        case 'SELECT_LAYER':
+            return {
+                ...state,
+                selectedLayerIds: action.payload ? [action.payload] : []
+            };
+
+        // --- Filter & Crop ---
         case 'SET_FILTER':
             return {
                 ...state,
                 filters: { ...state.filters, [action.payload.key]: action.payload.value },
             };
         case 'RESET_FILTERS':
-            return {
-                ...state,
-                filters: initialState.filters,
-            };
-        case 'SELECT_CLIP':
-            return { ...state, selectedClip: action.payload };
+            return { ...state, filters: initialState.filters };
         case 'UPDATE_CROP':
-            return {
-                ...state,
-                crop: { ...state.crop, ...action.payload }
-            };
+            return { ...state, crop: { ...state.crop, ...action.payload } };
         case 'RESET_CROP':
-            return {
-                ...state,
-                crop: initialState.crop
-            };
-        case 'MOVE_CLIP':
-            // Logic to move text layers
-            return {
-                ...state,
-                textLayers: state.textLayers.map(layer =>
-                    layer.id === action.payload.id || `text-${layer.id}` === action.payload.id
-                        ? { ...layer, startTime: action.payload.newStartTime, endTime: action.payload.newStartTime + (layer.endTime - layer.startTime) }
-                        : layer
-                ),
-                // If we had a tracks array in state, we would update it here too.
-                // For now, page.tsx derives tracks from textLayers, so updating textLayers is enough for text.
-                // For main video, we might need separate state if we want to move it (usually locked at 0).
-            };
-        case 'RESIZE_CLIP':
-            if (action.payload.id === 'video-main' || action.payload.id === 'main-video') {
-                return {
-                    ...state,
-                    trimEnd: action.payload.newDuration
-                };
-            }
-            return {
-                ...state,
-                textLayers: state.textLayers.map(layer =>
-                    layer.id === action.payload.id || `text-${layer.id}` === action.payload.id
-                        ? { ...layer, endTime: layer.startTime + action.payload.newDuration }
-                        : layer
-                ),
-            };
+            return { ...state, crop: initialState.crop };
+
         default:
             return state;
     }
@@ -218,17 +225,10 @@ export const useVideoEditor = () => {
     const videoRef = useRef<HTMLVideoElement>(null);
     const videoRefCallback = useRef<HTMLVideoElement | null>(null);
 
-    // Use a callback ref to handle the video element mounting
+    // Video Element helpers
     const handleVideoRef = useCallback((node: HTMLVideoElement | null) => {
         videoRefCallback.current = node;
-        // Also update the mutable ref for legacy compatibility if needed, 
-        // though we should prefer videoRefCallback.current
         (videoRef as any).current = node;
-    }, []);
-
-    const handleFileChange = useCallback((file: File) => {
-        const url = URL.createObjectURL(file);
-        dispatch({ type: 'SET_FILE', payload: { file, src: url } });
     }, []);
 
     const togglePlay = useCallback(() => {
@@ -236,16 +236,15 @@ export const useVideoEditor = () => {
         if (!video) return;
 
         if (video.paused) {
-            video.play().then(() => {
-                dispatch({ type: 'SET_PLAYING', payload: true });
-            }).catch(e => console.error("Play failed", e));
+            video.play().catch(e => console.error("Play failed", e));
+            dispatch({ type: 'SET_PLAYING', payload: true });
         } else {
             video.pause();
             dispatch({ type: 'SET_PLAYING', payload: false });
         }
     }, []);
 
-    // Effect to enforce play state if it gets out of sync (e.g. external pause)
+    // Sync play state
     useEffect(() => {
         const video = videoRefCallback.current;
         if (!video) return;
@@ -255,31 +254,16 @@ export const useVideoEditor = () => {
 
         video.addEventListener('play', handlePlay);
         video.addEventListener('pause', handlePause);
-
         return () => {
             video.removeEventListener('play', handlePlay);
             video.removeEventListener('pause', handlePause);
         }
-    }, [state.videoSrc]); // Re-bind on new video source
+    }, [state.videoSrc]);
 
-    const toggleMute = useCallback(() => {
-        const video = videoRefCallback.current;
-        if (!video) return;
-        video.muted = !video.muted;
-        dispatch({ type: 'TOGGLE_MUTE' });
-    }, []);
-
-    const handleTimeUpdate = useCallback(() => {
-        const video = videoRefCallback.current;
-        if (!video) return;
-        dispatch({ type: 'SET_TIME', payload: video.currentTime });
-    }, []);
-
-    const handleLoadedMetadata = useCallback(() => {
-        const video = videoRefCallback.current;
-        if (!video) return;
-        dispatch({ type: 'SET_DURATION', payload: video.duration });
-        dispatch({ type: 'SET_DIMENSIONS', payload: { width: video.videoWidth, height: video.videoHeight } });
+    // ACTIONS
+    const handleFileChange = useCallback((file: File) => {
+        const url = URL.createObjectURL(file);
+        dispatch({ type: 'SET_FILE', payload: { file, src: url } });
     }, []);
 
     const handleSeek = useCallback((time: number) => {
@@ -289,137 +273,142 @@ export const useVideoEditor = () => {
         dispatch({ type: 'SET_TIME', payload: time });
     }, []);
 
-    const setPlaybackSpeed = useCallback((speed: number) => {
-        const video = videoRefCallback.current;
-        if (!video) return;
-        video.playbackRate = speed;
-        dispatch({ type: 'SET_SPEED', payload: speed });
-    }, []);
+    // Text Layers (Wrapper for ADD_LAYER)
+    const addTextLayer = useCallback((textLayer: Omit<TextLayer, 'id' | 'type' | 'zIndex' | 'isVisible' | 'isLocked'>) => {
+        const id = `text-${Date.now()}`;
+        const newLayer: TextLayer = {
+            id,
+            type: 'text',
+            name: textLayer.name || 'Text Layer',
+            isVisible: true,
+            isLocked: false,
+            zIndex: 0, // Reducer handles this
+            startTime: textLayer.startTime,
+            duration: textLayer.duration,
+            content: textLayer.content,
+            style: textLayer.style,
+            x: textLayer.x,
+            y: textLayer.y,
+            scaleX: textLayer.scaleX ?? 1,
+            scaleY: textLayer.scaleY ?? 1,
+            rotation: textLayer.rotation ?? 0,
+            opacity: textLayer.opacity ?? 1,
+        };
 
-    const setVolume = useCallback((volume: number) => {
-        const video = videoRefCallback.current;
-        if (!video) return;
-        video.volume = volume;
-        dispatch({ type: 'SET_VOLUME', payload: volume });
-    }, []);
-
-    // Text layer functions
-    const addTextLayer = useCallback((textLayer: Omit<TextLayer, 'id'>) => {
-        const id = `text-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-        dispatch({ type: 'ADD_TEXT', payload: { ...textLayer, id } });
+        dispatch({ type: 'ADD_LAYER', payload: newLayer });
         return id;
     }, []);
 
-    const updateTextLayer = useCallback((id: string, updates: Partial<TextLayer>) => {
-        dispatch({ type: 'UPDATE_TEXT', payload: { id, updates } });
+    const updateTextLayer = useCallback((id: string, updates: Partial<Layer>) => {
+        dispatch({ type: 'UPDATE_LAYER', payload: { id, updates } });
     }, []);
 
     const deleteTextLayer = useCallback((id: string) => {
-        dispatch({ type: 'DELETE_TEXT', payload: id });
+        dispatch({ type: 'DELETE_LAYER', payload: id });
     }, []);
 
-    const setFilter = useCallback((key: keyof FilterSettings, value: number) => {
-        dispatch({ type: 'SET_FILTER', payload: { key, value } });
-    }, []);
-
-    const resetFilters = useCallback(() => {
-        dispatch({ type: 'RESET_FILTERS' });
-    }, []);
-
+    // Clip Selection Wrappers
     const handleClipSelect = useCallback((clip: TimelineClip) => {
-        dispatch({ type: 'SELECT_CLIP', payload: clip });
+        // Extract layer ID from clip ID (assuming 1:1 for now)
+        // Clip ID might be "text-123" or just "123".
+        // In this new sys, clip.id should be the layer.id
+        const layerId = clip.id;
+        dispatch({ type: 'SELECT_LAYER', payload: layerId });
     }, []);
 
-    const handleClipDelete = useCallback((clipId: string) => {
-        // In a real app, this would delete from tracks. 
-        // Here we just deselect if it matches
-        if (state.selectedClip?.id === clipId) {
-            dispatch({ type: 'SELECT_CLIP', payload: null });
-        }
-    }, [state.selectedClip]);
+    const handleDeselect = useCallback(() => {
+        dispatch({ type: 'SELECT_LAYER', payload: null });
+    }, []);
 
     const handleClipMove = useCallback((clipId: string, newStartTime: number) => {
-        dispatch({ type: 'MOVE_CLIP', payload: { id: clipId, newStartTime } });
-    }, []);
+        // Find layer
+        const layer = state.layers[clipId];
+        if (layer) {
+            const duration = layer.duration;
+            dispatch({
+                type: 'UPDATE_LAYER',
+                payload: {
+                    id: clipId,
+                    updates: { startTime: newStartTime }
+                }
+            });
+        }
+    }, [state.layers]);
 
     const handleClipResize = useCallback((clipId: string, newDuration: number) => {
-        dispatch({ type: 'RESIZE_CLIP', payload: { id: clipId, newDuration } });
+        const layer = state.layers[clipId];
+        if (layer) {
+            dispatch({
+                type: 'UPDATE_LAYER',
+                payload: {
+                    id: clipId,
+                    updates: { duration: newDuration }
+                }
+            });
+        }
+    }, [state.layers]);
+
+    // Computed Properties for UI Compatibility
+    const textLayers = Object.values(state.layers).filter(l => l.type === 'text') as TextLayer[];
+    const selectedLayerId = state.selectedLayerIds[0] || null;
+
+    // Time update loop
+    const handleTimeUpdate = useCallback(() => {
+        const video = videoRefCallback.current;
+        if (!video) return;
+        dispatch({ type: 'SET_TIME', payload: video.currentTime });
     }, []);
 
-    // Keyboard shortcuts
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-
-            switch (e.code) {
-                case 'Space':
-                    e.preventDefault();
-                    togglePlay();
-                    break;
-                case 'ArrowLeft':
-                    e.preventDefault();
-                    handleSeek(Math.max(0, state.currentTime - 5));
-                    break;
-                case 'ArrowRight':
-                    e.preventDefault();
-                    handleSeek(Math.min(state.duration, state.currentTime + 5));
-                    break;
-                case 'KeyM':
-                    e.preventDefault();
-                    toggleMute();
-                    break;
-            }
-        };
-
-        window.addEventListener('keydown', handleKeyDown);
-        return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [state.currentTime, state.duration, togglePlay, toggleMute, handleSeek]);
-
-    // Cleanup URL
-    useEffect(() => {
-        return () => {
-            if (state.videoSrc) {
-                URL.revokeObjectURL(state.videoSrc);
-            }
-        };
-    }, [state.videoSrc]);
+    // Metadata
+    const handleLoadedMetadata = useCallback(() => {
+        const video = videoRefCallback.current;
+        if (!video) return;
+        dispatch({ type: 'SET_DURATION', payload: video.duration });
+        dispatch({ type: 'SET_DIMENSIONS', payload: { width: video.videoWidth, height: video.videoHeight } });
+    }, []);
 
     return {
+        // State
         ...state,
         videoUrl: state.videoSrc,
-        videoRef: videoRef, // Keep ensuring ref is passed, actually we want the callback ref for internal use but pass stable ref obj to external
+        duration: state.config.duration,
+        videoDimensions: { width: state.config.width, height: state.config.height },
+
+        // Legacy compat
+        textLayers,
+        selectedClip: selectedLayerId ? { id: selectedLayerId, type: 'text' } as TimelineClip : null, // Mock clip object
+        selectedLayerId,
+
+        // Refs
+        videoRef,
         handleVideoRef,
+
+        // Actions
         handleFileChange,
         togglePlay,
-        toggleMute,
+        toggleMute: () => dispatch({ type: 'TOGGLE_MUTE' }),
         handleTimeUpdate,
         handleLoadedMetadata,
         handleSeek,
-        setPlaybackSpeed,
-        setVolume,
-        setTrimStart: (time: number) => { }, // Placeholder
-        setTrimEnd: (time: number) => { }, // Placeholder
+        setPlaybackSpeed: (s: number) => dispatch({ type: 'SET_SPEED', payload: s }),
+        setVolume: (v: number) => dispatch({ type: 'SET_VOLUME', payload: v }),
+
+        // Layer Actions
         addTextLayer,
         updateTextLayer,
         deleteTextLayer,
-        setFilter,
-        resetFilters,
+
+        // Timeline Actions
         handleClipSelect,
-        handleClipDelete,
+        handleClipDelete: deleteTextLayer,
         handleClipMove,
         handleClipResize,
-        crop: state.crop,
-        updateCrop: (crop: Partial<CropSettings>) => dispatch({ type: 'UPDATE_CROP', payload: crop }),
+        handleDeselect,
+
+        // Filter/Crop
+        setFilter: (key: any, value: any) => dispatch({ type: 'SET_FILTER', payload: { key, value } }),
+        resetFilters: () => dispatch({ type: 'RESET_FILTERS' }),
+        updateCrop: (c: any) => dispatch({ type: 'UPDATE_CROP', payload: c }),
         resetCrop: () => dispatch({ type: 'RESET_CROP' }),
     };
 };
-
-export interface CropSettings {
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-    rotation: number;
-    scaleX: number;
-    scaleY: number;
-}

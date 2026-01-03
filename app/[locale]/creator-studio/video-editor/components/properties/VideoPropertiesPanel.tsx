@@ -30,7 +30,7 @@ interface VideoPropertiesPanelProps {
     onFilterChange: (filter: keyof FilterSettings, value: number) => void;
     onResetFilters: () => void;
     textLayers: TextLayer[];
-    onAddTextLayer: (layer: Omit<TextLayer, 'id'>) => string;
+    onAddTextLayer: (layer: Omit<TextLayer, 'id' | 'type' | 'zIndex' | 'isVisible' | 'isLocked'>) => string;
     onUpdateTextLayer: (id: string, updates: Partial<TextLayer>) => void;
     onDeleteTextLayer: (id: string) => void;
     videoDimensions: { width: number; height: number };
@@ -108,17 +108,23 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
 
     const handleAddText = () => {
         const id = onAddTextLayer({
-            text: newText,
+            content: newText,
+            name: newText || 'Text Layer',
             x: videoDimensions.width / 2,
             y: videoDimensions.height / 2,
-            fontSize: 48,
-            color: '#ffffff',
-            fontFamily: 'Arial',
-            fontWeight: 'bold',
+            style: {
+                fontSize: 48,
+                fill: '#ffffff',
+                fontFamily: 'Arial',
+                fontWeight: 'bold',
+                textAlign: 'center',
+            },
             opacity: 1,
             rotation: 0,
             startTime: 0,
-            endTime: 5,
+            duration: 5,
+            scaleX: 1,
+            scaleY: 1
         });
         setSelectedTextId(id);
         setNewText('Text');
@@ -358,7 +364,7 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-2 flex-1 min-w-0">
                                         <TypeIcon size={14} className="text-muted-foreground flex-shrink-0" />
-                                        <span className="text-sm text-foreground truncate">{layer.text}</span>
+                                        <span className="text-sm text-foreground truncate">{layer.content}</span>
                                     </div>
                                     <div className="flex items-center gap-1">
                                         <button
@@ -409,8 +415,8 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
 
                             <input
                                 type="text"
-                                value={selectedLayer.text}
-                                onChange={(e) => onUpdateTextLayer(selectedLayer.id, { text: e.target.value })}
+                                value={selectedLayer.content}
+                                onChange={(e) => onUpdateTextLayer(selectedLayer.id, { content: e.target.value })}
                                 className="w-full px-3 py-2 rounded-lg bg-background border border-border text-sm text-foreground"
                             />
 
@@ -419,8 +425,10 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
                                     <label className="text-[10px] text-muted-foreground uppercase tracking-wider">Size</label>
                                     <input
                                         type="number"
-                                        value={selectedLayer.fontSize}
-                                        onChange={(e) => onUpdateTextLayer(selectedLayer.id, { fontSize: parseInt(e.target.value) })}
+                                        value={selectedLayer.style.fontSize}
+                                        onChange={(e) => onUpdateTextLayer(selectedLayer.id, {
+                                            style: { ...selectedLayer.style, fontSize: parseInt(e.target.value) }
+                                        })}
                                         className="w-full px-2 py-1.5 rounded bg-background border border-border text-sm text-foreground"
                                     />
                                 </div>
@@ -440,14 +448,18 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
                                 <div className="flex gap-2">
                                     <input
                                         type="color"
-                                        value={selectedLayer.color}
-                                        onChange={(e) => onUpdateTextLayer(selectedLayer.id, { color: e.target.value })}
+                                        value={selectedLayer.style.fill}
+                                        onChange={(e) => onUpdateTextLayer(selectedLayer.id, {
+                                            style: { ...selectedLayer.style, fill: e.target.value }
+                                        })}
                                         className="w-10 h-8 rounded cursor-pointer"
                                     />
                                     <input
                                         type="text"
-                                        value={selectedLayer.color}
-                                        onChange={(e) => onUpdateTextLayer(selectedLayer.id, { color: e.target.value })}
+                                        value={selectedLayer.style.fill}
+                                        onChange={(e) => onUpdateTextLayer(selectedLayer.id, {
+                                            style: { ...selectedLayer.style, fill: e.target.value }
+                                        })}
                                         className="flex-1 px-2 py-1.5 rounded bg-background border border-border text-sm text-foreground"
                                     />
                                 </div>

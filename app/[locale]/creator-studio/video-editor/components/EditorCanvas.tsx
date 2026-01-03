@@ -2,15 +2,16 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { Stage, Layer, Text, Transformer } from 'react-konva';
 import Konva from 'konva';
-import { TextLayer } from '../hooks/useVideoEditor';
+import { Layer as EditorLayer, TextLayer } from '../hooks/editorTypes';
 
 interface EditorCanvasProps {
     width: number;
     height: number;
-    textLayers: TextLayer[];
-    onUpdateTextLayer: (id: string, updates: Partial<TextLayer>) => void;
-    selectedTextId: string | null;
-    onSelectText: (id: string | null) => void;
+    layers: Record<string, EditorLayer>;
+    layerOrder: string[];
+    onUpdateLayer: (id: string, updates: Partial<EditorLayer>) => void;
+    selectedLayerId: string | null;
+    onSelectLayer: (id: string | null) => void;
     filters?: {
         brightness: number;
         contrast: number;
@@ -22,18 +23,21 @@ interface EditorCanvasProps {
     };
     scale?: number;
     onEmptyClick?: () => void;
+    currentTime: number;
 }
 
 const EditorCanvasComponent: React.FC<EditorCanvasProps> = ({
     width,
     height,
-    textLayers,
-    onUpdateTextLayer,
-    selectedTextId,
-    onSelectText,
+    layers,
+    layerOrder,
+    onUpdateLayer,
+    selectedLayerId,
+    onSelectLayer,
     filters,
     scale = 1,
     onEmptyClick,
+    currentTime,
 }) => {
     const stageRef = useRef<any>(null);
     const transformerRef = useRef<any>(null);
@@ -42,10 +46,9 @@ const EditorCanvasComponent: React.FC<EditorCanvasProps> = ({
 
     // Update transformer when selection changes
     useEffect(() => {
-        // ... (keep useEffect)
         if (transformerRef.current && stageRef.current) {
             const stage = stageRef.current;
-            const selectedNode = stage.findOne(`#${selectedTextId}`);
+            const selectedNode = selectedLayerId ? stage.findOne(`#${selectedLayerId}`) : null;
 
             if (selectedNode) {
                 transformerRef.current.nodes([selectedNode]);
@@ -54,18 +57,16 @@ const EditorCanvasComponent: React.FC<EditorCanvasProps> = ({
                 transformerRef.current.nodes([]);
             }
         }
-    }, [selectedTextId]);
-
-    // ... (keep drag handlers)
+    }, [selectedLayerId]);
 
     // Handle drag end
     const handleDragEnd = useCallback((e: Konva.KonvaEventObject<DragEvent>, id: string) => {
         const node = e.target;
-        onUpdateTextLayer(id, {
+        onUpdateLayer(id, {
             x: node.x(),
             y: node.y(),
-        });
-    }, [onUpdateTextLayer]);
+        } as any);
+    }, [onUpdateLayer]);
 
     // Handle transform end
     const handleTransformEnd = useCallback((e: Konva.KonvaEventObject<Event>, id: string) => {
@@ -78,11 +79,25 @@ const EditorCanvasComponent: React.FC<EditorCanvasProps> = ({
         node.scaleX(1);
         node.scaleY(1);
 
-        onUpdateTextLayer(id, {
-            fontSize: Math.max(12, node.fontSize() * scaleX),
-            rotation: node.rotation(),
-        });
-    }, [onUpdateTextLayer]);
+        const currentLayer = layers[id];
+        if (currentLayer?.type === 'text') {
+            onUpdateLayer(id, {
+                style: {
+                    ...currentLayer.style,
+                    fontSize: Math.max(12, node.fontSize() * scaleX),
+                },
+                rotation: node.rotation(),
+            } as any);
+        } else {
+            // General Update
+            onUpdateLayer(id, {
+                scaleX: scaleX,
+                scaleY: scaleY,
+                rotation: node.rotation()
+            } as any);
+        }
+
+    }, [onUpdateLayer, layers]);
 
     if (width === 0 || height === 0) return null;
 
@@ -114,40 +129,45 @@ const EditorCanvasComponent: React.FC<EditorCanvasProps> = ({
                 onClick={(e) => {
                     // Deselect when clicking on empty stage
                     if (e.target === e.target.getStage()) {
-                        onSelectText(null);
+                        onSelectLayer(null);
                         onEmptyClick?.();
                     }
                 }}
                 onTap={(e) => {
                     // Deselect when tapping on empty stage
                     if (e.target === e.target.getStage()) {
-                        onSelectText(null);
+                        onSelectLayer(null);
                         onEmptyClick?.();
                     }
                 }}
             >
                 <Layer>
-                    {textLayers
-                        .filter(layer => layer.opacity > 0)
-                        .map((layer) => {
-                            const isSelected = selectedTextId === layer.id;
+                    {layerOrder.map((layerId) => {
+                        const layer = layers[layerId];
+                        if (!layer || !layer.isVisible) return null;
 
+                        // Check if visible at current time
+                        if (currentTime < layer.startTime || currentTime >= layer.startTime + layer.duration) {
+                            return null;
+                        }
+
+                        if (layer.type === 'text') {
+                            const textLayer = layer as TextLayer;
                             return (
                                 <Text
                                     key={layer.id}
                                     id={layer.id}
-                                    x={layer.x}
-                                    y={layer.y}
-                                    text={layer.text}
-                                    fontSize={layer.fontSize}
-                                    fontFamily={layer.fontFamily}
-                                    fontStyle={layer.fontWeight}
-                                    fill={layer.color}
-                                    opacity={layer.opacity}
-                                    rotation={layer.rotation}
-                                    draggable
+                                    x={textLayer.x}
+                                    y={textLayer.y}
+                                    text={textLayer.content}
+                                    fontSize={textLayer.style.fontSize}
+                                    fontFamily={textLayer.style.fontFamily}
+                                    fontStyle={`${textLayer.style.fontWeight}`}
+                                    fill={textLayer.style.fill}
+                                    opacity={textLayer.opacity}
+                                    rotation={textLayer.rotation}
+                                    draggable={!layer.isLocked}
                                     dragBoundFunc={(pos) => {
-                                        // Keep text within bounds
                                         return {
                                             x: Math.max(0, Math.min(width, pos.x)),
                                             y: Math.max(0, Math.min(height, pos.y)),
@@ -157,23 +177,24 @@ const EditorCanvasComponent: React.FC<EditorCanvasProps> = ({
                                     onTransformEnd={(e) => handleTransformEnd(e, layer.id)}
                                     onClick={(e) => {
                                         e.cancelBubble = true;
-                                        onSelectText(layer.id);
+                                        onSelectLayer(layer.id);
                                     }}
                                     onTap={(e) => {
                                         e.cancelBubble = true;
-                                        onSelectText(layer.id);
+                                        onSelectLayer(layer.id);
                                     }}
-                                    onDragStart={() => onSelectText(layer.id)}
-                                    shadowColor="rgba(0, 0, 0, 0.5)"
-                                    shadowBlur={4}
-                                    shadowOffsetX={2}
-                                    shadowOffsetY={2}
+                                    onDragStart={() => onSelectLayer(layer.id)}
+                                    shadowColor={textLayer.style.shadowColor || "rgba(0, 0, 0, 0.5)"}
+                                    shadowBlur={textLayer.style.shadowBlur || 0}
                                     padding={10}
                                 />
                             );
-                        })}
+                        }
+                        return null;
+                    })}
 
                     {/* Transformer for selected text */}
+
                     <Transformer
                         ref={transformerRef}
                         boundBoxFunc={(oldBox, newBox) => {

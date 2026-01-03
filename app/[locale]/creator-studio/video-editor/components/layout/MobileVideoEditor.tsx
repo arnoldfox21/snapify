@@ -123,12 +123,17 @@ export function MobileVideoEditor({ videoState, timelineTracks, onExport }: Mobi
                         <EditorCanvas
                             width={videoDimensions.width}
                             height={videoDimensions.height}
-                            textLayers={textLayers}
-                            onUpdateTextLayer={updateTextLayer}
-                            selectedTextId={selectedTextId}
-                            onSelectText={setSelectedTextId}
+                            layers={videoState.layers}
+                            layerOrder={videoState.layerOrder}
+                            onUpdateLayer={updateTextLayer} // The hook's updateTextLayer is actually generic enough or we'll alias it
+                            selectedLayerId={selectedTextId}
+                            onSelectLayer={(id) => {
+                                setSelectedTextId(id);
+                                if (id && isPlaying) togglePlay();
+                            }}
                             filters={filters}
                             onEmptyClick={togglePlay}
+                            currentTime={currentTime}
                         />
                     </div>
                 </div>
@@ -156,6 +161,7 @@ export function MobileVideoEditor({ videoState, timelineTracks, onExport }: Mobi
                             if (clip.type === 'text') {
                                 setSelectedTextId(clip.id);
                                 // openTool('text');
+                                if (isPlaying) togglePlay();
                             }
                         }}
                         onClipMove={handleClipMove}
