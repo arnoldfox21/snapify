@@ -179,13 +179,13 @@ export function MobileVideoEditor({ videoState, timelineTracks, onExport }: Mobi
                 </div>
 
                 {/* Toolbar */}
-                <div className="flex items-center gap-2 p-3 overflow-x-auto no-scrollbar bg-background/60">
+                {/* Toolbar */}
+                <div className="flex items-center justify-evenly p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] overflow-x-auto no-scrollbar bg-background/80 backdrop-blur-md">
                     <ToolButton icon={Palette} label="Filters" isActive={selectedTool === 'filters'} onClick={() => openTool('filters')} />
                     <ToolButton icon={TypeIcon} label="Text" isActive={selectedTool === 'text'} onClick={() => openTool('text')} />
                     <ToolButton icon={Crop} label="Crop" isActive={selectedTool === 'crop'} onClick={() => openTool('crop')} />
                     <ToolButton icon={Music} label="Audio" isActive={selectedTool === 'audio'} onClick={() => openTool('audio')} />
                     <ToolButton icon={Zap} label="Speed" isActive={selectedTool === 'speed'} onClick={() => openTool('speed')} />
-                    <div className="w-4" /> {/* Spacer */}
                 </div>
 
             </div>
