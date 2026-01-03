@@ -21,6 +21,7 @@ interface EditorCanvasProps {
         grayscale: number;
     };
     scale?: number;
+    onEmptyClick?: () => void;
 }
 
 const EditorCanvasComponent: React.FC<EditorCanvasProps> = ({
@@ -32,12 +33,16 @@ const EditorCanvasComponent: React.FC<EditorCanvasProps> = ({
     onSelectText,
     filters,
     scale = 1,
+    onEmptyClick,
 }) => {
     const stageRef = useRef<any>(null);
     const transformerRef = useRef<any>(null);
 
+    // ... (keep refs)
+
     // Update transformer when selection changes
     useEffect(() => {
+        // ... (keep useEffect)
         if (transformerRef.current && stageRef.current) {
             const stage = stageRef.current;
             const selectedNode = stage.findOne(`#${selectedTextId}`);
@@ -50,6 +55,8 @@ const EditorCanvasComponent: React.FC<EditorCanvasProps> = ({
             }
         }
     }, [selectedTextId]);
+
+    // ... (keep drag handlers)
 
     // Handle drag end
     const handleDragEnd = useCallback((e: Konva.KonvaEventObject<DragEvent>, id: string) => {
@@ -64,6 +71,7 @@ const EditorCanvasComponent: React.FC<EditorCanvasProps> = ({
     const handleTransformEnd = useCallback((e: Konva.KonvaEventObject<Event>, id: string) => {
         const node = e.target as any;
         const scaleX = node.scaleX();
+        // ... (keep rest)
         const scaleY = node.scaleY();
 
         // Reset scale and update font size
@@ -107,12 +115,14 @@ const EditorCanvasComponent: React.FC<EditorCanvasProps> = ({
                     // Deselect when clicking on empty stage
                     if (e.target === e.target.getStage()) {
                         onSelectText(null);
+                        onEmptyClick?.();
                     }
                 }}
                 onTap={(e) => {
                     // Deselect when tapping on empty stage
                     if (e.target === e.target.getStage()) {
                         onSelectText(null);
+                        onEmptyClick?.();
                     }
                 }}
             >

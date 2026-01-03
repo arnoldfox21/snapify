@@ -16,7 +16,8 @@ import {
     Layers,
     Music,
     Type,
-    Image
+    Image,
+    Check
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { TimelineTrack, TimelineClip } from '../../hooks/useVideoEditor';
@@ -33,6 +34,9 @@ interface VideoTimelineProps {
     onAddTrack?: (type: TimelineTrack['type']) => void;
     isPlaying?: boolean;
     onPlayPause?: () => void;
+    selectedClipId?: string | null;
+    onClipEdit?: (clipId: string) => void;
+    onDeselect?: () => void;
 }
 
 const formatTime = (seconds: number): string => {
@@ -225,6 +229,9 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = React.memo(({
     onAddTrack,
     isPlaying,
     onPlayPause,
+    selectedClipId,
+    onClipEdit,
+    onDeselect,
 }) => {
     const [selectedClip, setSelectedClip] = useState<TimelineClip | null>(null);
     const [isDraggingPlayhead, setIsDraggingPlayhead] = useState(false);
@@ -284,79 +291,104 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = React.memo(({
             "flex flex-col bg-card/95 backdrop-blur-xl border-t border-border",
             isMobile ? "h-full" : "h-full"
         )}>
-            {/* Timeline Controls */}
+            {/* Timeline Controls OR Contextual Actions */}
             <div className={cn(
                 "flex items-center justify-between px-4 py-2 border-b border-border bg-card",
-                // Show controls on mobile too, but maybe simpler? For now just show them.
-                ""
+                selectedClipId ? "bg-muted/10" : ""
             )}>
-                <div className="flex items-center gap-2">
-                    {/* Play/Pause */}
-                    <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        onClick={onPlayPause}
-                        className="p-2 rounded-lg bg-primary hover:bg-primary/90 transition-colors"
-                    >
-                        {isPlaying ? <Pause size={18} className="text-primary-foreground" /> : <Play size={18} className="text-primary-foreground ml-0.5" />}
-                    </motion.button>
-
-                    {/* Skip buttons */}
-                    <div className="flex items-center gap-1">
-                        <motion.button
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            onClick={() => onSeek(Math.max(0, currentTime - 5))}
-                            className="p-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
+                {selectedClipId ? (
+                    /* Contextual Actions Header */
+                    <div className="flex items-center justify-between w-full h-10">
+                        <div className="flex items-center gap-4">
+                            <button
+                                onClick={() => onClipEdit?.(selectedClipId)}
+                                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+                            >
+                                <Type size={16} />
+                                <span className="text-xs font-semibold">Edit</span>
+                            </button>
+                            <button
+                                onClick={() => onClipDelete?.(selectedClipId)}
+                                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-red-500/10 text-red-500 hover:bg-red-500/20 transition-colors"
+                            >
+                                <Trash2 size={16} />
+                                <span className="text-xs font-semibold">Delete</span>
+                            </button>
+                        </div>
+                        <button
+                            onClick={onDeselect}
+                            className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-green-500/10 text-green-500 hover:bg-green-500/20 transition-colors"
                         >
-                            <SkipBack size={16} className="text-muted-foreground" />
-                        </motion.button>
-                        <motion.button
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            onClick={() => onSeek(Math.min(duration, currentTime + 5))}
-                            className="p-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
-                        >
-                            <SkipForward size={16} className="text-muted-foreground" />
-                        </motion.button>
+                            <Check size={16} strokeWidth={3} />
+                            <span className="text-xs font-bold">Done</span>
+                        </button>
                     </div>
+                ) : (
+                    /* Standard Controls */
+                    <>
+                        <div className="flex items-center gap-2">
+                            {/* Play/Pause */}
+                            <motion.button
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.95 }}
+                                onClick={onPlayPause}
+                                className="p-2 rounded-lg bg-primary hover:bg-primary/90 transition-colors"
+                            >
+                                {isPlaying ? <Pause size={18} className="text-primary-foreground" /> : <Play size={18} className="text-primary-foreground ml-0.5" />}
+                            </motion.button>
 
-                    {/* Time Display */}
-                    <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-muted/50 border border-border">
-                        <span className="text-sm font-mono text-foreground">
-                            {formatTime(currentTime)}
-                        </span>
-                        <span className="text-sm text-muted-foreground">/</span>
-                        <span className="text-sm font-mono text-muted-foreground">
-                            {formatTime(duration)}
-                        </span>
-                    </div>
+                            {/* Skip buttons */}
+                            <div className="flex items-center gap-1">
+                                <motion.button
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
+                                    onClick={() => onSeek(Math.max(0, currentTime - 5))}
+                                    className="p-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
+                                >
+                                    <SkipBack size={16} className="text-muted-foreground" />
+                                </motion.button>
+                                <motion.button
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
+                                    onClick={() => onSeek(Math.min(duration, currentTime + 5))}
+                                    className="p-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
+                                >
+                                    <SkipForward size={16} className="text-muted-foreground" />
+                                </motion.button>
+                            </div>
 
-                    {/* Zoom controls */}
-                    <div className="flex items-center gap-1 ml-4">
-                        <button className="p-1.5 rounded bg-muted hover:bg-muted/80 text-muted-foreground text-xs">−</button>
-                        <span className="text-xs text-muted-foreground px-2">100%</span>
-                        <button className="p-1.5 rounded bg-muted hover:bg-muted/80 text-muted-foreground text-xs">+</button>
-                    </div>
-                </div>
+                            {/* Time Display */}
+                            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-muted/50 border border-border">
+                                <span className="text-sm font-mono text-foreground">
+                                    {formatTime(currentTime)}
+                                </span>
+                                <span className="text-sm text-muted-foreground">/</span>
+                                <span className="text-sm font-mono text-muted-foreground">
+                                    {formatTime(duration)}
+                                </span>
+                            </div>
 
-                <div className="flex items-center gap-2">
-                    <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="p-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
-                        title="Split clip at playhead"
-                    >
-                        <Scissors size={16} className="text-muted-foreground" />
-                    </motion.button>
-                    <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="p-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
-                    >
-                        <MoreVertical size={16} className="text-muted-foreground" />
-                    </motion.button>
-                </div>
+                            {/* Zoom controls */}
+                            <div className="hidden sm:flex items-center gap-1 ml-4">
+                                <button className="p-1.5 rounded bg-muted hover:bg-muted/80 text-muted-foreground text-xs">−</button>
+                                <span className="text-xs text-muted-foreground px-2">100%</span>
+                                <button className="p-1.5 rounded bg-muted hover:bg-muted/80 text-muted-foreground text-xs">+</button>
+                            </div>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                            {/* Tools (Scissors etc) */}
+                            <motion.button
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.95 }}
+                                className="p-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
+                                title="Split clip at playhead"
+                            >
+                                <Scissors size={16} className="text-muted-foreground" />
+                            </motion.button>
+                        </div>
+                    </>
+                )}
             </div>
 
             {/* Timeline Tracks */}

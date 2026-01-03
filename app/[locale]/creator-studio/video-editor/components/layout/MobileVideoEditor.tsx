@@ -4,16 +4,15 @@ import { EditorCanvas } from "../../components/EditorCanvas";
 import { VideoPreview } from "../../components/VideoPreview";
 import { VideoTimeline } from "../../components/timeline/VideoTimeline";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Download, Play, Layers, Palette, Type as TypeIcon, Sliders, ChevronRight, Crop, Pause, Music, Zap, Trash2 } from "lucide-react";
+import { X, Download, Play, Layers, Palette, Type as TypeIcon, Sliders, ChevronRight, Crop, Pause, Music, Zap, Trash2, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ExportOptionsDialog } from "../dialogs/ExportOptionsDialog";
 
 interface MobileVideoEditorProps {
     videoState: ReturnType<typeof useVideoEditor>;
     timelineTracks: TimelineTrack[];
     onExport: () => void;
 }
-
-import { ExportOptionsDialog } from "../dialogs/ExportOptionsDialog";
 
 // ... (existing helper function remain same)
 
@@ -120,7 +119,7 @@ export function MobileVideoEditor({ videoState, timelineTracks, onExport }: Mobi
                         crop={crop}
                     />
 
-                    <div className="absolute inset-0 pointer-events-auto" onClick={togglePlay}>
+                    <div className="absolute inset-0 pointer-events-auto">
                         <EditorCanvas
                             width={videoDimensions.width}
                             height={videoDimensions.height}
@@ -129,6 +128,7 @@ export function MobileVideoEditor({ videoState, timelineTracks, onExport }: Mobi
                             selectedTextId={selectedTextId}
                             onSelectText={setSelectedTextId}
                             filters={filters}
+                            onEmptyClick={togglePlay}
                         />
                     </div>
                 </div>
@@ -155,12 +155,20 @@ export function MobileVideoEditor({ videoState, timelineTracks, onExport }: Mobi
                         onClipSelect={(clip) => {
                             if (clip.type === 'text') {
                                 setSelectedTextId(clip.id);
-                                openTool('text');
+                                // openTool('text');
                             }
                         }}
-                        onClipDelete={(clipId) => deleteTextLayer(clipId)}
+                        onClipMove={handleClipMove}
+                        onClipResize={handleClipResize}
                         isPlaying={isPlaying}
                         onPlayPause={togglePlay}
+                        selectedClipId={selectedTextId}
+                        onClipEdit={() => openTool('text')}
+                        onClipDelete={(id) => {
+                            deleteTextLayer(id);
+                            if (id === selectedTextId) setSelectedTextId(null);
+                        }}
+                        onDeselect={() => setSelectedTextId(null)}
                     />
                 </div>
 
@@ -171,9 +179,9 @@ export function MobileVideoEditor({ videoState, timelineTracks, onExport }: Mobi
                     <ToolButton icon={Crop} label="Crop" isActive={selectedTool === 'crop'} onClick={() => openTool('crop')} />
                     <ToolButton icon={Music} label="Audio" isActive={selectedTool === 'audio'} onClick={() => openTool('audio')} />
                     <ToolButton icon={Zap} label="Speed" isActive={selectedTool === 'speed'} onClick={() => openTool('speed')} />
-                    <ToolButton icon={Layers} label="Layers" isActive={selectedTool === 'layers'} onClick={() => openTool('layers')} />
                     <div className="w-4" /> {/* Spacer */}
                 </div>
+
             </div>
 
             {/* Bottom Sheet Panel */}
@@ -241,20 +249,12 @@ export function MobileVideoEditor({ videoState, timelineTracks, onExport }: Mobi
                                         setPlaybackSpeed={setPlaybackSpeed}
                                     />
                                 )}
-                                {mobilePanelTab === 'layers' && (
-                                    <MobileLayersPanel
-                                        textLayers={textLayers}
-                                        selectedTextId={selectedTextId}
-                                        setSelectedTextId={setSelectedTextId}
-                                        deleteTextLayer={deleteTextLayer}
-                                    />
-                                )}
                             </div>
                         </motion.div>
                     </>
                 )}
             </AnimatePresence>
-        </div>
+        </div >
     );
 }
 

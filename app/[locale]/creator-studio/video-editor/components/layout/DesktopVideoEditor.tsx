@@ -9,6 +9,7 @@ import { VideoPropertiesPanel } from "../../components/properties/VideoPropertie
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
+import { Type as TypeIcon, Trash2, Check } from "lucide-react";
 
 interface DesktopVideoEditorProps {
     videoState: ReturnType<typeof useVideoEditor>;
@@ -188,6 +189,7 @@ export function DesktopVideoEditor({ videoState, timelineTracks, onExport }: Des
                         </div>
                     </div>
 
+
                     {/* Timeline */}
                     <AnimatePresence>
                         {showTimeline && (
@@ -219,6 +221,9 @@ export function DesktopVideoEditor({ videoState, timelineTracks, onExport }: Des
                                     onPlayPause={togglePlay}
                                     onClipMove={handleClipMove}
                                     onClipResize={handleClipResize}
+                                    selectedClipId={selectedTextId}
+                                    onClipEdit={() => setSelectedTool('text')}
+                                    onDeselect={() => setSelectedTextId(null)}
                                 />
                             </motion.div>
                         )}
