@@ -24,7 +24,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <div className={`flex flex-col min-h-[100dvh] ${isFullscreenApp ? 'h-[100dvh] overflow-hidden' : ''}`}>
-      <Header />
+      <div className={isVideoEditor ? "max-md:hidden" : ""}>
+        <Header />
+      </div>
 
       <main className={`flex-1 relative w-full ${isFullscreenApp ? 'h-full' : 'pb-20 md:pb-0'}`}>
         {children}

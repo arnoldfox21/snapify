@@ -287,7 +287,8 @@ export const VideoTimeline: React.FC<VideoTimelineProps> = React.memo(({
             {/* Timeline Controls */}
             <div className={cn(
                 "flex items-center justify-between px-4 py-2 border-b border-border bg-card",
-                isMobile ? "hidden" : ""
+                // Show controls on mobile too, but maybe simpler? For now just show them.
+                ""
             )}>
                 <div className="flex items-center gap-2">
                     {/* Play/Pause */}
