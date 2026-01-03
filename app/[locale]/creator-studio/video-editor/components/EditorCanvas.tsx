@@ -1,8 +1,19 @@
 'use client';
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Stage, Layer, Text, Transformer } from 'react-konva';
+import { Stage, Layer, Text, Transformer, Image as KonvaImage } from 'react-konva';
 import Konva from 'konva';
-import { Layer as EditorLayer, TextLayer } from '../hooks/editorTypes';
+import { Layer as EditorLayer, TextLayer, StickerLayer } from '../hooks/editorTypes';
+
+const URLImage = ({ src, ...props }: any) => {
+    const [image, setImage] = useState<HTMLImageElement | null>(null);
+    useEffect(() => {
+        const img = new window.Image();
+        img.src = src;
+        img.crossOrigin = 'Anonymous';
+        img.onload = () => setImage(img);
+    }, [src]);
+    return <KonvaImage image={image || undefined} {...props} />;
+};
 
 interface EditorCanvasProps {
     width: number;
@@ -187,6 +198,37 @@ const EditorCanvasComponent: React.FC<EditorCanvasProps> = ({
                                     shadowColor={textLayer.style.shadowColor || "rgba(0, 0, 0, 0.5)"}
                                     shadowBlur={textLayer.style.shadowBlur || 0}
                                     padding={10}
+                                />
+                            );
+                        } else if (layer.type === 'sticker') {
+                            const stickerLayer = layer as StickerLayer;
+                            return (
+                                <URLImage
+                                    key={layer.id}
+                                    id={layer.id}
+                                    src={stickerLayer.url}
+                                    x={stickerLayer.x}
+                                    y={stickerLayer.y}
+                                    opacity={stickerLayer.opacity}
+                                    rotation={stickerLayer.rotation}
+                                    scaleX={stickerLayer.scaleX}
+                                    scaleY={stickerLayer.scaleY}
+                                    draggable={!layer.isLocked}
+                                    dragBoundFunc={(pos: any) => ({
+                                        x: Math.max(0, Math.min(width, pos.x)),
+                                        y: Math.max(0, Math.min(height, pos.y)),
+                                    })}
+                                    onDragEnd={(e: any) => handleDragEnd(e, layer.id)}
+                                    onTransformEnd={(e: any) => handleTransformEnd(e, layer.id)}
+                                    onClick={(e: any) => {
+                                        e.cancelBubble = true;
+                                        onSelectLayer(layer.id);
+                                    }}
+                                    onTap={(e: any) => {
+                                        e.cancelBubble = true;
+                                        onSelectLayer(layer.id);
+                                    }}
+                                    onDragStart={() => onSelectLayer(layer.id)}
                                 />
                             );
                         }

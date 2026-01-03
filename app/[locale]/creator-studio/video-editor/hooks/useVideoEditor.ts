@@ -4,6 +4,7 @@ import {
     Layer,
     TextLayer,
     MediaLayer,
+    StickerLayer,
     LayerType
 } from './editorTypes';
 
@@ -13,6 +14,7 @@ export type {
     Layer,
     TextLayer,
     MediaLayer,
+    StickerLayer,
     LayerType
 } from './editorTypes';
 
@@ -307,6 +309,34 @@ export const useVideoEditor = () => {
         dispatch({ type: 'DELETE_LAYER', payload: id });
     }, []);
 
+    // Sticker Layers
+    const addStickerLayer = useCallback((url: string, options?: Partial<StickerLayer>) => {
+        const id = `sticker-${Date.now()}`;
+        const newLayer: StickerLayer = {
+            id,
+            type: 'sticker',
+            name: 'Sticker',
+            isVisible: true,
+            isLocked: false,
+            zIndex: 0,
+            startTime: options?.startTime || 0,
+            duration: options?.duration || 5, // Default duration
+            url,
+            x: options?.x || 0,
+            y: options?.y || 0,
+            scaleX: options?.scaleX || 1,
+            scaleY: options?.scaleY || 1,
+            rotation: options?.rotation || 0,
+            opacity: options?.opacity || 1,
+        };
+        dispatch({ type: 'ADD_LAYER', payload: newLayer });
+        return id;
+    }, []);
+
+    const deleteStickerLayer = useCallback((id: string) => {
+        dispatch({ type: 'DELETE_LAYER', payload: id });
+    }, []);
+
     // Clip Selection Wrappers
     const handleClipSelect = useCallback((clip: TimelineClip) => {
         // Extract layer ID from clip ID (assuming 1:1 for now)
@@ -350,6 +380,7 @@ export const useVideoEditor = () => {
 
     // Computed Properties for UI Compatibility
     const textLayers = Object.values(state.layers).filter(l => l.type === 'text') as TextLayer[];
+    const stickerLayers = Object.values(state.layers).filter(l => l.type === 'sticker') as StickerLayer[];
     const selectedLayerId = state.selectedLayerIds[0] || null;
 
     // Time update loop
@@ -376,6 +407,7 @@ export const useVideoEditor = () => {
 
         // Legacy compat
         textLayers,
+        stickerLayers,
         selectedClip: selectedLayerId ? { id: selectedLayerId, type: 'text' } as TimelineClip : null, // Mock clip object
         selectedLayerId,
 
@@ -397,6 +429,8 @@ export const useVideoEditor = () => {
         addTextLayer,
         updateTextLayer,
         deleteTextLayer,
+        addStickerLayer,
+        deleteStickerLayer,
 
         // Timeline Actions
         handleClipSelect,

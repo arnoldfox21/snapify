@@ -4,9 +4,9 @@ import { EditorCanvas } from "../../components/EditorCanvas";
 import { VideoPreview } from "../../components/VideoPreview";
 import { VideoTimeline } from "../../components/timeline/VideoTimeline";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Download, Play, Layers, Palette, Type as TypeIcon, Sliders, ChevronRight, Crop, Pause, Music, Zap, Trash2, Check } from "lucide-react";
+import { X, Download, Play, Layers, Palette, Type as TypeIcon, Sliders, ChevronRight, Crop, Pause, Music, Zap, Trash2, Check, Smile } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { ExportOptionsDialog } from "../dialogs/ExportOptionsDialog";
+
 
 interface MobileVideoEditorProps {
     videoState: ReturnType<typeof useVideoEditor>;
@@ -21,8 +21,7 @@ export function MobileVideoEditor({ videoState, timelineTracks, onExport }: Mobi
     const [selectedTool, setSelectedTool] = useState<string>('playback');
     const [selectedTextId, setSelectedTextId] = useState<string | null>(null);
     const [mobilePanelOpen, setMobilePanelOpen] = useState(false);
-    const [mobilePanelTab, setMobilePanelTab] = useState<'filters' | 'text' | 'crop' | 'audio' | 'speed' | 'layers'>('filters');
-    const [isExportDialogOpen, setIsExportDialogOpen] = useState(false);
+    const [mobilePanelTab, setMobilePanelTab] = useState<'filters' | 'text' | 'crop' | 'audio' | 'speed' | 'layers' | 'stickers'>('filters');
 
     const {
         videoUrl,
@@ -52,11 +51,12 @@ export function MobileVideoEditor({ videoState, timelineTracks, onExport }: Mobi
         updateCrop,
         resetCrop,
         handleClipMove,
-        handleClipResize
+        handleClipResize,
+        addStickerLayer
     } = videoState;
 
     // Helper to open a specific tool panel
-    const openTool = (tool: 'filters' | 'text' | 'crop' | 'audio' | 'speed' | 'layers') => {
+    const openTool = (tool: 'filters' | 'text' | 'crop' | 'audio' | 'speed' | 'layers' | 'stickers') => {
         setSelectedTool(tool);
         setMobilePanelTab(tool);
         setMobilePanelOpen(true);
@@ -64,21 +64,6 @@ export function MobileVideoEditor({ videoState, timelineTracks, onExport }: Mobi
 
     return (
         <div className="flex flex-col h-[100dvh] w-full bg-background overflow-hidden relative transition-colors duration-300">
-            {/* Export Dialog */}
-            <ExportOptionsDialog
-                isOpen={isExportDialogOpen}
-                onClose={() => setIsExportDialogOpen(false)}
-                onExport={(options) => {
-                    console.log("Exporting with options:", options);
-                    // In a real app we'd pass these options to the export function
-                    // For now, we'll just call the parent onExport with a mock object or just trigger it
-                    // Assuming onExport handles the actual start
-                    // We might need to update the parent callback to accept options if we want to use them properly
-                    // But for now let's just trigger it as requested by "tampilkan opsi"
-                    onExport();
-                }}
-            />
-
             {/* Top Bar - Floating with Gradient */}
             <div className="absolute top-0 left-0 right-0 z-30 p-4 flex items-center justify-between pointer-events-none bg-gradient-to-b from-black/80 to-transparent pb-12">
                 <button
@@ -89,7 +74,7 @@ export function MobileVideoEditor({ videoState, timelineTracks, onExport }: Mobi
                 </button>
 
                 <button
-                    onClick={() => setIsExportDialogOpen(true)}
+                    onClick={onExport}
                     className="pointer-events-auto px-5 py-2 rounded-full bg-primary/90 backdrop-blur-md text-white font-medium shadow-lg flex items-center gap-2 active:scale-95 transition-transform"
                 >
                     <span className="text-sm font-bold">Export</span>
@@ -183,6 +168,7 @@ export function MobileVideoEditor({ videoState, timelineTracks, onExport }: Mobi
                 <div className="flex items-center justify-evenly p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] overflow-x-auto no-scrollbar bg-background/80 backdrop-blur-md">
                     <ToolButton icon={Palette} label="Filters" isActive={selectedTool === 'filters'} onClick={() => openTool('filters')} />
                     <ToolButton icon={TypeIcon} label="Text" isActive={selectedTool === 'text'} onClick={() => openTool('text')} />
+                    <ToolButton icon={Smile} label="Stickers" isActive={selectedTool === 'stickers'} onClick={() => openTool('stickers')} />
                     <ToolButton icon={Crop} label="Crop" isActive={selectedTool === 'crop'} onClick={() => openTool('crop')} />
                     <ToolButton icon={Music} label="Audio" isActive={selectedTool === 'audio'} onClick={() => openTool('audio')} />
                     <ToolButton icon={Zap} label="Speed" isActive={selectedTool === 'speed'} onClick={() => openTool('speed')} />
@@ -253,6 +239,13 @@ export function MobileVideoEditor({ videoState, timelineTracks, onExport }: Mobi
                                     <MobileSpeedPanel
                                         playbackSpeed={playbackSpeed}
                                         setPlaybackSpeed={setPlaybackSpeed}
+                                    />
+                                )}
+                                {mobilePanelTab === 'stickers' && (
+                                    <MobileStickerPanel
+                                        addStickerLayer={addStickerLayer}
+                                        videoDimensions={videoDimensions}
+                                        onClose={() => setMobilePanelOpen(false)}
                                     />
                                 )}
                             </div>
@@ -549,6 +542,42 @@ function ControlSlider({ label, value, displayValue, min, max, step = 1, onChang
                 onChange={(e) => onChange(parseFloat(e.target.value))}
                 className="w-full h-1.5 bg-muted rounded-full appearance-none accent-primary"
             />
+        </div>
+    );
+}
+
+function MobileStickerPanel({ addStickerLayer, videoDimensions, onClose }: any) {
+    const STICKERS = [
+        '/images/stickers/cat_01.png',
+        '/images/stickers/cat_02_angry.png',
+        '/images/stickers/cat_03_stretch.png',
+        '/images/stickers/cat_04_ball.png',
+        '/images/stickers/cat_05_dizzy.png',
+        '/images/stickers/cat_06_love.png',
+        '/images/stickers/cat_07_writing.png',
+        '/images/stickers/cat_08_hearteyes.png',
+    ];
+
+    return (
+        <div className="space-y-4">
+            <h3 className="text-lg font-bold text-foreground mb-4">Add Sticker</h3>
+            <div className="grid grid-cols-4 gap-3">
+                {STICKERS.map((url, i) => (
+                    <button
+                        key={i}
+                        onClick={() => {
+                            addStickerLayer(url, {
+                                x: videoDimensions.width / 2,
+                                y: videoDimensions.height / 2,
+                            });
+                            onClose();
+                        }}
+                        className="aspect-square bg-muted/50 rounded-xl p-2 hover:bg-primary/20 hover:scale-105 transition-all flex items-center justify-center relative border border-transparent hover:border-primary"
+                    >
+                        <img src={url} alt="sticker" className="w-full h-full object-contain pointer-events-none" />
+                    </button>
+                ))}
+            </div>
         </div>
     );
 }

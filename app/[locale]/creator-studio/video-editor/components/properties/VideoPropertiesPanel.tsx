@@ -19,10 +19,11 @@ import {
     Sun,
     Contrast,
     Droplet,
-    Zap
+    Zap,
+    Smile
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { CropSettings, FilterSettings, TextLayer } from '../../hooks/useVideoEditor';
+import { CropSettings, FilterSettings, TextLayer, StickerLayer } from '../../hooks/useVideoEditor';
 
 interface VideoPropertiesPanelProps {
     selectedTool?: string;
@@ -33,6 +34,7 @@ interface VideoPropertiesPanelProps {
     onAddTextLayer: (layer: Omit<TextLayer, 'id' | 'type' | 'zIndex' | 'isVisible' | 'isLocked'>) => string;
     onUpdateTextLayer: (id: string, updates: Partial<TextLayer>) => void;
     onDeleteTextLayer: (id: string) => void;
+    onAddStickerLayer: (url: string, options?: Partial<StickerLayer>) => string;
     videoDimensions: { width: number; height: number };
     crop: CropSettings;
     onUpdateCrop: (crop: Partial<CropSettings>) => void;
@@ -81,8 +83,9 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
     crop,
     onUpdateCrop,
     onResetCrop,
+    onAddStickerLayer,
 }) => {
-    const [activeTab, setActiveTab] = useState<'filters' | 'adjustments' | 'text' | 'layers' | 'crop'>('filters');
+    const [activeTab, setActiveTab] = useState<'filters' | 'adjustments' | 'text' | 'layers' | 'crop' | 'stickers'>('filters');
     const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['basic', 'presets']));
     const [selectedTextId, setSelectedTextId] = useState<string | null>(null);
     const [newText, setNewText] = useState('Text');
@@ -91,6 +94,7 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
         if (selectedTool === 'text') setActiveTab('text');
         else if (selectedTool === 'layers') setActiveTab('layers');
         else if (selectedTool === 'crop') setActiveTab('crop');
+        else if (selectedTool === 'stickers') setActiveTab('stickers');
         else setActiveTab('filters');
     }, [selectedTool]);
 
@@ -481,6 +485,36 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
         </div>
     );
 
+    const STICKERS = [
+        '/images/stickers/cat_01.png',
+        '/images/stickers/cat_02_angry.png',
+        '/images/stickers/cat_03_stretch.png',
+        '/images/stickers/cat_04_ball.png',
+        '/images/stickers/cat_05_dizzy.png',
+        '/images/stickers/cat_06_love.png',
+        '/images/stickers/cat_07_writing.png',
+        '/images/stickers/cat_08_hearteyes.png',
+    ];
+
+    const renderStickersPanel = () => (
+        <div className="space-y-4">
+            <div className="space-y-2">
+                <label className="text-xs font-medium text-muted-foreground">Stickers</label>
+                <div className="grid grid-cols-4 gap-2">
+                    {STICKERS.map((url, i) => (
+                        <button
+                            key={i}
+                            onClick={() => onAddStickerLayer(url)}
+                            className="aspect-square bg-muted/50 rounded-lg p-2 hover:bg-primary/20 hover:scale-105 transition-all flex items-center justify-center relative border border-transparent hover:border-primary"
+                        >
+                            <img src={url} alt="sticker" className="w-full h-full object-contain pointer-events-none" />
+                        </button>
+                    ))}
+                </div>
+            </div>
+        </div>
+    );
+
     return (
         <div className="flex flex-col h-full bg-card/95 backdrop-blur-xl border-l border-border">
             {/* Header */}
@@ -506,6 +540,15 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
                         <TypeIcon size={16} />
                     </button>
                     <button
+                        onClick={() => setActiveTab('stickers')}
+                        className={cn(
+                            'p-2 rounded-lg transition-colors',
+                            activeTab === 'stickers' ? 'bg-primary/20 text-primary' : 'text-muted-foreground hover:text-foreground'
+                        )}
+                    >
+                        <Smile size={16} />
+                    </button>
+                    <button
                         onClick={() => setActiveTab('layers')}
                         className={cn(
                             'p-2 rounded-lg transition-colors',
@@ -521,6 +564,7 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
             <div className="flex-1 overflow-y-auto p-4">
                 {activeTab === 'filters' && renderFiltersPanel()}
                 {activeTab === 'text' && renderTextPanel()}
+                {activeTab === 'stickers' && renderStickersPanel()}
                 {activeTab === 'layers' && renderLayersPanel()}
                 {activeTab === 'crop' && renderCropPanel()}
             </div>

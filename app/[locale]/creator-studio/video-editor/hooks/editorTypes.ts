@@ -73,7 +73,12 @@ export interface MediaLayer extends VisualLayer {
     resourceHeight: number;
 }
 
-export type Layer = TextLayer | MediaLayer; // Add others as implemented
+export interface StickerLayer extends VisualLayer {
+    type: 'sticker';
+    url: string;
+}
+
+export type Layer = TextLayer | MediaLayer | StickerLayer; // Add others as implemented
 
 // --- Editor State ---
 

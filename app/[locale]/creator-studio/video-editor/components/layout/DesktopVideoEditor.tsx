@@ -46,6 +46,7 @@ export function DesktopVideoEditor({ videoState, timelineTracks, onExport }: Des
         addTextLayer,
         updateTextLayer,
         deleteTextLayer,
+        addStickerLayer,
         filters,
         setFilter,
         resetFilters,
@@ -107,6 +108,8 @@ export function DesktopVideoEditor({ videoState, timelineTracks, onExport }: Des
         switch (selectedTool) {
             case 'text': return 'text';
             case 'layers': return 'layers';
+            case 'stickers': return 'stickers';
+            case 'crop': return 'crop';
             case 'filters':
             case 'adjustments':
             case 'effects':
@@ -250,6 +253,7 @@ export function DesktopVideoEditor({ videoState, timelineTracks, onExport }: Des
                             deleteTextLayer(id);
                             if (id === selectedTextId) setSelectedTextId(null);
                         }}
+                        onAddStickerLayer={addStickerLayer}
                         videoDimensions={videoDimensions}
                         crop={crop}
                         onUpdateCrop={updateCrop}
