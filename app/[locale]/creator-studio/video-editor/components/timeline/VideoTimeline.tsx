@@ -145,7 +145,7 @@ const ClipComponent = ({
             className={cn(
                 "absolute rounded-lg overflow-hidden cursor-grab active:cursor-grabbing group",
                 "border border-white/20 shadow-lg",
-                isSelected && "ring-2 ring-white ring-offset-2 ring-offset-transparent"
+                isSelected && "ring-2 ring-yellow-400 ring-offset-0 z-20"
             )}
             style={{
                 left: `${left}px`,

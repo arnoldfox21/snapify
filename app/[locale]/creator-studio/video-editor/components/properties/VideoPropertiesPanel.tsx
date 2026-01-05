@@ -30,6 +30,11 @@ interface VideoPropertiesPanelProps {
     filters: FilterSettings;
     onFilterChange: (filter: keyof FilterSettings, value: number) => void;
     onResetFilters: () => void;
+    setFilters: (filters: Partial<FilterSettings>) => void;
+    selectedFilterPreset: string;
+    setFilterPreset: (name: string) => void;
+    filterIntensity: number;
+    setFilterIntensity: (value: number) => void;
     textLayers: TextLayer[];
     onAddTextLayer: (layer: Omit<TextLayer, 'id' | 'type' | 'zIndex' | 'isVisible' | 'isLocked'>) => string;
     onUpdateTextLayer: (id: string, updates: Partial<TextLayer>) => void;
@@ -75,6 +80,11 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
     filters,
     onFilterChange,
     onResetFilters,
+    setFilters,
+    selectedFilterPreset,
+    setFilterPreset,
+    filterIntensity,
+    setFilterIntensity,
     textLayers,
     onAddTextLayer,
     onUpdateTextLayer,
@@ -134,6 +144,33 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
         setNewText('Text');
     };
 
+    const handleIntensityChange = (value: number) => {
+        setFilterIntensity(value);
+
+        if (selectedFilterPreset === 'None' || selectedFilterPreset === 'Custom') return;
+
+        const preset = filterPresets.find(p => p.name === selectedFilterPreset);
+        if (!preset) return;
+
+        // Interpolate between default (100/0) and target
+        const factor = value / 100;
+        const newFilters: Partial<FilterSettings> = {};
+
+        // Helper for interpolation
+        const interpolate = (start: number, end: number) => start + (end - start) * factor;
+
+        // Default values
+        const defaults = { brightness: 100, contrast: 100, saturation: 100, hue: 0, blur: 0, sepia: 0, grayscale: 0 };
+
+        (Object.keys(defaults) as Array<keyof FilterSettings>).forEach(key => {
+            const start = defaults[key];
+            const end = preset.filters[key];
+            newFilters[key] = interpolate(start, end);
+        });
+
+        setFilters(newFilters);
+    };
+
     const renderCropPanel = () => (
         <div className="space-y-4">
             <div className="space-y-2">
@@ -141,6 +178,29 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
                     <label className="text-xs font-medium text-muted-foreground">Zoom (Scale)</label>
                     <span className="text-xs font-mono">{Math.round(crop.scaleX * 100)}%</span>
                 </div>
+
+                {/* Aspect Ratio Shortcuts */}
+                <div className="grid grid-cols-4 gap-2 pb-2">
+                    <button
+                        onClick={onResetCrop}
+                        className="px-2 py-1 rounded text-[10px] bg-muted hover:bg-muted/80"
+                    >
+                        Reset
+                    </button>
+                    <button
+                        onClick={() => onUpdateCrop({ scaleX: 1.5, scaleY: 1.5, x: 0, y: 0 })}
+                        className="px-2 py-1 rounded text-[10px] bg-muted hover:bg-muted/80"
+                    >
+                        Zoom 1.5x
+                    </button>
+                    <button
+                        onClick={() => onUpdateCrop({ scaleX: 2, scaleY: 2, x: 0, y: 0 })}
+                        className="px-2 py-1 rounded text-[10px] bg-muted hover:bg-muted/80"
+                    >
+                        Zoom 2x
+                    </button>
+                </div>
+
                 <input
                     type="range"
                     min="1"
@@ -223,7 +283,7 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            className="overflow-hidden"
+                            className="overflow-hidden space-y-3"
                         >
                             <div className="grid grid-cols-3 gap-2 p-2">
                                 {filterPresets.map((preset) => (
@@ -232,16 +292,38 @@ export const VideoPropertiesPanel: React.FC<VideoPropertiesPanelProps> = ({
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
                                         onClick={() => {
-                                            Object.entries(preset.filters).forEach(([key, value]) => {
-                                                onFilterChange(key as keyof FilterSettings, value);
-                                            });
+                                            setFilterPreset(preset.name);
+                                            setFilters(preset.filters);
                                         }}
-                                        className="p-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors text-xs font-medium"
+                                        className={cn(
+                                            "p-2 rounded-lg transition-colors text-xs font-medium border",
+                                            selectedFilterPreset === preset.name
+                                                ? "bg-primary/20 border-primary text-primary"
+                                                : "bg-muted border-transparent hover:bg-muted/80 text-muted-foreground"
+                                        )}
                                     >
                                         {preset.name}
                                     </motion.button>
                                 ))}
                             </div>
+
+                            {/* Intensity Slider - Only show if a preset is selected and not None/Custom */}
+                            {selectedFilterPreset !== 'None' && selectedFilterPreset !== 'Custom' && (
+                                <div className="px-3 pb-2 space-y-2">
+                                    <div className="flex justify-between items-center">
+                                        <label className="text-xs font-medium text-muted-foreground">Intensity</label>
+                                        <span className="text-xs font-mono">{Math.round(filterIntensity)}%</span>
+                                    </div>
+                                    <input
+                                        type="range"
+                                        min="0"
+                                        max="100"
+                                        value={filterIntensity}
+                                        onChange={(e) => handleIntensityChange(parseInt(e.target.value))}
+                                        className="w-full h-1.5 bg-muted rounded-full appearance-none cursor-pointer accent-primary"
+                                    />
+                                </div>
+                            )}
                         </motion.div>
                     )}
                 </AnimatePresence>

@@ -47,6 +47,11 @@ export function MobileVideoEditor({ videoState, timelineTracks, onExport }: Mobi
         filters,
         setFilter,
         resetFilters,
+        setFilters,
+        selectedFilterPreset,
+        setFilterPreset,
+        filterIntensity,
+        setFilterIntensity,
         crop,
         updateCrop,
         resetCrop,
@@ -205,6 +210,11 @@ export function MobileVideoEditor({ videoState, timelineTracks, onExport }: Mobi
                                         filters={filters}
                                         setFilter={setFilter}
                                         resetFilters={resetFilters}
+                                        setFilters={setFilters}
+                                        selectedFilterPreset={selectedFilterPreset}
+                                        setFilterPreset={setFilterPreset}
+                                        filterIntensity={filterIntensity}
+                                        setFilterIntensity={setFilterIntensity}
                                         onClose={() => setMobilePanelOpen(false)}
                                     />
                                 )}
@@ -278,7 +288,7 @@ function ToolButton({ icon: Icon, label, isActive, onClick }: { icon: any, label
 
 // --- Panels ---
 
-function MobileFilterPanel({ filters, setFilter, resetFilters, onClose }: any) {
+function MobileFilterPanel({ filters, setFilter, resetFilters, setFilters, selectedFilterPreset, setFilterPreset, filterIntensity, setFilterIntensity, onClose }: any) {
     const presets = [
         { name: 'None', filters: { brightness: 100, contrast: 100, saturation: 100, hue: 0, blur: 0, sepia: 0, grayscale: 0 } },
         { name: 'Vintage', filters: { brightness: 110, contrast: 90, saturation: 80, hue: 20, blur: 0, sepia: 40, grayscale: 0 } },
@@ -287,6 +297,29 @@ function MobileFilterPanel({ filters, setFilter, resetFilters, onClose }: any) {
         { name: 'Cool', filters: { brightness: 100, contrast: 100, saturation: 90, hue: 200, blur: 0, sepia: 0, grayscale: 0 } },
         { name: 'Vivid', filters: { brightness: 105, contrast: 115, saturation: 140, hue: 0, blur: 0, sepia: 0, grayscale: 0 } },
     ];
+
+    const handleIntensityChange = (value: number) => {
+        setFilterIntensity(value);
+
+        if (!selectedFilterPreset || selectedFilterPreset === 'None' || selectedFilterPreset === 'Custom') return;
+
+        const preset = presets.find(p => p.name === selectedFilterPreset);
+        if (!preset) return;
+
+        const factor = value / 100;
+        const newFilters: any = {};
+
+        const interpolate = (start: number, end: number) => start + (end - start) * factor;
+        const defaults = { brightness: 100, contrast: 100, saturation: 100, hue: 0, blur: 0, sepia: 0, grayscale: 0 };
+
+        (Object.keys(defaults) as any[]).forEach(key => {
+            const start = (defaults as any)[key];
+            const end = (preset.filters as any)[key];
+            newFilters[key] = interpolate(start, end);
+        });
+
+        setFilters(newFilters);
+    };
 
     return (
         <div className="space-y-6">
@@ -300,16 +333,37 @@ function MobileFilterPanel({ filters, setFilter, resetFilters, onClose }: any) {
                     <button
                         key={preset.name}
                         onClick={() => {
-                            Object.entries(preset.filters).forEach(([key, value]) => {
-                                setFilter(key, value);
-                            });
+                            setFilterPreset(preset.name);
+                            setFilters(preset.filters);
                         }}
-                        className="py-3 px-2 rounded-xl bg-muted/50 border border-border hover:bg-muted text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+                        className={cn(
+                            "py-3 px-2 rounded-xl border transition-colors text-xs font-medium",
+                            selectedFilterPreset === preset.name
+                                ? "bg-primary/20 border-primary text-primary"
+                                : "bg-muted/50 border-border text-muted-foreground hover:bg-muted hover:text-foreground"
+                        )}
                     >
                         {preset.name}
                     </button>
                 ))}
             </div>
+
+            {selectedFilterPreset && selectedFilterPreset !== 'None' && selectedFilterPreset !== 'Custom' && (
+                <div className="space-y-2">
+                    <div className="flex justify-between text-xs text-muted-foreground">
+                        <span>Intensity</span>
+                        <span>{Math.round(filterIntensity)}%</span>
+                    </div>
+                    <input
+                        type="range"
+                        min="0"
+                        max="100"
+                        value={filterIntensity}
+                        onChange={(e) => handleIntensityChange(parseInt(e.target.value))}
+                        className="w-full h-1.5 bg-muted rounded-full appearance-none accent-primary"
+                    />
+                </div>
+            )}
 
             <div className="space-y-4 pt-4 border-t border-border">
                 <h4 className="text-sm font-medium text-muted-foreground">Adjustments</h4>
@@ -321,13 +375,13 @@ function MobileFilterPanel({ filters, setFilter, resetFilters, onClose }: any) {
                     <div key={control.key} className="space-y-2">
                         <div className="flex justify-between text-xs text-muted-foreground">
                             <span>{control.label}</span>
-                            <span>{filters[control.key]}%</span>
+                            <span>{(filters as any)[control.key].toFixed(0)}%</span>
                         </div>
                         <input
                             type="range"
                             min={control.min}
                             max={control.max}
-                            value={filters[control.key]}
+                            value={(filters as any)[control.key]}
                             onChange={(e) => setFilter(control.key, parseFloat(e.target.value))}
                             className="w-full h-1.5 bg-muted rounded-full appearance-none accent-primary"
                         />
@@ -344,6 +398,33 @@ function MobileCropPanel({ crop, updateCrop, resetCrop }: any) {
             <div className="flex items-center justify-between mb-2">
                 <h3 className="text-lg font-bold text-foreground">Crop & Pan</h3>
                 <button onClick={resetCrop} className="text-xs font-medium text-primary">Reset</button>
+            </div>
+
+            <div className="grid grid-cols-4 gap-2 mb-4">
+                <button
+                    onClick={() => updateCrop({ scaleX: 1, scaleY: 1, x: 0, y: 0 })}
+                    className="py-2 rounded-lg bg-muted text-xs font-medium"
+                >
+                    Original
+                </button>
+                <button
+                    onClick={() => updateCrop({ scaleX: 1.25, scaleY: 1.25, x: 0, y: 0 })}
+                    className="py-2 rounded-lg bg-muted text-xs font-medium"
+                >
+                    1.25x
+                </button>
+                <button
+                    onClick={() => updateCrop({ scaleX: 1.5, scaleY: 1.5, x: 0, y: 0 })}
+                    className="py-2 rounded-lg bg-muted text-xs font-medium"
+                >
+                    1.5x
+                </button>
+                <button
+                    onClick={() => updateCrop({ scaleX: 2, scaleY: 2, x: 0, y: 0 })}
+                    className="py-2 rounded-lg bg-muted text-xs font-medium"
+                >
+                    2x
+                </button>
             </div>
 
             <div className="space-y-5">

@@ -76,6 +76,9 @@ type EditorAction =
     | { type: 'DELETE_LAYER'; payload: string }
     | { type: 'SELECT_LAYER'; payload: string | null }
     | { type: 'SET_FILTER'; payload: { key: keyof FilterSettings; value: number } }
+    | { type: 'SET_FILTER_PRESET'; payload: string }
+    | { type: 'SET_FILTER_INTENSITY'; payload: number }
+    | { type: 'SET_FILTERS'; payload: Partial<FilterSettings> }
     | { type: 'RESET_FILTERS' }
     | { type: 'UPDATE_CROP'; payload: Partial<CropSettings> }
     | { type: 'RESET_CROP' };
@@ -87,6 +90,8 @@ interface FullEditorState extends EditorState {
     isMuted: boolean;
     volume: number;
     playbackSpeed: number;
+    selectedFilterPreset: string;
+    filterIntensity: number;
     filters: FilterSettings;
     crop: CropSettings;
 }
@@ -111,6 +116,8 @@ const initialState: FullEditorState = {
     isMuted: false,
     volume: 1,
     playbackSpeed: 1,
+    selectedFilterPreset: 'None',
+    filterIntensity: 100,
     filters: {
         brightness: 100,
         contrast: 100,
@@ -209,9 +216,31 @@ const editorReducer = (state: FullEditorState, action: EditorAction): FullEditor
             return {
                 ...state,
                 filters: { ...state.filters, [action.payload.key]: action.payload.value },
+                selectedFilterPreset: 'Custom', // Switch to custom when manually adjusting
+            };
+        case 'SET_FILTER_PRESET':
+            return {
+                ...state,
+                selectedFilterPreset: action.payload,
+                filterIntensity: 100, // Reset intensity when changing preset
+            };
+        case 'SET_FILTER_INTENSITY':
+            return {
+                ...state,
+                filterIntensity: action.payload,
+            };
+        case 'SET_FILTERS':
+            return {
+                ...state,
+                filters: { ...state.filters, ...action.payload },
             };
         case 'RESET_FILTERS':
-            return { ...state, filters: initialState.filters };
+            return {
+                ...state,
+                filters: initialState.filters,
+                selectedFilterPreset: 'None',
+                filterIntensity: 100
+            };
         case 'UPDATE_CROP':
             return { ...state, crop: { ...state.crop, ...action.payload } };
         case 'RESET_CROP':
@@ -440,7 +469,12 @@ export const useVideoEditor = () => {
         handleDeselect,
 
         // Filter/Crop
+        selectedFilterPreset: state.selectedFilterPreset,
+        filterIntensity: state.filterIntensity,
         setFilter: (key: any, value: any) => dispatch({ type: 'SET_FILTER', payload: { key, value } }),
+        setFilters: (filters: Partial<FilterSettings>) => dispatch({ type: 'SET_FILTERS', payload: filters }),
+        setFilterPreset: (name: string) => dispatch({ type: 'SET_FILTER_PRESET', payload: name }),
+        setFilterIntensity: (value: number) => dispatch({ type: 'SET_FILTER_INTENSITY', payload: value }),
         resetFilters: () => dispatch({ type: 'RESET_FILTERS' }),
         updateCrop: (c: any) => dispatch({ type: 'UPDATE_CROP', payload: c }),
         resetCrop: () => dispatch({ type: 'RESET_CROP' }),

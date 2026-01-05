@@ -246,6 +246,11 @@ export function DesktopVideoEditor({ videoState, timelineTracks, onExport }: Des
                         filters={filters}
                         onFilterChange={setFilter}
                         onResetFilters={resetFilters}
+                        setFilters={videoState.setFilters}
+                        selectedFilterPreset={videoState.selectedFilterPreset}
+                        setFilterPreset={videoState.setFilterPreset}
+                        filterIntensity={videoState.filterIntensity}
+                        setFilterIntensity={videoState.setFilterIntensity}
                         textLayers={textLayers}
                         onAddTextLayer={addTextLayer}
                         onUpdateTextLayer={updateTextLayer}

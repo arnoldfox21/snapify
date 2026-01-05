@@ -11,7 +11,7 @@ export default function Header() {
   return (
     <>
       <Navigation />
-      <PwaInstallBanner />
+      {!isPhotoEditor && !isVideoEditor && <PwaInstallBanner />}
       {!isPhotoEditor && !isVideoEditor && <BottomNav />}
     </>
   );
