@@ -1,0 +1,51 @@
+import { Button } from '@/components/ui/button';
+import { Chrome } from "lucide-react";
+import { toast } from 'sonner';
+import { useGoogleLogin } from '@react-oauth/google';
+import axios from 'axios';
+import { useRouter } from 'next/navigation';
+import { BACKEND_URL } from '@/lib/constants';
+
+export default function GoogleLoginButton() {
+    const router = useRouter();
+
+    const login = useGoogleLogin({
+        flow: 'auth-code',
+        onSuccess: async (codeResponse) => {
+            try {
+
+                const response = await axios.post(`${BACKEND_URL}/auth/google/verify`, {
+                    code: codeResponse.code,
+                });
+
+                if (response.data.token) {
+                    // Store token (example: localStorage or cookie)
+                    // simplistic approach:
+                    localStorage.setItem('token', response.data.token);
+
+                    toast.success("Login successful!");
+                    router.push('/creator-studio'); // Redirect to a protected route
+                } else {
+                    toast.error("Login failed: No token received");
+                }
+            } catch (error) {
+                console.error("Login verification error:", error);
+                toast.error("Failed to verify login with server");
+            }
+        },
+        onError: () => {
+            toast.error("Google Login Failed");
+        }
+    });
+
+    return (
+        <Button
+            variant="outline"
+            onClick={() => login()}
+            className="w-full h-11 flex items-center justify-center gap-3 text-base font-medium transition-all hover:bg-slate-50 dark:hover:bg-slate-900 border-slate-200 dark:border-slate-800"
+        >
+            <Chrome className="w-5 h-5 text-blue-600" />
+            Continue with Google
+        </Button>
+    );
+}

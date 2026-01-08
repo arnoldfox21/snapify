@@ -5,12 +5,14 @@ import { useState } from "react";
 import { ThemeProvider } from "./theme-provider";
 import { ConfigProvider } from "./providers/config-provider";
 
+import { GoogleOAuthProvider } from "@react-oauth/google";
+import { GOOGLE_CLIENT_ID } from "@/lib/constants";
+
 export default function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient({
     defaultOptions: {
       queries: {
         staleTime: 60 * 1000,
-
         retry: 1,
       },
     },
@@ -19,9 +21,11 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider defaultTheme="system" storageKey="snapify-ui-theme">
       <QueryClientProvider client={queryClient}>
-        <ConfigProvider>
-          {children}
-        </ConfigProvider>
+        <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
+          <ConfigProvider>
+            {children}
+          </ConfigProvider>
+        </GoogleOAuthProvider>
       </QueryClientProvider>
     </ThemeProvider>
   );

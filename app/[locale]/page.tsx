@@ -12,6 +12,7 @@ import FeaturedSection from "@/components/home/featured-section";
 import FeaturedPostsSection from "@/components/home/featured-posts-section";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import GoogleLoginButton from "@/components/ui/GoogleLoginButton";
 
 const container = {
   hidden: { opacity: 0 },
@@ -76,9 +77,9 @@ export default function Home() {
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" className="h-14 px-8 text-lg rounded-full border-2 hover:bg-muted transition-all" asChild>
-                <Link href="/about">
-                  {t('nav.about')}
+              <Button size="lg" variant="ghost" className="h-14 px-8 text-lg rounded-full hover:bg-primary/5 transition-all" asChild>
+                <Link href="/auth/login">
+                  Log in
                 </Link>
               </Button>
             </div>
@@ -200,6 +201,6 @@ export default function Home() {
         </section>
 
       </main>
-    </div>
+    </div >
   );
 }
