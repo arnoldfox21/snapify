@@ -55,7 +55,7 @@ export default function GoogleLoginButton({
         <Button
             variant={variant}
             onClick={() => login()}
-            className={`flex items-center justify-center gap-3 transition-all ${className}`}
+            className={`flex items-center justify-center gap-3 transition-all w-full ${className}`}
         >
             <Chrome className="w-5 h-5 text-blue-600" />
             {!minimal && <span className="text-base font-medium">{text}</span>}

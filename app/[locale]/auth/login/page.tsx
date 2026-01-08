@@ -25,8 +25,8 @@ export default function LoginPage() {
     return (
         <div className="min-h-screen grid lg:grid-cols-2">
             {/* Left Column - Branding & Testimonial (Hidden on Mobile) */}
-            <div className="hidden lg:flex relative flex-col justify-between p-10 bg-zinc-900 text-white overflow-hidden">
-                <div className="absolute inset-0 bg-neutral-900">
+            <div className="hidden lg:flex relative flex-col justify-between p-10 bg-muted text-foreground overflow-hidden">
+                <div className="absolute inset-0 bg-background/50">
                     {/* Abstract Background Shapes */}
                     <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/20 rounded-full blur-[100px] translate-x-1/2 -translate-y-1/2" />
                     <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-500/20 rounded-full blur-[100px] -translate-x-1/2 translate-y-1/2" />
@@ -40,7 +40,7 @@ export default function LoginPage() {
                             alt="Snapify"
                             width={120}
                             height={40}
-                            className="h-8 w-auto brightness-0 invert"
+                            className="h-8 w-auto dark:brightness-0 dark:invert"
                             priority
                         />
                     </Link>
@@ -50,11 +50,11 @@ export default function LoginPage() {
                     <div className="space-y-6">
                         <blockquote className="space-y-2">
                             <p className="text-2xl font-medium leading-relaxed">
-                                &ldquo;Snapify has completely transformed how I handle my media files. The AI tools are intuitive and save me hours of work every week.&rdquo;
+                                &ldquo;{t('auth.testimonial')}&rdquo;
                             </p>
                             <footer className="text-sm opacity-80">
-                                <div className="font-semibold text-white">Sofia Davis</div>
-                                <div>Content Creator</div>
+                                <div className="font-semibold">{t('auth.testimonial_author')}</div>
+                                <div>{t('auth.testimonial_role')}</div>
                             </footer>
                         </blockquote>
                     </div>
@@ -62,11 +62,11 @@ export default function LoginPage() {
                     <div className="flex gap-4 text-sm font-medium opacity-60">
                         <div className="flex items-center gap-2">
                             <Zap className="h-4 w-4" />
-                            <span>Lightning Fast</span>
+                            <span>{t('auth.lightning_fast')}</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <Sparkles className="h-4 w-4" />
-                            <span>AI Powered</span>
+                            <span>{t('auth.ai_powered')}</span>
                         </div>
                     </div>
                 </div>
@@ -77,7 +77,7 @@ export default function LoginPage() {
                 <Button variant="ghost" asChild className="absolute top-4 left-4 md:top-8 md:left-8">
                     <Link href="/" className="flex items-center gap-2 text-muted-foreground hover:text-foreground">
                         <ArrowLeft className="h-4 w-4" />
-                        {t('common.back_home') || "Back"}
+                        {t('auth.back_home') || "Back"}
                     </Link>
                 </Button>
 
@@ -95,7 +95,7 @@ export default function LoginPage() {
                     </div>
 
                     <div className="space-y-6">
-                        <GoogleLoginButton />
+                        <GoogleLoginButton className="w-full" />
 
                         <div className="relative">
                             <div className="absolute inset-0 flex items-center">
@@ -109,19 +109,19 @@ export default function LoginPage() {
                         </div>
 
                         <p className="px-8 text-center text-sm text-muted-foreground">
-                            By clicking continue, you agree to our{" "}
+                            {t('auth.agree_policy')}{" "}
                             <Link
                                 href="/terms"
                                 className="underline underline-offset-4 hover:text-primary"
                             >
-                                Terms
+                                {t('footer.terms') || "Terms"}
                             </Link>{" "}
-                            and{" "}
+                            {t('auth.and')}{" "}
                             <Link
                                 href="/privacy"
                                 className="underline underline-offset-4 hover:text-primary"
                             >
-                                Privacy Policy
+                                {t('footer.privacy') || "Privacy Policy"}
                             </Link>
                             .
                         </p>
