@@ -6,13 +6,11 @@ import { ArrowRight, Sparkles, Zap, Shield, Globe2 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useConfig } from "@/components/providers/config-provider";
-import PageLoader from "@/components/ui/page-loader";
 import { TOOL_CATEGORIES } from "@/lib/constants";
 import FeaturedSection from "@/components/home/featured-section";
 import FeaturedPostsSection from "@/components/home/featured-posts-section";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import GoogleLoginButton from "@/components/ui/GoogleLoginButton";
 
 const container = {
   hidden: { opacity: 0 },
@@ -28,15 +26,11 @@ const item = {
 };
 
 export default function Home() {
-  const { texts, isLoading } = useConfig();
+  const { texts } = useConfig();
   const { t } = useTranslation();
 
-  if (isLoading) {
-    return <PageLoader />;
-  }
-
   return (
-    <div className="min-h-screen bg-background overflow-hidden selection:bg-primary/20">
+    <div className="min-h-screen bg-background selection:bg-primary/20">
       {/* Abstract Background Elements */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2" />

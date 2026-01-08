@@ -26,7 +26,7 @@ export default function AdsManagementPage() {
     await createAd({ placement_key: key, label, ad_code: "" });
   };
 
-  if (isLoading) return <div>Loading ads...</div>;
+
 
   return (
     <div className="space-y-6">
@@ -37,7 +37,7 @@ export default function AdsManagementPage() {
 
       <div className="grid gap-6">
         {ALLOWED_SLOTS.map((slot) => {
-          const existingAd = ads.find((a: any) => a.placement_key === slot.key);
+          const existingAd = ads?.find((a: any) => a.placement_key === slot.key);
 
           if (!existingAd) {
             return (

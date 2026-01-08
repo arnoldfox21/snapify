@@ -58,7 +58,7 @@ export default function TagsPage() {
     setInputName("");
   };
 
-  if (isLoading) return <div className="p-8 text-center text-muted-foreground">Loading tags...</div>;
+
 
   return (
     <div className="space-y-6">

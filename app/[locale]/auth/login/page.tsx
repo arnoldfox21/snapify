@@ -2,14 +2,14 @@
 
 import { useTranslation } from "react-i18next";
 import Link from "next/link";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import GoogleLoginButton from "@/components/ui/GoogleLoginButton";
-import { ArrowLeft, ShieldCheck } from "lucide-react";
-
+import { ArrowLeft, ShieldCheck, Zap, Sparkles } from "lucide-react";
+import Image from "next/image";
 import { useAuth } from "@/components/providers/auth-provider";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+
 
 export default function LoginPage() {
     const { t } = useTranslation();
@@ -22,43 +22,79 @@ export default function LoginPage() {
         }
     }, [user, isLoading, router]);
 
-    if (isLoading) {
-        return null; // Or a loading spinner
-    }
-
-    if (user) {
-        return null; // Don't render login form while redirecting
-    }
-
     return (
-        <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-background">
-            {/* Background Gradients */}
-            <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-                <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-blue-500/10 rounded-full blur-[120px]" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-purple-500/10 rounded-full blur-[120px]" />
-            </div>
-
-            <div className="relative z-10 w-full max-w-md px-4">
-                <div className="mb-6">
-                    <Button variant="ghost" asChild className="pl-0 hover:bg-transparent">
-                        <Link href="/" className="flex items-center text-muted-foreground hover:text-foreground transition-colors">
-                            <ArrowLeft className="mr-2 h-4 w-4" />
-                            Back to Home
-                        </Link>
-                    </Button>
+        <div className="min-h-screen grid lg:grid-cols-2">
+            {/* Left Column - Branding & Testimonial (Hidden on Mobile) */}
+            <div className="hidden lg:flex relative flex-col justify-between p-10 bg-zinc-900 text-white overflow-hidden">
+                <div className="absolute inset-0 bg-neutral-900">
+                    {/* Abstract Background Shapes */}
+                    <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/20 rounded-full blur-[100px] translate-x-1/2 -translate-y-1/2" />
+                    <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-500/20 rounded-full blur-[100px] -translate-x-1/2 translate-y-1/2" />
+                    <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-20" />
                 </div>
 
-                <Card className="border-muted/60 shadow-2xl backdrop-blur-xl bg-background/60">
-                    <CardHeader className="space-y-1 text-center pb-8">
-                        <div className="mx-auto w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                            <ShieldCheck className="w-6 h-6 text-primary" />
+                <div className="relative z-10">
+                    <Link href="/" className="flex items-center gap-2 mb-10 w-fit">
+                        <Image
+                            src="/images/snapify-logo.png"
+                            alt="Snapify"
+                            width={120}
+                            height={40}
+                            className="h-8 w-auto brightness-0 invert"
+                            priority
+                        />
+                    </Link>
+                </div>
+
+                <div className="relative z-10 max-w-md space-y-8">
+                    <div className="space-y-6">
+                        <blockquote className="space-y-2">
+                            <p className="text-2xl font-medium leading-relaxed">
+                                &ldquo;Snapify has completely transformed how I handle my media files. The AI tools are intuitive and save me hours of work every week.&rdquo;
+                            </p>
+                            <footer className="text-sm opacity-80">
+                                <div className="font-semibold text-white">Sofia Davis</div>
+                                <div>Content Creator</div>
+                            </footer>
+                        </blockquote>
+                    </div>
+
+                    <div className="flex gap-4 text-sm font-medium opacity-60">
+                        <div className="flex items-center gap-2">
+                            <Zap className="h-4 w-4" />
+                            <span>Lightning Fast</span>
                         </div>
-                        <CardTitle className="text-2xl font-bold tracking-tight">Welcome back</CardTitle>
-                        <CardDescription>
-                            Sign in to manage your account and access premium features
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent className="space-y-4">
+                        <div className="flex items-center gap-2">
+                            <Sparkles className="h-4 w-4" />
+                            <span>AI Powered</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Right Column - Login Form */}
+            <div className="relative flex flex-col justify-center items-center p-6 sm:p-10 lg:p-20 bg-background">
+                <Button variant="ghost" asChild className="absolute top-4 left-4 md:top-8 md:left-8">
+                    <Link href="/" className="flex items-center gap-2 text-muted-foreground hover:text-foreground">
+                        <ArrowLeft className="h-4 w-4" />
+                        {t('common.back_home') || "Back"}
+                    </Link>
+                </Button>
+
+                <div className="w-full max-w-sm space-y-8">
+                    <div className="flex flex-col space-y-2 text-center">
+                        <div className="mx-auto h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 lg:hidden">
+                            <ShieldCheck className="h-6 w-6 text-primary" />
+                        </div>
+                        <h1 className="text-3xl font-semibold tracking-tight">
+                            {t('auth.welcome_back') || "Welcome back"}
+                        </h1>
+                        <p className="text-sm text-muted-foreground">
+                            {t('auth.login_subtitle') || "Sign in to your account to continue"}
+                        </p>
+                    </div>
+
+                    <div className="space-y-6">
                         <GoogleLoginButton />
 
                         <div className="relative">
@@ -67,16 +103,30 @@ export default function LoginPage() {
                             </div>
                             <div className="relative flex justify-center text-xs uppercase">
                                 <span className="bg-background px-2 text-muted-foreground">
-                                    Secure Access
+                                    {t('auth.secure_access') || "Secure Access"}
                                 </span>
                             </div>
                         </div>
 
-                        <p className="text-center text-xs text-muted-foreground">
-                            By clicking continue, you agree to our <Link href="/terms" className="underline hover:text-primary">Terms of Service</Link> and <Link href="/privacy" className="underline hover:text-primary">Privacy Policy</Link>.
+                        <p className="px-8 text-center text-sm text-muted-foreground">
+                            By clicking continue, you agree to our{" "}
+                            <Link
+                                href="/terms"
+                                className="underline underline-offset-4 hover:text-primary"
+                            >
+                                Terms
+                            </Link>{" "}
+                            and{" "}
+                            <Link
+                                href="/privacy"
+                                className="underline underline-offset-4 hover:text-primary"
+                            >
+                                Privacy Policy
+                            </Link>
+                            .
                         </p>
-                    </CardContent>
-                </Card>
+                    </div>
+                </div>
             </div>
         </div>
     );

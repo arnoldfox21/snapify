@@ -2,7 +2,6 @@
 
 import { useBlogPosts } from "@/hooks/use-blog";
 import { BlogCard } from "@/components/blog/BlogCard";
-import { Loader2 } from "lucide-react";
 import { BlogPost } from "@/lib/api/blog";
 import { useSearchParams } from "next/navigation";
 
@@ -33,26 +32,22 @@ export default function BlogList({ type = 'blog' }: BlogListProps) {
           </p>
         </div>
 
-        {isLoading ? (
-          <div className="flex justify-center items-center h-64">
-            <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
-          </div>
-        ) : (
-          <>
-            {data?.data?.length === 0 ? (
-              <div className="text-center py-20">
-                <p className="text-gray-500 text-lg">No posts found yet.</p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {data?.data?.map((post: BlogPost) => (
-                  <BlogCard key={post.id} post={post} urlPrefix={urlPrefix} />
-                ))}
-              </div>
-            )}
 
-          </>
-        )}
+        {/* Loading removed for SEO */}
+        <>
+          {data?.data?.length === 0 ? (
+            <div className="text-center py-20">
+              <p className="text-gray-500 text-lg">No posts found yet.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {data?.data?.map((post: BlogPost) => (
+                <BlogCard key={post.id} post={post} urlPrefix={urlPrefix} />
+              ))}
+            </div>
+          )}
+
+        </>
       </main>
     </div>
   );

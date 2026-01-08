@@ -10,6 +10,16 @@ import TranslationsProvider from "@/components/TranslationsProvider";
 import initTranslations from "@/app/i18n";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
+const i18nConfig = {
+  locales: ['en', 'id'],
+  defaultLocale: 'en',
+  prefixDefault: false
+};
+
+export function generateStaticParams() {
+  return i18nConfig.locales.map((locale) => ({ locale }));
+}
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],

@@ -24,17 +24,11 @@ export default function AiConfigurationPage() {
 
   const isLoading = configQuery.isLoading || providersQuery.isLoading;
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-      </div>
-    );
-  }
+
 
   return (
     <AiConfigContent
-      config={configQuery.data}
+      config={configQuery.data || {}}
       modelsData={modelsQuery}
       providersData={providersQuery}
       aiConfigData={aiConfigQuery}
@@ -67,7 +61,7 @@ function AiConfigContent({
   refetchConfig: () => void
 }) {
   const { models } = modelsData;
-  const { providers, updateProvider, setActiveProvider } = providersData;
+  const { providers = [], updateProvider, setActiveProvider } = providersData;
   const { testConnection, isTesting } = aiConfigData;
 
   // Global Config Key for Per-Provider Models
@@ -218,7 +212,7 @@ function AiConfigContent({
         <div className="font-semibold text-lg mb-4 flex items-center gap-2">
           <Server className="w-5 h-5 text-primary" /> Providers
         </div>
-        {providers.map((p: any) => (
+        {providers?.map((p: any) => (
           <button
             key={p.id}
             onClick={() => setViewedProviderId(p.id)}

@@ -2,254 +2,206 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Menu, X, FileText, Hash, Code, Share2, LogIn, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-import * as lucideIcons from "lucide-react";
 import Image from "next/image";
 import { ThemeToggle } from "./theme-toggle";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./language-switcher";
-import GoogleLoginButton from "@/components/ui/GoogleLoginButton";
 import { useAuth } from "@/components/providers/auth-provider";
-
+import { cn } from "@/lib/utils";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface NavItemProps {
   name: string;
   href: string;
-  icon: string;
-  className?: string;
+  icon: React.ElementType;
   onClick?: () => void;
-  disabled?: boolean;
   isActive?: boolean;
 }
 
-function NavItem({ name, href, icon, className = "", onClick, disabled, isActive }: NavItemProps) {
-  const IconComponent = lucideIcons[
-    icon as keyof typeof lucideIcons
-  ] as React.ElementType;
-
+function NavItem({ name, href, icon: Icon, onClick, isActive }: NavItemProps) {
   return (
     <Link
-      href={disabled ? "#" : href}
-      className={`
-        transition-colors 
-        flex items-center
-        gap-2
-        text-sm
-        font-medium
-        px-3
-        py-2
-        rounded-md
-        ${disabled
-          ? "text-muted-foreground/50 cursor-not-allowed hover:bg-transparent"
-          : isActive
-            ? "text-foreground bg-accent"
-            : "hover:text-foreground/80 text-foreground/60 hover:bg-accent/50"
-        }
-        ${className}
-      `.trim()}
-      onClick={(e) => {
-        if (disabled) {
-          e.preventDefault();
-          return;
-        }
-        onClick?.();
-      }}
-      aria-disabled={disabled}
+      href={href}
+      onClick={onClick}
+      className={cn(
+        "group flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full transition-all duration-200",
+        isActive
+          ? "bg-primary/10 text-primary"
+          : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+      )}
     >
-      <IconComponent className="h-4 w-4" />
-      {name}
+      <Icon className={cn("h-4 w-4 transition-colors", isActive ? "text-primary" : "text-muted-foreground group-hover:text-foreground")} />
+      <span>{name}</span>
     </Link>
   );
 }
 
-
-function MobileMenu({
-  isOpen,
-  onClose,
-  navItems,
-  pathname
-}: {
-  isOpen: boolean;
-  onClose: () => void;
-  navItems: any[];
-  pathname: string;
-}) {
-  const { user } = useAuth();
-
-  if (!isOpen) return null;
-
-  const isItemActive = (href: string) => {
-    const normalizedPath = pathname.replace(/^\/[a-z]{2}(\/|$)/, '/');
-
-    return normalizedPath === href || pathname.startsWith(href) || normalizedPath.startsWith(href);
-  };
-
-  return (
-    <div className="absolute top-14 left-0 w-full border-b border-border/40 bg-background/95 dark:bg-zinc-900 backdrop-blur supports-backdrop-filter:bg-background/60 md:hidden">
-      <nav className="flex flex-col space-y-1 p-4">
-
-        <div className="space-y-2 mb-4">
-          {navItems.map((item) => (
-            <NavItem
-              key={item.name}
-              name={item.name}
-              href={item.href}
-              icon={item.icon}
-              onClick={onClose}
-              className="w-full justify-start py-3"
-              isActive={isItemActive(item.href)}
-            />
-          ))}
-        </div>
-
-
-        <div className="border-t border-border/40 pt-4 mb-4">
-          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
-            Company
-          </h3>
-        </div>
-
-
-        <div className="border-t border-border/40 pt-4 space-y-4">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium">Theme</span>
-            <ThemeToggle />
-          </div>
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium">Language</span>
-            <LanguageSwitcher />
-          </div>
-          <div className="pt-2">
-            {user ? (
-              <span className="text-sm font-medium text-muted-foreground px-1">
-                Welcome, {user.full_name}
-              </span>
-            ) : (
-              <Button variant="outline" className="w-full justify-start" asChild>
-                <Link href="/auth/login" onClick={onClose}>
-                  <lucideIcons.LogIn className="w-4 h-4 mr-2" />
-                  Login
-                </Link>
-              </Button>
-            )}
-          </div>
-        </div>
-      </nav>
-    </div>
-  );
-}
-
-
 export default function Navigation() {
+  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { t } = useTranslation();
   const pathname = usePathname();
   const { user } = useAuth();
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const primaryNavigation = [
-    { name: t("nav.file_tools"), href: "/file-tools", icon: "FileText" },
-    { name: t("nav.text_seo"), href: "/text-seo", icon: "Hash" },
-    { name: t("nav.developer"), href: "/developer", icon: "Code" },
-    { name: t("nav.social_media"), href: "/creator-studio", icon: "Share2" },
+    { name: t("nav.file_tools"), href: "/file-tools", icon: FileText },
+    { name: t("nav.text_seo"), href: "/text-seo", icon: Hash },
+    { name: t("nav.developer"), href: "/developer", icon: Code },
+    { name: t("nav.social_media"), href: "/creator-studio", icon: Share2 },
   ];
-
-  const toggleMobileMenu = () => {
-    setMobileMenuOpen(!mobileMenuOpen);
-  };
-
-  const closeMobileMenu = () => {
-    setMobileMenuOpen(false);
-  };
 
   const isItemActive = (href: string) => {
     const normalizedPath = pathname.replace(/^\/[a-z]{2}(\/|$)/, '/');
-
     if (href === '/' && normalizedPath !== '/') return false;
     return normalizedPath.startsWith(href);
   };
 
   return (
-    <header className="relative lg:sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 dark:bg-gray-700 backdrop-blur supports-backdrop-filter:bg-background/60">
-      <div className="container mx-auto w-full px-10 py-4 flex items-center justify-between">
+    <header
+      className={cn(
+        "sticky top-0 z-50 w-full transition-all duration-300 border-b",
+        isScrolled
+          ? "bg-background/80 backdrop-blur-xl border-border/40 shadow-sm"
+          : "bg-background/0 border-transparent"
+      )}
+    >
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between">
+          {/* Logo */}
+          <div className="flex-shrink-0 flex items-center gap-2">
+            <Link href="/" className="flex items-center gap-2 transition-opacity hover:opacity-90">
+              <Image
+                src="/images/snapify-logo.png"
+                alt="Snapify"
+                width={110}
+                height={32}
+                className="h-8 w-auto"
+                priority
+              />
+            </Link>
+          </div>
 
-        <Link href="/" className="flex items-center space-x-2">
-          <Image
-            src="/images/snapify-logo.png"
-            alt="Snapify"
-            width={100}
-            height={40}
-            className="h-10 w-auto"
-            priority
-            style={{ width: 'auto', height: 'auto' }}
-          />
-        </Link>
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-1">
+            {primaryNavigation.map((item) => (
+              <NavItem
+                key={item.href}
+                {...item}
+                isActive={isItemActive(item.href)}
+              />
+            ))}
+          </nav>
 
+          {/* Right Side Actions */}
+          <div className="hidden lg:flex items-center gap-3">
+            <div className="flex items-center gap-1 pr-3 border-r border-border/40 h-6">
+              <LanguageSwitcher />
+              <ThemeToggle />
+            </div>
 
-        <div className="hidden lg:flex items-center space-x-1 text-sm font-medium">
-
-          {primaryNavigation.map((item) => (
-            <NavItem
-              key={item.name}
-              name={item.name}
-              href={item.href}
-              icon={item.icon}
-              isActive={isItemActive(item.href)}
-            />
-          ))}
-
-
-          <div className="h-6 w-px bg-border/40 mx-2"></div>
-
-
-          <LanguageSwitcher />
-
-
-          <div className="ml-2 flex items-center gap-2">
-            <ThemeToggle />
             {user ? (
-              <span className="text-sm font-medium text-muted-foreground">
-                Welcome, {user.full_name}
-              </span>
+              <div className="flex items-center gap-2 pl-2">
+                <div className="flex flex-col items-end text-xs mr-2">
+                  <span className="font-medium">{user.full_name}</span>
+                  <span className="text-muted-foreground">{user.email}</span>
+                </div>
+                <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                  <User className="h-4 w-4" />
+                </div>
+              </div>
             ) : (
-              <Button variant="ghost" className="h-8 px-2 text-sm text-muted-foreground hover:text-foreground" asChild>
+              <Button size="sm" className="rounded-full px-6 font-medium" asChild>
                 <Link href="/auth/login">
-                  <lucideIcons.LogIn className="w-4 h-4 mr-2" />
-                  Login
+                  <LogIn className="w-4 h-4 mr-2" />
+                  {t("nav.login") || "Login"}
                 </Link>
               </Button>
             )}
           </div>
+
+          {/* Mobile Menu Button */}
+          <div className="flex lg:hidden items-center gap-4">
+            <ThemeToggle />
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </div>
-
-
-        <div className="lg:hidden ml-auto mr-2 flex items-center gap-2">
-          <ThemeToggle />
-          <LanguageSwitcher />
-        </div>
-
-
-        <Button
-          variant="ghost"
-          size="icon"
-          className="absolute right-4 hidden"
-
-          onClick={toggleMobileMenu}
-          aria-label="Toggle mobile menu"
-        >
-          <span className="sr-only">Toggle menu</span>
-          {mobileMenuOpen ? (
-            <X className="h-5 w-5" />
-          ) : (
-            <Menu className="h-5 w-5" />
-          )}
-        </Button>
-
-        <MobileMenu isOpen={mobileMenuOpen} onClose={closeMobileMenu} navItems={primaryNavigation} pathname={pathname} />
-
       </div>
+
+      {/* Mobile Menu Overlay */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="lg:hidden border-t border-border/40 bg-background/95 backdrop-blur-xl overflow-hidden"
+          >
+            <div className="container mx-auto px-4 py-4 space-y-4">
+              <nav className="flex flex-col gap-2">
+                {primaryNavigation.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={cn(
+                      "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors",
+                      isItemActive(item.href)
+                        ? "bg-primary/10 text-primary"
+                        : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+                    )}
+                  >
+                    <item.icon className="h-5 w-5" />
+                    {item.name}
+                  </Link>
+                ))}
+              </nav>
+
+              <div className="border-t border-border/40 pt-4 flex flex-col gap-4">
+                <div className="flex items-center justify-between px-2">
+                  <span className="text-sm font-medium text-muted-foreground">Language</span>
+                  <LanguageSwitcher />
+                </div>
+
+                {user ? (
+                  <div className="flex items-center gap-3 px-2 py-2 bg-muted/50 rounded-lg">
+                    <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                      <User className="h-5 w-5" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="text-sm font-medium">{user.full_name}</span>
+                      <span className="text-xs text-muted-foreground">{user.email}</span>
+                    </div>
+                  </div>
+                ) : (
+                  <Button className="w-full rounded-lg" asChild>
+                    <Link href="/auth/login" onClick={() => setMobileMenuOpen(false)}>
+                      <LogIn className="w-4 h-4 mr-2" />
+                      {t("nav.login") || "Login"}
+                    </Link>
+                  </Button>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

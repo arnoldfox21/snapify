@@ -17,9 +17,7 @@ export default function AdminBlogPostsPage() {
     await deletePost(id);
   };
 
-  if (isLoadingPosts) {
-    return <div>Loading...</div>;
-  }
+
 
   return (
     <div className="space-y-6">
@@ -36,7 +34,7 @@ export default function AdminBlogPostsPage() {
       </div>
 
       <div className="grid gap-4">
-        {posts.map((post: any) => (
+        {posts?.map((post: any) => (
           <Card key={post.id} className="group">
             <CardContent className="p-6 flex flex-col md:flex-row gap-4 items-start md:items-center">
               {post.featured_image && (

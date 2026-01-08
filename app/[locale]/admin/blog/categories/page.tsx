@@ -28,7 +28,7 @@ export default function CategoriesPage() {
     await deleteCategory(id);
   };
 
-  if (isLoadingCategories) return <div>Loading...</div>;
+
 
   return (
     <div className="space-y-6">
@@ -72,7 +72,7 @@ export default function CategoriesPage() {
       </Card>
 
       <div className="grid gap-4">
-        {categories.map((cat: any) => (
+        {categories?.map((cat: any) => (
           <Card key={cat.id}>
             <CardContent className="p-4 flex items-center justify-between">
               <div>

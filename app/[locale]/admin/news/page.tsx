@@ -17,13 +17,7 @@ export default function AdminNewsPage() {
     await deletePost(id);
   };
 
-  if (isLoadingPosts) {
-    return (
-      <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-      </div>
-    );
-  }
+
 
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
@@ -40,7 +34,7 @@ export default function AdminNewsPage() {
       </div>
 
       <div className="grid gap-4">
-        {posts.map((post: any) => (
+        {posts?.map((post: any) => (
           <Card key={post.id} className="group hover:border-primary/50 transition-colors">
             <CardContent className="p-6 flex flex-col md:flex-row gap-6 items-start md:items-center">
               {post.featured_image && (

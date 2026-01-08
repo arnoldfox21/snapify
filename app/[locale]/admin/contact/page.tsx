@@ -2,7 +2,7 @@
 
 import { useAdminContacts } from "@/hooks/use-admin";
 import { format } from "date-fns";
-import PageLoader from "@/components/ui/page-loader";
+
 import {
   Table,
   TableBody,
@@ -16,8 +16,6 @@ import { Mail, Clock, CheckCircle2, XCircle } from "lucide-react";
 
 export default function AdminContactsPage() {
   const { data: contacts, isLoading, error } = useAdminContacts();
-
-  if (isLoading) return <PageLoader />;
 
   if (error) {
     return (
