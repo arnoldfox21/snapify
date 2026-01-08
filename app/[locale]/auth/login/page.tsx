@@ -7,8 +7,28 @@ import { Button } from "@/components/ui/button";
 import GoogleLoginButton from "@/components/ui/GoogleLoginButton";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 
+import { useAuth } from "@/components/providers/auth-provider";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+
 export default function LoginPage() {
     const { t } = useTranslation();
+    const { user, isLoading } = useAuth();
+    const router = useRouter();
+
+    useEffect(() => {
+        if (!isLoading && user) {
+            router.replace('/creator-studio'); // Redirect if already logged in
+        }
+    }, [user, isLoading, router]);
+
+    if (isLoading) {
+        return null; // Or a loading spinner
+    }
+
+    if (user) {
+        return null; // Don't render login form while redirecting
+    }
 
     return (
         <div className="min-h-screen flex items-center justify-center relative overflow-hidden bg-background">

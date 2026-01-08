@@ -77,11 +77,6 @@ export default function Home() {
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
-              <Button size="lg" variant="ghost" className="h-14 px-8 text-lg rounded-full hover:bg-primary/5 transition-all" asChild>
-                <Link href="/auth/login">
-                  Log in
-                </Link>
-              </Button>
             </div>
 
             {/* Trust Badges */}
@@ -200,7 +195,7 @@ export default function Home() {
           <FeaturedSection />
         </section>
 
-      </main>
+      </main >
     </div >
   );
 }

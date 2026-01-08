@@ -5,6 +5,7 @@ import { useGoogleLogin } from '@react-oauth/google';
 import axios from 'axios';
 import { useRouter } from 'next/navigation';
 import { BACKEND_URL } from '@/lib/constants';
+import { useAuth } from '@/components/providers/auth-provider';
 
 interface GoogleLoginButtonProps {
     text?: string;
@@ -20,6 +21,7 @@ export default function GoogleLoginButton({
     minimal = false
 }: GoogleLoginButtonProps) {
     const router = useRouter();
+    const { login: authLogin } = useAuth();
 
     const login = useGoogleLogin({
         flow: 'auth-code',
@@ -31,9 +33,8 @@ export default function GoogleLoginButton({
                 });
 
                 if (response.data.token) {
-                    // Store token (example: localStorage or cookie)
-                    // simplistic approach:
-                    localStorage.setItem('token', response.data.token);
+                    // Update global auth state
+                    authLogin(response.data.token, response.data.user);
 
                     toast.success("Login successful!");
                     router.push('/creator-studio'); // Redirect to a protected route

@@ -8,6 +8,8 @@ import { ConfigProvider } from "./providers/config-provider";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { GOOGLE_CLIENT_ID } from "@/lib/constants";
 
+import { AuthProvider } from "./providers/auth-provider";
+
 export default function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient({
     defaultOptions: {
@@ -22,9 +24,11 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     <ThemeProvider defaultTheme="system" storageKey="snapify-ui-theme">
       <QueryClientProvider client={queryClient}>
         <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
-          <ConfigProvider>
-            {children}
-          </ConfigProvider>
+          <AuthProvider>
+            <ConfigProvider>
+              {children}
+            </ConfigProvider>
+          </AuthProvider>
         </GoogleOAuthProvider>
       </QueryClientProvider>
     </ThemeProvider>

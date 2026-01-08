@@ -12,6 +12,7 @@ import { ThemeToggle } from "./theme-toggle";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./language-switcher";
 import GoogleLoginButton from "@/components/ui/GoogleLoginButton";
+import { useAuth } from "@/components/providers/auth-provider";
 
 
 interface NavItemProps {
@@ -76,6 +77,8 @@ function MobileMenu({
   navItems: any[];
   pathname: string;
 }) {
+  const { user } = useAuth();
+
   if (!isOpen) return null;
 
   const isItemActive = (href: string) => {
@@ -120,7 +123,18 @@ function MobileMenu({
             <LanguageSwitcher />
           </div>
           <div className="pt-2">
-            <GoogleLoginButton variant="outline" className="w-full justify-start" />
+            {user ? (
+              <span className="text-sm font-medium text-muted-foreground px-1">
+                Welcome, {user.full_name}
+              </span>
+            ) : (
+              <Button variant="outline" className="w-full justify-start" asChild>
+                <Link href="/auth/login" onClick={onClose}>
+                  <lucideIcons.LogIn className="w-4 h-4 mr-2" />
+                  Login
+                </Link>
+              </Button>
+            )}
           </div>
         </div>
       </nav>
@@ -133,6 +147,7 @@ export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { t } = useTranslation();
   const pathname = usePathname();
+  const { user } = useAuth();
 
   const primaryNavigation = [
     { name: t("nav.file_tools"), href: "/file-tools", icon: "FileText" },
@@ -194,12 +209,18 @@ export default function Navigation() {
 
           <div className="ml-2 flex items-center gap-2">
             <ThemeToggle />
-            <GoogleLoginButton
-              variant="ghost"
-              text="Login"
-              className="h-8 px-2 text-sm text-muted-foreground hover:text-foreground"
-              minimal={false}
-            />
+            {user ? (
+              <span className="text-sm font-medium text-muted-foreground">
+                Welcome, {user.full_name}
+              </span>
+            ) : (
+              <Button variant="ghost" className="h-8 px-2 text-sm text-muted-foreground hover:text-foreground" asChild>
+                <Link href="/auth/login">
+                  <lucideIcons.LogIn className="w-4 h-4 mr-2" />
+                  Login
+                </Link>
+              </Button>
+            )}
           </div>
         </div>
 
