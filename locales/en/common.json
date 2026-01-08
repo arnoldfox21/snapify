@@ -11,6 +11,19 @@
     "blog": "Blog",
     "login": "Login"
   },
+  "auth": {
+    "welcome_back": "Welcome back",
+    "login_subtitle": "Sign in to your account to continue",
+    "secure_access": "Secure Access",
+    "testimonial": "Snapify has completely transformed how I handle my media files. The AI tools are intuitive and save me hours of work every week.",
+    "testimonial_author": "Sofia Davis",
+    "testimonial_role": "Content Creator",
+    "lightning_fast": "Lightning Fast",
+    "ai_powered": "AI Powered",
+    "agree_policy": "By clicking continue, you agree to our",
+    "and": "and",
+    "back_home": "Back"
+  },
   "actions": {
     "copy": "Copy"
   },

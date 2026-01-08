@@ -11,6 +11,19 @@
     "blog": "Blog",
     "login": "Masuk"
   },
+  "auth": {
+    "welcome_back": "Selamat Datang Kembali",
+    "login_subtitle": "Masuk ke akun Anda untuk melanjutkan",
+    "secure_access": "Akses Aman",
+    "testimonial": "Snapify telah benar-benar mengubah cara saya menangani file media saya. Alat AI-nya intuitif dan menghemat waktu saya setiap minggu.",
+    "testimonial_author": "Sofia Davis",
+    "testimonial_role": "Kreator Konten",
+    "lightning_fast": "Sangat Cepat",
+    "ai_powered": "Bertenaga AI",
+    "agree_policy": "Dengan mengklik lanjutkan, Anda menyetujui",
+    "and": "dan",
+    "back_home": "Kembali"
+  },
   "actions": {
     "copy": "Salin"
   },
