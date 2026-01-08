@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Metadata } from 'next';
 import BlogList from '@/components/blog/BlogList';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -24,7 +25,9 @@ export default function BlogPage() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <BlogList />
+      <Suspense fallback={<div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">Loading...</div>}>
+        <BlogList />
+      </Suspense>
     </>
   );
 }
