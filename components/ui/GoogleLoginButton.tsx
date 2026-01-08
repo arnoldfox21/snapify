@@ -6,7 +6,19 @@ import axios from 'axios';
 import { useRouter } from 'next/navigation';
 import { BACKEND_URL } from '@/lib/constants';
 
-export default function GoogleLoginButton() {
+interface GoogleLoginButtonProps {
+    text?: string;
+    className?: string;
+    variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
+    minimal?: boolean;
+}
+
+export default function GoogleLoginButton({
+    text = "Continue with Google",
+    className = "",
+    variant = "outline",
+    minimal = false
+}: GoogleLoginButtonProps) {
     const router = useRouter();
 
     const login = useGoogleLogin({
@@ -40,12 +52,13 @@ export default function GoogleLoginButton() {
 
     return (
         <Button
-            variant="outline"
+            variant={variant}
             onClick={() => login()}
-            className="w-full h-11 flex items-center justify-center gap-3 text-base font-medium transition-all hover:bg-slate-50 dark:hover:bg-slate-900 border-slate-200 dark:border-slate-800"
+            className={`flex items-center justify-center gap-3 transition-all ${className}`}
         >
             <Chrome className="w-5 h-5 text-blue-600" />
-            Continue with Google
+            {!minimal && <span className="text-base font-medium">{text}</span>}
+            {minimal && <span className="sr-only">{text}</span>}
         </Button>
     );
 }

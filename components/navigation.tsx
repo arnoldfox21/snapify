@@ -11,6 +11,7 @@ import Image from "next/image";
 import { ThemeToggle } from "./theme-toggle";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./language-switcher";
+import GoogleLoginButton from "@/components/ui/GoogleLoginButton";
 
 
 interface NavItemProps {
@@ -118,6 +119,9 @@ function MobileMenu({
             <span className="text-sm font-medium">Language</span>
             <LanguageSwitcher />
           </div>
+          <div className="pt-2">
+            <GoogleLoginButton variant="outline" className="w-full justify-start" />
+          </div>
         </div>
       </nav>
     </div>
@@ -169,7 +173,7 @@ export default function Navigation() {
         </Link>
 
 
-        <nav className="hidden lg:flex items-center space-x-1 text-sm font-medium">
+        <div className="hidden lg:flex items-center space-x-1 text-sm font-medium">
 
           {primaryNavigation.map((item) => (
             <NavItem
@@ -188,10 +192,16 @@ export default function Navigation() {
           <LanguageSwitcher />
 
 
-          <div className="ml-2">
+          <div className="ml-2 flex items-center gap-2">
             <ThemeToggle />
+            <GoogleLoginButton
+              variant="ghost"
+              text="Login"
+              className="h-8 px-2 text-sm text-muted-foreground hover:text-foreground"
+              minimal={false}
+            />
           </div>
-        </nav>
+        </div>
 
 
         <div className="lg:hidden ml-auto mr-2 flex items-center gap-2">
