@@ -54,7 +54,6 @@ export default function CompressImagePage() {
       file: selectedFile,
       quality: quality[0],
       format: outputFormat,
-      token: "" // Token unused for client-side compression
     });
   };
 

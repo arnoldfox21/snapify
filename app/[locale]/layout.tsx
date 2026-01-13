@@ -5,10 +5,10 @@ import Providers from "@/components/providers";
 import JsonLd from "@/components/json-ld";
 import SiteLayout from "@/components/layouts/site-layout";
 import { Toaster } from "sonner";
-import { APP_NAME, APP_DESCRIPTION, APP_URL, GA_ID } from "@/lib/constants";
+import { APP_NAME, APP_DESCRIPTION, APP_URL } from "@/lib/constants";
 import TranslationsProvider from "@/components/TranslationsProvider";
 import initTranslations from "@/app/i18n";
-import { GoogleAnalytics } from "@next/third-parties/google";
+
 
 const i18nConfig = {
   locales: ['en', 'id'],
@@ -129,7 +129,7 @@ export default async function RootLayout({
             <Toaster />
           </TranslationsProvider>
         </Providers>
-        <GoogleAnalytics gaId={GA_ID} />
+
       </body>
     </html>
   );

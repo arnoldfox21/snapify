@@ -60,7 +60,7 @@ export default function ImageConverterPage() {
 
   const handleConvert = () => {
     if (!selectedFile) return;
-    convertMutation.mutate({ file: selectedFile, format: outputFormat, quality: quality[0], token: "" });
+    convertMutation.mutate({ file: selectedFile, format: outputFormat, quality: quality[0] });
   };
 
   const getDisabledState = () => {
