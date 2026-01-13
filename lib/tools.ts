@@ -1,8 +1,8 @@
 import {
   Code, Key, Hash, Shield, Users, ScanSearch, FileImage, Clock,
-  FileText, File, Image as ImageIcon, Zap, Merge, Download, Lock, Unlock,
+  FileText, File, Image as ImageIcon, Zap, Merge, Download, Lock,
   Type, TextCursor, CaseSensitive, Link as LinkIcon,
-  Instagram, Music2, MessageSquareText, ScrollText, Lightbulb, QrCode, ScanLine, Clapperboard
+  Instagram, Music2, QrCode, ScanLine, Clapperboard
 } from "lucide-react";
 
 export type Tool = {

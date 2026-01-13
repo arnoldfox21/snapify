@@ -63,7 +63,7 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
 
     const data = await res.json();
     return data;
-  } catch (error) {
+  } catch {
     return null;
   }
 }
@@ -83,7 +83,7 @@ export async function getAllBlogPosts(page = 1, limit = 100, type = 'blog'): Pro
     }
 
     return await res.json();
-  } catch (error) {
+  } catch {
     return { data: [], count: 0, totalPages: 0, page: 1 };
   }
 }
@@ -103,7 +103,7 @@ export async function getAllCategories(): Promise<Category[]> {
     }
 
     return await res.json();
-  } catch (error) {
+  } catch {
     return [];
   }
 }
@@ -123,7 +123,7 @@ export async function getAllTags(): Promise<Tag[]> {
     }
 
     return await res.json();
-  } catch (error) {
+  } catch {
     return [];
   }
 }
@@ -142,7 +142,7 @@ export async function getRelatedPosts(categoryId: string, excludeId: string, lim
 
     const json = await res.json();
     return json.data || [];
-  } catch (error) {
+  } catch {
     return [];
   }
 }

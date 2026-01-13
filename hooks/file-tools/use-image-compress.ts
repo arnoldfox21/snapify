@@ -6,7 +6,7 @@ interface CompressVariables {
   file: File;
   quality: number;
   format: 'auto' | 'jpeg' | 'png' | 'webp';
-  token: string;
+
 }
 
 interface CompressResult {
@@ -23,7 +23,7 @@ interface CompressResult {
 
 export function useImageCompress() {
   return useMutation<CompressResult, Error, CompressVariables>({
-    mutationFn: async ({ file, quality, format, token }: CompressVariables) => {
+    mutationFn: async ({ file, quality, format }: CompressVariables) => {
       // Note: token is unused in client-side compression but kept for interface compatibility
 
       const compressionOptions = {
@@ -35,7 +35,7 @@ export function useImageCompress() {
       };
 
       try {
-        let compressedFile = await imageCompression(file, compressionOptions);
+        const compressedFile = await imageCompression(file, compressionOptions);
 
         // If specific format requested and it's different, we need to ensure it
         // browser-image-compression handles fileType but let's verify

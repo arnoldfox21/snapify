@@ -29,7 +29,7 @@ export function usePwaInstall() {
     // Show the install prompt
     await deferredPrompt.prompt();
 
-    const choiceResult = await deferredPrompt.userChoice;
+    await deferredPrompt.userChoice;
 
     setDeferredPrompt(null);
     setIsInstallable(false);

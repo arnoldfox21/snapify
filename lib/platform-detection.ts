@@ -132,7 +132,7 @@ export const detectPlatform = (url: string): string | null => {
         }
       }
     }
-  } catch (e: unknown) {
+  } catch {
   }
 
   return null;
@@ -145,7 +145,7 @@ export function parseUrl(url: string): ParsedUrl | null {
       cleanUrl = 'https://' + cleanUrl;
     }
 
-    const urlObj = new URL(cleanUrl);
+    new URL(cleanUrl);
     const platform = detectPlatform(cleanUrl);
 
     if (!platform) {
@@ -164,7 +164,7 @@ export function parseUrl(url: string): ParsedUrl | null {
       contentId,
       metadata
     };
-  } catch (error) {
+  } catch {
     return null;
   }
 }

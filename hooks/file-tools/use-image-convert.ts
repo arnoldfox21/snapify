@@ -22,12 +22,12 @@ interface ConvertVariables {
   file: File;
   format: string;
   quality?: number;
-  token: string;
+
 }
 
 export function useImageConvert() {
   return useMutation<ConvertResult, Error, ConvertVariables>({
-    mutationFn: async ({ file, format, quality, token }: ConvertVariables) => {
+    mutationFn: async ({ file, format, quality }: ConvertVariables) => {
       // 1. Load image into Image object
       const imageBitmap = await createImageBitmap(file);
 
