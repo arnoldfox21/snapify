@@ -1,7 +1,7 @@
 import React from "react";
 // @ts-ignore
 import type { FabricObject } from "fabric";
-import { ArrowUp, ArrowDown, Trash2, Image as ImageIcon, Type, Square, Circle, GripVertical } from "lucide-react";
+import { ArrowUp, ArrowDown, Trash2, Image as ImageIcon, Type, Square, Circle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface LayersPanelProps {

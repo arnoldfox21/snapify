@@ -10,7 +10,7 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { ChevronDown, Image as ImageIcon, Instagram, Facebook, Youtube, Smartphone, LayoutTemplate, Monitor, Type } from "lucide-react";
+import { ChevronDown, Image as ImageIcon, Instagram, Facebook, Youtube, Smartphone, LayoutTemplate, Monitor } from "lucide-react";
 import { BackgroundPanel } from "./BackgroundPanel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

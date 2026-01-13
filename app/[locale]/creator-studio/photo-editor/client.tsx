@@ -8,14 +8,13 @@ import { LayersPanel } from "./components/panels/LayersPanel";
 import { Header } from "./components/layout/Header";
 import { CanvasArea } from "./components/canvas/CanvasArea";
 import { useHistory } from "./hooks/useHistory";
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+
 import { ExportDialog } from "./components/features/export/ExportDialog";
-import { X, Crop } from "lucide-react";
-import { Button } from "@/components/ui/button";
+
 import { EditorLayout } from "./components/layout/EditorLayout";
 import { EditorRightPanel } from "./components/panels/EditorRightPanel";
 import { MobileNavigation } from "./components/layout/MobileNavigation";
-import { MobileAddElements } from "./components/layout/MobileAddElements";
+
 import { StickerPanel } from "./components/panels/StickerPanel";
 import { WelcomeScreen } from "./components/layout/WelcomeScreen";
 import { MobileFilterEditor } from "./components/layout/MobileFilterEditor";
