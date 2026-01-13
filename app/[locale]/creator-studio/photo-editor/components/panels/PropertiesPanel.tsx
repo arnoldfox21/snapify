@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { TextControls } from "../features/text/TextControls";
 import { FilterControls } from "../features/filters/FilterControls";
-// @ts-ignore
+
 import type { FabricObject } from "fabric";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
     DropdownMenu,
     DropdownMenuContent,
