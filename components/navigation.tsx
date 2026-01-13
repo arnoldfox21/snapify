@@ -96,6 +96,7 @@ export default function Navigation() {
                 width={110}
                 height={32}
                 className="h-8 w-auto"
+                style={{ width: "auto" }}
                 priority
               />
             </Link>
