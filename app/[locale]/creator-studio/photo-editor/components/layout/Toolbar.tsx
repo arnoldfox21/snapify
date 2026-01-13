@@ -81,20 +81,23 @@ export const Toolbar = ({ onAddImage, onAddText, onAddRectangle, onAddCircle, on
                 const ButtonContent = (
                     <motion.button
                         layout
-                        whileHover={{ scale: 1.05, backgroundColor: "var(--accent)" }}
-                        whileTap={{ scale: 0.95 }}
+                        whileHover={isCropping && tool.id === 'crop' ? {} : { scale: 1.05, backgroundColor: "var(--accent)" }}
+                        whileTap={isCropping && tool.id === 'crop' ? {} : { scale: 0.95 }}
                         onClick={() => {
                             if (tool.id === 'image') fileInputRef.current?.click();
                             if (tool.id === 'text') onAddText();
                             // if (tool.id === 'shapes') // Managed by Popover now
-                            if (tool.id === 'crop') onCrop();
+                            if (tool.id === 'crop' && !isCropping) onCrop();
                             if (tool.id === 'filters') onToggleFilters();
                         }}
                         className={`flex-shrink-0 w-12 h-12 rounded-xl transition-all flex flex-col items-center justify-center gap-1 group relative ${isActive || isSpecialActive
                             ? 'text-primary bg-primary/10'
-                            : 'text-muted-foreground hover:text-foreground'
+                            : isCropping && tool.id === 'crop'
+                                ? 'text-muted-foreground/30 cursor-not-allowed'
+                                : 'text-muted-foreground hover:text-foreground'
                             }`}
                         title={tool.label}
+                        disabled={isCropping && tool.id === 'crop'}
                     >
                         <tool.icon size={22} strokeWidth={1.5} />
                     </motion.button>

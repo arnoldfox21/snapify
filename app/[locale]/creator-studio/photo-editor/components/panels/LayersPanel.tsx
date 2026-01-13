@@ -57,17 +57,17 @@ export const LayersPanel = ({ layers, activeObject, onMoveUp, onMoveDown, onDele
                                 className={`
                                     group flex items-center justify-between p-3 rounded-lg text-sm cursor-pointer transition-all border
                                     ${isActive
-                                        ? 'bg-primary/5 border-primary/20 shadow-sm'
-                                        : 'hover:bg-accent/50 border-transparent hover:border-border'
+                                        ? 'bg-primary/10 border-primary/20 shadow-sm border-l-4 border-l-primary'
+                                        : 'hover:bg-accent/50 border-transparent hover:border-border border-l-4 border-l-transparent'
                                     }
                                 `}
                             >
                                 <div className="flex items-center gap-3 overflow-hidden">
-                                    <div className={`p-1.5 rounded-md ${isActive ? 'bg-background shadow-sm' : 'bg-muted'}`}>
+                                    <div className={`p-1.5 rounded-md ${isActive ? 'bg-background shadow-sm text-primary' : 'bg-muted'}`}>
                                         {getLayerIcon(type)}
                                     </div>
                                     <div className="flex flex-col min-w-0">
-                                        <span className={`truncate font-medium ${isActive ? 'text-primary' : 'text-foreground'}`}>
+                                        <span className={`truncate text-sm ${isActive ? 'font-bold text-primary' : 'font-medium text-foreground'}`}>
                                             {name}
                                         </span>
                                         <span className="text-[10px] text-muted-foreground capitalize truncate">

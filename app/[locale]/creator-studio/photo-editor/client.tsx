@@ -24,6 +24,7 @@ import { MobileLayerEditor } from "./components/layout/MobileLayerEditor";
 import { MobileAdjustEditor } from "./components/layout/MobileAdjustEditor";
 import { MobileCropEditor } from "./components/layout/MobileCropEditor";
 import { MobileStickerEditor } from "./components/layout/MobileStickerEditor";
+import { DesktopCropPanel } from "./components/panels/DesktopCropPanel";
 import { useTranslation } from "react-i18next";
 
 
@@ -175,7 +176,13 @@ export default function PhotoEditorClient() {
         />
     );
 
-    const rightPanelNode = (
+    const rightPanelNode = isCropping ? (
+        <DesktopCropPanel
+            onCancel={cancelCrop}
+            onApply={performCrop}
+            cropType={cropType === 'object' ? 'selection' : 'canvas'}
+        />
+    ) : (
         <EditorRightPanel
             properties={propertiesNode}
             layers={layersNode}
@@ -312,12 +319,14 @@ export default function PhotoEditorClient() {
 
 
             {/* Crop Overlay */}
-            <MobileCropEditor
-                isOpen={isCropping}
-                onCancel={cancelCrop}
-                onApply={performCrop}
-                cropType={cropType === 'object' ? 'selection' : 'canvas'}
-            />
+            <div className="md:hidden">
+                <MobileCropEditor
+                    isOpen={isCropping}
+                    onCancel={cancelCrop}
+                    onApply={performCrop}
+                    cropType={cropType === 'object' ? 'selection' : 'canvas'}
+                />
+            </div>
         </>
     );
 }
